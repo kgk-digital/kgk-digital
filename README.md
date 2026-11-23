@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KGK Digital
 
-## Getting Started
+Web platform of the **Kamerunische Gemeinschaft in Kaiserslautern e.V.**: public website in DE · FR · EN, online membership application, member area and board area that applies the association's statutes. Built by the JustCod-KL team.
 
-First, run the development server:
+Stack: Next.js 16 (App Router), TypeScript, Tailwind CSS, next-intl, Supabase (EU), Resend, Vercel.
+
+## Getting started
+
+Requirement: Node.js 22.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install       # also installs the Git hook that blocks pushes to main
+npm run dev       # http://localhost:3000 → redirects to /de
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Languages: `/de` (default), `/fr`, `/en`. Texts live in `messages/*.json`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Working on the project
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Trello board "KGK Digital": sprints, cards and team rules.
+- **1 card = 1 branch = 1 pull request**, never push directly to `main`.
+  Branch name: `type/<card-number>-short-description` (e.g. `feat/76-formulaire-adhesion`).
+- Commits: Conventional Commits (`feat: …`, `fix: …`, `chore: …`).
+- Rule no. 1 of the specs: no text, amount, threshold, deadline or secret hard-coded in the code.
 
-## Learn More
+## References
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- KGK Digital PRD and technical specifications (version of 17.11.2026).
+- Folder structure: each folder has a `README.md` explaining its role.
