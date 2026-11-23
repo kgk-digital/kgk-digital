@@ -1,0 +1,12 @@
+# Block every push to main, whatever the local branch
+# (git push, git push origin HEAD:main, git push origin feat/x:main…).
+# Git passes one line per ref on stdin: <local ref> <local sha> <remote ref> <remote sha>
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "Direct push to main is not allowed (JustCod-KL team rule)."
+    echo "   Create a branch: git switch -c feat/<card-number>-<description>"
+    echo "   then open a pull request."
+    exit 1
+  fi
+done
+exit 0
