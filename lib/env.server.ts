@@ -1,4 +1,5 @@
 import { z } from "zod";
+import "server-only";
 
 // Server-only variables: NEVER import this file from a client component.
 // Without the NEXT_PUBLIC_ prefix, Next.js never sends these values to the browser.
