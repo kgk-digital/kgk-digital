@@ -1,6 +1,15 @@
 {
+  "Metadata": {
+    "title": "KGK e.V. Kaiserslautern",
+    "description": "Kamerunische Gemeinschaft in Kaiserslautern e.V."
+  },
   "HomePage": {
     "title": "Kamerunische Gemeinschaft in Kaiserslautern",
     "subtitle": "Gemeinsam Kamerun in Kaiserslautern leben"
+  },
+  "NotFoundPage": {
+    "title": "Seite nicht gefunden",
+    "description": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "backHome": "Zur Startseite"
   }
 }

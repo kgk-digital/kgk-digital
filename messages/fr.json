@@ -1,6 +1,15 @@
 {
+  "Metadata": {
+    "title": "KGK e.V. Kaiserslautern",
+    "description": "Communauté camerounaise de Kaiserslautern"
+  },
   "HomePage": {
     "title": "Communauté camerounaise de Kaiserslautern",
     "subtitle": "Vivre le Cameroun ensemble à Kaiserslautern"
+  },
+  "NotFoundPage": {
+    "title": "Page introuvable",
+    "description": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "backHome": "Retour à l'accueil"
   }
 }
