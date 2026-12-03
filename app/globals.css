@@ -1,18 +1,72 @@
 @import "tailwindcss";
 
-/* Temporary colors – will be replaced by the KGK brand tokens (theme/tokens.ts card). */
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  KGK design tokens, taken from the client prototype.
+  Tailwind v4 turns every variable below into utility classes:
+  --color-brand-600 -> bg-brand-600, text-brand-600, border-brand-600...
+*/
+@theme {
+  /* Green: main brand color (prototype g0, g1, g6, g8, g9) */
+  --color-brand-50: #f4f8f5;
+  --color-brand-100: #eaf2ed;
+  --color-brand-600: #357c3b;
+  --color-brand-800: #24592d;
+  --color-brand-900: #1e4d26;
+
+  /* Red and gold: accent colors from the Cameroonian flag */
+  --color-accent-red-50: #fbf2f2;
+  --color-accent-red: #c4242c;
+  --color-accent-red-dark: #9e1b22;
+  /* Gold fails contrast as text on light backgrounds (1.7:1).
+     Use it only as a background, with ink text on top (8.8:1). */
+  --color-accent-gold: #ecc434;
+  --color-accent-gold-light: #fcf4d6;
+
+  /* Neutrals */
+  --color-page: #f7f9f7;
+  --color-cream: #fcf9ec;
+  --color-ink: #1f2a24;
+  --color-muted: #5b6760;
+  --color-line: #dde5df;
+  --color-line-strong: #c9d3cc;
+
+  /* Typography: headings use a serif font, like the prototype */
+  --font-serif: Georgia, "Times New Roman", serif;
+
+  /* Corner radius */
+  --radius-field: 9px;
+  --radius-card: 12px;
+  --radius-panel: 18px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgb(20 40 25 / 0.06), 0 4px 16px rgb(20 40 25 / 0.06);
+  --shadow-raised: 0 2px 4px rgb(20 40 25 / 0.08), 0 12px 32px rgb(20 40 25 / 0.1);
 }
 
+/*
+  Inter is loaded by next/font in app/[locale]/layout.tsx and exposed as --font-inter.
+  "inline" tells Tailwind to keep var(--font-inter) as-is in the generated classes.
+*/
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+@layer base {
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    color: var(--color-brand-900);
+    line-height: 1.2;
+    font-weight: 700;
+  }
 }
