@@ -14,5 +14,23 @@
   },
   "LanguageSwitcher": {
     "label": "Choose language"
+  },
+  "Header": {
+    "name": "KGK e.V.",
+    "tagline": "Kamerunische Gemeinschaft in Kaiserslautern"
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content",
+    "home": "Home",
+    "about": "About us",
+    "activities": "Activities",
+    "news": "News",
+    "newcomers": "New in town",
+    "statutes": "Statutes",
+    "contact": "Contact",
+    "join": "Join us"
   }
 }
