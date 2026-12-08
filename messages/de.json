@@ -11,5 +11,8 @@
     "title": "Seite nicht gefunden",
     "description": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
     "backHome": "Zur Startseite"
+  },
+  "LanguageSwitcher": {
+    "label": "Sprache wählen"
   }
 }
