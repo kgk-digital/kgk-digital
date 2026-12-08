@@ -63,3 +63,16 @@ Each developer runs their own Supabase on their machine, in Docker containers st
 - `supabase/config.jsonc`: local configuration
 - `supabase/migrations/`: one SQL file per database change, created with `npx supabase migration new <name>`
 - `supabase/seed/`: demo data only (never real member data)
+
+### Use the local Supabase in development
+
+```bash
+npm run db:start   # start the local Supabase
+npm run db:env     # write .env.development.local with the local URL and keys
+npm run dev        # the app now uses your local database
+```
+
+- `npm run dev` reads `.env.development.local` first, then `.env.local`: in development the local Supabase wins.
+- `npm run build` and Vercel ignore `.env.development.local`: they keep using the online test project from `.env.local` / Vercel.
+- `.env.development.local` is generated, ignored by git and readable only by your user. Run `npm run db:env` again after `supabase stop --no-backup` or a CLI update.
+- To go back to the online test project in development, delete `.env.development.local`.
