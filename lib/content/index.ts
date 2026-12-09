@@ -1,9 +1,17 @@
 import "server-only";
 import { cacheLife } from "next/cache";
-import { demoActivities, demoFees, demoNews } from "./demo";
-import type { Activity, MembershipFees, NewsItem } from "./types";
+import { demoActivities, demoBoard, demoFees, demoNews, demoProjects } from "./demo";
+import type { Activity, BoardMember, MembershipFees, NewsItem, Project } from "./types";
 
-export type { Activity, ActivityCategory, Localized, MembershipFees, NewsItem } from "./types";
+export type {
+  Activity,
+  ActivityCategory,
+  BoardMember,
+  Localized,
+  MembershipFees,
+  NewsItem,
+  Project,
+} from "./types";
 
 // Content of the public pages (card #70). The pages only call these functions:
 // when the tables of card #60 / #61 exist, only this file changes (demo data ->
@@ -48,4 +56,19 @@ export async function getMembershipFees(): Promise<MembershipFees> {
   cacheLife("hours");
 
   return demoFees;
+}
+
+// Board members in the order of the statute (chair first).
+export async function getBoard(): Promise<BoardMember[]> {
+  "use cache";
+  cacheLife("hours");
+
+  return demoBoard;
+}
+
+export async function getProjects(): Promise<Project[]> {
+  "use cache";
+  cacheLife("hours");
+
+  return demoProjects;
 }

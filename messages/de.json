@@ -98,5 +98,34 @@
     "career": "Beruf & Bildung",
     "support": "Hilfe",
     "assembly": "Versammlung"
+  },
+  "AboutPage": {
+    "eyebrow": "Über uns",
+    "lead": "Gemeinnütziger Verein, gegründet am 8. August 2014 und am 5. Dezember 2014 ins Vereinsregister eingetragen.",
+    "mission": {
+      "title": "Unser Auftrag",
+      "text": "Wir verbreiten kulturelle, soziale und wirtschaftliche Informationen über Kamerun, fördern Bildung und Sport und stärken die Beziehungen zwischen Europa und Afrika.",
+      "basis": "Grundlage:",
+      "statuteLink": "§ 2 Satzung"
+    },
+    "principles": {
+      "title": "Unsere Grundsätze",
+      "nonProfit": "Gemeinnützig und selbstlos",
+      "neutral": "Politisch neutral, nicht religiös",
+      "trilingual": "Dreisprachig: Deutsch, Englisch, Französisch",
+      "cooperation": "Offen für Kooperationen"
+    },
+    "board": {
+      "title": "Der Vorstand 2026–2028",
+      "note": "Aufgabenverteilung vom Vorstand zu bestätigen."
+    },
+    "projects": {
+      "title": "Unsere Projekte 2026–2028"
+    },
+    "statutes": {
+      "title": "Unsere Satzung",
+      "text": "Online lesen, durchsuchen, mit Kurzerklärungen in DE · FR · EN",
+      "button": "Satzung lesen"
+    }
   }
 }

@@ -98,5 +98,34 @@
     "career": "Career & learning",
     "support": "Support",
     "assembly": "Assembly"
+  },
+  "AboutPage": {
+    "eyebrow": "About us",
+    "lead": "Non-profit association founded on 8 August 2014 and registered on 5 December 2014.",
+    "mission": {
+      "title": "Our mission",
+      "text": "We share cultural, social and economic information about Cameroon, promote education and sport, and strengthen ties between Europe and Africa.",
+      "basis": "Basis:",
+      "statuteLink": "§ 2 of the statutes"
+    },
+    "principles": {
+      "title": "Our principles",
+      "nonProfit": "Non-profit and selfless",
+      "neutral": "Politically neutral, non-religious",
+      "trilingual": "Trilingual: German, English, French",
+      "cooperation": "Open to cooperation"
+    },
+    "board": {
+      "title": "The board 2026–2028",
+      "note": "Allocation of roles to be confirmed by the board."
+    },
+    "projects": {
+      "title": "Our projects 2026–2028"
+    },
+    "statutes": {
+      "title": "Our statutes",
+      "text": "Read and search online, with summaries in DE · FR · EN",
+      "button": "Read the statutes"
+    }
   }
 }

@@ -1,4 +1,4 @@
-import type { Activity, MembershipFees, NewsItem } from "./types";
+import type { Activity, BoardMember, MembershipFees, NewsItem, Project } from "./types";
 
 // Demo content taken from the client prototype (card #70).
 // Temporary: replaced by the tables activities / news (card #60) and settings
@@ -146,3 +146,59 @@ export const demoNews: NewsItem[] = [
 
 // Amounts still to be confirmed by the assembly (Trello ❓ "Cotisations 25 € / 30 €").
 export const demoFees: MembershipFees = { student: 25, worker: 30 };
+
+// Board elected on 24.10.2026. Allocation of the roles still to be confirmed by the board.
+export const demoBoard: BoardMember[] = [
+  { name: "Armand Sigahnou", role: { de: "Vorsitzender", fr: "Président", en: "Chair" } },
+  { name: "Kamto Franck", role: { de: "Stellv. Vorsitzender", fr: "Vice-président", en: "Vice chair" } },
+  { name: "Raoul Fouefack", role: { de: "Generalsekretär", fr: "Secrétaire général", en: "Secretary general" } },
+  { name: "Dorval Mougoue", role: { de: "Schatzmeisterin", fr: "Trésorière", en: "Treasurer" } },
+  { name: "Divan Kouemeni", role: { de: "Sport & Kultur", fr: "Sports & Culture", en: "Sport & culture" } },
+  {
+    name: "Steeve Kamla",
+    role: { de: "Berater (beratend)", fr: "Conseiller (consultatif)", en: "Adviser (consultative)" },
+  },
+];
+
+export const demoProjects: Project[] = [
+  {
+    name: "KGK Digital",
+    description: {
+      de: "Gemeinsame Werkzeuge, Online-Antrag, Kalender.",
+      fr: "Outils communs, adhésion en ligne, calendrier.",
+      en: "Shared tools, online membership, calendar.",
+    },
+  },
+  {
+    name: "KGK Youth",
+    description: {
+      de: "Treffen, Willkommen und Ehrenamt für Junge.",
+      fr: "Rencontres, accueil et bénévolat des jeunes.",
+      en: "Meetups, welcome and volunteering for young people.",
+    },
+  },
+  {
+    name: "KGK Connect",
+    description: {
+      de: "Lokales Netzwerk und Partnerschaften.",
+      fr: "Réseau local et partenariats.",
+      en: "Local network and partnerships.",
+    },
+  },
+  {
+    name: "KGK Cultural Day",
+    description: {
+      de: "Das Schaufenster kamerunischer Kultur.",
+      fr: "La vitrine des cultures camerounaises.",
+      en: "The showcase of Cameroonian culture.",
+    },
+  },
+  {
+    name: "KGK Help & Connect",
+    description: {
+      de: "Hilfe, Orientierung und Begleitung.",
+      fr: "Entraide, orientation et accompagnement.",
+      en: "Support, guidance and mentoring.",
+    },
+  },
+];

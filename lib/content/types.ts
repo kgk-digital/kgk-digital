@@ -31,3 +31,15 @@ export type MembershipFees = {
   student: number;
   worker: number;
 };
+
+// A board member shown on the "About us" page (table board_profiles, card #60).
+export type BoardMember = {
+  name: string;
+  role: Localized;
+};
+
+// A project of the board's programme (prototype "Unsere Projekte 2026–2028").
+export type Project = {
+  name: string;
+  description: Localized;
+};
