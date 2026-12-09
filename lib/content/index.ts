@@ -1,0 +1,51 @@
+import "server-only";
+import { cacheLife } from "next/cache";
+import { demoActivities, demoFees, demoNews } from "./demo";
+import type { Activity, MembershipFees, NewsItem } from "./types";
+
+export type { Activity, ActivityCategory, Localized, MembershipFees, NewsItem } from "./types";
+
+// Content of the public pages (card #70). The pages only call these functions:
+// when the tables of card #60 / #61 exist, only this file changes (demo data ->
+// Supabase), the pages stay the same.
+//
+// "use cache": the result is shared by all visitors and computed again at most
+// every hour, so the pages stay fast (no database call per visit) and an
+// activity disappears from "upcoming" within an hour after it started.
+
+// Next public activities, soonest first. Members-only activities are left out.
+export async function getUpcomingActivities(limit: number): Promise<Activity[]> {
+  "use cache";
+  cacheLife("hours");
+
+  const now = Date.now();
+  return demoActivities
+    .filter((activity) => activity.isPublic && Date.parse(activity.startsAt) >= now)
+    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))
+    .slice(0, limit);
+}
+
+// Number of public activities still to come (home page key figures).
+export async function countUpcomingActivities(): Promise<number> {
+  "use cache";
+  cacheLife("hours");
+
+  const now = Date.now();
+  return demoActivities.filter((activity) => activity.isPublic && Date.parse(activity.startsAt) >= now)
+    .length;
+}
+
+// Latest news, newest first.
+export async function getLatestNews(limit: number): Promise<NewsItem[]> {
+  "use cache";
+  cacheLife("hours");
+
+  return [...demoNews].sort((a, b) => b.publishedOn.localeCompare(a.publishedOn)).slice(0, limit);
+}
+
+export async function getMembershipFees(): Promise<MembershipFees> {
+  "use cache";
+  cacheLife("hours");
+
+  return demoFees;
+}

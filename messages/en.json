@@ -4,8 +4,54 @@
     "description": "Cameroonian Community in Kaiserslautern"
   },
   "HomePage": {
-    "title": "Cameroonian Community in Kaiserslautern",
-    "subtitle": "Living Cameroon together in Kaiserslautern"
+    "hero": {
+      "eyebrow": "In Kaiserslautern since 2014",
+      "title": "Living Cameroon together in Kaiserslautern",
+      "lead": "Culture, sport, support and encounters: KGK brings together students, families and professionals and builds bridges between Cameroon and Germany.",
+      "join": "Become a member",
+      "calendar": "See the calendar"
+    },
+    "figures": {
+      "founded": "founded",
+      "upcoming": "upcoming events",
+      "languages": "languages: DE · FR · EN",
+      "fee": "annual fee for students"
+    },
+    "pillars": {
+      "eyebrow": "What we do",
+      "title": "Four pillars for our community",
+      "culture": {
+        "title": "Culture",
+        "text": "Cultural evenings, music, dance, film and the Cameroonian Cultural Day."
+      },
+      "sport": {
+        "title": "Sport",
+        "text": "Football, tournaments and new sports for every level."
+      },
+      "support": {
+        "title": "Support",
+        "text": "Welcoming newcomers, mentoring and exchange."
+      },
+      "learning": {
+        "title": "Learning",
+        "text": "Talks, seminars and professional networks."
+      }
+    },
+    "activities": {
+      "eyebrow": "Calendar",
+      "title": "Upcoming events",
+      "all": "See all",
+      "none": "No events planned at the moment. Check back soon."
+    },
+    "news": {
+      "eyebrow": "News",
+      "title": "From the association"
+    },
+    "join": {
+      "title": "Join KGK",
+      "text": "Online application in 3 minutes. Annual fee {student} for students, {worker} for working members, via PayPal or bank transfer.",
+      "button": "Join now"
+    }
   },
   "NotFoundPage": {
     "title": "Page not found",
@@ -44,5 +90,13 @@
     "legalLabel": "Legal information",
     "imprint": "Legal notice",
     "privacy": "Privacy policy"
+  },
+  "Categories": {
+    "sport": "Sport",
+    "culture": "Culture",
+    "youth": "Youth",
+    "career": "Career & learning",
+    "support": "Support",
+    "assembly": "Assembly"
   }
 }

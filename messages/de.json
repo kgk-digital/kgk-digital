@@ -4,8 +4,54 @@
     "description": "Kamerunische Gemeinschaft in Kaiserslautern e.V."
   },
   "HomePage": {
-    "title": "Kamerunische Gemeinschaft in Kaiserslautern",
-    "subtitle": "Gemeinsam Kamerun in Kaiserslautern leben"
+    "hero": {
+      "eyebrow": "Seit 2014 in Kaiserslautern",
+      "title": "Gemeinsam Kamerun in Kaiserslautern leben",
+      "lead": "Kultur, Sport, Hilfe und Begegnung: Die KGK verbindet Studierende, Familien und Berufstätige und baut Brücken zwischen Kamerun und Deutschland.",
+      "join": "Jetzt Mitglied werden",
+      "calendar": "Zum Kalender"
+    },
+    "figures": {
+      "founded": "gegründet",
+      "upcoming": "kommende Termine",
+      "languages": "Sprachen: DE · FR · EN",
+      "fee": "Jahresbeitrag für Studierende"
+    },
+    "pillars": {
+      "eyebrow": "Was wir tun",
+      "title": "Vier Säulen für unsere Gemeinschaft",
+      "culture": {
+        "title": "Kultur",
+        "text": "Kulturabende, Musik, Tanz, Film und der Kamerunische Kulturtag."
+      },
+      "sport": {
+        "title": "Sport",
+        "text": "Fußball, Turniere und neue Sportarten für alle Niveaus."
+      },
+      "support": {
+        "title": "Hilfe",
+        "text": "Begleitung von Neuankömmlingen, Patenschaften und Austausch."
+      },
+      "learning": {
+        "title": "Bildung",
+        "text": "Vorträge, Seminare und berufliche Netzwerke."
+      }
+    },
+    "activities": {
+      "eyebrow": "Kalender",
+      "title": "Nächste Termine",
+      "all": "Alle Termine",
+      "none": "Zurzeit sind keine Termine geplant. Schauen Sie bald wieder vorbei."
+    },
+    "news": {
+      "eyebrow": "Neuigkeiten",
+      "title": "Aus dem Verein"
+    },
+    "join": {
+      "title": "Werde Teil der KGK",
+      "text": "Online-Antrag in 3 Minuten. Jahresbeitrag {student} für Studierende, {worker} für Berufstätige, per PayPal oder Überweisung.",
+      "button": "Mitglied werden"
+    }
   },
   "NotFoundPage": {
     "title": "Seite nicht gefunden",
@@ -44,5 +90,13 @@
     "legalLabel": "Rechtliches",
     "imprint": "Impressum",
     "privacy": "Datenschutz"
+  },
+  "Categories": {
+    "sport": "Sport",
+    "culture": "Kultur",
+    "youth": "Jugend",
+    "career": "Beruf & Bildung",
+    "support": "Hilfe",
+    "assembly": "Versammlung"
   }
 }

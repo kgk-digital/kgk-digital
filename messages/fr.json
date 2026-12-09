@@ -4,8 +4,54 @@
     "description": "Communauté camerounaise de Kaiserslautern"
   },
   "HomePage": {
-    "title": "Communauté camerounaise de Kaiserslautern",
-    "subtitle": "Vivre le Cameroun ensemble à Kaiserslautern"
+    "hero": {
+      "eyebrow": "Depuis 2014 à Kaiserslautern",
+      "title": "Vivre le Cameroun ensemble à Kaiserslautern",
+      "lead": "Culture, sport, entraide et rencontres : la KGK rassemble étudiants, familles et professionnels, et relie le Cameroun et l'Allemagne.",
+      "join": "Devenir membre",
+      "calendar": "Voir le calendrier"
+    },
+    "figures": {
+      "founded": "fondation",
+      "upcoming": "activités à venir",
+      "languages": "langues : DE · FR · EN",
+      "fee": "cotisation annuelle étudiant"
+    },
+    "pillars": {
+      "eyebrow": "Ce que nous faisons",
+      "title": "Quatre piliers pour notre communauté",
+      "culture": {
+        "title": "Culture",
+        "text": "Soirées culturelles, musique, danse, cinéma et la Journée culturelle camerounaise."
+      },
+      "sport": {
+        "title": "Sport",
+        "text": "Football, tournois et nouvelles disciplines pour tous les niveaux."
+      },
+      "support": {
+        "title": "Entraide",
+        "text": "Accueil des nouveaux arrivants, parrainage et échanges."
+      },
+      "learning": {
+        "title": "Savoir",
+        "text": "Conférences, séminaires et réseaux professionnels."
+      }
+    },
+    "activities": {
+      "eyebrow": "Calendrier",
+      "title": "Prochaines activités",
+      "all": "Tout voir",
+      "none": "Aucune activité prévue pour le moment. Revenez bientôt."
+    },
+    "news": {
+      "eyebrow": "Actualités",
+      "title": "La vie de l'association"
+    },
+    "join": {
+      "title": "Rejoignez la KGK",
+      "text": "Demande en ligne en 3 minutes. Cotisation annuelle {student} pour les étudiants, {worker} pour les actifs, par PayPal ou virement.",
+      "button": "Adhérer"
+    }
   },
   "NotFoundPage": {
     "title": "Page introuvable",
@@ -44,5 +90,13 @@
     "legalLabel": "Informations légales",
     "imprint": "Mentions légales",
     "privacy": "Confidentialité"
+  },
+  "Categories": {
+    "sport": "Sport",
+    "culture": "Culture",
+    "youth": "Jeunesse",
+    "career": "Pro & formation",
+    "support": "Entraide",
+    "assembly": "Assemblée"
   }
 }
