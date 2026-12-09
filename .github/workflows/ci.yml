@@ -52,3 +52,20 @@ jobs:
       - uses: trufflesecurity/trufflehog@v3.100.1
         with:
           extra_args: --results=verified,unknown
+
+  migrations:
+    name: Database migrations
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HUSKY: 0
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Starts an empty PostgreSQL in Docker and applies every file of
+      # supabase/migrations in order, then the seed. Any SQL error fails the job.
+      - run: npx supabase db start
