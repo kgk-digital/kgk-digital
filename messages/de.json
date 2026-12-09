@@ -11,5 +11,38 @@
     "title": "Seite nicht gefunden",
     "description": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
     "backHome": "Zur Startseite"
+  },
+  "LanguageSwitcher": {
+    "label": "Sprache wählen"
+  },
+  "Header": {
+    "name": "KGK e.V.",
+    "tagline": "Kamerunische Gemeinschaft in Kaiserslautern"
+  },
+  "Nav": {
+    "label": "Hauptnavigation",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "skipToContent": "Zum Inhalt springen",
+    "home": "Start",
+    "about": "Über uns",
+    "activities": "Aktivitäten",
+    "news": "Neuigkeiten",
+    "newcomers": "Neu in KL",
+    "statutes": "Satzung",
+    "contact": "Kontakt",
+    "join": "Mitglied werden"
+  },
+  "Footer": {
+    "description": "Gemeinnütziger Verein für Kultur, Sport, Bildung und gegenseitige Hilfe.",
+    "association": "Verein",
+    "readStatutes": "Satzung lesen",
+    "getInvolved": "Mitmachen",
+    "calendar": "Kalender",
+    "newcomers": "Neu in Kaiserslautern",
+    "writeToUs": "Schreiben Sie uns",
+    "legalLabel": "Rechtliches",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz"
   }
 }

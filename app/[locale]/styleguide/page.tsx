@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Alert } from "@/components/ui/Alert";
 import { Badge, type Tone } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -20,6 +21,11 @@ export default function StyleguidePage() {
   return (
     <Container className="space-y-10 py-8">
       <h1 className="text-3xl">Styleguide</h1>
+
+      <section className="space-y-3">
+        <h2 className="text-xl">LanguageSwitcher</h2>
+        <LanguageSwitcher className="w-fit" />
+      </section>
 
       <section className="space-y-3">
         <h2 className="text-xl">Button</h2>

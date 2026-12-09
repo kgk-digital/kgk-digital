@@ -11,5 +11,38 @@
     "title": "Page introuvable",
     "description": "La page que vous cherchez n'existe pas ou a été déplacée.",
     "backHome": "Retour à l'accueil"
+  },
+  "LanguageSwitcher": {
+    "label": "Choisir la langue"
+  },
+  "Header": {
+    "name": "KGK e.V.",
+    "tagline": "Kamerunische Gemeinschaft in Kaiserslautern"
+  },
+  "Nav": {
+    "label": "Navigation principale",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "skipToContent": "Aller au contenu",
+    "home": "Accueil",
+    "about": "Qui sommes-nous",
+    "activities": "Activités",
+    "news": "Actualités",
+    "newcomers": "Nouveaux arrivants",
+    "statutes": "Statuts",
+    "contact": "Contact",
+    "join": "Adhérer"
+  },
+  "Footer": {
+    "description": "Association à but non lucratif pour la culture, le sport, l'éducation et l'entraide.",
+    "association": "Association",
+    "readStatutes": "Lire les statuts",
+    "getInvolved": "Participer",
+    "calendar": "Calendrier",
+    "newcomers": "Nouveaux arrivants",
+    "writeToUs": "Écrivez-nous",
+    "legalLabel": "Informations légales",
+    "imprint": "Mentions légales",
+    "privacy": "Confidentialité"
   }
 }
