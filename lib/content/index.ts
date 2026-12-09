@@ -43,12 +43,17 @@ export async function countUpcomingActivities(): Promise<number> {
     .length;
 }
 
-// Latest news, newest first.
-export async function getLatestNews(limit: number): Promise<NewsItem[]> {
+// All news, newest first.
+export async function getNews(): Promise<NewsItem[]> {
   "use cache";
   cacheLife("hours");
 
-  return [...demoNews].sort((a, b) => b.publishedOn.localeCompare(a.publishedOn)).slice(0, limit);
+  return [...demoNews].sort((a, b) => b.publishedOn.localeCompare(a.publishedOn));
+}
+
+// Latest news for the home page.
+export async function getLatestNews(limit: number): Promise<NewsItem[]> {
+  return (await getNews()).slice(0, limit);
 }
 
 export async function getMembershipFees(): Promise<MembershipFees> {

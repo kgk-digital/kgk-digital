@@ -127,5 +127,10 @@
       "text": "Online lesen, durchsuchen, mit Kurzerklärungen in DE · FR · EN",
       "button": "Satzung lesen"
     }
+  },
+  "NewsPage": {
+    "eyebrow": "Neuigkeiten",
+    "title": "Aus dem Vereinsleben",
+    "none": "Noch keine Neuigkeiten."
   }
 }

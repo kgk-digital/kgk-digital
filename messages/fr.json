@@ -127,5 +127,10 @@
       "text": "À lire et rechercher en ligne, avec résumés en DE · FR · EN",
       "button": "Lire les statuts"
     }
+  },
+  "NewsPage": {
+    "eyebrow": "Actualités",
+    "title": "La vie de l'association",
+    "none": "Pas encore d'actualités."
   }
 }

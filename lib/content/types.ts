@@ -23,7 +23,7 @@ export type NewsItem = {
   // Day of publication, YYYY-MM-DD.
   publishedOn: string;
   title: Localized;
-  excerpt: Localized;
+  text: Localized;
 };
 
 // Annual fees in euros (settings fee.student / fee.worker, card #61).

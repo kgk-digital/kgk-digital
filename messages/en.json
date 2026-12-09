@@ -127,5 +127,10 @@
       "text": "Read and search online, with summaries in DE · FR · EN",
       "button": "Read the statutes"
     }
+  },
+  "NewsPage": {
+    "eyebrow": "News",
+    "title": "Life of the association",
+    "none": "No news yet."
   }
 }

@@ -112,7 +112,7 @@ export const demoNews: NewsItem[] = [
     slug: "start-kgk-digital",
     publishedOn: "2026-11-15",
     title: { de: "Start von KGK Digital", fr: "Lancement de KGK Digital", en: "KGK Digital launches" },
-    excerpt: {
+    text: {
       de: "Die KGK geht digital: Online-Mitgliedsantrag, Veranstaltungskalender, Mitgliederbereich und Beitrag per PayPal oder Überweisung.",
       fr: "La KGK passe au numérique : adhésion en ligne, calendrier des activités, espace membre et cotisation par PayPal ou virement.",
       en: "KGK goes digital: online membership application, events calendar, members' area and fee payment via PayPal or bank transfer.",
@@ -122,7 +122,7 @@ export const demoNews: NewsItem[] = [
     slug: "neuer-vorstand-2026",
     publishedOn: "2026-10-24",
     title: { de: "Neuer Vorstand für 2026–2028", fr: "Un nouveau bureau pour 2026–2028", en: "New board for 2026–2028" },
-    excerpt: {
+    text: {
       de: "Die Jahreshauptversammlung vom 24. Oktober 2026 hat einen neuen Vorstand gewählt. Vier Schwerpunkte: zusammenbringen, modernisieren, sichtbar werden, aufbauen.",
       fr: "L'assemblée générale du 24 octobre 2026 a élu un nouveau bureau. Quatre axes : rassembler, moderniser, gagner en visibilité, construire.",
       en: "The annual general meeting of 24 October 2026 elected a new board. Four priorities: bring people together, modernise, become visible, build.",
@@ -136,7 +136,7 @@ export const demoNews: NewsItem[] = [
       fr: "Bénévoles recherchés pour le Cultural Day",
       en: "Volunteers wanted for the Cultural Day",
     },
-    excerpt: {
+    text: {
       de: "Küche, Logistik, Kommunikation: Werde Teil des Organisationsteams für den Kulturtag.",
       fr: "Cuisine, logistique, communication : rejoignez l'équipe d'organisation de la Journée culturelle.",
       en: "Kitchen, logistics, communication: join the team organising the Cultural Day.",

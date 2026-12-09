@@ -176,13 +176,13 @@ export default async function HomePage() {
                     </time>
                     <h3 className="my-1 text-base">
                       <Link
-                        href={`/neuigkeiten/${item.slug}`}
+                        href={`/neuigkeiten#${item.slug}`}
                         className="text-brand-900 no-underline after:absolute after:inset-0 hover:underline"
                       >
                         {item.title[locale]}
                       </Link>
                     </h3>
-                    <p className="text-sm text-muted">{item.excerpt[locale]}</p>
+                    <p className="text-sm text-muted">{item.text[locale]}</p>
                   </Card>
                 </li>
               ))}
