@@ -32,5 +32,17 @@
     "statutes": "Statuts",
     "contact": "Contact",
     "join": "Adhérer"
+  },
+  "Footer": {
+    "description": "Association à but non lucratif pour la culture, le sport, l'éducation et l'entraide.",
+    "association": "Association",
+    "readStatutes": "Lire les statuts",
+    "getInvolved": "Participer",
+    "calendar": "Calendrier",
+    "newcomers": "Nouveaux arrivants",
+    "writeToUs": "Écrivez-nous",
+    "legalLabel": "Informations légales",
+    "imprint": "Mentions légales",
+    "privacy": "Confidentialité"
   }
 }

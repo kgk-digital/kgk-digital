@@ -32,5 +32,17 @@
     "statutes": "Statutes",
     "contact": "Contact",
     "join": "Join us"
+  },
+  "Footer": {
+    "description": "Non-profit association for culture, sport, education and mutual support.",
+    "association": "Association",
+    "readStatutes": "Read the statutes",
+    "getInvolved": "Get involved",
+    "calendar": "Calendar",
+    "newcomers": "New in town",
+    "writeToUs": "Write to us",
+    "legalLabel": "Legal information",
+    "imprint": "Legal notice",
+    "privacy": "Privacy policy"
   }
 }

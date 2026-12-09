@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 
 // Layout of the public pages (card #68, specs § 4: route group "(public)").
@@ -17,7 +18,8 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         {t("skipToContent")}
       </a>
       <SiteHeader />
-      <main id="main">{children}</main>
+      <main id="main" className="flex-1">{children}</main>
+      <SiteFooter />
     </>
   );
 }

@@ -32,5 +32,17 @@
     "statutes": "Satzung",
     "contact": "Kontakt",
     "join": "Mitglied werden"
+  },
+  "Footer": {
+    "description": "Gemeinnütziger Verein für Kultur, Sport, Bildung und gegenseitige Hilfe.",
+    "association": "Verein",
+    "readStatutes": "Satzung lesen",
+    "getInvolved": "Mitmachen",
+    "calendar": "Kalender",
+    "newcomers": "Neu in Kaiserslautern",
+    "writeToUs": "Schreiben Sie uns",
+    "legalLabel": "Rechtliches",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz"
   }
 }

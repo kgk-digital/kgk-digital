@@ -42,7 +42,8 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} className={inter.variable}>
-      <body>
+      {/* Column layout: on short pages the footer stays at the bottom of the window. */}
+      <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

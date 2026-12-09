@@ -14,6 +14,13 @@ export const navItems = [
 
 export const joinHref = "/mitglied-werden";
 
+// Legal pages linked from every page footer (German law: Impressum and
+// Datenschutzerklärung must be reachable from each page). Keys under "Footer".
+export const legalItems = [
+  { href: "/impressum", key: "imprint" },
+  { href: "/datenschutz", key: "privacy" },
+] as const;
+
 // "/" is only active on the home page; "/satzung" is also active on "/satzung/3".
 export function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";

@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Container } from "@/components/ui/Container";
 import { Link } from "@/i18n/navigation";
@@ -11,7 +12,7 @@ export default function NotFoundPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main">
+      <main id="main" className="flex-1">
         <Container className="py-8">
           <h1 className="text-3xl font-bold">{t("title")}</h1>
           <p className="mt-2">{t("description")}</p>
@@ -20,6 +21,7 @@ export default function NotFoundPage() {
           </Link>
         </Container>
       </main>
+      <SiteFooter />
     </>
   );
 }
