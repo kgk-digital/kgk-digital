@@ -44,5 +44,22 @@
     "legalLabel": "Legal information",
     "imprint": "Legal notice",
     "privacy": "Privacy policy"
+  },
+  "SignIn": {
+    "title": "Sign in",
+    "intro": "For members: enter your email address. We send you a sign-in link, no password needed.",
+    "emailLabel": "Email address",
+    "emailHint": "The address you gave in your membership application.",
+    "submit": "Send sign-in link",
+    "sending": "Sending…",
+    "sent": "If this address belongs to a member, a sign-in link is on its way. It is valid for 1 hour. Check your spam folder too.",
+    "invalid": "Please enter a valid email address.",
+    "error": "The link could not be sent right now. Please try again in a few minutes.",
+    "linkError": "This link has expired or was already used. Just ask for a new one."
+  },
+  "MemberArea": {
+    "title": "My area",
+    "signedInAs": "Signed in as {email}",
+    "signOut": "Sign out"
   }
 }
