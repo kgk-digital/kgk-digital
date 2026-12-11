@@ -19,7 +19,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const supabase = await createClient();
     const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
     if (!error) {
-      return NextResponse.redirect(new URL(`/${locale}/mitglied`, request.url));
+      // Board members (and anyone who has set up 2FA) go on to the second step.
+      const { data: isBoardMember } = await supabase.rpc("is_board_member");
+      const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      const next = isBoardMember === true || aal?.nextLevel === "aal2" ? "zwei-faktor" : "mitglied";
+      return NextResponse.redirect(new URL(`/${locale}/${next}`, request.url));
     }
     console.error("auth/confirm: link refused", error.code, error.message);
   }

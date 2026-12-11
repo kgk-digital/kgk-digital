@@ -61,5 +61,27 @@
     "title": "My area",
     "signedInAs": "Signed in as {email}",
     "signOut": "Sign out"
+  },
+  "TwoFactor": {
+    "title": "Two-factor sign-in",
+    "introEnroll": "Board members need a second step: a 6-digit code from an authenticator app. You set it up once.",
+    "step1": "Install an authenticator app on your phone (e.g. Google Authenticator, Microsoft Authenticator or 2FAS).",
+    "step2": "Scan this QR code with the app.",
+    "qrAlt": "QR code for the authenticator app",
+    "secretLabel": "Cannot scan? Type this key into the app:",
+    "step3": "Enter the 6-digit code shown by the app.",
+    "introVerify": "Enter the 6-digit code from your authenticator app.",
+    "codeLabel": "Code",
+    "codeHint": "The code changes every 30 seconds.",
+    "submit": "Confirm",
+    "verifying": "Checking …",
+    "invalid": "This code is not right. Use the code the app shows now.",
+    "error": "The check is not possible right now. Please try again in a moment.",
+    "lostDevice": "Lost your phone? Contact the board: they can reset your two-factor sign-in.",
+    "signOut": "Sign out"
+  },
+  "BoardArea": {
+    "title": "Board area",
+    "intro": "You are signed in with two factors. The board's tools will come here."
   }
 }
