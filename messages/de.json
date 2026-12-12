@@ -132,5 +132,32 @@
     "eyebrow": "Neuigkeiten",
     "title": "Aus dem Vereinsleben",
     "none": "Noch keine Neuigkeiten."
+  },
+  "ActivitiesPage": {
+    "eyebrow": "Aktivitäten",
+    "title": "Kalender",
+    "lead": "Alle öffentlichen Veranstaltungen der KGK, nach Monat und Kategorie.",
+    "monthNav": "Monat wählen",
+    "previousMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "today": "Heute",
+    "categoryFilter": "Nach Kategorie filtern",
+    "allCategories": "Alle",
+    "listTitle": "Termine im {month}",
+    "details": "Details",
+    "full": "Ausgebucht",
+    "detailsFor": "Details: {title}",
+    "none": "In diesem Monat sind noch keine öffentlichen Termine geplant.",
+    "noneInCategory": "Keine Termine in dieser Kategorie in diesem Monat."
+  },
+  "ActivityPage": {
+    "back": "Zurück zum Kalender",
+    "date": "Datum",
+    "time": "Uhrzeit",
+    "place": "Ort",
+    "placesLeft": "{left, plural, one {Noch # Platz frei} other {Noch # Plätze frei}} (von {capacity})",
+    "full": "Ausgebucht",
+    "noLimit": "Ohne Anmeldung, einfach vorbeikommen.",
+    "signUpSoon": "Die Online-Anmeldung folgt in Kürze."
   }
 }

@@ -1,13 +1,21 @@
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "next-intl";
+import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
 import type { Activity } from "@/lib/content";
 import { categoryClasses } from "./categoryStyles";
 
 // One activity in a list (prototype .ev): date box, title, category, time, place.
+// `action`: optional element on the right, e.g. a "Details" link (calendar page).
 // Dates and times are formatted by Intl for the current language, in the
 // Europe/Berlin time zone (i18n/request.ts).
-export async function ActivityRow({ activity }: { activity: Activity }) {
+export async function ActivityRow({
+  activity,
+  action,
+}: {
+  activity: Activity;
+  action?: ReactNode;
+}) {
   const locale = (await getLocale()) as Locale;
   const format = await getFormatter();
   const t = await getTranslations("Categories");
@@ -46,6 +54,7 @@ export async function ActivityRow({ activity }: { activity: Activity }) {
           </span>
         </div>
       </div>
+      {action && <div className="flex-none">{action}</div>}
     </li>
   );
 }

@@ -132,5 +132,32 @@
     "eyebrow": "Actualités",
     "title": "La vie de l'association",
     "none": "Pas encore d'actualités."
+  },
+  "ActivitiesPage": {
+    "eyebrow": "Activités",
+    "title": "Calendrier",
+    "lead": "Toutes les activités publiques de la KGK, par mois et par catégorie.",
+    "monthNav": "Choisir le mois",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "today": "Aujourd'hui",
+    "categoryFilter": "Filtrer par catégorie",
+    "allCategories": "Toutes",
+    "listTitle": "Activités : {month}",
+    "details": "Détails",
+    "full": "Complet",
+    "detailsFor": "Détails : {title}",
+    "none": "Aucune activité publique n'est encore prévue ce mois-ci.",
+    "noneInCategory": "Aucune activité de cette catégorie ce mois-ci."
+  },
+  "ActivityPage": {
+    "back": "Retour au calendrier",
+    "date": "Date",
+    "time": "Heure",
+    "place": "Lieu",
+    "placesLeft": "{left, plural, one {Encore # place libre} other {Encore # places libres}} (sur {capacity})",
+    "full": "Complet",
+    "noLimit": "Sans inscription, venez simplement.",
+    "signUpSoon": "L'inscription en ligne arrive bientôt."
   }
 }

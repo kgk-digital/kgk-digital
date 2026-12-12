@@ -132,5 +132,32 @@
     "eyebrow": "News",
     "title": "Life of the association",
     "none": "No news yet."
+  },
+  "ActivitiesPage": {
+    "eyebrow": "Activities",
+    "title": "Calendar",
+    "lead": "All public KGK events, by month and category.",
+    "monthNav": "Choose the month",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "today": "Today",
+    "categoryFilter": "Filter by category",
+    "allCategories": "All",
+    "listTitle": "Events in {month}",
+    "details": "Details",
+    "full": "Full",
+    "detailsFor": "Details: {title}",
+    "none": "No public events are planned for this month yet.",
+    "noneInCategory": "No events in this category this month."
+  },
+  "ActivityPage": {
+    "back": "Back to the calendar",
+    "date": "Date",
+    "time": "Time",
+    "place": "Place",
+    "placesLeft": "{left, plural, one {# place left} other {# places left}} (of {capacity})",
+    "full": "Full",
+    "noLimit": "No sign-up needed, just come along.",
+    "signUpSoon": "Online sign-up is coming soon."
   }
 }
