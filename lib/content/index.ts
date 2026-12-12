@@ -1,7 +1,20 @@
 import "server-only";
 import { cacheLife } from "next/cache";
-import { demoActivities, demoBoard, demoFees, demoNews, demoProjects } from "./demo";
-import type { Activity, BoardMember, MembershipFees, NewsItem, Project } from "./types";
+import { berlinDate } from "@/lib/calendar";
+import {
+  demoActivities,
+  demoBoard,
+  demoFees,
+  demoNews,
+  demoProjects,
+} from "./demo";
+import type {
+  Activity,
+  BoardMember,
+  MembershipFees,
+  NewsItem,
+  Project,
+} from "./types";
 
 export type {
   Activity,
@@ -22,15 +35,58 @@ export type {
 // activity disappears from "upcoming" within an hour after it started.
 
 // Next public activities, soonest first. Members-only activities are left out.
-export async function getUpcomingActivities(limit: number): Promise<Activity[]> {
+export async function getUpcomingActivities(
+  limit: number,
+): Promise<Activity[]> {
   "use cache";
   cacheLife("hours");
 
   const now = Date.now();
   return demoActivities
-    .filter((activity) => activity.isPublic && Date.parse(activity.startsAt) >= now)
+    .filter(
+      (activity) => activity.isPublic && Date.parse(activity.startsAt) >= now,
+    )
     .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))
     .slice(0, limit);
+}
+
+// Public activities between two days (YYYY-MM-DD, both included, Kaiserslautern
+// time), earliest first. Members-only activities are never returned (card #71).
+export async function getPublicActivitiesBetween(
+  from: string,
+  to: string,
+): Promise<Activity[]> {
+  "use cache";
+  cacheLife("hours");
+
+  return demoActivities
+    .filter((activity) => {
+      const day = berlinDate(new Date(activity.startsAt));
+      return activity.isPublic && day >= from && day <= to;
+    })
+    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+}
+
+// One public activity, or null (unknown id or members only).
+export async function getPublicActivity(id: string): Promise<Activity | null> {
+  "use cache";
+  cacheLife("hours");
+
+  return (
+    demoActivities.find(
+      (activity) => activity.id === id && activity.isPublic,
+    ) ?? null
+  );
+}
+
+// Ids of the public activities, to build their detail pages in advance.
+export async function getPublicActivityIds(): Promise<string[]> {
+  "use cache";
+  cacheLife("hours");
+
+  return demoActivities
+    .filter((activity) => activity.isPublic)
+    .map((activity) => activity.id);
 }
 
 // Number of public activities still to come (home page key figures).
@@ -39,8 +95,9 @@ export async function countUpcomingActivities(): Promise<number> {
   cacheLife("hours");
 
   const now = Date.now();
-  return demoActivities.filter((activity) => activity.isPublic && Date.parse(activity.startsAt) >= now)
-    .length;
+  return demoActivities.filter(
+    (activity) => activity.isPublic && Date.parse(activity.startsAt) >= now,
+  ).length;
 }
 
 // All news, newest first.
@@ -48,7 +105,9 @@ export async function getNews(): Promise<NewsItem[]> {
   "use cache";
   cacheLife("hours");
 
-  return [...demoNews].sort((a, b) => b.publishedOn.localeCompare(a.publishedOn));
+  return [...demoNews].sort((a, b) =>
+    b.publishedOn.localeCompare(a.publishedOn),
+  );
 }
 
 // Latest news for the home page.
