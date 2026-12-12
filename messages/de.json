@@ -4,8 +4,54 @@
     "description": "Kamerunische Gemeinschaft in Kaiserslautern e.V."
   },
   "HomePage": {
-    "title": "Kamerunische Gemeinschaft in Kaiserslautern",
-    "subtitle": "Gemeinsam Kamerun in Kaiserslautern leben"
+    "hero": {
+      "eyebrow": "Seit 2014 in Kaiserslautern",
+      "title": "Gemeinsam Kamerun in Kaiserslautern leben",
+      "lead": "Kultur, Sport, Hilfe und Begegnung: Die KGK verbindet Studierende, Familien und Berufstätige und baut Brücken zwischen Kamerun und Deutschland.",
+      "join": "Jetzt Mitglied werden",
+      "calendar": "Zum Kalender"
+    },
+    "figures": {
+      "founded": "gegründet",
+      "upcoming": "kommende Termine",
+      "languages": "Sprachen: DE · FR · EN",
+      "fee": "Jahresbeitrag für Studierende"
+    },
+    "pillars": {
+      "eyebrow": "Was wir tun",
+      "title": "Vier Säulen für unsere Gemeinschaft",
+      "culture": {
+        "title": "Kultur",
+        "text": "Kulturabende, Musik, Tanz, Film und der Kamerunische Kulturtag."
+      },
+      "sport": {
+        "title": "Sport",
+        "text": "Fußball, Turniere und neue Sportarten für alle Niveaus."
+      },
+      "support": {
+        "title": "Hilfe",
+        "text": "Begleitung von Neuankömmlingen, Patenschaften und Austausch."
+      },
+      "learning": {
+        "title": "Bildung",
+        "text": "Vorträge, Seminare und berufliche Netzwerke."
+      }
+    },
+    "activities": {
+      "eyebrow": "Kalender",
+      "title": "Nächste Termine",
+      "all": "Alle Termine",
+      "none": "Zurzeit sind keine Termine geplant. Schauen Sie bald wieder vorbei."
+    },
+    "news": {
+      "eyebrow": "Neuigkeiten",
+      "title": "Aus dem Verein"
+    },
+    "join": {
+      "title": "Werde Teil der KGK",
+      "text": "Online-Antrag in 3 Minuten. Jahresbeitrag {student} für Studierende, {worker} für Berufstätige, per PayPal oder Überweisung.",
+      "button": "Mitglied werden"
+    }
   },
   "NotFoundPage": {
     "title": "Seite nicht gefunden",
@@ -44,5 +90,126 @@
     "legalLabel": "Rechtliches",
     "imprint": "Impressum",
     "privacy": "Datenschutz"
+  },
+  "Categories": {
+    "sport": "Sport",
+    "culture": "Kultur",
+    "youth": "Jugend",
+    "career": "Beruf & Bildung",
+    "support": "Hilfe",
+    "assembly": "Versammlung"
+  },
+  "AboutPage": {
+    "eyebrow": "Über uns",
+    "lead": "Gemeinnütziger Verein, gegründet am 8. August 2014 und am 5. Dezember 2014 ins Vereinsregister eingetragen.",
+    "mission": {
+      "title": "Unser Auftrag",
+      "text": "Wir verbreiten kulturelle, soziale und wirtschaftliche Informationen über Kamerun, fördern Bildung und Sport und stärken die Beziehungen zwischen Europa und Afrika.",
+      "basis": "Grundlage:",
+      "statuteLink": "§ 2 Satzung"
+    },
+    "principles": {
+      "title": "Unsere Grundsätze",
+      "nonProfit": "Gemeinnützig und selbstlos",
+      "neutral": "Politisch neutral, nicht religiös",
+      "trilingual": "Dreisprachig: Deutsch, Englisch, Französisch",
+      "cooperation": "Offen für Kooperationen"
+    },
+    "board": {
+      "title": "Der Vorstand 2026–2028",
+      "note": "Aufgabenverteilung vom Vorstand zu bestätigen."
+    },
+    "projects": {
+      "title": "Unsere Projekte 2026–2028"
+    },
+    "statutes": {
+      "title": "Unsere Satzung",
+      "text": "Online lesen, durchsuchen, mit Kurzerklärungen in DE · FR · EN",
+      "button": "Satzung lesen"
+    }
+  },
+  "NewsPage": {
+    "eyebrow": "Neuigkeiten",
+    "title": "Aus dem Vereinsleben",
+    "none": "Noch keine Neuigkeiten."
+  },
+  "JoinPage": {
+    "eyebrow": "Mitglied werden",
+    "title": "Werde Mitglied der KGK",
+    "lead": "Vier Schritte, etwa drei Minuten.",
+    "stepperLabel": "Fortschritt des Antrags",
+    "stepCount": "Schritt {current} von {total}",
+    "steps": {
+      "identity": "Deine Daten",
+      "fee": "Beitrag",
+      "conditions": "Bedingungen",
+      "review": "Prüfen & senden"
+    },
+    "fields": {
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "email": "E-Mail",
+      "emailHint": "Mit dieser Adresse meldest du dich später an.",
+      "phone": "Telefon",
+      "birthDate": "Geburtsdatum",
+      "address": "Adresse",
+      "addressHint": "Kaiserslautern oder Umgebung"
+    },
+    "fee": {
+      "intro": "Wähle deine Beitragsgruppe. Der Beitrag gilt für ein Geschäftsjahr (1. Oktober bis 30. September).",
+      "student": "Studierende / Azubis",
+      "studentHint": "pro Jahr · Nachweis (z. B. Immatrikulationsbescheinigung) auf Nachfrage",
+      "worker": "Berufstätige",
+      "workerHint": "pro Jahr",
+      "paymentLater": "Bezahlt wird erst nach der Aufnahme, per PayPal oder Überweisung in deinem Mitgliederbereich: Beiträge werden nicht erstattet (Satzung § 5)."
+    },
+    "conditions": {
+      "rule": "Mitglied werden kann, wer mindestens {minAge} Jahre alt ist und in Kaiserslautern und Umgebung wohnt oder arbeitet (Satzung § 3.1).",
+      "livesOrWorksInKl": "Ich wohne oder arbeite in Kaiserslautern oder Umgebung.",
+      "guardianConsent": "Ich bin unter {age}; mein gesetzlicher Vertreter stimmt dem Antrag zu.",
+      "statutes": "Ich habe die <link>Satzung</link> gelesen und halte sie ein.",
+      "privacy": "Ich willige in die Verarbeitung meiner Daten zur Mitgliederverwaltung ein (<link>Datenschutzerklärung</link>).",
+      "wantsMentor": "Ich wünsche mir eine Patin oder einen Paten.",
+      "newsletter": "Ich möchte Neuigkeiten der KGK per E-Mail erhalten."
+    },
+    "requiredNote": "* Pflichtfeld",
+    "review": {
+      "name": "Name",
+      "fee": "Beitrag",
+      "mentor": "Patenschaft",
+      "newsletter": "Neuigkeiten per E-Mail",
+      "yes": "Ja",
+      "no": "Nein",
+      "edit": "Ändern",
+      "note": "Mit dem Absenden geht dein Antrag an den Vorstand. Über die Aufnahme entscheidet die Mitgliederversammlung."
+    },
+    "back": "Zurück",
+    "next": "Weiter",
+    "submit": "Antrag absenden",
+    "sending": "Wird gesendet …",
+    "done": {
+      "title": "Danke, {name}!",
+      "text": "Dein Antrag ist eingegangen. Der Vorstand legt ihn der nächsten Mitgliederversammlung vor, die über die Aufnahme entscheidet (Satzung § 3).",
+      "payment": "Nach der Aufnahme zahlst du deinen Beitrag bequem per PayPal oder Überweisung in deinem Mitgliederbereich.",
+      "activities": "Termine ansehen",
+      "home": "Zur Startseite"
+    },
+    "errors": {
+      "firstNameRequired": "Bitte gib deinen Vornamen an.",
+      "lastNameRequired": "Bitte gib deinen Nachnamen an.",
+      "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse an.",
+      "phoneInvalid": "Bitte nur Ziffern, Leerzeichen und + ( ) - / verwenden.",
+      "birthDateRequired": "Bitte gib dein Geburtsdatum an.",
+      "birthDateInvalid": "Bitte prüfe dein Geburtsdatum.",
+      "tooYoung": "Mitglied werden ist ab 17 Jahren möglich (Satzung § 3.1).",
+      "addressRequired": "Bitte gib deine Adresse an.",
+      "tooLong": "Dieser Text ist zu lang.",
+      "feeCategoryRequired": "Bitte wähle eine Beitragsgruppe.",
+      "livesOrWorksRequired": "Wohnsitz oder Tätigkeit in Kaiserslautern und Umgebung ist Voraussetzung.",
+      "guardianConsentRequired": "Bei Minderjährigen ist die Zustimmung des gesetzlichen Vertreters nötig.",
+      "statutesRequired": "Bitte bestätige, dass du die Satzung gelesen hast.",
+      "privacyRequired": "Ohne Einwilligung können wir deinen Antrag nicht bearbeiten.",
+      "submitFailed": "Der Antrag konnte gerade nicht gesendet werden. Deine Angaben sind gespeichert: bitte versuche es gleich noch einmal."
+    }
   }
 }
