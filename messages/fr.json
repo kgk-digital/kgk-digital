@@ -4,8 +4,54 @@
     "description": "Communauté camerounaise de Kaiserslautern"
   },
   "HomePage": {
-    "title": "Communauté camerounaise de Kaiserslautern",
-    "subtitle": "Vivre le Cameroun ensemble à Kaiserslautern"
+    "hero": {
+      "eyebrow": "Depuis 2014 à Kaiserslautern",
+      "title": "Vivre le Cameroun ensemble à Kaiserslautern",
+      "lead": "Culture, sport, entraide et rencontres : la KGK rassemble étudiants, familles et professionnels, et relie le Cameroun et l'Allemagne.",
+      "join": "Devenir membre",
+      "calendar": "Voir le calendrier"
+    },
+    "figures": {
+      "founded": "fondation",
+      "upcoming": "activités à venir",
+      "languages": "langues : DE · FR · EN",
+      "fee": "cotisation annuelle étudiant"
+    },
+    "pillars": {
+      "eyebrow": "Ce que nous faisons",
+      "title": "Quatre piliers pour notre communauté",
+      "culture": {
+        "title": "Culture",
+        "text": "Soirées culturelles, musique, danse, cinéma et la Journée culturelle camerounaise."
+      },
+      "sport": {
+        "title": "Sport",
+        "text": "Football, tournois et nouvelles disciplines pour tous les niveaux."
+      },
+      "support": {
+        "title": "Entraide",
+        "text": "Accueil des nouveaux arrivants, parrainage et échanges."
+      },
+      "learning": {
+        "title": "Savoir",
+        "text": "Conférences, séminaires et réseaux professionnels."
+      }
+    },
+    "activities": {
+      "eyebrow": "Calendrier",
+      "title": "Prochaines activités",
+      "all": "Tout voir",
+      "none": "Aucune activité prévue pour le moment. Revenez bientôt."
+    },
+    "news": {
+      "eyebrow": "Actualités",
+      "title": "La vie de l'association"
+    },
+    "join": {
+      "title": "Rejoignez la KGK",
+      "text": "Demande en ligne en 3 minutes. Cotisation annuelle {student} pour les étudiants, {worker} pour les actifs, par PayPal ou virement.",
+      "button": "Adhérer"
+    }
   },
   "NotFoundPage": {
     "title": "Page introuvable",
@@ -44,5 +90,74 @@
     "legalLabel": "Informations légales",
     "imprint": "Mentions légales",
     "privacy": "Confidentialité"
+  },
+  "Categories": {
+    "sport": "Sport",
+    "culture": "Culture",
+    "youth": "Jeunesse",
+    "career": "Pro & formation",
+    "support": "Entraide",
+    "assembly": "Assemblée"
+  },
+  "AboutPage": {
+    "eyebrow": "Qui sommes-nous",
+    "lead": "Association à but non lucratif fondée le 8 août 2014, inscrite au registre des associations le 5 décembre 2014.",
+    "mission": {
+      "title": "Notre mission",
+      "text": "Nous diffusons des informations culturelles, sociales et économiques sur le Cameroun, promouvons l'éducation et le sport et renforçons les liens entre l'Europe et l'Afrique.",
+      "basis": "Base :",
+      "statuteLink": "§ 2 des statuts"
+    },
+    "principles": {
+      "title": "Nos principes",
+      "nonProfit": "Non lucrative et désintéressée",
+      "neutral": "Politiquement neutre, non religieuse",
+      "trilingual": "Trilingue : allemand, anglais, français",
+      "cooperation": "Ouverte aux coopérations"
+    },
+    "board": {
+      "title": "Le bureau 2026–2028",
+      "note": "Répartition des missions à confirmer par le bureau."
+    },
+    "projects": {
+      "title": "Nos projets 2026–2028"
+    },
+    "statutes": {
+      "title": "Nos statuts",
+      "text": "À lire et rechercher en ligne, avec résumés en DE · FR · EN",
+      "button": "Lire les statuts"
+    }
+  },
+  "NewsPage": {
+    "eyebrow": "Actualités",
+    "title": "La vie de l'association",
+    "none": "Pas encore d'actualités."
+  },
+  "ActivitiesPage": {
+    "eyebrow": "Activités",
+    "title": "Calendrier",
+    "lead": "Toutes les activités publiques de la KGK, par mois et par catégorie.",
+    "monthNav": "Choisir le mois",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "today": "Aujourd'hui",
+    "categoryFilter": "Filtrer par catégorie",
+    "allCategories": "Toutes",
+    "listTitle": "Activités : {month}",
+    "details": "Détails",
+    "full": "Complet",
+    "detailsFor": "Détails : {title}",
+    "none": "Aucune activité publique n'est encore prévue ce mois-ci.",
+    "noneInCategory": "Aucune activité de cette catégorie ce mois-ci."
+  },
+  "ActivityPage": {
+    "back": "Retour au calendrier",
+    "date": "Date",
+    "time": "Heure",
+    "place": "Lieu",
+    "placesLeft": "{left, plural, one {Encore # place libre} other {Encore # places libres}} (sur {capacity})",
+    "full": "Complet",
+    "noLimit": "Sans inscription, venez simplement.",
+    "signUpSoon": "L'inscription en ligne arrive bientôt."
   }
 }
