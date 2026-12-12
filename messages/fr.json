@@ -44,5 +44,44 @@
     "legalLabel": "Informations légales",
     "imprint": "Mentions légales",
     "privacy": "Confidentialité"
+  },
+  "SignIn": {
+    "title": "Se connecter",
+    "intro": "Pour les membres : saisissez votre adresse e-mail. Nous vous envoyons un lien de connexion, sans mot de passe.",
+    "emailLabel": "Adresse e-mail",
+    "emailHint": "L'adresse indiquée dans votre demande d'adhésion.",
+    "submit": "Envoyer le lien",
+    "sending": "Envoi en cours…",
+    "sent": "Si cette adresse appartient à un membre, un lien de connexion est en route. Il est valable 1 heure. Pensez à regarder dans les spams.",
+    "invalid": "Veuillez saisir une adresse e-mail valide.",
+    "error": "Le lien n'a pas pu être envoyé. Veuillez réessayer dans quelques minutes.",
+    "linkError": "Ce lien a expiré ou a déjà été utilisé. Demandez-en simplement un nouveau."
+  },
+  "MemberArea": {
+    "title": "Mon espace",
+    "signedInAs": "Connecté avec {email}",
+    "signOut": "Se déconnecter"
+  },
+  "TwoFactor": {
+    "title": "Double authentification",
+    "introEnroll": "Pour le bureau, une deuxième étape est obligatoire : un code à 6 chiffres donné par une application d'authentification. Vous la configurez une seule fois.",
+    "step1": "Installez une application d'authentification sur votre téléphone (par ex. Google Authenticator, Microsoft Authenticator ou 2FAS).",
+    "step2": "Scannez ce QR code avec l'application.",
+    "qrAlt": "QR code pour l'application d'authentification",
+    "secretLabel": "Impossible de scanner ? Saisissez cette clé dans l'application :",
+    "step3": "Saisissez le code à 6 chiffres affiché par l'application.",
+    "introVerify": "Saisissez le code à 6 chiffres de votre application d'authentification.",
+    "codeLabel": "Code",
+    "codeHint": "Le code change toutes les 30 secondes.",
+    "submit": "Valider",
+    "verifying": "Vérification …",
+    "invalid": "Ce code n'est pas bon. Utilisez le code affiché en ce moment dans l'application.",
+    "error": "La vérification est impossible pour le moment. Réessayez dans un instant.",
+    "lostDevice": "Téléphone perdu ? Adressez-vous au bureau : il peut réinitialiser votre double authentification.",
+    "signOut": "Se déconnecter"
+  },
+  "BoardArea": {
+    "title": "Espace bureau",
+    "intro": "Vous êtes connecté avec deux facteurs. Les outils du bureau arriveront ici."
   }
 }

@@ -1,0 +1,23 @@
+<!-- Magic link email (card #66). Same text in the 3 languages of the site.
+     {{ .RedirectTo }} is /<locale>/auth/confirm, sent by the app. -->
+<div style="font-family: Arial, sans-serif; color: #1f2a24; max-width: 560px">
+  <h2 style="color: #1e4d26">KGK e.V. Kaiserslautern</h2>
+
+  <p>Hallo, klicken Sie auf den Button, um sich anzumelden. Der Link ist 1 Stunde gültig.</p>
+  <p>Bonjour, cliquez sur le bouton pour vous connecter. Le lien est valable 1 heure.</p>
+  <p>Hello, click the button to sign in. The link is valid for 1 hour.</p>
+
+  <p style="margin: 28px 0">
+    <a
+      href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=email"
+      style="background: #357c3b; color: #ffffff; padding: 12px 22px; border-radius: 10px; text-decoration: none; font-weight: bold"
+      >Anmelden · Se connecter · Sign in</a
+    >
+  </p>
+
+  <p style="color: #5b6760; font-size: 13px">
+    Sie haben diese E-Mail nicht angefordert? Dann ignorieren Sie sie einfach.<br />
+    Vous n'avez pas demandé cet e-mail ? Ignorez-le simplement.<br />
+    You did not ask for this email? Just ignore it.
+  </p>
+</div>

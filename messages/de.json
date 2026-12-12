@@ -44,5 +44,44 @@
     "legalLabel": "Rechtliches",
     "imprint": "Impressum",
     "privacy": "Datenschutz"
+  },
+  "SignIn": {
+    "title": "Anmelden",
+    "intro": "Für Mitglieder: Geben Sie Ihre E-Mail-Adresse ein. Wir schicken Ihnen einen Anmeldelink, kein Passwort nötig.",
+    "emailLabel": "E-Mail-Adresse",
+    "emailHint": "Die Adresse, die Sie im Mitgliedsantrag angegeben haben.",
+    "submit": "Anmeldelink senden",
+    "sending": "Wird gesendet …",
+    "sent": "Wenn diese Adresse zu einem Mitglied gehört, ist ein Anmeldelink unterwegs. Er ist 1 Stunde gültig. Schauen Sie auch im Spam-Ordner nach.",
+    "invalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "error": "Der Link konnte gerade nicht gesendet werden. Bitte versuchen Sie es in einigen Minuten erneut.",
+    "linkError": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordern Sie einfach einen neuen an."
+  },
+  "MemberArea": {
+    "title": "Mein Bereich",
+    "signedInAs": "Angemeldet als {email}",
+    "signOut": "Abmelden"
+  },
+  "TwoFactor": {
+    "title": "Zwei-Faktor-Anmeldung",
+    "introEnroll": "Für den Vorstand ist ein zweiter Schritt Pflicht: ein 6-stelliger Code aus einer Authenticator-App. Das richten Sie einmal ein.",
+    "step1": "Installieren Sie eine Authenticator-App auf Ihrem Handy (z. B. Google Authenticator, Microsoft Authenticator oder 2FAS).",
+    "step2": "Scannen Sie diesen QR-Code mit der App.",
+    "qrAlt": "QR-Code für die Authenticator-App",
+    "secretLabel": "Scannen nicht möglich? Geben Sie diesen Schlüssel in der App ein:",
+    "step3": "Geben Sie den 6-stelligen Code ein, den die App anzeigt.",
+    "introVerify": "Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.",
+    "codeLabel": "Code",
+    "codeHint": "Der Code wechselt alle 30 Sekunden.",
+    "submit": "Bestätigen",
+    "verifying": "Wird geprüft …",
+    "invalid": "Dieser Code stimmt nicht. Nehmen Sie den aktuellen Code aus der App.",
+    "error": "Die Prüfung ist gerade nicht möglich. Bitte versuchen Sie es gleich noch einmal.",
+    "lostDevice": "Handy verloren? Wenden Sie sich an den Vorstand: Er kann die Zwei-Faktor-Anmeldung zurücksetzen.",
+    "signOut": "Abmelden"
+  },
+  "BoardArea": {
+    "title": "Vorstandsbereich",
+    "intro": "Sie sind mit zwei Faktoren angemeldet. Die Werkzeuge des Vorstands folgen hier."
   }
 }
