@@ -45,18 +45,11 @@ export async function requestMagicLink(_previous: SignInState, formData: FormDat
   if (!member) return { status: "sent" };
 
   if (!member.auth_user_id) {
-    const { data: created, error: createError } = await admin.auth.admin.createUser({
-      email,
-      // The member proves they own the address by clicking the link.
-      email_confirm: true,
-    });
-    if (createError || !created.user) {
-      console.error("sign-in: could not create the login account", createError?.message);
-      return { status: "error" };
-    }
+    const authUserId = await findOrCreateAuthUser(admin, email);
+    if (!authUserId) return { status: "error" };
     const { error: linkError } = await admin
       .from("members")
-      .update({ auth_user_id: created.user.id })
+      .update({ auth_user_id: authUserId })
       .eq("id", member.id);
     if (linkError) {
       console.error("sign-in: could not link the login account", linkError.message);
@@ -95,4 +88,33 @@ export async function requestMagicLink(_previous: SignInState, formData: FormDat
   }
 
   return { status: "sent" };
+}
+
+// Returns the id of the login account for this e-mail, and creates it when needed.
+// An earlier attempt may have created the account but failed to link it to the
+// member (e.g. network error between the two steps). Supabase then refuses to
+// create it again (email_exists): look it up instead, so the member is never
+// locked out.
+async function findOrCreateAuthUser(
+  admin: ReturnType<typeof createAdminClient>,
+  email: string,
+): Promise<string | null> {
+  const { data: created, error: createError } = await admin.auth.admin.createUser({
+    email,
+    // The member proves they own the address by clicking the link.
+    email_confirm: true,
+  });
+  if (created?.user) return created.user.id;
+
+  const { data: existingId, error: lookupError } = await admin.rpc("auth_user_id_by_email", {
+    p_email: email,
+  });
+  if (typeof existingId === "string") return existingId;
+
+  console.error(
+    "sign-in: could not create or find the login account",
+    createError?.message,
+    lookupError?.message,
+  );
+  return null;
 }
