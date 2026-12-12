@@ -69,3 +69,7 @@ jobs:
       # Starts an empty PostgreSQL in Docker and applies every file of
       # supabase/migrations in order, then the seed. Any SQL error fails the job.
       - run: npx supabase db start
+      # Security tests (card #62): plays each role (visitor, member, board with
+      # and without 2FA) against the RLS policies and the audit trail.
+      # Files in supabase/tests, run with pgTAP; any failed test fails the job.
+      - run: npx supabase test db
