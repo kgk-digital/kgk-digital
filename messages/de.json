@@ -132,5 +132,84 @@
     "eyebrow": "Neuigkeiten",
     "title": "Aus dem Vereinsleben",
     "none": "Noch keine Neuigkeiten."
+  },
+  "JoinPage": {
+    "eyebrow": "Mitglied werden",
+    "title": "Werde Mitglied der KGK",
+    "lead": "Vier Schritte, etwa drei Minuten.",
+    "stepperLabel": "Fortschritt des Antrags",
+    "stepCount": "Schritt {current} von {total}",
+    "steps": {
+      "identity": "Deine Daten",
+      "fee": "Beitrag",
+      "conditions": "Bedingungen",
+      "review": "Prüfen & senden"
+    },
+    "fields": {
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "email": "E-Mail",
+      "emailHint": "Mit dieser Adresse meldest du dich später an.",
+      "phone": "Telefon",
+      "birthDate": "Geburtsdatum",
+      "address": "Adresse",
+      "addressHint": "Kaiserslautern oder Umgebung"
+    },
+    "fee": {
+      "intro": "Wähle deine Beitragsgruppe. Der Beitrag gilt für ein Geschäftsjahr (1. Oktober bis 30. September).",
+      "student": "Studierende / Azubis",
+      "studentHint": "pro Jahr · Nachweis (z. B. Immatrikulationsbescheinigung) auf Nachfrage",
+      "worker": "Berufstätige",
+      "workerHint": "pro Jahr",
+      "paymentLater": "Bezahlt wird erst nach der Aufnahme, per PayPal oder Überweisung in deinem Mitgliederbereich: Beiträge werden nicht erstattet (Satzung § 5)."
+    },
+    "conditions": {
+      "rule": "Mitglied werden kann, wer mindestens {minAge} Jahre alt ist und in Kaiserslautern und Umgebung wohnt oder arbeitet (Satzung § 3.1).",
+      "livesOrWorksInKl": "Ich wohne oder arbeite in Kaiserslautern oder Umgebung.",
+      "guardianConsent": "Ich bin unter {age}; mein gesetzlicher Vertreter stimmt dem Antrag zu.",
+      "statutes": "Ich habe die <link>Satzung</link> gelesen und halte sie ein.",
+      "privacy": "Ich willige in die Verarbeitung meiner Daten zur Mitgliederverwaltung ein (<link>Datenschutzerklärung</link>).",
+      "wantsMentor": "Ich wünsche mir eine Patin oder einen Paten.",
+      "newsletter": "Ich möchte Neuigkeiten der KGK per E-Mail erhalten."
+    },
+    "requiredNote": "* Pflichtfeld",
+    "review": {
+      "name": "Name",
+      "fee": "Beitrag",
+      "mentor": "Patenschaft",
+      "newsletter": "Neuigkeiten per E-Mail",
+      "yes": "Ja",
+      "no": "Nein",
+      "edit": "Ändern",
+      "note": "Mit dem Absenden geht dein Antrag an den Vorstand. Über die Aufnahme entscheidet die Mitgliederversammlung."
+    },
+    "back": "Zurück",
+    "next": "Weiter",
+    "submit": "Antrag absenden",
+    "sending": "Wird gesendet …",
+    "done": {
+      "title": "Danke, {name}!",
+      "text": "Dein Antrag ist eingegangen. Der Vorstand legt ihn der nächsten Mitgliederversammlung vor, die über die Aufnahme entscheidet (Satzung § 3).",
+      "payment": "Nach der Aufnahme zahlst du deinen Beitrag bequem per PayPal oder Überweisung in deinem Mitgliederbereich.",
+      "activities": "Termine ansehen",
+      "home": "Zur Startseite"
+    },
+    "errors": {
+      "firstNameRequired": "Bitte gib deinen Vornamen an.",
+      "lastNameRequired": "Bitte gib deinen Nachnamen an.",
+      "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse an.",
+      "phoneInvalid": "Bitte nur Ziffern, Leerzeichen und + ( ) - / verwenden.",
+      "birthDateRequired": "Bitte gib dein Geburtsdatum an.",
+      "birthDateInvalid": "Bitte prüfe dein Geburtsdatum.",
+      "tooYoung": "Mitglied werden ist ab 17 Jahren möglich (Satzung § 3.1).",
+      "addressRequired": "Bitte gib deine Adresse an.",
+      "tooLong": "Dieser Text ist zu lang.",
+      "feeCategoryRequired": "Bitte wähle eine Beitragsgruppe.",
+      "livesOrWorksRequired": "Wohnsitz oder Tätigkeit in Kaiserslautern und Umgebung ist Voraussetzung.",
+      "guardianConsentRequired": "Bei Minderjährigen ist die Zustimmung des gesetzlichen Vertreters nötig.",
+      "statutesRequired": "Bitte bestätige, dass du die Satzung gelesen hast.",
+      "privacyRequired": "Ohne Einwilligung können wir deinen Antrag nicht bearbeiten.",
+      "submitFailed": "Der Antrag konnte gerade nicht gesendet werden. Deine Angaben sind gespeichert: bitte versuche es gleich noch einmal."
+    }
   }
 }

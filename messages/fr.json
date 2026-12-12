@@ -132,5 +132,84 @@
     "eyebrow": "Actualités",
     "title": "La vie de l'association",
     "none": "Pas encore d'actualités."
+  },
+  "JoinPage": {
+    "eyebrow": "Adhérer",
+    "title": "Devenez membre de la KGK",
+    "lead": "Quatre étapes, environ trois minutes.",
+    "stepperLabel": "Progression de la demande",
+    "stepCount": "Étape {current} sur {total}",
+    "steps": {
+      "identity": "Vos informations",
+      "fee": "Cotisation",
+      "conditions": "Conditions",
+      "review": "Vérifier et envoyer"
+    },
+    "fields": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "E-mail",
+      "emailHint": "Vous vous connecterez plus tard avec cette adresse.",
+      "phone": "Téléphone",
+      "birthDate": "Date de naissance",
+      "address": "Adresse",
+      "addressHint": "Kaiserslautern ou environs"
+    },
+    "fee": {
+      "intro": "Choisissez votre catégorie. La cotisation vaut pour un exercice (1er octobre au 30 septembre).",
+      "student": "Étudiants / apprentis",
+      "studentHint": "par an · justificatif (certificat de scolarité) sur demande",
+      "worker": "Actifs (travailleurs)",
+      "workerHint": "par an",
+      "paymentLater": "Le paiement se fait seulement après l'admission, par PayPal ou virement dans votre espace membre : les cotisations ne sont pas remboursables (statuts § 5)."
+    },
+    "conditions": {
+      "rule": "Peut adhérer toute personne de {minAge} ans et plus qui vit ou travaille à Kaiserslautern et environs (statuts § 3.1).",
+      "livesOrWorksInKl": "Je vis ou travaille à Kaiserslautern ou dans les environs.",
+      "guardianConsent": "J'ai moins de {age} ans ; mon représentant légal donne son accord.",
+      "statutes": "J'ai lu les <link>statuts</link> et je m'engage à les respecter.",
+      "privacy": "J'accepte le traitement de mes données pour la gestion de l'adhésion (<link>politique de confidentialité</link>).",
+      "wantsMentor": "Je souhaite un parrain ou une marraine.",
+      "newsletter": "Je souhaite recevoir les informations de la KGK par e-mail."
+    },
+    "requiredNote": "* Champ obligatoire",
+    "review": {
+      "name": "Nom",
+      "fee": "Cotisation",
+      "mentor": "Parrainage",
+      "newsletter": "Informations par e-mail",
+      "yes": "Oui",
+      "no": "Non",
+      "edit": "Modifier",
+      "note": "En envoyant, votre demande est transmise au bureau. L'admission est décidée par l'assemblée des membres."
+    },
+    "back": "Retour",
+    "next": "Continuer",
+    "submit": "Envoyer ma demande",
+    "sending": "Envoi en cours …",
+    "done": {
+      "title": "Merci, {name} !",
+      "text": "Votre demande est enregistrée. Le bureau la présentera à la prochaine assemblée des membres, qui décide de l'admission (statuts § 3).",
+      "payment": "Après l'admission, vous réglez votre cotisation par PayPal ou virement dans votre espace membre.",
+      "activities": "Voir les activités",
+      "home": "Retour à l'accueil"
+    },
+    "errors": {
+      "firstNameRequired": "Indiquez votre prénom.",
+      "lastNameRequired": "Indiquez votre nom.",
+      "emailInvalid": "Indiquez une adresse e-mail valide.",
+      "phoneInvalid": "Utilisez seulement des chiffres, des espaces et + ( ) - /.",
+      "birthDateRequired": "Indiquez votre date de naissance.",
+      "birthDateInvalid": "Vérifiez votre date de naissance.",
+      "tooYoung": "L'adhésion est possible à partir de 17 ans (statuts § 3.1).",
+      "addressRequired": "Indiquez votre adresse.",
+      "tooLong": "Ce texte est trop long.",
+      "feeCategoryRequired": "Choisissez une catégorie de cotisation.",
+      "livesOrWorksRequired": "La résidence ou l'activité à Kaiserslautern et environs est une condition.",
+      "guardianConsentRequired": "Pour un mineur, l'accord du représentant légal est nécessaire.",
+      "statutesRequired": "Confirmez que vous avez lu les statuts.",
+      "privacyRequired": "Sans votre accord, nous ne pouvons pas traiter votre demande.",
+      "submitFailed": "La demande n'a pas pu être envoyée pour le moment. Vos informations sont conservées : réessayez dans un instant."
+    }
   }
 }

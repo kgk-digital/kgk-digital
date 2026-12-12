@@ -1,4 +1,5 @@
 import "server-only";
+import type { MembershipRules } from "@/domain/membership/application";
 import { cacheLife } from "next/cache";
 import { demoActivities, demoBoard, demoFees, demoNews, demoProjects } from "./demo";
 import type { Activity, BoardMember, MembershipFees, NewsItem, Project } from "./types";
@@ -61,6 +62,15 @@ export async function getMembershipFees(): Promise<MembershipFees> {
   cacheLife("hours");
 
   return demoFees;
+}
+
+// Statute rules of the membership form (§ 3.1). Card #61 moves them to the
+// rules table (membership.min_age, membership.guardian_until_age).
+export async function getMembershipRules(): Promise<MembershipRules> {
+  "use cache";
+  cacheLife("hours");
+
+  return { minAge: 17, guardianUntilAge: 18 };
 }
 
 // Board members in the order of the statute (chair first).

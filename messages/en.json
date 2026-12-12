@@ -132,5 +132,84 @@
     "eyebrow": "News",
     "title": "Life of the association",
     "none": "No news yet."
+  },
+  "JoinPage": {
+    "eyebrow": "Join",
+    "title": "Become a KGK member",
+    "lead": "Four steps, about three minutes.",
+    "stepperLabel": "Application progress",
+    "stepCount": "Step {current} of {total}",
+    "steps": {
+      "identity": "Your details",
+      "fee": "Fee",
+      "conditions": "Conditions",
+      "review": "Review & send"
+    },
+    "fields": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "emailHint": "You will sign in with this address later.",
+      "phone": "Phone",
+      "birthDate": "Date of birth",
+      "address": "Address",
+      "addressHint": "Kaiserslautern or surroundings"
+    },
+    "fee": {
+      "intro": "Choose your category. The fee covers one financial year (1 October to 30 September).",
+      "student": "Students / apprentices",
+      "studentHint": "per year · proof of enrolment on request",
+      "worker": "Working professionals",
+      "workerHint": "per year",
+      "paymentLater": "You only pay after admission, via PayPal or bank transfer in your member area: fees are non-refundable (statutes § 5)."
+    },
+    "conditions": {
+      "rule": "Anyone aged {minAge} or older who lives or works in or around Kaiserslautern can join (statutes § 3.1).",
+      "livesOrWorksInKl": "I live or work in or around Kaiserslautern.",
+      "guardianConsent": "I am under {age}; my legal guardian agrees to the application.",
+      "statutes": "I have read the <link>statutes</link> and will respect them.",
+      "privacy": "I consent to the processing of my data for membership management (<link>privacy notice</link>).",
+      "wantsMentor": "I would like a mentor.",
+      "newsletter": "I want to receive KGK news by email."
+    },
+    "requiredNote": "* Required",
+    "review": {
+      "name": "Name",
+      "fee": "Fee",
+      "mentor": "Mentor",
+      "newsletter": "News by email",
+      "yes": "Yes",
+      "no": "No",
+      "edit": "Edit",
+      "note": "Your application goes to the board. The members' assembly decides on admission."
+    },
+    "back": "Back",
+    "next": "Continue",
+    "submit": "Submit application",
+    "sending": "Sending …",
+    "done": {
+      "title": "Thank you, {name}!",
+      "text": "Your application has been received. The board will present it at the next members' assembly, which decides on admission (statutes § 3).",
+      "payment": "After admission you pay your fee via PayPal or bank transfer in your member area.",
+      "activities": "See events",
+      "home": "Back to the home page"
+    },
+    "errors": {
+      "firstNameRequired": "Please enter your first name.",
+      "lastNameRequired": "Please enter your last name.",
+      "emailInvalid": "Please enter a valid email address.",
+      "phoneInvalid": "Please use only digits, spaces and + ( ) - /.",
+      "birthDateRequired": "Please enter your date of birth.",
+      "birthDateInvalid": "Please check your date of birth.",
+      "tooYoung": "Membership is possible from age 17 (statutes § 3.1).",
+      "addressRequired": "Please enter your address.",
+      "tooLong": "This text is too long.",
+      "feeCategoryRequired": "Please choose a fee category.",
+      "livesOrWorksRequired": "Living or working in or around Kaiserslautern is required.",
+      "guardianConsentRequired": "For a minor, the legal guardian's consent is required.",
+      "statutesRequired": "Please confirm that you have read the statutes.",
+      "privacyRequired": "Without your consent we cannot process your application.",
+      "submitFailed": "The application could not be sent right now. Your details are kept: please try again in a moment."
+    }
   }
 }
