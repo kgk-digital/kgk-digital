@@ -4,8 +4,54 @@
     "description": "Kamerunische Gemeinschaft in Kaiserslautern e.V."
   },
   "HomePage": {
-    "title": "Kamerunische Gemeinschaft in Kaiserslautern",
-    "subtitle": "Gemeinsam Kamerun in Kaiserslautern leben"
+    "hero": {
+      "eyebrow": "Seit 2014 in Kaiserslautern",
+      "title": "Gemeinsam Kamerun in Kaiserslautern leben",
+      "lead": "Kultur, Sport, Hilfe und Begegnung: Die KGK verbindet Studierende, Familien und Berufstätige und baut Brücken zwischen Kamerun und Deutschland.",
+      "join": "Jetzt Mitglied werden",
+      "calendar": "Zum Kalender"
+    },
+    "figures": {
+      "founded": "gegründet",
+      "upcoming": "kommende Termine",
+      "languages": "Sprachen: DE · FR · EN",
+      "fee": "Jahresbeitrag für Studierende"
+    },
+    "pillars": {
+      "eyebrow": "Was wir tun",
+      "title": "Vier Säulen für unsere Gemeinschaft",
+      "culture": {
+        "title": "Kultur",
+        "text": "Kulturabende, Musik, Tanz, Film und der Kamerunische Kulturtag."
+      },
+      "sport": {
+        "title": "Sport",
+        "text": "Fußball, Turniere und neue Sportarten für alle Niveaus."
+      },
+      "support": {
+        "title": "Hilfe",
+        "text": "Begleitung von Neuankömmlingen, Patenschaften und Austausch."
+      },
+      "learning": {
+        "title": "Bildung",
+        "text": "Vorträge, Seminare und berufliche Netzwerke."
+      }
+    },
+    "activities": {
+      "eyebrow": "Kalender",
+      "title": "Nächste Termine",
+      "all": "Alle Termine",
+      "none": "Zurzeit sind keine Termine geplant. Schauen Sie bald wieder vorbei."
+    },
+    "news": {
+      "eyebrow": "Neuigkeiten",
+      "title": "Aus dem Verein"
+    },
+    "join": {
+      "title": "Werde Teil der KGK",
+      "text": "Online-Antrag in 3 Minuten. Jahresbeitrag {student} für Studierende, {worker} für Berufstätige, per PayPal oder Überweisung.",
+      "button": "Mitglied werden"
+    }
   },
   "NotFoundPage": {
     "title": "Seite nicht gefunden",
@@ -44,5 +90,47 @@
     "legalLabel": "Rechtliches",
     "imprint": "Impressum",
     "privacy": "Datenschutz"
+  },
+  "Categories": {
+    "sport": "Sport",
+    "culture": "Kultur",
+    "youth": "Jugend",
+    "career": "Beruf & Bildung",
+    "support": "Hilfe",
+    "assembly": "Versammlung"
+  },
+  "AboutPage": {
+    "eyebrow": "Über uns",
+    "lead": "Gemeinnütziger Verein, gegründet am 8. August 2014 und am 5. Dezember 2014 ins Vereinsregister eingetragen.",
+    "mission": {
+      "title": "Unser Auftrag",
+      "text": "Wir verbreiten kulturelle, soziale und wirtschaftliche Informationen über Kamerun, fördern Bildung und Sport und stärken die Beziehungen zwischen Europa und Afrika.",
+      "basis": "Grundlage:",
+      "statuteLink": "§ 2 Satzung"
+    },
+    "principles": {
+      "title": "Unsere Grundsätze",
+      "nonProfit": "Gemeinnützig und selbstlos",
+      "neutral": "Politisch neutral, nicht religiös",
+      "trilingual": "Dreisprachig: Deutsch, Englisch, Französisch",
+      "cooperation": "Offen für Kooperationen"
+    },
+    "board": {
+      "title": "Der Vorstand 2026–2028",
+      "note": "Aufgabenverteilung vom Vorstand zu bestätigen."
+    },
+    "projects": {
+      "title": "Unsere Projekte 2026–2028"
+    },
+    "statutes": {
+      "title": "Unsere Satzung",
+      "text": "Online lesen, durchsuchen, mit Kurzerklärungen in DE · FR · EN",
+      "button": "Satzung lesen"
+    }
+  },
+  "NewsPage": {
+    "eyebrow": "Neuigkeiten",
+    "title": "Aus dem Vereinsleben",
+    "none": "Noch keine Neuigkeiten."
   }
 }
