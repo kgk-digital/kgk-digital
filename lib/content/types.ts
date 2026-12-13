@@ -43,3 +43,17 @@ export type Project = {
   name: string;
   description: Localized;
 };
+
+// Legal data of the association (setting association.legal, card #61), for
+// the Impressum and the privacy notice. null = not given by the board yet:
+// the pages then show a visible placeholder and a "draft" notice.
+export type LegalInfo = {
+  name: string;
+  registerCourt: string;
+  registerNumber: string;
+  // Postal address, one line per entry: ["Musterstraße 1", "67655 Kaiserslautern"].
+  address: string[] | null;
+  email: string | null;
+  // Who represents the association (statute § 6: chair and secretary general, each alone).
+  representatives: { name: string; role: string }[];
+};

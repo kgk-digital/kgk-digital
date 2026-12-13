@@ -132,5 +132,8 @@
     "eyebrow": "Actualités",
     "title": "La vie de l'association",
     "none": "Pas encore d'actualités."
+  },
+  "LegalPages": {
+    "germanOnly": "Cette page n'existe qu'en allemand : c'est la version qui fait foi en droit allemand."
   }
 }
