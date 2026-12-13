@@ -144,10 +144,10 @@ export const demoNews: NewsItem[] = [
   },
 ];
 
-// Amounts still to be confirmed by the assembly (Trello ❓ "Cotisations 25 € / 30 €").
+// Annual fees confirmed with the client (December 2026).
 export const demoFees: MembershipFees = { student: 25, worker: 30 };
 
-// Board elected on 24.10.2026. Allocation of the roles still to be confirmed by the board.
+// Board elected on 24.10.2026 (current board, confirmed with the client).
 export const demoBoard: BoardMember[] = [
   { name: "Armand Sigahnou", role: { de: "Vorsitzender", fr: "Président", en: "Chair" } },
   { name: "Kamto Franck", role: { de: "Stellv. Vorsitzender", fr: "Vice-président", en: "Vice chair" } },
