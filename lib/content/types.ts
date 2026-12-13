@@ -43,3 +43,18 @@ export type Project = {
   name: string;
   description: Localized;
 };
+
+// One article of the statute (table statute_articles, cards #60 / #73).
+export type StatuteBlock = {
+  // p = paragraph, h3 / h4 = sub-headings, li = list item (consecutive items form one list).
+  type: "p" | "h3" | "h4" | "li";
+  text: string;
+};
+
+export type StatuteArticle = {
+  // Anchor in the URL: /satzung#p3. Stable, other pages link to it.
+  id: string;
+  title: string; // German, e.g. "§ 3 Erwerb der Mitgliedschaft"
+  summary: Localized;
+  blocks: StatuteBlock[]; // official German text
+};

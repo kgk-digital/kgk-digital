@@ -1,7 +1,8 @@
 import "server-only";
 import { cacheLife } from "next/cache";
+import { demoStatutes } from "./statutes";
 import { demoActivities, demoBoard, demoFees, demoNews, demoProjects } from "./demo";
-import type { Activity, BoardMember, MembershipFees, NewsItem, Project } from "./types";
+import type { Activity, BoardMember, MembershipFees, NewsItem, Project, StatuteArticle } from "./types";
 
 export type {
   Activity,
@@ -11,6 +12,8 @@ export type {
   MembershipFees,
   NewsItem,
   Project,
+  StatuteArticle,
+  StatuteBlock,
 } from "./types";
 
 // Content of the public pages (card #70). The pages only call these functions:
@@ -76,4 +79,12 @@ export async function getProjects(): Promise<Project[]> {
   cacheLife("hours");
 
   return demoProjects;
+}
+
+// The statute, article by article in its official order (card #74).
+export async function getStatutes(): Promise<StatuteArticle[]> {
+  "use cache";
+  cacheLife("hours");
+
+  return demoStatutes;
 }

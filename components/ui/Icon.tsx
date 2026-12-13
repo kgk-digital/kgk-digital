@@ -65,6 +65,12 @@ const paths = {
       <path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" />
     </>
   ),
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20 20l-3.5-3.5" />
+    </>
+  ),
 };
 
 export type IconName = keyof typeof paths;
