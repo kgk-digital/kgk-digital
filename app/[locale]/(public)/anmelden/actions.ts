@@ -30,6 +30,8 @@ export async function requestMagicLink(_previous: SignInState, formData: FormDat
   const email = parsed.data.toLowerCase();
 
   const admin = createAdminClient();
+  // Applicants still "pending" may sign in on purpose: they follow their
+  // application in the member area. Only rejected applications are refused.
   const { data: member, error: memberError } = await admin
     .from("members")
     .select("id, auth_user_id, admission_statuses!inner(code)")
