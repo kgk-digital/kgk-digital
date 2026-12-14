@@ -135,6 +135,15 @@ export async function getMembershipRules(): Promise<MembershipRules> {
   return { minAge: 17, guardianUntilAge: 18 };
 }
 
+// Month on which the fiscal year starts (statute § 1.4: October).
+// From the rules table once card #61 is merged.
+export async function getFiscalYearStartMonth(): Promise<number> {
+  "use cache";
+  cacheLife("hours");
+
+  return 10;
+}
+
 // Board members in the order of the statute (chair first).
 export async function getBoard(): Promise<BoardMember[]> {
   "use cache";
