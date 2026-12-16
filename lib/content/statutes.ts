@@ -132,9 +132,9 @@ export const demoStatutes: StatuteArticle[] = [
     id: "p6",
     title: "§ 6 Organe des Vereins",
     summary: {
-      de: "Organe: Mitgliederversammlung, Vorstand, Beirat. Versammlung alle 2 Monate, Einladung 1 Woche vorher. Beschlussfähig mit 1/3 der Mitglieder, für Wahlen und Satzungsänderung 2/3.",
-      fr: "Organes : assemblée, bureau, conseil consultatif. Assemblée tous les 2 mois, convocation 1 semaine avant. Quorum 1/3 des membres, 2/3 pour les élections et les statuts.",
-      en: "Bodies: assembly, board, advisory council. Assembly every 2 months, invitation 1 week ahead. Quorum 1/3 of members, 2/3 for elections and statute changes.",
+      de: "Organe: Mitgliederversammlung, Vorstand, Beirat. Versammlung alle 2 Monate, Einladung 1 Woche vorher. Anwesenheit (Beschlussfähigkeit): 1/3 der Mitglieder, für Vorstandswahl und Satzungsänderung 2/3. Mehrheit der Stimmen: einfach, für Satzungsänderungen 3/4 (§ 12 nennt 2/3; wird geklärt).",
+      fr: "Organes : assemblée, bureau, conseil consultatif. Assemblée tous les 2 mois, convocation 1 semaine avant. Présence requise (quorum) : 1/3 des membres, 2/3 pour l'élection du bureau et la modification des statuts. Majorité des voix : simple, 3/4 pour modifier les statuts (le § 12 indique 2/3 ; à clarifier).",
+      en: "Bodies: assembly, board, advisory council. Assembly every 2 months, invitation 1 week ahead. Attendance (quorum): 1/3 of members, 2/3 for board elections and statute changes. Majority of votes: simple, 3/4 for statute changes (§ 12 says 2/3; being clarified).",
     },
     blocks: [
       { type: "p", text: "Organe des Vereins sind: die Mitgliederversammlung, der Vorstand und der Beirat" },
