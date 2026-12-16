@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { CloudflareAnalytics } from "@/components/layout/CloudflareAnalytics";
 
 // Layout of the public pages (card #68, specs § 4: route group "(public)").
 // The parentheses keep "(public)" out of the URL: /de stays /de.
@@ -20,6 +21,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       <SiteHeader />
       <main id="main" className="flex-1">{children}</main>
       <SiteFooter />
+      <CloudflareAnalytics />
     </>
   );
 }
