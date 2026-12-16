@@ -91,45 +91,6 @@
     "imprint": "Legal notice",
     "privacy": "Privacy policy"
   },
-  "SignIn": {
-    "title": "Sign in",
-    "intro": "For members: enter your email address. We send you a sign-in link, no password needed.",
-    "emailLabel": "Email address",
-    "emailHint": "The address you gave in your membership application.",
-    "submit": "Send sign-in link",
-    "sending": "Sending…",
-    "sent": "If this address belongs to a member, a sign-in link is on its way. It is valid for 1 hour. Check your spam folder too.",
-    "invalid": "Please enter a valid email address.",
-    "error": "The link could not be sent right now. Please try again in a few minutes.",
-    "linkError": "This link has expired or was already used. Just ask for a new one."
-  },
-  "MemberArea": {
-    "title": "My area",
-    "signedInAs": "Signed in as {email}",
-    "signOut": "Sign out"
-  },
-  "TwoFactor": {
-    "title": "Two-factor sign-in",
-    "introEnroll": "Board members need a second step: a 6-digit code from an authenticator app. You set it up once.",
-    "step1": "Install an authenticator app on your phone (e.g. Google Authenticator, Microsoft Authenticator or 2FAS).",
-    "step2": "Scan this QR code with the app.",
-    "qrAlt": "QR code for the authenticator app",
-    "secretLabel": "Cannot scan? Type this key into the app:",
-    "step3": "Enter the 6-digit code shown by the app.",
-    "introVerify": "Enter the 6-digit code from your authenticator app.",
-    "codeLabel": "Code",
-    "codeHint": "The code changes every 30 seconds.",
-    "submit": "Confirm",
-    "verifying": "Checking …",
-    "invalid": "This code is not right. Use the code the app shows now.",
-    "error": "The check is not possible right now. Please try again in a moment.",
-    "lostDevice": "Lost your phone? Contact the board: they can reset your two-factor sign-in.",
-    "signOut": "Sign out"
-  },
-  "BoardArea": {
-    "title": "Board area",
-    "intro": "You are signed in with two factors. The board's tools will come here."
-  },
   "Categories": {
     "sport": "Sport",
     "culture": "Culture",
@@ -171,6 +132,72 @@
     "eyebrow": "News",
     "title": "Life of the association",
     "none": "No news yet."
+  },
+  "ActivitiesPage": {
+    "eyebrow": "Activities",
+    "title": "Calendar",
+    "lead": "All public KGK events, by month and category.",
+    "monthNav": "Choose the month",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "today": "Today",
+    "categoryFilter": "Filter by category",
+    "allCategories": "All",
+    "listTitle": "Events in {month}",
+    "details": "Details",
+    "full": "Full",
+    "detailsFor": "Details: {title}",
+    "none": "No public events are planned for this month yet.",
+    "noneInCategory": "No events in this category this month."
+  },
+  "ActivityPage": {
+    "back": "Back to the calendar",
+    "date": "Date",
+    "time": "Time",
+    "place": "Place",
+    "placesLeft": "{left, plural, one {# place left} other {# places left}} (of {capacity})",
+    "full": "Full",
+    "noLimit": "No sign-up needed, just come along.",
+    "signUpSoon": "Online sign-up is coming soon."
+  },
+  "SignIn": {
+    "title": "Sign in",
+    "intro": "For members: enter your email address. We send you a sign-in link, no password needed.",
+    "emailLabel": "Email address",
+    "emailHint": "The address you gave in your membership application.",
+    "submit": "Send sign-in link",
+    "sending": "Sending…",
+    "sent": "If this address belongs to a member, a sign-in link is on its way. It is valid for 1 hour. Check your spam folder too.",
+    "invalid": "Please enter a valid email address.",
+    "error": "The link could not be sent right now. Please try again in a few minutes.",
+    "linkError": "This link has expired or was already used. Just ask for a new one."
+  },
+  "MemberArea": {
+    "title": "My area",
+    "signedInAs": "Signed in as {email}",
+    "signOut": "Sign out"
+  },
+  "TwoFactor": {
+    "title": "Two-factor sign-in",
+    "introEnroll": "Board members need a second step: a 6-digit code from an authenticator app. You set it up once.",
+    "step1": "Install an authenticator app on your phone (e.g. Google Authenticator, Microsoft Authenticator or 2FAS).",
+    "step2": "Scan this QR code with the app.",
+    "qrAlt": "QR code for the authenticator app",
+    "secretLabel": "Cannot scan? Type this key into the app:",
+    "step3": "Enter the 6-digit code shown by the app.",
+    "introVerify": "Enter the 6-digit code from your authenticator app.",
+    "codeLabel": "Code",
+    "codeHint": "The code changes every 30 seconds.",
+    "submit": "Confirm",
+    "verifying": "Checking …",
+    "invalid": "This code is not right. Use the code the app shows now.",
+    "error": "The check is not possible right now. Please try again in a moment.",
+    "lostDevice": "Lost your phone? Contact the board: they can reset your two-factor sign-in.",
+    "signOut": "Sign out"
+  },
+  "BoardArea": {
+    "title": "Board area",
+    "intro": "You are signed in with two factors. The board's tools will come here."
   },
   "JoinPage": {
     "eyebrow": "Join",
