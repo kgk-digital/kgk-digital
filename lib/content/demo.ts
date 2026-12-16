@@ -3,6 +3,7 @@ import type {
   BoardMember,
   MembershipFees,
   NewsItem,
+  LegalInfo,
   Project,
 } from "./types";
 
@@ -327,3 +328,17 @@ export const demoProjects: Project[] = [
     },
   },
 ];
+
+// Register entry from the statute and the footer; address and e-mail are still
+// missing (to be given by the board). Representatives: statute § 6.4.
+export const demoLegal: LegalInfo = {
+  name: "Kamerunische Gemeinschaft in Kaiserslautern e.V.",
+  registerCourt: "Amtsgericht Kaiserslautern",
+  registerNumber: "VR 30581",
+  address: null,
+  email: null,
+  representatives: [
+    { name: "Armand Sigahnou", role: "Vorsitzender" },
+    { name: "Raoul Fouefack", role: "Generalsekretär" },
+  ],
+};

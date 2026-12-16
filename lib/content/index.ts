@@ -6,6 +6,7 @@ import {
   demoActivities,
   demoBoard,
   demoFees,
+  demoLegal,
   demoNews,
   demoProjects,
 } from "./demo";
@@ -14,6 +15,7 @@ import type {
   BoardMember,
   MembershipFees,
   NewsItem,
+  LegalInfo,
   Project,
 } from "./types";
 
@@ -25,6 +27,7 @@ export type {
   MembershipFees,
   NewsItem,
   Project,
+  LegalInfo,
 } from "./types";
 
 // Content of the public pages (card #70). The pages only call these functions:
@@ -145,4 +148,17 @@ export async function getProjects(): Promise<Project[]> {
   cacheLife("hours");
 
   return demoProjects;
+}
+
+// Legal data for the Impressum and the privacy notice (card #93).
+export async function getLegalInfo(): Promise<LegalInfo> {
+  "use cache";
+  cacheLife("hours");
+
+  return demoLegal;
+}
+
+// True while the board has not given every legal detail yet.
+export function isLegalInfoComplete(info: LegalInfo): boolean {
+  return info.address !== null && info.email !== null && info.representatives.length > 0;
 }

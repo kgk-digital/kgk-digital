@@ -133,6 +133,9 @@
     "title": "Life of the association",
     "none": "No news yet."
   },
+  "LegalPages": {
+    "germanOnly": "This page is only available in German, which is the legally binding version."
+  },
   "ActivitiesPage": {
     "eyebrow": "Activities",
     "title": "Calendar",
