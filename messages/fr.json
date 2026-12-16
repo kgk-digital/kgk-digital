@@ -159,5 +159,123 @@
     "full": "Complet",
     "noLimit": "Sans inscription, venez simplement.",
     "signUpSoon": "L'inscription en ligne arrive bientôt."
+  },
+  "SignIn": {
+    "title": "Se connecter",
+    "intro": "Pour les membres : saisissez votre adresse e-mail. Nous vous envoyons un lien de connexion, sans mot de passe.",
+    "emailLabel": "Adresse e-mail",
+    "emailHint": "L'adresse indiquée dans votre demande d'adhésion.",
+    "submit": "Envoyer le lien",
+    "sending": "Envoi en cours…",
+    "sent": "Si cette adresse appartient à un membre, un lien de connexion est en route. Il est valable 1 heure. Pensez à regarder dans les spams.",
+    "invalid": "Veuillez saisir une adresse e-mail valide.",
+    "error": "Le lien n'a pas pu être envoyé. Veuillez réessayer dans quelques minutes.",
+    "linkError": "Ce lien a expiré ou a déjà été utilisé. Demandez-en simplement un nouveau."
+  },
+  "MemberArea": {
+    "title": "Mon espace",
+    "signedInAs": "Connecté avec {email}",
+    "signOut": "Se déconnecter"
+  },
+  "TwoFactor": {
+    "title": "Double authentification",
+    "introEnroll": "Pour le bureau, une deuxième étape est obligatoire : un code à 6 chiffres donné par une application d'authentification. Vous la configurez une seule fois.",
+    "step1": "Installez une application d'authentification sur votre téléphone (par ex. Google Authenticator, Microsoft Authenticator ou 2FAS).",
+    "step2": "Scannez ce QR code avec l'application.",
+    "qrAlt": "QR code pour l'application d'authentification",
+    "secretLabel": "Impossible de scanner ? Saisissez cette clé dans l'application :",
+    "step3": "Saisissez le code à 6 chiffres affiché par l'application.",
+    "introVerify": "Saisissez le code à 6 chiffres de votre application d'authentification.",
+    "codeLabel": "Code",
+    "codeHint": "Le code change toutes les 30 secondes.",
+    "submit": "Valider",
+    "verifying": "Vérification …",
+    "invalid": "Ce code n'est pas bon. Utilisez le code affiché en ce moment dans l'application.",
+    "error": "La vérification est impossible pour le moment. Réessayez dans un instant.",
+    "lostDevice": "Téléphone perdu ? Adressez-vous au bureau : il peut réinitialiser votre double authentification.",
+    "signOut": "Se déconnecter"
+  },
+  "BoardArea": {
+    "title": "Espace bureau",
+    "intro": "Vous êtes connecté avec deux facteurs. Les outils du bureau arriveront ici."
+  },
+  "JoinPage": {
+    "eyebrow": "Adhérer",
+    "title": "Devenez membre de la KGK",
+    "lead": "Quatre étapes, environ trois minutes.",
+    "stepperLabel": "Progression de la demande",
+    "stepCount": "Étape {current} sur {total}",
+    "steps": {
+      "identity": "Vos informations",
+      "fee": "Cotisation",
+      "conditions": "Conditions",
+      "review": "Vérifier et envoyer"
+    },
+    "fields": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "E-mail",
+      "emailHint": "Vous vous connecterez plus tard avec cette adresse.",
+      "phone": "Téléphone",
+      "birthDate": "Date de naissance",
+      "address": "Adresse",
+      "addressHint": "Kaiserslautern ou environs"
+    },
+    "fee": {
+      "intro": "Choisissez votre catégorie. La cotisation vaut pour un exercice (1er octobre au 30 septembre).",
+      "student": "Étudiants / apprentis",
+      "studentHint": "par an · justificatif (certificat de scolarité) sur demande",
+      "worker": "Actifs (travailleurs)",
+      "workerHint": "par an",
+      "paymentLater": "Le paiement se fait seulement après l'admission, par PayPal ou virement dans votre espace membre : les cotisations ne sont pas remboursables (statuts § 5)."
+    },
+    "conditions": {
+      "rule": "Peut adhérer toute personne de {minAge} ans et plus qui vit ou travaille à Kaiserslautern et environs (statuts § 3.1).",
+      "livesOrWorksInKl": "Je vis ou travaille à Kaiserslautern ou dans les environs.",
+      "guardianConsent": "J'ai moins de {age} ans ; mon représentant légal donne son accord.",
+      "statutes": "J'ai lu les <link>statuts</link> et je m'engage à les respecter.",
+      "privacy": "J'accepte le traitement de mes données pour la gestion de l'adhésion (<link>politique de confidentialité</link>).",
+      "wantsMentor": "Je souhaite un parrain ou une marraine.",
+      "newsletter": "Je souhaite recevoir les informations de la KGK par e-mail."
+    },
+    "requiredNote": "* Champ obligatoire",
+    "review": {
+      "name": "Nom",
+      "fee": "Cotisation",
+      "mentor": "Parrainage",
+      "newsletter": "Informations par e-mail",
+      "yes": "Oui",
+      "no": "Non",
+      "edit": "Modifier",
+      "note": "En envoyant, votre demande est transmise au bureau. L'admission est décidée par l'assemblée des membres."
+    },
+    "back": "Retour",
+    "next": "Continuer",
+    "submit": "Envoyer ma demande",
+    "sending": "Envoi en cours …",
+    "done": {
+      "title": "Merci, {name} !",
+      "text": "Votre demande est enregistrée. Le bureau la présentera à la prochaine assemblée des membres, qui décide de l'admission (statuts § 3).",
+      "payment": "Après l'admission, vous réglez votre cotisation par PayPal ou virement dans votre espace membre.",
+      "activities": "Voir les activités",
+      "home": "Retour à l'accueil"
+    },
+    "errors": {
+      "firstNameRequired": "Indiquez votre prénom.",
+      "lastNameRequired": "Indiquez votre nom.",
+      "emailInvalid": "Indiquez une adresse e-mail valide.",
+      "phoneInvalid": "Utilisez seulement des chiffres, des espaces et + ( ) - /.",
+      "birthDateRequired": "Indiquez votre date de naissance.",
+      "birthDateInvalid": "Vérifiez votre date de naissance.",
+      "tooYoung": "L'adhésion est possible à partir de 17 ans (statuts § 3.1).",
+      "addressRequired": "Indiquez votre adresse.",
+      "tooLong": "Ce texte est trop long.",
+      "feeCategoryRequired": "Choisissez une catégorie de cotisation.",
+      "livesOrWorksRequired": "La résidence ou l'activité à Kaiserslautern et environs est une condition.",
+      "guardianConsentRequired": "Pour un mineur, l'accord du représentant légal est nécessaire.",
+      "statutesRequired": "Confirmez que vous avez lu les statuts.",
+      "privacyRequired": "Sans votre accord, nous ne pouvons pas traiter votre demande.",
+      "submitFailed": "La demande n'a pas pu être envoyée pour le moment. Vos informations sont conservées : réessayez dans un instant."
+    }
   }
 }
