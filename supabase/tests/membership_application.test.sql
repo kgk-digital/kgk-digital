@@ -6,7 +6,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(9);
+select plan(10);
 
 -- A minor (guardian agrees), as the Server Action sends it.
 select is(
@@ -71,6 +71,21 @@ select throws_ok(
   null,
   'an unknown fee category is an error'
 );
+
+-- A member cannot change the date of the guardian's consent (guard of card #62).
+insert into auth.users (id, email, aud, role) values
+  ('00000000-0000-0000-0000-0000000000e1', 'lea@test.local', 'authenticated', 'authenticated');
+update public.members set auth_user_id = '00000000-0000-0000-0000-0000000000e1' where email = 'lea@test.local';
+set local role authenticated;
+select set_config('request.jwt.claims',
+  '{"sub": "00000000-0000-0000-0000-0000000000e1", "role": "authenticated", "aal": "aal1"}', true);
+select throws_ok(
+  $$ update public.members set guardian_consent_at = null where email = 'lea@test.local' $$,
+  '42501', 'Only the board can change these fields',
+  'a member cannot change the date of the guardian consent'
+);
+reset role;
+select set_config('request.jwt.claims', '', true);
 
 -- Visitors cannot call it directly (only the server, with the secret key).
 set local role anon;

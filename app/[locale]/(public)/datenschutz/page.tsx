@@ -75,6 +75,11 @@ export default async function PrivacyPage() {
           Daten benötigen wir für die Entscheidung über die Aufnahme und für die Mitgliederverwaltung: Beiträge,
           Einladungen zu Versammlungen und Stimmrecht.
         </p>
+        <p>
+          Antragstellende unter 18 Jahren brauchen die Zustimmung einer erziehungsberechtigten Person (Satzung § 3.1).
+          Wir speichern nur, dass und wann diese Zustimmung bestätigt wurde, aber keine Daten der
+          erziehungsberechtigten Person.
+        </p>
         <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Mitgliedschaft im Verein nach der Satzung).</p>
         <p>
           Die Daten werden während der Mitgliedschaft gespeichert. Nach dem Austritt, dem Ausschluss oder der
