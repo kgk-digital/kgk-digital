@@ -16,6 +16,9 @@ export default getRequestConfig(async ({locale}) => {
 
   return {
     locale,
+    // Dates and times are shown in the association's time zone, whatever the
+    // server's or the visitor's (same text on the server and in the browser).
+    timeZone: 'Europe/Berlin',
     messages: (await import(`../messages/${locale}.json`)).default
   };
 });
