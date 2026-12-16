@@ -173,6 +173,44 @@ create policy memberships_delete on public.memberships
   for delete to authenticated
   using ((select public.has_board_access()));
 
+-- Whether a year is paid is the treasurer's decision, like confirming a payment
+-- (chair as backup). Otherwise any board member could mark a year as paid
+-- without a payment. RLS cannot compare the old and the new row: a trigger does.
+-- The server (no signed-in user) is not limited.
+create or replace function public.memberships_guard_paid()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if (select auth.uid()) is null
+    or public.has_board_role(array['treasurer', 'president'])
+  then
+    return new;
+  end if;
+
+  if tg_op = 'INSERT' then
+    if new.paid or new.paid_at is not null then
+      raise exception 'Only the treasurer or the chair can mark a membership as paid'
+        using errcode = '42501'; -- insufficient_privilege
+    end if;
+  elsif new.paid is distinct from old.paid
+    or new.paid_at is distinct from old.paid_at
+    -- A paid year must not be moved to another member or another year either.
+    or (old.paid and (new.member_id is distinct from old.member_id
+      or new.fiscal_year is distinct from old.fiscal_year))
+  then
+    raise exception 'Only the treasurer or the chair can mark a membership as paid'
+      using errcode = '42501';
+  end if;
+
+  return new;
+end;
+$$;
+
+create trigger memberships_guard_paid before insert or update on public.memberships
+  for each row execute function public.memberships_guard_paid();
+
 -- ---------------------------------------------------------------------------
 -- payments: a member declares a payment, the treasurer confirms or rejects it.
 -- No delete policy: accounting records are kept (PRD § 7); a wrong
@@ -194,10 +232,19 @@ create policy payments_insert_own on public.payments
     and (created_by is null or created_by = (select auth.uid()))
   );
 
--- The board can record a payment for any member (e.g. cash at an event).
+-- The board can record a payment for any member (e.g. cash at an event), but
+-- only the treasurer (or the chair) can record it as confirmed or rejected.
 create policy payments_insert_board on public.payments
   for insert to authenticated
-  with check ((select public.has_board_access()));
+  with check (
+    (select public.has_board_role(array['treasurer', 'president']))
+    or (
+      (select public.has_board_access())
+      and state_id = (select s.id from public.payment_states s where s.code = 'declared')
+      and confirmed_by is null
+      and confirmed_at is null
+    )
+  );
 
 -- Confirming or rejecting money: treasurer, with the chair as backup.
 create policy payments_update on public.payments

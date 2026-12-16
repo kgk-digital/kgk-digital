@@ -10,18 +10,19 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(25);
+select plan(32);
 
 -- ---------------------------------------------------------------------------
 -- Test data (as the database owner: RLS does not apply).
 -- Counts only look at these rows (e-mails @test.local), so the tests pass on
 -- a local database that already holds other data.
--- Anna and Ben are members, Tina is the treasurer.
+-- Anna and Ben are members, Tina is the treasurer, Sam is on the board (sport).
 -- ---------------------------------------------------------------------------
 insert into auth.users (id, email, aud, role) values
   ('00000000-0000-0000-0000-00000000000a', 'anna@test.local', 'authenticated', 'authenticated'),
   ('00000000-0000-0000-0000-00000000000b', 'ben@test.local', 'authenticated', 'authenticated'),
-  ('00000000-0000-0000-0000-00000000000c', 'tina@test.local', 'authenticated', 'authenticated');
+  ('00000000-0000-0000-0000-00000000000c', 'tina@test.local', 'authenticated', 'authenticated'),
+  ('00000000-0000-0000-0000-00000000000d', 'sam@test.local', 'authenticated', 'authenticated');
 
 insert into public.members (id, auth_user_id, first_name, last_name, email, birth_date, address,
   fee_category_id, joined_fiscal_year, admission_status_id, consent_at)
@@ -31,7 +32,8 @@ select v.id, v.auth_user_id, v.first_name, 'Test', v.email, '1995-05-05', 'Kaise
 from (values
   ('10000000-0000-0000-0000-00000000000a'::uuid, '00000000-0000-0000-0000-00000000000a'::uuid, 'Anna', 'anna@test.local'),
   ('10000000-0000-0000-0000-00000000000b'::uuid, '00000000-0000-0000-0000-00000000000b'::uuid, 'Ben', 'ben@test.local'),
-  ('10000000-0000-0000-0000-00000000000c'::uuid, '00000000-0000-0000-0000-00000000000c'::uuid, 'Tina', 'tina@test.local')
+  ('10000000-0000-0000-0000-00000000000c'::uuid, '00000000-0000-0000-0000-00000000000c'::uuid, 'Tina', 'tina@test.local'),
+  ('10000000-0000-0000-0000-00000000000d'::uuid, '00000000-0000-0000-0000-00000000000d'::uuid, 'Sam', 'sam@test.local')
 ) as v(id, auth_user_id, first_name, email);
 
 insert into public.memberships (member_id, fiscal_year, amount_due) values
@@ -39,8 +41,11 @@ insert into public.memberships (member_id, fiscal_year, amount_due) values
   ('10000000-0000-0000-0000-00000000000b', 2026, 30);
 
 insert into public.board_roles (member_id, role_id, starts_on)
-values ('10000000-0000-0000-0000-00000000000c',
-  (select id from public.board_role_types where code = 'treasurer'), '2026-01-01');
+values
+  ('10000000-0000-0000-0000-00000000000c',
+    (select id from public.board_role_types where code = 'treasurer'), '2026-01-01'),
+  ('10000000-0000-0000-0000-00000000000d',
+    (select id from public.board_role_types where code = 'sport'), '2026-01-01');
 
 -- ---------------------------------------------------------------------------
 -- Visitor (not signed in)
@@ -116,18 +121,64 @@ select is((select count(*) from public.members), 1::bigint,
   'board without 2FA: only a member (sees her own record only)');
 
 -- ---------------------------------------------------------------------------
+-- Sam, board member for sport, with the second factor (aal2): manages
+-- memberships and records payments, but money is confirmed by the treasurer.
+-- ---------------------------------------------------------------------------
+select set_config('request.jwt.claims',
+  '{"sub": "00000000-0000-0000-0000-00000000000d", "role": "authenticated", "aal": "aal2"}', true);
+
+select lives_ok($$
+  insert into public.payments (member_id, fiscal_year, method_id, amount, paid_on, state_id)
+  values ('10000000-0000-0000-0000-00000000000b', 2026,
+    (select id from public.payment_methods where code = 'bank_transfer'), 30, '2026-12-01',
+    (select id from public.payment_states where code = 'declared'))
+$$, 'board: can record a declared payment for a member');
+select throws_ok($$
+  insert into public.payments (member_id, fiscal_year, method_id, amount, paid_on, state_id, confirmed_by, confirmed_at)
+  values ('10000000-0000-0000-0000-00000000000b', 2026,
+    (select id from public.payment_methods where code = 'bank_transfer'), 30, '2026-12-01',
+    (select id from public.payment_states where code = 'confirmed'),
+    '00000000-0000-0000-0000-00000000000d', now())
+$$, '42501', null, 'board, not treasurer: cannot insert a confirmed payment');
+select throws_ok($$
+  update public.memberships set paid = true, paid_at = now()
+  where member_id = '10000000-0000-0000-0000-00000000000b'
+$$, '42501', 'Only the treasurer or the chair can mark a membership as paid',
+  'board, not treasurer: cannot set a membership to paid');
+select throws_ok($$
+  insert into public.memberships (member_id, fiscal_year, amount_due, paid, paid_at)
+  values ('10000000-0000-0000-0000-00000000000b', 2027, 30, true, now())
+$$, '42501', 'Only the treasurer or the chair can mark a membership as paid',
+  'board, not treasurer: cannot insert a paid membership');
+select isnt_empty($$
+  update public.memberships set amount_due = 15
+  where member_id = '10000000-0000-0000-0000-00000000000b' returning id
+$$, 'board: can still change the amount due');
+
+-- ---------------------------------------------------------------------------
 -- Tina, treasurer, with the second factor (aal2)
 -- ---------------------------------------------------------------------------
 select set_config('request.jwt.claims',
   '{"sub": "00000000-0000-0000-0000-00000000000c", "role": "authenticated", "aal": "aal2"}', true);
 
-select is((select count(*) from public.members where email like '%@test.local'), 3::bigint,
+select is((select count(*) from public.members where email like '%@test.local'), 4::bigint,
   'board with 2FA: sees every member');
 select isnt_empty($$
   update public.payments set state_id = (select id from public.payment_states where code = 'confirmed'),
     confirmed_by = '00000000-0000-0000-0000-00000000000c', confirmed_at = now()
   where member_id = '10000000-0000-0000-0000-00000000000a' returning id
 $$, 'treasurer: can confirm a payment');
+select isnt_empty($$
+  update public.memberships set paid = true, paid_at = now()
+  where member_id = '10000000-0000-0000-0000-00000000000a' returning id
+$$, 'treasurer: can set a membership to paid');
+select lives_ok($$
+  insert into public.payments (member_id, fiscal_year, method_id, amount, paid_on, state_id, confirmed_by, confirmed_at)
+  values ('10000000-0000-0000-0000-00000000000b', 2026,
+    (select id from public.payment_methods where code = 'bank_transfer'), 30, '2026-12-01',
+    (select id from public.payment_states where code = 'confirmed'),
+    '00000000-0000-0000-0000-00000000000c', now())
+$$, 'treasurer: can record a payment as confirmed');
 select ok((select count(*) from public.audit_log) > 0,
   'board with 2FA: reads the audit log');
 select is_empty($$ delete from public.members where first_name = 'Ben' returning id $$,
@@ -156,8 +207,8 @@ select ok(exists (
   where table_name = 'payments' and action = 'update'
     and actor = '00000000-0000-0000-0000-00000000000c'
 ), 'audit: records the treasurer confirming the payment');
-select is((select count(*) from public.audit_log where table_name = 'members' and action = 'insert' and after ->> 'email' like '%@test.local'), 3::bigint,
-  'audit: records the 3 new members');
+select is((select count(*) from public.audit_log where table_name = 'members' and action = 'insert' and after ->> 'email' like '%@test.local'), 4::bigint,
+  'audit: records the 4 new members');
 
 select * from finish();
 rollback;
