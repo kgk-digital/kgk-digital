@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isIsoDate } from "../isoDate";
 
 // Messages sent by visitors without an account (card #75, PRD V2 and V5):
 // the contact form and the mentoring request of the "New in Kaiserslautern"
@@ -7,8 +8,6 @@ import { z } from "zod";
 
 export const contactTopics = ["general", "membership", "partnership", "press", "events"] as const;
 export type ContactTopic = (typeof contactTopics)[number];
-
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const sender = {
   name: z.string().trim().min(1, "nameRequired").max(120, "tooLong"),
@@ -31,7 +30,7 @@ export const mentoringSchema = z.object({
   // Optional: newcomers often do not know the exact day yet.
   arrivalDate: z
     .string()
-    .refine((value) => value === "" || (ISO_DATE.test(value) && value >= "2000-01-01" && value <= "2100-12-31"), "dateInvalid"),
+    .refine((value) => value === "" || (isIsoDate(value) && value >= "2000-01-01" && value <= "2100-12-31"), "dateInvalid"),
 });
 
 export const publicMessageSchema = z.discriminatedUnion("kind", [contactSchema, mentoringSchema]);
