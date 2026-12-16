@@ -5,7 +5,8 @@ import type { Locale } from "next-intl";
 export type Localized = Record<Locale, string>;
 
 // Activity categories (prototype: sport, culture, jeunesse, pro, entraide, assemblee).
-export type ActivityCategory = "sport" | "culture" | "youth" | "career" | "support" | "assembly";
+export type ActivityCategory =
+  "sport" | "culture" | "youth" | "career" | "support" | "assembly";
 
 export type Activity = {
   id: string;
@@ -14,6 +15,11 @@ export type Activity = {
   // Date and time with the offset of Kaiserslautern, e.g. 2026-12-12T15:00:00+01:00.
   startsAt: string;
   place: Localized;
+  description: Localized;
+  // Maximum number of participants; null = no limit (no sign-up needed).
+  capacity: number | null;
+  // Sign-ups so far, members and guests (table registrations, card #60).
+  registrations: number;
   // Members-only activities (assemblies) never appear on the public pages.
   isPublic: boolean;
 };
