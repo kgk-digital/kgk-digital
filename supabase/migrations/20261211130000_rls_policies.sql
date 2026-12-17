@@ -112,10 +112,9 @@ create policy members_update on public.members
   using (auth_user_id = (select auth.uid()) or (select public.has_board_access()))
   with check (auth_user_id = (select auth.uid()) or (select public.has_board_access()));
 
--- Deleting a member (GDPR request) is rare and final: chair or secretary only.
-create policy members_delete on public.members
-  for delete to authenticated
-  using ((select public.has_board_role(array['president', 'secretary'])));
+-- No delete policy: nobody deletes a member through the API. A GDPR request
+-- will anonymise the record instead (chair or secretary, decided by the client
+-- on 17.12.2026), so that fees, donations and receipts stay 10 years.
 
 -- RLS works on whole rows: it cannot say "a member may change their phone but
 -- not their admission status". This trigger does, for members editing their
@@ -213,12 +212,17 @@ create trigger memberships_guard_paid before insert or update on public.membersh
 
 -- ---------------------------------------------------------------------------
 -- payments: a member declares a payment, the treasurer confirms or rejects it.
+-- Only the treasurer, the chair and the auditors (Kassenprüfung) see the
+-- payments of others (client decision of 17.12.2026).
 -- No delete policy: accounting records are kept (PRD § 7); a wrong
 -- declaration is rejected, not deleted.
 -- ---------------------------------------------------------------------------
 create policy payments_select on public.payments
   for select to authenticated
-  using (member_id = (select public.current_member_id()) or (select public.has_board_access()));
+  using (
+    member_id = (select public.current_member_id())
+    or (select public.has_board_role(array['treasurer', 'president', 'auditor']))
+  );
 
 -- A member can only declare their own payment, as "declared", unconfirmed.
 create policy payments_insert_own on public.payments
@@ -232,19 +236,11 @@ create policy payments_insert_own on public.payments
     and (created_by is null or created_by = (select auth.uid()))
   );
 
--- The board can record a payment for any member (e.g. cash at an event), but
--- only the treasurer (or the chair) can record it as confirmed or rejected.
+-- Recording a payment for a member (e.g. cash at an event): treasurer, with the
+-- chair as backup. Other board members record nothing (client, 17.12.2026).
 create policy payments_insert_board on public.payments
   for insert to authenticated
-  with check (
-    (select public.has_board_role(array['treasurer', 'president']))
-    or (
-      (select public.has_board_access())
-      and state_id = (select s.id from public.payment_states s where s.code = 'declared')
-      and confirmed_by is null
-      and confirmed_at is null
-    )
-  );
+  with check ((select public.has_board_role(array['treasurer', 'president'])));
 
 -- Confirming or rejecting money: treasurer, with the chair as backup.
 create policy payments_update on public.payments
@@ -253,21 +249,54 @@ create policy payments_update on public.payments
   with check ((select public.has_board_role(array['treasurer', 'president'])));
 
 -- ---------------------------------------------------------------------------
--- board_roles: every member sees who is on the board; the chair and the
--- secretary record the mandates (after each election).
+-- board_roles: every member sees who is on the board; only the chair records
+-- the mandates after each election (client, 17.12.2026), so nobody can give
+-- themselves a role such as treasurer.
 -- ---------------------------------------------------------------------------
 create policy board_roles_select on public.board_roles
   for select to authenticated using (true);
 
 create policy board_roles_insert on public.board_roles
   for insert to authenticated
-  with check ((select public.has_board_role(array['president', 'secretary'])));
+  with check ((select public.has_board_role(array['president'])));
 
 create policy board_roles_update on public.board_roles
   for update to authenticated
-  using ((select public.has_board_role(array['president', 'secretary'])))
-  with check ((select public.has_board_role(array['president', 'secretary'])));
+  using ((select public.has_board_role(array['president'])))
+  with check ((select public.has_board_role(array['president'])));
 
 create policy board_roles_delete on public.board_roles
   for delete to authenticated
-  using ((select public.has_board_role(array['president', 'secretary'])));
+  using ((select public.has_board_role(array['president'])));
+
+-- The association always keeps a chair: the last current chair mandate cannot
+-- be removed, ended or changed into another role (client, 17.12.2026).
+-- A new chair is recorded first, then the old mandate is ended (two statements).
+create or replace function public.board_roles_keep_president()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+declare
+  v_president uuid := (select id from public.board_role_types where code = 'president');
+begin
+  if old.role_id = v_president
+    and old.starts_on <= current_date
+    and (old.ends_on is null or old.ends_on >= current_date)
+    and not exists (
+      select 1 from public.board_roles br
+      where br.role_id = v_president
+        and br.starts_on <= current_date
+        and (br.ends_on is null or br.ends_on >= current_date)
+    )
+  then
+    raise exception 'The association must keep a current chair'
+      using errcode = '23514'; -- check_violation
+  end if;
+  return null;
+end;
+$$;
+
+create constraint trigger board_roles_keep_president
+  after update or delete on public.board_roles
+  for each row execute function public.board_roles_keep_president();

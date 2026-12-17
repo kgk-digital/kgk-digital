@@ -25,8 +25,15 @@ create index audit_log_at_idx on public.audit_log (at desc);
 -- the API. Even the server key cannot change or delete an entry.
 alter table public.audit_log enable row level security;
 
+-- The board reads the trail, but the payment entries only with the right to
+-- read payments: treasurer, chair, auditors (client, 17.12.2026).
 create policy audit_log_select on public.audit_log
-  for select to authenticated using ((select public.has_board_access()));
+  for select to authenticated using (
+    case when table_name = 'payments'
+      then (select public.has_board_role(array['treasurer', 'president', 'auditor']))
+      else (select public.has_board_access())
+    end
+  );
 
 revoke insert, update, delete, truncate on public.audit_log from anon, authenticated, service_role;
 
