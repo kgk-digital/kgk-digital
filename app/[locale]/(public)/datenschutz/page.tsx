@@ -64,7 +64,8 @@ export default async function PrivacyPage() {
         <p>
           Zur Sicherheit erstellen wir wöchentlich eine verschlüsselte Sicherungskopie der Datenbank, die 12 Wochen
           aufbewahrt wird. Änderungen an Mitglieds- und Zahlungsdaten werden protokolliert, damit nachvollziehbar
-          bleibt, wer was geändert hat.
+          bleibt, wer was geändert hat. Einträge zu Zahlungen bewahren wir 10 Jahre auf (steuerliche
+          Aufbewahrungspflicht), alle anderen Einträge 3 Jahre; danach werden sie gelöscht.
         </p>
       </LegalSection>
 
