@@ -132,9 +132,9 @@ export const demoStatutes: StatuteArticle[] = [
     id: "p6",
     title: "§ 6 Organe des Vereins",
     summary: {
-      de: "Organe: Mitgliederversammlung, Vorstand, Beirat. Versammlung alle 2 Monate, Einladung 1 Woche vorher. Anwesenheit (Beschlussfähigkeit): 1/3 der Mitglieder, für Vorstandswahl und Satzungsänderung 2/3. Mehrheit der Stimmen: einfach, für Satzungsänderungen 3/4 (§ 12 nennt 2/3; wird geklärt).",
-      fr: "Organes : assemblée, bureau, conseil consultatif. Assemblée tous les 2 mois, convocation 1 semaine avant. Présence requise (quorum) : 1/3 des membres, 2/3 pour l'élection du bureau et la modification des statuts. Majorité des voix : simple, 3/4 pour modifier les statuts (le § 12 indique 2/3 ; à clarifier).",
-      en: "Bodies: assembly, board, advisory council. Assembly every 2 months, invitation 1 week ahead. Attendance (quorum): 1/3 of members, 2/3 for board elections and statute changes. Majority of votes: simple, 3/4 for statute changes (§ 12 says 2/3; being clarified).",
+      de: "Organe: Mitgliederversammlung, Vorstand, Beirat. Versammlung alle 2 Monate, Einladung 1 Woche vorher. Anwesenheit (Beschlussfähigkeit): 1/3 der Mitglieder, für Vorstandswahl und Satzungsänderung 2/3. Mehrheit der Stimmen: einfach, für Satzungsänderungen 3/4 (§ 12 nennt 2/3; bis zur Klärung durch die Mitgliederversammlung gilt die strengere Regel, 3/4).",
+      fr: "Organes : assemblée, bureau, conseil consultatif. Assemblée tous les 2 mois, convocation 1 semaine avant. Présence requise (quorum) : 1/3 des membres, 2/3 pour l'élection du bureau et la modification des statuts. Majorité des voix : simple, 3/4 pour modifier les statuts (le § 12 indique 2/3 ; en attendant que l'assemblée tranche, la règle la plus stricte, 3/4, s'applique).",
+      en: "Bodies: assembly, board, advisory council. Assembly every 2 months, invitation 1 week ahead. Attendance (quorum): 1/3 of members, 2/3 for board elections and statute changes. Majority of votes: simple, 3/4 for statute changes (§ 12 says 2/3; until the assembly settles it, the stricter rule, 3/4, applies).",
     },
     blocks: [
       { type: "p", text: "Organe des Vereins sind: die Mitgliederversammlung, der Vorstand und der Beirat" },
@@ -327,9 +327,9 @@ export const demoStatutes: StatuteArticle[] = [
     id: "p12",
     title: "§ 12 Satzungsänderungen",
     summary: {
-      de: "Satzungsänderung mit 2/3-Mehrheit. Hinweis: § 6.1 h nennt eine 3/4-Mehrheit; diese Abweichung sollte geklärt werden.",
-      fr: "Modification des statuts à la majorité des 2/3. Attention : le § 6.1 h indique 3/4 ; cet écart est à clarifier.",
-      en: "Statute changes by 2/3 majority. Note: § 6.1 h states 3/4; this discrepancy should be clarified.",
+      de: "Satzungsänderung: Anwesenheit von 2/3 der Mitglieder. § 12 nennt eine 2/3-Mehrheit, § 6.1 h eine 3/4-Mehrheit der Stimmen; bis zur Klärung durch die Mitgliederversammlung gilt die strengere Regel, 3/4.",
+      fr: "Modification des statuts : présence de 2/3 des membres. Le § 12 indique une majorité de 2/3, le § 6.1 h de 3/4 des voix ; en attendant que l'assemblée tranche, la règle la plus stricte, 3/4, s'applique.",
+      en: "Statute changes: 2/3 of the members present. § 12 says a 2/3 majority, § 6.1 h a 3/4 majority of votes; until the assembly settles it, the stricter rule, 3/4, applies.",
     },
     blocks: [
       { type: "p", text: "1. Die vorstehende Satzung kann abgeändert werden." },
