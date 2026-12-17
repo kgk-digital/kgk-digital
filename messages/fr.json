@@ -280,5 +280,60 @@
       "privacyRequired": "Sans votre accord, nous ne pouvons pas traiter votre demande.",
       "submitFailed": "La demande n'a pas pu être envoyée pour le moment. Vos informations sont conservées : réessayez dans un instant."
     }
+  },
+  "Emails": {
+    "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Registre des associations VR 30581, Amtsgericht Kaiserslautern. Cet e-mail a été envoyé automatiquement par le site de la KGK.",
+    "signature": "Bien cordialement,\nle bureau de la KGK e.V.",
+    "yes": "Oui",
+    "no": "Non",
+    "notMinor": "Pas nécessaire (majeur)",
+    "notGiven": "non indiquée",
+    "fields": {
+      "name": "Nom",
+      "email": "E-mail",
+      "birthDate": "Date de naissance",
+      "feeCategory": "Catégorie de cotisation",
+      "guardianConsent": "Accord du représentant légal",
+      "wantsMentor": "Souhaite un parrain / une marraine",
+      "topic": "Sujet",
+      "arrivalDate": "Arrivée à Kaiserslautern",
+      "message": "Message"
+    },
+    "feeCategories": {
+      "student": "Étudiants et apprentis",
+      "worker": "Actifs"
+    },
+    "applicationReceived": {
+      "subject": "Nous avons bien reçu votre demande d'adhésion",
+      "preview": "Merci pour votre demande auprès de la KGK e.V.",
+      "greeting": "Bonjour {firstName},",
+      "received": "merci pour votre demande d'adhésion ! Elle a bien été transmise au bureau.",
+      "next": "L'admission est décidée par la prochaine assemblée des membres (statuts § 3). Vous recevrez ensuite un e-mail avec la décision et pourrez vous connecter à l'espace membre."
+    },
+    "applicationReceivedBoard": {
+      "subject": "Nouvelle demande d'adhésion : {name}",
+      "preview": "Une nouvelle demande attend l'assemblée des membres.",
+      "intro": "Une nouvelle demande d'adhésion est arrivée par le site :",
+      "next": "La demande figure dans l'espace bureau avec le statut « Demande en attente ». À présenter à la prochaine assemblée des membres."
+    },
+    "applicationAlreadyKnown": {
+      "subject": "Votre demande auprès de la KGK e.V.",
+      "preview": "Il existe déjà une demande ou une adhésion avec cette adresse.",
+      "text": "Une demande d'adhésion vient d'être envoyée avec cette adresse e-mail. Cette adresse a cependant déjà une demande ou une adhésion. Vous pouvez suivre où elle en est dans l'espace membre :",
+      "button": "Aller à l'espace membre",
+      "notYou": "Ce n'était pas vous ? Vous pouvez ignorer cet e-mail ; rien n'a été modifié."
+    },
+    "contactReceived": {
+      "subject": {
+        "contact": "Formulaire de contact : message de {name}",
+        "mentoring": "Demande de parrainage de {name}"
+      },
+      "preview": "Nouveau message reçu par le site",
+      "intro": {
+        "contact": "Un message est arrivé par le formulaire de contact du site :",
+        "mentoring": "Une demande de parrainage est arrivée par la page « Nouveau à Kaiserslautern » :"
+      },
+      "reply": "Avec « Répondre », vous écrivez directement à l'expéditeur."
+    }
   }
 }
