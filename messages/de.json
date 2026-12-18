@@ -259,7 +259,8 @@
     },
     "alertLinks": {
       "payments": "Zahlungen prüfen",
-      "applications": "Anträge ansehen"
+      "applications": "Anträge ansehen",
+      "invitation": "Zur Versammlung"
     },
     "figuresTitle": "Kennzahlen {year}",
     "figures": {
@@ -279,7 +280,8 @@
       "expectedHint": "eingegangen und offen"
     },
     "eventsLink": "Aktivitäten verwalten",
-    "applicationsLink": "Mitgliedsanträge"
+    "applicationsLink": "Mitgliedsanträge",
+    "assembliesLink": "Versammlungen"
   },
   "JoinPage": {
     "eyebrow": "Mitglied werden",
@@ -896,6 +898,160 @@
       "forbidden": "Nur Vorsitz und Generalsekretariat können Entscheidungen eintragen.",
       "invalid": "Bitte wählen Sie eine Versammlung aus.",
       "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    }
+  },
+  "BoardAssemblies": {
+    "title": "Versammlungen",
+    "one": "Versammlung",
+    "back": "Vorstandsbereich",
+    "new": "Neue Versammlung",
+    "intro": "Einladung, Anwesenheit, Beschlussfähigkeit und Liste der Stimmberechtigten (Satzung § 6.1 und § 9).",
+    "none": "Es gibt noch keine Versammlung.",
+    "notFound": "Diese Versammlung gibt es nicht.",
+    "details": "Angaben zur Versammlung",
+    "isSecond": "Zweite Versammlung: Sie ist ohne Rücksicht auf die Zahl der Anwesenden beschlussfähig (Satzung § 6.1 g).",
+    "secondInfo": "Zweite Versammlung mit der gleichen Tagesordnung. Bitte geben Sie den neuen Termin ein.",
+    "cancelledInfo": "Diese Versammlung ist abgesagt.",
+    "columns": {
+      "assembly": "Versammlung",
+      "date": "Termin",
+      "invitation": "Eingeladen am",
+      "notSent": "noch nicht",
+      "status": "Status"
+    },
+    "statuses": {
+      "scheduled": "Geplant",
+      "in_progress": "Laufend",
+      "closed": "Abgeschlossen",
+      "cancelled": "Abgesagt"
+    },
+    "types": {
+      "ordinary": "Ordentliche Versammlung",
+      "general": "Generalversammlung",
+      "extraordinary": "Außerordentliche Versammlung"
+    },
+    "form": {
+      "type": "Art",
+      "held_at": "Termin",
+      "location": "Ort",
+      "is_election_or_statutes": "Vorstandswahl oder Satzungsänderung auf der Tagesordnung (2/3 der Mitglieder müssen anwesend sein)",
+      "title_de": "Titel auf Deutsch",
+      "title_fr": "Titel auf Französisch (freiwillig)",
+      "title_en": "Titel auf Englisch (freiwillig)",
+      "agenda_de": "Tagesordnung auf Deutsch",
+      "agenda_fr": "Tagesordnung auf Französisch (freiwillig)",
+      "agenda_en": "Tagesordnung auf Englisch (freiwillig)",
+      "languages": "Die Einladung enthält die deutsche Fassung und jede Sprache, für die es eine Tagesordnung gibt.",
+      "save": "Speichern",
+      "saving": "Wird gespeichert …",
+      "errors": {
+        "required": "Bitte ausfüllen.",
+        "tooLong": "Dieser Text ist zu lang.",
+        "date": "Bitte geben Sie ein gültiges Datum mit Uhrzeit ein.",
+        "past": "Der Termin muss in der Zukunft liegen.",
+        "choice": "Bitte wählen Sie einen Eintrag aus."
+      },
+      "result": {
+        "saved": "Gespeichert.",
+        "invalid": "Bitte prüfen Sie die markierten Felder.",
+        "refused": "Das ist nicht möglich: Die Einladung ist schon verschickt, oder Sie haben keine Berechtigung.",
+        "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+      }
+    },
+    "invitation": {
+      "title": "1. Einladung",
+      "deadline": "Die Einladung muss mindestens {days} Tage vorher verschickt werden: spätestens am {date}.",
+      "late": "Die Frist von {days} Tagen ist nicht eingehalten: Letzter Tag war der {date}. Beschlüsse der Versammlung könnten angefochten werden.",
+      "sendLate": "Trotzdem einladen",
+      "hint": "Alle Mitglieder bekommen eine E-Mail mit der Tagesordnung. Danach lassen sich die Angaben nicht mehr ändern.",
+      "send": "Einladung verschicken",
+      "sending": "Wird verschickt …",
+      "notSent": "Es wurde keine Einladung über die Website verschickt.",
+      "sentOn": "Eingeladen am {date}.",
+      "waiting": "{count, plural, one {# E-Mail ist} other {# E-Mails sind}} noch unterwegs. Pro Tag gehen höchstens 80 hinaus, der Rest folgt am nächsten Morgen.",
+      "failed": "{count, plural, one {# E-Mail konnte} other {# E-Mails konnten}} nicht zugestellt werden. Bitte laden Sie diese Mitglieder selbst ein.",
+      "result": {
+        "too_late": "Die Frist ist abgelaufen. Bitte bestätigen Sie, dass Sie trotzdem einladen möchten.",
+        "not_possible": "Für diese Versammlung kann keine Einladung mehr verschickt werden.",
+        "forbidden": "Nur Vorsitz und Generalsekretariat können einladen.",
+        "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+      }
+    },
+    "attendance": {
+      "title": "2. Anwesenheit",
+      "intro": "Wer ist da? Ein Mitglied darf höchstens {max} andere Mitglieder vertreten, mit schriftlicher Vollmacht.",
+      "later": "Die Anwesenheit kann ab dem Tag der Versammlung eingetragen werden.",
+      "name": "Name",
+      "status": "Anwesenheit",
+      "proxy": "Vertreten durch",
+      "statusOf": "Anwesenheit von {name}",
+      "proxyOf": "{name} wird vertreten durch",
+      "present": "Anwesend",
+      "excused": "Entschuldigt",
+      "absent": "Abwesend",
+      "noProxy": "niemanden",
+      "save": "Anwesenheit speichern",
+      "unsaved": "Noch nicht gespeichert.",
+      "result": {
+        "saved": "Gespeichert.",
+        "not_open": "Die Anwesenheit lässt sich nicht (mehr) ändern.",
+        "invalid": "Die Liste passt nicht mehr zum Register. Bitte laden Sie die Seite neu.",
+        "proxy_of_present": "Wer anwesend ist, kann nicht vertreten werden.",
+        "proxy_absent": "Wer andere vertritt, muss anwesend sein.",
+        "too_many_proxies": "Ein Mitglied vertritt zu viele andere.",
+        "forbidden": "Nur Vorsitz und Generalsekretariat können die Anwesenheit eintragen.",
+        "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+      }
+    },
+    "quorum": {
+      "yes": "Beschlussfähig.",
+      "no": "Nicht beschlussfähig.",
+      "count": "{present} von {members} Mitgliedern anwesend, nötig sind {required}.",
+      "repeat": "{present} anwesend. Für eine zweite Versammlung gibt es keine Mindestzahl.",
+      "retry": "Eine zweite Versammlung muss bis zum {date} stattfinden."
+    },
+    "reasons": {
+      "not_active": "kein Stimmrecht: Beitrag offen",
+      "honorary": "kein Stimmrecht: Ehrenmitglied",
+      "low_attendance": "kein Stimmrecht: zu wenige Versammlungen besucht"
+    },
+    "voters": {
+      "title": "3. Stimmberechtigte: {count}",
+      "intro": "Mitglieder mit bezahltem Beitrag und genügend Anwesenheit, die da sind oder vertreten werden. Jede Zeile ist eine Stimme.",
+      "none": "Noch niemand.",
+      "representedBy": "vertreten durch {name}",
+      "withoutVote": "Anwesend ohne Stimmrecht"
+    },
+    "second": {
+      "title": "Zweite Versammlung",
+      "text": "Die Versammlung war nicht beschlussfähig. Laden Sie bis zum {date} zu einer zweiten Versammlung mit der gleichen Tagesordnung ein.",
+      "plan": "Zweite Versammlung planen",
+      "open": "Zur zweiten Versammlung"
+    },
+    "change": {
+      "title": "Versammlung abschließen oder absagen",
+      "close": {
+        "text": "Danach zählt die Versammlung für die Anwesenheit im Geschäftsjahr, und die Liste der Stimmberechtigten bleibt so, wie sie ist. Bitte speichern Sie vorher die Anwesenheit.",
+        "confirm": "Die Anwesenheit ist vollständig gespeichert",
+        "button": "Versammlung abschließen"
+      },
+      "reopen": {
+        "text": "Nur um einen Fehler in der Anwesenheit zu korrigieren. Die Versammlung zählt erst wieder, wenn Sie sie abschließen.",
+        "confirm": "Ja, wieder öffnen",
+        "button": "Wieder öffnen"
+      },
+      "cancel": {
+        "text": "Es geht keine automatische Nachricht hinaus: Bitte informieren Sie die Mitglieder selbst, wenn sie schon eingeladen sind.",
+        "confirm": "Ja, diese Versammlung absagen",
+        "button": "Versammlung absagen"
+      },
+      "result": {
+        "unconfirmed": "Bitte bestätigen.",
+        "not_possible": "Das ist für diese Versammlung nicht möglich.",
+        "no_attendance": "Bitte speichern Sie zuerst, wer anwesend war.",
+        "forbidden": "Nur Vorsitz und Generalsekretariat können das ändern.",
+        "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+      }
     }
   }
 }

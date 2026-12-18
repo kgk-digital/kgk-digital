@@ -259,7 +259,8 @@
     },
     "alertLinks": {
       "payments": "Check payments",
-      "applications": "See applications"
+      "applications": "See applications",
+      "invitation": "Go to the assembly"
     },
     "figuresTitle": "Key figures {year}",
     "figures": {
@@ -279,7 +280,8 @@
       "expectedHint": "received and still open"
     },
     "eventsLink": "Manage activities",
-    "applicationsLink": "Membership applications"
+    "applicationsLink": "Membership applications",
+    "assembliesLink": "Assemblies"
   },
   "JoinPage": {
     "eyebrow": "Join",
@@ -896,6 +898,160 @@
       "forbidden": "Only the chair and the secretary general record decisions.",
       "invalid": "Please choose an assembly.",
       "error": "That did not work. Please try again later."
+    }
+  },
+  "BoardAssemblies": {
+    "title": "Assemblies",
+    "one": "Assembly",
+    "back": "Board area",
+    "new": "New assembly",
+    "intro": "Invitation, attendance, quorum and list of voters (statutes § 6.1 and § 9).",
+    "none": "There is no assembly yet.",
+    "notFound": "This assembly does not exist.",
+    "details": "Details of the assembly",
+    "isSecond": "Second assembly: it can decide whatever the number of members present (statutes § 6.1 g).",
+    "secondInfo": "Second assembly with the same agenda. Please enter the new date.",
+    "cancelledInfo": "This assembly is cancelled.",
+    "columns": {
+      "assembly": "Assembly",
+      "date": "Date",
+      "invitation": "Invited on",
+      "notSent": "not yet",
+      "status": "Status"
+    },
+    "statuses": {
+      "scheduled": "Scheduled",
+      "in_progress": "In progress",
+      "closed": "Closed",
+      "cancelled": "Cancelled"
+    },
+    "types": {
+      "ordinary": "Ordinary assembly",
+      "general": "General assembly",
+      "extraordinary": "Extraordinary assembly"
+    },
+    "form": {
+      "type": "Type",
+      "held_at": "Date and time",
+      "location": "Place",
+      "is_election_or_statutes": "Board election or change of the statutes on the agenda (2/3 of the members must be present)",
+      "title_de": "Title in German",
+      "title_fr": "Title in French (optional)",
+      "title_en": "Title in English (optional)",
+      "agenda_de": "Agenda in German",
+      "agenda_fr": "Agenda in French (optional)",
+      "agenda_en": "Agenda in English (optional)",
+      "languages": "The invitation contains the German version and every language with an agenda.",
+      "save": "Save",
+      "saving": "Saving …",
+      "errors": {
+        "required": "Please fill in this field.",
+        "tooLong": "This text is too long.",
+        "date": "Please enter a valid date and time.",
+        "past": "The date must be in the future.",
+        "choice": "Please choose a value."
+      },
+      "result": {
+        "saved": "Saved.",
+        "invalid": "Please check the marked fields.",
+        "refused": "Not possible: the invitation has already been sent, or you do not have this right.",
+        "error": "That did not work. Please try again later."
+      }
+    },
+    "invitation": {
+      "title": "1. Invitation",
+      "deadline": "The invitation must leave at least {days} days before: on {date} at the latest.",
+      "late": "The notice period of {days} days is not respected: the last day was {date}. Decisions of the assembly could be challenged.",
+      "sendLate": "Invite all the same",
+      "hint": "Every member gets an e-mail with the agenda. After that the details can no longer be changed.",
+      "send": "Send the invitation",
+      "sending": "Sending …",
+      "notSent": "No invitation was sent through the website.",
+      "sentOn": "Invited on {date}.",
+      "waiting": "{count, plural, one {# e-mail is} other {# e-mails are}} still on the way. At most 80 leave per day, the rest follows the next morning.",
+      "failed": "{count, plural, one {# e-mail} other {# e-mails}} could not be sent. Please invite these members yourself.",
+      "result": {
+        "too_late": "The notice period is over. Please confirm that you want to invite all the same.",
+        "not_possible": "An invitation can no longer be sent for this assembly.",
+        "forbidden": "Only the chair and the secretary general invite.",
+        "error": "That did not work. Please try again later."
+      }
+    },
+    "attendance": {
+      "title": "2. Attendance",
+      "intro": "Who is there? A member may represent at most {max} others, with a written proxy.",
+      "later": "Attendance can be recorded from the day of the assembly.",
+      "name": "Name",
+      "status": "Attendance",
+      "proxy": "Represented by",
+      "statusOf": "Attendance of {name}",
+      "proxyOf": "{name} is represented by",
+      "present": "Present",
+      "excused": "Excused",
+      "absent": "Absent",
+      "noProxy": "nobody",
+      "save": "Save attendance",
+      "unsaved": "Not saved yet.",
+      "result": {
+        "saved": "Saved.",
+        "not_open": "Attendance can not (or no longer) be changed.",
+        "invalid": "The list no longer matches the register. Please reload the page.",
+        "proxy_of_present": "Someone who is present cannot be represented.",
+        "proxy_absent": "Whoever represents others must be present.",
+        "too_many_proxies": "One member represents too many others.",
+        "forbidden": "Only the chair and the secretary general record attendance.",
+        "error": "That did not work. Please try again later."
+      }
+    },
+    "quorum": {
+      "yes": "Quorum reached.",
+      "no": "No quorum.",
+      "count": "{present} of {members} members present, {required} are needed.",
+      "repeat": "{present} present. A second assembly has no minimum number.",
+      "retry": "A second assembly must take place by {date}."
+    },
+    "reasons": {
+      "not_active": "no vote: fee not paid",
+      "honorary": "no vote: honorary member",
+      "low_attendance": "no vote: attended too few assemblies"
+    },
+    "voters": {
+      "title": "3. Voters: {count}",
+      "intro": "Members with a paid fee and enough attendance who are there or represented. Each line is one vote.",
+      "none": "Nobody yet.",
+      "representedBy": "represented by {name}",
+      "withoutVote": "Present without a vote"
+    },
+    "second": {
+      "title": "Second assembly",
+      "text": "There was no quorum. Invite to a second assembly with the same agenda, by {date} at the latest.",
+      "plan": "Plan the second assembly",
+      "open": "Go to the second assembly"
+    },
+    "change": {
+      "title": "Close or cancel the assembly",
+      "close": {
+        "text": "After that the assembly counts for the attendance of the fiscal year, and the list of voters stays as it is. Please save the attendance first.",
+        "confirm": "The attendance is complete and saved",
+        "button": "Close the assembly"
+      },
+      "reopen": {
+        "text": "Only to correct a mistake in the attendance. The assembly counts again once you close it.",
+        "confirm": "Yes, reopen",
+        "button": "Reopen"
+      },
+      "cancel": {
+        "text": "No automatic message is sent: if the members are already invited, please tell them yourself.",
+        "confirm": "Yes, cancel this assembly",
+        "button": "Cancel the assembly"
+      },
+      "result": {
+        "unconfirmed": "Please confirm.",
+        "not_possible": "That is not possible for this assembly.",
+        "no_attendance": "Please save who was present first.",
+        "forbidden": "Only the chair and the secretary general can change this.",
+        "error": "That did not work. Please try again later."
+      }
     }
   }
 }

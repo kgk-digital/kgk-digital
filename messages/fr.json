@@ -259,7 +259,8 @@
     },
     "alertLinks": {
       "payments": "Vérifier les paiements",
-      "applications": "Voir les demandes"
+      "applications": "Voir les demandes",
+      "invitation": "Voir l’assemblée"
     },
     "figuresTitle": "Chiffres clés {year}",
     "figures": {
@@ -279,7 +280,8 @@
       "expectedHint": "encaissées et à payer"
     },
     "eventsLink": "Gérer les activités",
-    "applicationsLink": "Demandes d’adhésion"
+    "applicationsLink": "Demandes d’adhésion",
+    "assembliesLink": "Assemblées"
   },
   "JoinPage": {
     "eyebrow": "Adhérer",
@@ -896,6 +898,160 @@
       "forbidden": "Seuls la présidence et le secrétariat général enregistrent les décisions.",
       "invalid": "Veuillez choisir une assemblée.",
       "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    }
+  },
+  "BoardAssemblies": {
+    "title": "Assemblées",
+    "one": "Assemblée",
+    "back": "Espace du bureau",
+    "new": "Nouvelle assemblée",
+    "intro": "Convocation, présence, quorum et liste des votants (statuts § 6.1 et § 9).",
+    "none": "Il n’y a pas encore d’assemblée.",
+    "notFound": "Cette assemblée n’existe pas.",
+    "details": "Informations sur l’assemblée",
+    "isSecond": "Seconde assemblée : elle peut décider quel que soit le nombre de présents (statuts § 6.1 g).",
+    "secondInfo": "Seconde assemblée avec le même ordre du jour. Veuillez saisir la nouvelle date.",
+    "cancelledInfo": "Cette assemblée est annulée.",
+    "columns": {
+      "assembly": "Assemblée",
+      "date": "Date",
+      "invitation": "Convoquée le",
+      "notSent": "pas encore",
+      "status": "Statut"
+    },
+    "statuses": {
+      "scheduled": "Planifiée",
+      "in_progress": "En cours",
+      "closed": "Clôturée",
+      "cancelled": "Annulée"
+    },
+    "types": {
+      "ordinary": "Assemblée ordinaire",
+      "general": "Assemblée générale",
+      "extraordinary": "Assemblée extraordinaire"
+    },
+    "form": {
+      "type": "Type",
+      "held_at": "Date et heure",
+      "location": "Lieu",
+      "is_election_or_statutes": "Élection du bureau ou modification des statuts à l’ordre du jour (2/3 des membres doivent être présents)",
+      "title_de": "Titre en allemand",
+      "title_fr": "Titre en français (facultatif)",
+      "title_en": "Titre en anglais (facultatif)",
+      "agenda_de": "Ordre du jour en allemand",
+      "agenda_fr": "Ordre du jour en français (facultatif)",
+      "agenda_en": "Ordre du jour en anglais (facultatif)",
+      "languages": "La convocation contient la version allemande et chaque langue pour laquelle il y a un ordre du jour.",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "errors": {
+        "required": "Veuillez remplir ce champ.",
+        "tooLong": "Ce texte est trop long.",
+        "date": "Veuillez saisir une date valide avec l’heure.",
+        "past": "La date doit être dans le futur.",
+        "choice": "Veuillez choisir une valeur."
+      },
+      "result": {
+        "saved": "Enregistré.",
+        "invalid": "Veuillez vérifier les champs signalés.",
+        "refused": "Impossible : la convocation est déjà envoyée, ou vous n’avez pas ce droit.",
+        "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+      }
+    },
+    "invitation": {
+      "title": "1. Convocation",
+      "deadline": "La convocation doit partir au moins {days} jours avant : au plus tard le {date}.",
+      "late": "Le délai de {days} jours n’est pas respecté : le dernier jour était le {date}. Les décisions de l’assemblée pourraient être contestées.",
+      "sendLate": "Convoquer quand même",
+      "hint": "Tous les membres reçoivent un e-mail avec l’ordre du jour. Ensuite, les informations ne peuvent plus être modifiées.",
+      "send": "Envoyer la convocation",
+      "sending": "Envoi…",
+      "notSent": "Aucune convocation n’a été envoyée par le site.",
+      "sentOn": "Convocation envoyée le {date}.",
+      "waiting": "{count, plural, one {# e-mail est} other {# e-mails sont}} encore en attente. 80 au maximum partent par jour, le reste suit le lendemain matin.",
+      "failed": "{count, plural, one {# e-mail n’a} other {# e-mails n’ont}} pas pu être envoyé. Veuillez convoquer ces membres vous-même.",
+      "result": {
+        "too_late": "Le délai est dépassé. Veuillez confirmer que vous voulez convoquer quand même.",
+        "not_possible": "Il n’est plus possible d’envoyer une convocation pour cette assemblée.",
+        "forbidden": "Seuls la présidence et le secrétariat général convoquent.",
+        "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+      }
+    },
+    "attendance": {
+      "title": "2. Présence",
+      "intro": "Qui est là ? Un membre peut en représenter {max} autres au maximum, avec une procuration écrite.",
+      "later": "La présence peut être saisie à partir du jour de l’assemblée.",
+      "name": "Nom",
+      "status": "Présence",
+      "proxy": "Représenté par",
+      "statusOf": "Présence de {name}",
+      "proxyOf": "{name} est représenté par",
+      "present": "Présent",
+      "excused": "Excusé",
+      "absent": "Absent",
+      "noProxy": "personne",
+      "save": "Enregistrer la présence",
+      "unsaved": "Pas encore enregistré.",
+      "result": {
+        "saved": "Enregistré.",
+        "not_open": "La présence ne peut pas (ou plus) être modifiée.",
+        "invalid": "La liste ne correspond plus au registre. Veuillez recharger la page.",
+        "proxy_of_present": "Une personne présente ne peut pas être représentée.",
+        "proxy_absent": "La personne qui représente doit être présente.",
+        "too_many_proxies": "Un membre en représente trop d’autres.",
+        "forbidden": "Seuls la présidence et le secrétariat général saisissent la présence.",
+        "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+      }
+    },
+    "quorum": {
+      "yes": "Quorum atteint.",
+      "no": "Quorum non atteint.",
+      "count": "{present} membres présents sur {members}, il en faut {required}.",
+      "repeat": "{present} présents. Une seconde assemblée n’a pas de nombre minimum.",
+      "retry": "Une seconde assemblée doit avoir lieu avant le {date} inclus."
+    },
+    "reasons": {
+      "not_active": "pas de droit de vote : cotisation non payée",
+      "honorary": "pas de droit de vote : membre d’honneur",
+      "low_attendance": "pas de droit de vote : trop peu de présences"
+    },
+    "voters": {
+      "title": "3. Votants : {count}",
+      "intro": "Membres à jour de cotisation et assez présents, qui sont là ou représentés. Chaque ligne compte pour une voix.",
+      "none": "Encore personne.",
+      "representedBy": "représenté par {name}",
+      "withoutVote": "Présents sans droit de vote"
+    },
+    "second": {
+      "title": "Seconde assemblée",
+      "text": "Le quorum n’était pas atteint. Convoquez une seconde assemblée avec le même ordre du jour, au plus tard le {date}.",
+      "plan": "Planifier la seconde assemblée",
+      "open": "Voir la seconde assemblée"
+    },
+    "change": {
+      "title": "Clôturer ou annuler l’assemblée",
+      "close": {
+        "text": "Ensuite, l’assemblée compte pour la présence de l’exercice et la liste des votants ne change plus. Enregistrez d’abord la présence.",
+        "confirm": "La présence est complète et enregistrée",
+        "button": "Clôturer l’assemblée"
+      },
+      "reopen": {
+        "text": "Seulement pour corriger une erreur dans la présence. L’assemblée ne compte de nouveau qu’une fois clôturée.",
+        "confirm": "Oui, rouvrir",
+        "button": "Rouvrir"
+      },
+      "cancel": {
+        "text": "Aucun message automatique ne part : si les membres sont déjà convoqués, veuillez les informer vous-même.",
+        "confirm": "Oui, annuler cette assemblée",
+        "button": "Annuler l’assemblée"
+      },
+      "result": {
+        "unconfirmed": "Veuillez confirmer.",
+        "not_possible": "Ce n’est pas possible pour cette assemblée.",
+        "no_attendance": "Enregistrez d’abord qui était présent.",
+        "forbidden": "Seuls la présidence et le secrétariat général peuvent le modifier.",
+        "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+      }
     }
   }
 }
