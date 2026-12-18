@@ -8,18 +8,13 @@ import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { Link } from "@/i18n/navigation";
 import { berlinDate, formatMonth, monthOf, placesLeft } from "@/lib/calendar";
-import { getPublicActivity, getPublicActivityIds } from "@/lib/content";
+import { getPublicActivity } from "@/lib/content";
 
 type Params = Promise<{ locale: string; id: string }>;
 
 // The whole page depends on the activity: no placeholder to show first. A
 // blocking route also keeps a real 404 status for an unknown or members-only id.
 export const instant = false;
-
-export async function generateStaticParams() {
-  const ids = await getPublicActivityIds();
-  return ids.map((id) => ({ id }));
-}
 
 export async function generateMetadata({
   params,
