@@ -619,6 +619,16 @@
         "text": "The general assembly has decided on your application and unfortunately did not accept it.",
         "next": "Our public activities are still open to you. If you have questions, please contact the board."
       }
+    },
+    "assemblyInvitation": {
+      "subject": "Invitation to the general assembly on {date}",
+      "preview": "{title}",
+      "greeting": "Hello {firstName},",
+      "text": "The board of KGK e.V. invites you to the general assembly: {title}.",
+      "when": "When",
+      "where": "Where",
+      "agenda": "Agenda",
+      "proxy": "You cannot come? Then you can authorise another member in writing to vote for you (statutes § 6.1). Until one day before, you can ask the board in writing to add a point to the agenda."
     }
   },
   "PublicMessages": {

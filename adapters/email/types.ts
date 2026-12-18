@@ -10,6 +10,7 @@ export type EmailTemplate =
   | "application-received-board"
   | "application-already-known"
   | "application-decided"
+  | "assembly-invitation"
   | "contact-received";
 
 export type EmailMessage = {

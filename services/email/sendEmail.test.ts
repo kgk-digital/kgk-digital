@@ -18,6 +18,13 @@ const samples: { [T in keyof EmailData]: EmailData[T] } = {
   },
   "application-already-known": { signInUrl: "https://kgk-ev.com/fr/anmelden" },
   "application-decided": { firstName: "Lea", admitted: true, signInUrl: "https://kgk-ev.com/fr/anmelden" },
+  "assembly-invitation": {
+    firstName: "Lea",
+    title: { de: "Ordentliche Versammlung", fr: "Assemblée ordinaire", en: null },
+    agenda: { de: "1. Begrüßung\n2. Bericht der Kasse", fr: "1. Accueil\n2. Rapport de la trésorerie", en: null },
+    location: "Rathaus Kaiserslautern",
+    heldAt: "2027-01-16T14:00:00Z",
+  },
   "contact-received": {
     kind: "mentoring",
     name: "Jean Ngono",
@@ -65,6 +72,19 @@ describe("renderEmail", () => {
     const rejected = await renderEmail("application-decided", "de", { ...data, admitted: false });
     expect(rejected.text).toContain("leider nicht angenommen");
     expect(rejected.html).not.toContain(data.signInUrl);
+  });
+
+  it("invites in German and in every language with an agenda, in Kaiserslautern time", async () => {
+    const data = samples["assembly-invitation"];
+    const email = await renderEmail("assembly-invitation", "de", data);
+    expect(email.subject).toBe("Einladung zur Mitgliederversammlung am 16. Januar 2027");
+    expect(email.text).toContain("Samstag, 16. Januar 2027 um 15:00");
+    expect(email.text).toContain("2. Bericht der Kasse");
+    expect(email.text).toContain("2. Rapport de la trésorerie");
+    expect(email.text).not.toContain("Hello Lea");
+
+    const french = await renderEmail("assembly-invitation", "fr", data);
+    expect(french.text.indexOf("Bonjour Lea")).toBeLessThan(french.text.indexOf("Hallo Lea"));
   });
 
   it("escapes what visitors type", async () => {
