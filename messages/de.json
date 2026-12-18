@@ -202,7 +202,8 @@
   "BoardArea": {
     "title": "Vorstandsbereich",
     "intro": "Sie sind mit zwei Faktoren angemeldet. Die Werkzeuge des Vorstands folgen hier.",
-    "feesLink": "Mitgliedsbeiträge"
+    "feesLink": "Mitgliedsbeiträge",
+    "settingsLink": "Einstellungen"
   },
   "JoinPage": {
     "eyebrow": "Mitglied werden",
@@ -357,7 +358,8 @@
       "declared": "Gemeldet",
       "confirmed": "Bestätigt",
       "rejected": "Nicht eingegangen"
-    }
+    },
+    "dueDate": "Zahlbar bis {date}"
   },
   "StatutesPage": {
     "eyebrow": "Satzung",
@@ -405,6 +407,71 @@
       "language": "Deutsch",
       "subject": "Dein Mitgliedsbeitrag {year} bei der KGK e.V.",
       "body": "Hallo {name},\n\ndein Mitgliedsbeitrag für das Geschäftsjahr {year} ist noch offen: {amount}.\nVerwendungszweck: {reference}\n\nWie du zahlen kannst, steht im Mitgliederbereich unter „Mein Beitrag“. Bitte melde dort auch deine Zahlung. Hast du schon gezahlt? Dann reicht die Meldung.\n\nViele Grüße\nKGK e.V."
+    }
+  },
+  "BoardSettings": {
+    "title": "Einstellungen",
+    "back": "Vorstandsbereich",
+    "loading": "Wird geladen …",
+    "intro": "Änderungen gelten sofort für alle Mitglieder.",
+    "groups": {
+      "fees": "Beiträge",
+      "paypal": "PayPal",
+      "bank": "Bankverbindung"
+    },
+    "texts": {
+      "fees": "Jahresbeiträge in Euro. Die Höhe beschließt die Mitgliederversammlung.",
+      "paypal": "Ohne Adresse ist die Zahlung per PayPal ausgeschaltet.",
+      "bank": "Auf dieses Konto überweisen die Mitglieder. Bitte prüfen Sie die IBAN vor dem Speichern."
+    },
+    "fields": {
+      "student": "Studierende und Auszubildende (€)",
+      "worker": "Berufstätige (€)",
+      "dueDate": "Zahlbar bis",
+      "referenceTemplate": "Verwendungszweck",
+      "paypalMeUrl": "PayPal.Me-Adresse",
+      "holder": "Kontoinhaber",
+      "bank": "Bank",
+      "iban": "IBAN",
+      "bic": "BIC (freiwillig)"
+    },
+    "hints": {
+      "dueDate": "Leer lassen, wenn es keinen festen Termin gibt.",
+      "referenceTemplate": "'{year}' wird zum Geschäftsjahr, '{name}' zum Namen des Mitglieds.",
+      "paypalMeUrl": "Zum Beispiel https://paypal.me/name"
+    },
+    "errors": {
+      "amount": "Bitte geben Sie einen Betrag zwischen 0,01 und 999,99 ein.",
+      "date": "Bitte geben Sie ein gültiges Datum ein.",
+      "template": "Der Text muss '{year}' und '{name}' enthalten.",
+      "tooLong": "Höchstens 100 Zeichen.",
+      "paypal": "Bitte geben Sie eine Adresse ein, die mit https://paypal.me/ beginnt.",
+      "iban": "Diese IBAN ist nicht gültig.",
+      "bic": "Diese BIC ist nicht gültig.",
+      "bankIncomplete": "Bitte ausfüllen, oder alle Felder leeren."
+    },
+    "save": "Speichern",
+    "saving": "Wird gespeichert …",
+    "readOnly": "Nur die Kassenwartin kann diese Angaben ändern.",
+    "result": {
+      "saved": "Gespeichert. Die Änderung gilt ab sofort.",
+      "invalid": "Bitte prüfen Sie die markierten Felder.",
+      "forbidden": "Sie dürfen diese Angaben nicht ändern.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    },
+    "history": {
+      "title": "Letzte Änderungen",
+      "empty": "Noch keine Änderung.",
+      "line": "geändert am {date}, {name}",
+      "unknown": "unbekannt",
+      "keys": {
+        "fee_student": "Beitrag Studierende",
+        "fee_worker": "Beitrag Berufstätige",
+        "fee_due_date": "Zahlbar bis",
+        "payment_paypal_me_url": "PayPal.Me-Adresse",
+        "payment_bank": "Bankverbindung",
+        "payment_reference_template": "Verwendungszweck"
+      }
     }
   }
 }

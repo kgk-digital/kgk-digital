@@ -202,7 +202,8 @@
   "BoardArea": {
     "title": "Espace bureau",
     "intro": "Vous êtes connecté avec deux facteurs. Les outils du bureau arriveront ici.",
-    "feesLink": "Cotisations"
+    "feesLink": "Cotisations",
+    "settingsLink": "Réglages"
   },
   "JoinPage": {
     "eyebrow": "Adhérer",
@@ -357,7 +358,8 @@
       "declared": "Déclaré",
       "confirmed": "Confirmé",
       "rejected": "Non reçu"
-    }
+    },
+    "dueDate": "À payer avant le {date}"
   },
   "StatutesPage": {
     "eyebrow": "Statuts",
@@ -405,6 +407,71 @@
       "language": "Français",
       "subject": "Votre cotisation {year} à la KGK e.V.",
       "body": "Bonjour {name},\n\nvotre cotisation pour l'exercice {year} n'est pas encore réglée : {amount}.\nMotif du virement : {reference}\n\nLes moyens de paiement sont indiqués dans l'espace membre, page « Ma cotisation ». Merci d'y signaler aussi votre paiement. Vous avez déjà payé ? Il suffit alors de le signaler.\n\nBien cordialement,\nKGK e.V."
+    }
+  },
+  "BoardSettings": {
+    "title": "Réglages",
+    "back": "Espace du bureau",
+    "loading": "Chargement…",
+    "intro": "Les changements s’appliquent tout de suite à tous les membres.",
+    "groups": {
+      "fees": "Cotisations",
+      "paypal": "PayPal",
+      "bank": "Coordonnées bancaires"
+    },
+    "texts": {
+      "fees": "Cotisations annuelles en euros. Leur montant est voté par l’assemblée générale.",
+      "paypal": "Sans adresse, le paiement par PayPal est désactivé.",
+      "bank": "Les membres font leur virement sur ce compte. Vérifiez l’IBAN avant d’enregistrer."
+    },
+    "fields": {
+      "student": "Étudiants et apprentis (€)",
+      "worker": "Personnes en activité (€)",
+      "dueDate": "À payer avant le",
+      "referenceTemplate": "Motif du virement",
+      "paypalMeUrl": "Adresse PayPal.Me",
+      "holder": "Titulaire du compte",
+      "bank": "Banque",
+      "iban": "IBAN",
+      "bic": "BIC (facultatif)"
+    },
+    "hints": {
+      "dueDate": "Laissez vide s’il n’y a pas de date fixe.",
+      "referenceTemplate": "'{year}' devient l’exercice, '{name}' le nom du membre.",
+      "paypalMeUrl": "Par exemple https://paypal.me/nom"
+    },
+    "errors": {
+      "amount": "Saisissez un montant entre 0,01 et 999,99.",
+      "date": "Saisissez une date valide.",
+      "template": "Le texte doit contenir '{year}' et '{name}'.",
+      "tooLong": "100 caractères au maximum.",
+      "paypal": "Saisissez une adresse qui commence par https://paypal.me/.",
+      "iban": "Cet IBAN n’est pas valide.",
+      "bic": "Ce BIC n’est pas valide.",
+      "bankIncomplete": "Remplissez ce champ, ou videz tous les champs."
+    },
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "readOnly": "Seule la trésorière peut modifier ces données.",
+    "result": {
+      "saved": "Enregistré. Le changement s’applique dès maintenant.",
+      "invalid": "Vérifiez les champs signalés.",
+      "forbidden": "Vous n’avez pas le droit de modifier ces données.",
+      "error": "Cela n’a pas fonctionné. Réessayez plus tard."
+    },
+    "history": {
+      "title": "Derniers changements",
+      "empty": "Aucun changement pour le moment.",
+      "line": "modifié le {date}, {name}",
+      "unknown": "inconnu",
+      "keys": {
+        "fee_student": "Cotisation étudiants",
+        "fee_worker": "Cotisation personnes en activité",
+        "fee_due_date": "Date limite de paiement",
+        "payment_paypal_me_url": "Adresse PayPal.Me",
+        "payment_bank": "Coordonnées bancaires",
+        "payment_reference_template": "Motif du virement"
+      }
     }
   }
 }
