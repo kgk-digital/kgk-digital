@@ -528,5 +528,79 @@
       },
       "reply": "Avec « Répondre », vous écrivez directement à l'expéditeur."
     }
+  },
+  "PublicMessages": {
+    "required": "Les champs marqués * sont obligatoires.",
+    "name": "Nom",
+    "fullName": "Prénom et nom",
+    "email": "E-mail",
+    "topic": "Sujet",
+    "message": "Message",
+    "need": "De quoi avez-vous besoin ?",
+    "arrivalDate": "Arrivée à Kaiserslautern",
+    "arrivalDateHint": "Facultatif, même approximative.",
+    "topics": {
+      "general": "Question générale",
+      "membership": "Adhésion",
+      "partnership": "Partenariat",
+      "press": "Presse et institutions",
+      "events": "Activités"
+    },
+    "consentContact": "J'accepte que mes données servent à répondre à ma demande (DSGVO). *",
+    "consentMentoring": "J'accepte que la KGK me contacte (DSGVO). *",
+    "send": "Envoyer",
+    "sendRequest": "Envoyer la demande",
+    "sending": "Envoi en cours …",
+    "thanks": "Merci ! Votre message est transmis au bureau. Nous répondons dès que possible.",
+    "another": "Écrire un autre message",
+    "failed": "Le message n'a pas pu être envoyé. Réessayez dans un instant.",
+    "errors": {
+      "nameRequired": "Indiquez votre nom.",
+      "emailInvalid": "Indiquez une adresse e-mail valide.",
+      "messageRequired": "Écrivez votre message.",
+      "consentRequired": "Sans votre accord, nous ne pouvons pas vous répondre.",
+      "topicRequired": "Choisissez un sujet.",
+      "dateInvalid": "Indiquez une date valide.",
+      "tooLong": "Ce texte est trop long."
+    }
+  },
+  "ContactPage": {
+    "eyebrow": "Contact",
+    "title": "Écrivez-nous",
+    "lead": "Questions, partenariats, invitations : en allemand, français ou anglais."
+  },
+  "NewcomersPage": {
+    "title": "Nouveau à Kaiserslautern ?",
+    "lead": "Nous vous orientons vers les premières démarches et vous mettons en relation avec un parrain ou une marraine.",
+    "stepsTitle": "Les premières démarches",
+    "steps": {
+      "address": {
+        "title": "Déclarer son domicile",
+        "text": "Déclaration (Anmeldung) au Bürgerbüro, en général dans les deux semaines après l'emménagement."
+      },
+      "health": {
+        "title": "Assurance maladie",
+        "text": "Obligatoire en Allemagne, à régler avant l'inscription ou l'emploi."
+      },
+      "bank": {
+        "title": "Compte bancaire",
+        "text": "Pour le loyer, le salaire et les paiements courants."
+      },
+      "residence": {
+        "title": "Titre de séjour",
+        "text": "Prendre rendez-vous à temps auprès de l'Ausländerbehörde."
+      },
+      "university": {
+        "title": "Université et transports",
+        "text": "Inscription, carte étudiante et abonnement selon votre situation."
+      },
+      "community": {
+        "title": "Rejoindre la communauté",
+        "text": "Venez à une activité KGK et demandez un parrain ou une marraine."
+      }
+    },
+    "disclaimer": "Ces repères sont indicatifs. Vérifiez toujours règles et délais auprès des services officiels.",
+    "mentoringTitle": "Demander un parrainage",
+    "mentoringText": "Un membre de la KGK vous accompagne pendant vos premières semaines."
   }
 }

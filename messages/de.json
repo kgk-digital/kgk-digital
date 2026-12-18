@@ -528,5 +528,79 @@
       },
       "reply": "Mit „Antworten“ schreibst du direkt an die absendende Person."
     }
+  },
+  "PublicMessages": {
+    "required": "Felder mit * sind Pflichtfelder.",
+    "name": "Name",
+    "fullName": "Vor- und Nachname",
+    "email": "E-Mail",
+    "topic": "Betreff",
+    "message": "Nachricht",
+    "need": "Wobei brauchst du Hilfe?",
+    "arrivalDate": "Ankunft in Kaiserslautern",
+    "arrivalDateHint": "Optional, auch ungefähr.",
+    "topics": {
+      "general": "Allgemeine Frage",
+      "membership": "Mitgliedschaft",
+      "partnership": "Kooperation",
+      "press": "Presse und Institutionen",
+      "events": "Veranstaltungen"
+    },
+    "consentContact": "Ich bin einverstanden, dass meine Daten zur Beantwortung meiner Anfrage genutzt werden (DSGVO). *",
+    "consentMentoring": "Ich bin einverstanden, dass die KGK mich kontaktiert (DSGVO). *",
+    "send": "Senden",
+    "sendRequest": "Anfrage senden",
+    "sending": "Wird gesendet …",
+    "thanks": "Danke! Deine Nachricht ist beim Vorstand angekommen. Wir antworten so bald wie möglich.",
+    "another": "Weitere Nachricht schreiben",
+    "failed": "Die Nachricht konnte nicht gesendet werden. Bitte versuche es in einem Moment erneut.",
+    "errors": {
+      "nameRequired": "Bitte gib deinen Namen an.",
+      "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse an.",
+      "messageRequired": "Bitte schreib eine Nachricht.",
+      "consentRequired": "Ohne deine Einwilligung können wir nicht antworten.",
+      "topicRequired": "Bitte wähle einen Betreff.",
+      "dateInvalid": "Bitte gib ein gültiges Datum an.",
+      "tooLong": "Dieser Text ist zu lang."
+    }
+  },
+  "ContactPage": {
+    "eyebrow": "Kontakt",
+    "title": "Schreib uns",
+    "lead": "Fragen, Kooperationen, Einladungen: auf Deutsch, Französisch oder Englisch."
+  },
+  "NewcomersPage": {
+    "title": "Neu in Kaiserslautern?",
+    "lead": "Wir zeigen dir die wichtigsten ersten Schritte und vermitteln eine erfahrene Patin oder einen erfahrenen Paten.",
+    "stepsTitle": "Die ersten Schritte",
+    "steps": {
+      "address": {
+        "title": "Wohnsitz anmelden",
+        "text": "Anmeldung beim Bürgerbüro, in der Regel innerhalb von zwei Wochen nach dem Einzug."
+      },
+      "health": {
+        "title": "Krankenversicherung",
+        "text": "In Deutschland Pflicht, vor Einschreibung oder Arbeitsbeginn klären."
+      },
+      "bank": {
+        "title": "Bankkonto",
+        "text": "Für Miete, Gehalt und Zahlungen im Alltag."
+      },
+      "residence": {
+        "title": "Aufenthaltstitel",
+        "text": "Rechtzeitig einen Termin bei der Ausländerbehörde vereinbaren."
+      },
+      "university": {
+        "title": "Uni und Mobilität",
+        "text": "Einschreibung, Studierendenausweis und Ticket je nach Situation."
+      },
+      "community": {
+        "title": "Teil der Gemeinschaft werden",
+        "text": "Komm zu einer KGK-Veranstaltung und frag nach einer Patin oder einem Paten."
+      }
+    },
+    "disclaimer": "Diese Hinweise dienen der Orientierung. Regeln und Fristen bitte immer bei den offiziellen Stellen prüfen.",
+    "mentoringTitle": "Patenschaft anfragen",
+    "mentoringText": "Ein KGK-Mitglied begleitet dich in den ersten Wochen."
   }
 }

@@ -140,11 +140,19 @@ export default async function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="11. Kontakt per E-Mail">
+      <LegalSection title="11. Kontakt, Kontaktformular und Patenschaft">
         <p>
-          Wenn Sie uns schreiben, verwenden wir Ihre Angaben nur zur Beantwortung Ihrer Anfrage (Art. 6 Abs. 1 lit. b
-          oder f DSGVO) und löschen sie, wenn sie dafür nicht mehr gebraucht werden.
+          Wenn Sie uns eine E-Mail schreiben, verwenden wir Ihre Angaben nur zur Beantwortung Ihrer Anfrage (Art. 6
+          Abs. 1 lit. b oder f DSGVO).
         </p>
+        <p>
+          Im Kontaktformular erheben wir Name, E-Mail-Adresse, Betreff und Nachricht. Bei einer Patenschaftsanfrage
+          (Seite „Neu in Kaiserslautern“) erheben wir Vor- und Nachname, E-Mail-Adresse, Ihre Nachricht und freiwillig
+          das Datum Ihrer Ankunft. Der Vorstand nutzt diese Angaben nur, um Ihnen zu antworten oder eine Patin oder
+          einen Paten aus dem Verein für Sie zu finden. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a
+          DSGVO), die Sie jederzeit widerrufen können.
+        </p>
+        <p>Wir löschen diese Angaben, wenn sie für Ihre Anfrage nicht mehr gebraucht werden.</p>
       </LegalSection>
 
       <LegalSection title="12. Ihre Rechte">
