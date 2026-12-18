@@ -4,10 +4,10 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
-import { redirect } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "../mitglied/actions";
 
@@ -34,7 +34,14 @@ async function BoardAccess({ locale }: { locale: string }) {
   const { data: isBoardMember } = await supabase.rpc("is_board_member");
   if (isBoardMember !== true) return redirect({ href: "/mitglied", locale });
 
-  return <p className="mt-2 text-muted">{t("intro")}</p>;
+  return (
+    <>
+      <p className="mt-2 text-muted">{t("intro")}</p>
+      <Link href="/vorstand/mitglieder" className={buttonClasses({ className: "mt-6" })}>
+        {t("registerLink")}
+      </Link>
+    </>
+  );
 }
 
 // Temporary board area (card #66): only proves that the board access works
