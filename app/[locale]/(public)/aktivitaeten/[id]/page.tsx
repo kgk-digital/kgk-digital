@@ -132,6 +132,13 @@ export default async function ActivityPage({ params }: { params: Params }) {
                   )}
                 </>
               )}
+              {left !== 0 && startsAt > new Date() && (
+                <p className="mt-3">
+                  <Link href="/mitglied/aktivitaeten" className="font-semibold text-brand-600 underline">
+                    {t("memberSignUp")}
+                  </Link>
+                </p>
+              )}
             </div>
           </article>
         </Card>

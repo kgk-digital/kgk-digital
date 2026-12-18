@@ -161,7 +161,8 @@
     "placesLeft": "{left, plural, one {# place left} other {# places left}} (of {capacity})",
     "full": "Full",
     "noLimit": "No sign-up needed, just come along.",
-    "signUpSoon": "Online sign-up is coming soon."
+    "signUpSoon": "Online sign-up is coming soon.",
+    "memberSignUp": "Sign up as a member"
   },
   "SignIn": {
     "title": "Sign in",
@@ -215,6 +216,11 @@
     "assembly": {
       "title": "Next assembly",
       "none": "No date is planned yet."
+    },
+    "eventsLink": "Activities",
+    "events": {
+      "title": "My next activities",
+      "none": "You have not signed up for any activity."
     }
   },
   "TwoFactor": {
@@ -802,6 +808,32 @@
       "unconfirmed": "Please confirm.",
       "has_participants": "People have already signed up. Set the status to “Cancelled” instead of deleting the activity.",
       "refused": "You may not delete this activity, or it no longer exists.",
+      "error": "That did not work. Please try again later."
+    }
+  },
+  "MemberEvents": {
+    "title": "Activities",
+    "back": "My area",
+    "loading": "Loading …",
+    "intro": "Sign up or sign off again. Those in charge of the activities see your name and your e-mail address.",
+    "none": "No activity is planned right now.",
+    "membersOnly": "Members only",
+    "cancelled": "Cancelled",
+    "registered": "Signed up",
+    "placesLeft": "{count, plural, one {# place left} other {# places left}}",
+    "full": "Fully booked",
+    "signUp": "Sign up",
+    "signOff": "Sign off",
+    "signUpFor": "Sign up: {title}",
+    "signOffFrom": "Sign off: {title}",
+    "result": {
+      "registered": "You are signed up.",
+      "signed_off": "You have signed off.",
+      "full": "Sorry, there is no place left.",
+      "closed": "Sign-up is closed.",
+      "not_found": "This activity no longer exists.",
+      "not_member": "Only admitted members can sign up.",
+      "not_signed_off": "It is no longer possible to sign off.",
       "error": "That did not work. Please try again later."
     }
   }
