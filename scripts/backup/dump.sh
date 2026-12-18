@@ -30,7 +30,9 @@ grep -q '^public\.members ' "$work/backup/counts.txt" || fail "no table public.m
 
 dump roles.sql --role-only
 dump schema.sql
-dump data.sql --data-only --use-copy
+# The two excluded tables belong to Supabase: nobody else may write them, so a
+# restore with them fails.
+dump data.sql --data-only --use-copy -x storage.buckets_vectors -x storage.vector_indexes
 # Which migrations were applied, so that "supabase db push" goes on from there.
 dump migrations-schema.sql --schema supabase_migrations
 dump migrations-data.sql --schema supabase_migrations --data-only --use-copy
