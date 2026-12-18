@@ -473,5 +473,60 @@
         "payment_reference_template": "Payment reference"
       }
     }
+  },
+  "Emails": {
+    "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Register of associations VR 30581, Amtsgericht Kaiserslautern. This email was sent automatically by the KGK website.",
+    "signature": "Best regards,\nthe board of KGK e.V.",
+    "yes": "Yes",
+    "no": "No",
+    "notMinor": "Not needed (adult)",
+    "notGiven": "not given",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "birthDate": "Date of birth",
+      "feeCategory": "Fee category",
+      "guardianConsent": "Consent of the legal guardian",
+      "wantsMentor": "Would like a mentor",
+      "topic": "Subject",
+      "arrivalDate": "Arrival in Kaiserslautern",
+      "message": "Message"
+    },
+    "feeCategories": {
+      "student": "Students and apprentices",
+      "worker": "Employed"
+    },
+    "applicationReceived": {
+      "subject": "We have received your membership application",
+      "preview": "Thank you for applying to KGK e.V.",
+      "greeting": "Hello {firstName},",
+      "received": "thank you for your membership application! It has reached the board.",
+      "next": "The next members' assembly decides on your admission (statute § 3). You will then get an email with the decision and can sign in to the member area."
+    },
+    "applicationReceivedBoard": {
+      "subject": "New membership application: {name}",
+      "preview": "A new application is waiting for the members' assembly.",
+      "intro": "A new membership application has arrived through the website:",
+      "next": "The application is in the board area with the status “Application pending”. Please present it at the next members' assembly."
+    },
+    "applicationAlreadyKnown": {
+      "subject": "Your application to KGK e.V.",
+      "preview": "There is already an application or a membership with this address.",
+      "text": "A membership application was just sent with this email address. This address already has an application or a membership. You can see where it stands in the member area:",
+      "button": "Go to the member area",
+      "notYou": "Was this not you? Then you can ignore this email; nothing was changed."
+    },
+    "contactReceived": {
+      "subject": {
+        "contact": "Contact form: message from {name}",
+        "mentoring": "Mentoring request from {name}"
+      },
+      "preview": "New message from the website",
+      "intro": {
+        "contact": "A message has arrived through the website's contact form:",
+        "mentoring": "A mentoring request has arrived through the page “New in Kaiserslautern”:"
+      },
+      "reply": "With “Reply” you write directly to the sender."
+    }
   }
 }
