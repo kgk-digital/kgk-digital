@@ -20,7 +20,7 @@ export async function boardAccess(): Promise<"ok" | "/anmelden" | "/zwei-faktor"
 }
 
 // Phone and address: chair, secretary and treasurer only (client decision).
-// The database does not enforce it yet: card #112.
+// The database enforces it too (member_contact_details, card #112).
 export async function canSeeContactDetails(): Promise<boolean> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("has_board_role", { role_codes: ["president", "secretary", "treasurer"] });
@@ -60,10 +60,11 @@ export async function getRegister(): Promise<RegisterEntry[]> {
   }));
 }
 
-// By member id. Only call it when canSeeContactDetails() is true.
+// By member id. Without one of the three roles, only the caller's own contact.
 export async function getContactDetails(): Promise<Map<string, ContactDetails>> {
   const supabase = await createClient();
-  const { data, error } = await supabase.from("members").select("id, phone, address");
+  const { data, error } = await supabase.rpc("member_contact_details");
   if (error) throw new Error(`contact select failed: ${error.code} ${error.message}`);
-  return new Map(data.map((row) => [row.id, { phone: row.phone ?? "", address: row.address }]));
+  const rows = data as { member_id: string; phone: string | null; address: string }[];
+  return new Map(rows.map((row) => [row.member_id, { phone: row.phone ?? "", address: row.address }]));
 }

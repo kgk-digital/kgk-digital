@@ -179,7 +179,8 @@
     "title": "Mein Bereich",
     "signedInAs": "Angemeldet als {email}",
     "signOut": "Abmelden",
-    "feeLink": "Mein Beitrag"
+    "feeLink": "Mein Beitrag",
+    "profileLink": "Mein Profil"
   },
   "TwoFactor": {
     "title": "Zwei-Faktor-Anmeldung",
@@ -637,5 +638,22 @@
       "student": "Studierende / Azubis",
       "worker": "Berufstätige"
     }
+  },
+  "MemberProfile": {
+    "title": "Mein Profil",
+    "back": "Mein Bereich",
+    "loading": "Wird geladen …",
+    "intro": "Halte deine Daten aktuell. Änderungen gelten sofort.",
+    "noMember": "Zu diesem Konto gibt es keine Mitgliedschaft. Bei Fragen wende dich an den Vorstand.",
+    "phone": "Telefon (freiwillig)",
+    "feeCategory": "Beitragsgruppe",
+    "feeCategoryHint": "Pro Geschäftsjahr. Ein schon bezahlter Beitrag ändert sich nicht. Der Vorstand kann einen Nachweis verlangen.",
+    "save": "Speichern",
+    "saving": "Wird gespeichert …",
+    "saved": "Dein Profil ist gespeichert.",
+    "invalid": "Bitte prüfe die markierten Felder.",
+    "error": "Das hat nicht geklappt. Bitte versuche es später noch einmal.",
+    "fixedTitle": "E-Mail und Geburtsdatum",
+    "fixedText": "Mit der E-Mail-Adresse meldest du dich an, und vom Geburtsdatum hängen Regeln der Satzung ab. Ist etwas falsch, schreib bitte dem Vorstand: er korrigiert es."
   }
 }
