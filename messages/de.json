@@ -128,7 +128,8 @@
   },
   "BoardArea": {
     "title": "Vorstandsbereich",
-    "intro": "Sie sind mit zwei Faktoren angemeldet. Die Werkzeuge des Vorstands folgen hier."
+    "intro": "Sie sind mit zwei Faktoren angemeldet. Die Werkzeuge des Vorstands folgen hier.",
+    "registerLink": "Mitgliederregister"
   },
   "Categories": {
     "sport": "Sport",
@@ -292,6 +293,40 @@
       "statutesRequired": "Bitte bestätige, dass du die Satzung gelesen hast.",
       "privacyRequired": "Ohne Einwilligung können wir deinen Antrag nicht bearbeiten.",
       "submitFailed": "Der Antrag konnte gerade nicht gesendet werden. Deine Angaben sind gespeichert: bitte versuche es gleich noch einmal."
+    }
+  },
+  "MemberRegister": {
+    "title": "Mitgliederregister",
+    "back": "Vorstandsbereich",
+    "loading": "Wird geladen …",
+    "intro": "Alle Mitglieder und Anträge. Der Status gilt für das laufende Geschäftsjahr und wird aus Aufnahme und Beiträgen berechnet (Satzung § 4).",
+    "search": "Name oder E-Mail suchen",
+    "export": "CSV-Export",
+    "exportHint": "Der Export enthält alle Mitglieder mit dem gewählten Status, unabhängig von der Suche. Es sind persönliche Daten: bitte nur für die Vereinsarbeit verwenden und danach löschen.",
+    "count": "{count, plural, =0 {Keine Person gefunden} one {# Person} other {# Personen}}",
+    "name": "Name",
+    "lastName": "Nachname",
+    "firstName": "Vorname",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "address": "Adresse",
+    "status": "Status",
+    "feeCategory": "Beitragsgruppe",
+    "joined": "Mitglied seit",
+    "fiscalYear": "{start}/{end}",
+    "statuses": {
+      "all": "Alle",
+      "active": "Aktiv",
+      "dormant": "Ruhend",
+      "excluded": "Ausgeschlossen",
+      "honorary": "Ehrenmitglied",
+      "pending": "Antrag offen",
+      "rejected": "Abgelehnt",
+      "later": "Beginnt später"
+    },
+    "feeCategories": {
+      "student": "Studierende / Azubis",
+      "worker": "Berufstätige"
     }
   }
 }
