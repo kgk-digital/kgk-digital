@@ -90,3 +90,5 @@ jobs:
       # Card #94: backs up a database with made-up data, restores it into an
       # empty one and compares rows, policies, triggers and rights.
       - run: bash scripts/backup/test.sh
+      # The daily check and the alert e-mail, against a local fake server.
+      - run: bash scripts/backup/test-alerts.sh
