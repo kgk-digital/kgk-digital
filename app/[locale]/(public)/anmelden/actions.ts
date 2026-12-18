@@ -7,6 +7,8 @@ import { z } from "zod";
 import { routing } from "@/i18n/routing";
 import { env } from "@/lib/env";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { supabaseLoginAccounts } from "@/lib/supabase/loginAccounts";
+import { prepareLoginAccount } from "@/services/auth/loginAccount";
 
 export type SignInState = { status: "idle" | "sent" | "invalid" | "error" };
 
@@ -46,17 +48,11 @@ export async function requestMagicLink(_previous: SignInState, formData: FormDat
   // Unknown address: same answer as for a member, but no e-mail is sent.
   if (!member) return { status: "sent" };
 
-  if (!member.auth_user_id) {
-    const authUserId = await findOrCreateAuthUser(admin, email);
-    if (!authUserId) return { status: "error" };
-    const { error: linkError } = await admin
-      .from("members")
-      .update({ auth_user_id: authUserId })
-      .eq("id", member.id);
-    if (linkError) {
-      console.error("sign-in: could not link the login account", linkError.message);
-      return { status: "error" };
-    }
+  try {
+    await prepareLoginAccount({ id: member.id, authUserId: member.auth_user_id }, email, supabaseLoginAccounts(admin));
+  } catch (accountError) {
+    console.error("sign-in:", accountError instanceof Error ? accountError.message : accountError);
+    return { status: "error" };
   }
 
   // The link brings the member back to this site, in the language they used.
@@ -90,33 +86,4 @@ export async function requestMagicLink(_previous: SignInState, formData: FormDat
   }
 
   return { status: "sent" };
-}
-
-// Returns the id of the login account for this e-mail, and creates it when needed.
-// An earlier attempt may have created the account but failed to link it to the
-// member (e.g. network error between the two steps). Supabase then refuses to
-// create it again (email_exists): look it up instead, so the member is never
-// locked out.
-async function findOrCreateAuthUser(
-  admin: ReturnType<typeof createAdminClient>,
-  email: string,
-): Promise<string | null> {
-  const { data: created, error: createError } = await admin.auth.admin.createUser({
-    email,
-    // The member proves they own the address by clicking the link.
-    email_confirm: true,
-  });
-  if (created?.user) return created.user.id;
-
-  const { data: existingId, error: lookupError } = await admin.rpc("auth_user_id_by_email", {
-    p_email: email,
-  });
-  if (typeof existingId === "string") return existingId;
-
-  console.error(
-    "sign-in: could not create or find the login account",
-    createError?.message,
-    lookupError?.message,
-  );
-  return null;
 }
