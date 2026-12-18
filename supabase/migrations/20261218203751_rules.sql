@@ -50,3 +50,13 @@ insert into public.rules (key, numerator, denominator, value, source_article, ef
   ('assembly.max_proxies', null, null, '2', '§ 6.1 d', '2019-09-11'),
   ('board.notice_days', null, null, '3', '§ 6.2 c', '2019-09-11'),
   ('board.quorum', null, null, '4', '§ 6.2 d', '2019-09-11');
+
+-- Decisions of the chair (Trello #53, 17 and 18.12.2026), valid until the
+-- members' assembly settles them.
+insert into public.rules (key, numerator, denominator, value, source_article, effective_from) values
+  -- § 6.1 h says 3/4 of the valid votes, § 12 says 2/3: the stricter rule applies.
+  ('vote.majority_statutes', 3, 4, null, '§ 6.1 h (§ 12 says 2/3, stricter rule applies)', '2019-09-11'),
+  -- Members present to change the statute or elect the board.
+  ('assembly.quorum_statutes', 2, 3, null, '§ 6.1 g', '2019-09-11'),
+  -- Minimum age 18 instead of 17: a NEW row, so the 17 of § 3.1 stays in the history.
+  ('membership.min_age', null, null, '18', 'Chair decision 18.12.2026 (§ 3.1 says 17)', '2026-12-18');
