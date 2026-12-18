@@ -271,7 +271,8 @@
       "collected": "Cotisations encaissées",
       "expected": "Cotisations attendues",
       "expectedHint": "encaissées et à payer"
-    }
+    },
+    "eventsLink": "Gérer les activités"
   },
   "JoinPage": {
     "eyebrow": "Adhérer",
@@ -721,5 +722,87 @@
     "error": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
     "fixedTitle": "E-mail et date de naissance",
     "fixedText": "L'adresse e-mail sert à vous connecter, et des règles des statuts dépendent de la date de naissance. En cas d'erreur, écrivez au bureau, qui la corrigera."
+  },
+  "BoardEvents": {
+    "title": "Gérer les activités",
+    "back": "Espace du bureau",
+    "new": "Nouvelle activité",
+    "edit": "Modifier l’activité",
+    "intro": "Créer et modifier des activités, et voir qui participe.",
+    "none": "Il n’y a pas encore d’activité.",
+    "notFound": "Cette activité n’existe pas (ou plus).",
+    "public": "Publique",
+    "membersOnly": "Membres seulement",
+    "ofCapacity": "{taken} sur {capacity}",
+    "columns": {
+      "event": "Activité",
+      "date": "Début",
+      "visibility": "Visible par",
+      "participants": "Inscriptions",
+      "status": "Statut"
+    },
+    "statuses": {
+      "draft": "Brouillon",
+      "published": "Publiée",
+      "cancelled": "Annulée",
+      "completed": "Terminée"
+    },
+    "languages": {
+      "de": "Allemand",
+      "fr": "Français",
+      "en": "Anglais"
+    },
+    "fields": {
+      "starts_at": "Début",
+      "ends_at": "Fin (facultatif)",
+      "location": "Lieu",
+      "capacity": "Places",
+      "category": "Catégorie",
+      "status": "Statut",
+      "is_public": "Publique : les visiteurs voient aussi cette activité sur le site",
+      "title_de": "Titre en allemand",
+      "title_fr": "Titre en français (facultatif)",
+      "title_en": "Titre en anglais (facultatif)",
+      "description_de": "Description en allemand",
+      "description_fr": "Description en français",
+      "description_en": "Description en anglais"
+    },
+    "hints": {
+      "capacity": "Laissez vide s’il n’y a pas de limite.",
+      "languages": "S’il manque une traduction, les visiteurs voient le texte allemand."
+    },
+    "errors": {
+      "required": "Veuillez remplir ce champ.",
+      "tooLong": "Ce texte est trop long.",
+      "date": "Veuillez saisir une date valide avec l’heure.",
+      "endBeforeStart": "La fin est avant le début.",
+      "capacity": "Veuillez saisir un nombre entre 1 et 9999.",
+      "choice": "Veuillez choisir une valeur."
+    },
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "result": {
+      "saved": "Enregistré.",
+      "invalid": "Veuillez vérifier les champs signalés.",
+      "forbidden": "Vous n’avez pas le droit de modifier cette activité, ou elle n’existe plus.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    },
+    "participants": {
+      "title": "{count, plural, =0 {Inscriptions} one {# inscription} other {# inscriptions}}",
+      "none": "Personne ne s’est encore inscrit.",
+      "name": "Nom",
+      "email": "E-mail",
+      "since": "Inscription le",
+      "guest": "{name} (invité)"
+    },
+    "delete": {
+      "title": "Supprimer l’activité",
+      "confirm": "Oui, supprimer définitivement cette activité",
+      "button": "Supprimer",
+      "unconfirmed": "Veuillez confirmer la suppression.",
+      "has_participants": "Il y a déjà des inscriptions. Mettez le statut sur « Annulée » au lieu de supprimer l’activité.",
+      "refused": "Vous n’avez pas le droit de supprimer cette activité, ou elle n’existe plus.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    }
   }
 }
