@@ -4,10 +4,10 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
-import { redirect } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "./actions";
 
@@ -47,6 +47,9 @@ export default async function MemberAreaPage({ params }: { params: Promise<{ loc
             <Suspense>
               <SignedInAs locale={locale} />
             </Suspense>
+            <Link href="/mitglied/beitrag" className={buttonClasses({ variant: "primary", className: "mt-6" })}>
+              {t("feeLink")}
+            </Link>
             <form action={signOut} className="mt-6">
               <input type="hidden" name="locale" value={locale} />
               <Button type="submit" variant="secondary">

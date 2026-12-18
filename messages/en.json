@@ -178,7 +178,8 @@
   "MemberArea": {
     "title": "My area",
     "signedInAs": "Signed in as {email}",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "feeLink": "My fee"
   },
   "TwoFactor": {
     "title": "Two-factor sign-in",
@@ -279,6 +280,82 @@
       "statutesRequired": "Please confirm that you have read the statutes.",
       "privacyRequired": "Without your consent we cannot process your application.",
       "submitFailed": "The application could not be sent right now. Your details are kept: please try again in a moment."
+    }
+  },
+  "MemberFee": {
+    "title": "My fee",
+    "back": "My area",
+    "loading": "Loading …",
+    "intro": "The annual fee covers one fiscal year, from 1 October to 30 September (statute § 1.4 and § 5).",
+    "noMember": "No membership is linked to this account. If you have questions, contact the board.",
+    "yearTitle": "Fiscal year {year}",
+    "status": {
+      "due": "Due",
+      "declared": "Reported",
+      "confirmed": "Paid",
+      "exempt": "Exempt",
+      "not_admitted": "No fee",
+      "not_member": "No fee"
+    },
+    "statusText": {
+      "due": "You can pay by PayPal or bank transfer. Then let us know, so the treasurer can match the payment.",
+      "declared": "Thank you! Your payment is reported. Once the treasurer confirms it, your fee shows as paid.",
+      "confirmed": "Your fee for this fiscal year is paid. Thank you!",
+      "exempt": "As an honorary member you pay no fee.",
+      "not_admitted": "The fee is only due after the members' assembly has admitted you (statute § 5 (5)).",
+      "not_member": "Your membership starts in a later fiscal year."
+    },
+    "paypalTitle": "Pay with PayPal",
+    "paypalText": "PayPal opens in a new tab, with the amount already filled in.",
+    "paypalButton": "Pay {amount} with PayPal",
+    "paypalMissing": "Payment by PayPal is not set up yet.",
+    "transferTitle": "Pay by bank transfer",
+    "transferMissing": "The association's bank details will be shown here soon.",
+    "fields": {
+      "holder": "Account holder",
+      "bank": "Bank",
+      "iban": "IBAN",
+      "bic": "BIC",
+      "amount": "Amount",
+      "reference": "Payment reference"
+    },
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyLabel": "Copy {field}",
+    "declareTitle": "I have paid",
+    "declareText": "Have you already paid? Then report it here.",
+    "declareHint": "The treasurer checks that the payment has arrived and confirms it.",
+    "methodLabel": "Payment method",
+    "paidOnLabel": "Day of payment",
+    "methods": {
+      "paypal": "PayPal",
+      "bank_transfer": "Bank transfer"
+    },
+    "submit": "Report payment",
+    "sending": "Sending …",
+    "declared": "Thank you! Your payment is reported. The treasurer will confirm it once it has arrived.",
+    "errors": {
+      "generic": "That did not work. Please try again later.",
+      "method": "Please choose a payment method.",
+      "already_declared": "A payment is already reported for this fiscal year.",
+      "already_confirmed": "Your fee for this fiscal year is already paid.",
+      "not_admitted": "The fee is only due after your admission.",
+      "not_member": "No fee is due for this fiscal year.",
+      "exempt": "As an honorary member you pay no fee.",
+      "date_in_future": "The day of payment cannot be in the future.",
+      "date_invalid": "Please enter a valid date."
+    },
+    "historyTitle": "Payments",
+    "history": {
+      "date": "Date",
+      "method": "Method",
+      "amount": "Amount",
+      "state": "State"
+    },
+    "states": {
+      "declared": "Reported",
+      "confirmed": "Confirmed",
+      "rejected": "Not received"
     }
   }
 }

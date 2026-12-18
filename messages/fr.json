@@ -178,7 +178,8 @@
   "MemberArea": {
     "title": "Mon espace",
     "signedInAs": "Connecté avec {email}",
-    "signOut": "Se déconnecter"
+    "signOut": "Se déconnecter",
+    "feeLink": "Ma cotisation"
   },
   "TwoFactor": {
     "title": "Double authentification",
@@ -279,6 +280,82 @@
       "statutesRequired": "Confirmez que vous avez lu les statuts.",
       "privacyRequired": "Sans votre accord, nous ne pouvons pas traiter votre demande.",
       "submitFailed": "La demande n'a pas pu être envoyée pour le moment. Vos informations sont conservées : réessayez dans un instant."
+    }
+  },
+  "MemberFee": {
+    "title": "Ma cotisation",
+    "back": "Mon espace",
+    "loading": "Chargement …",
+    "intro": "La cotisation annuelle vaut pour un exercice, du 1er octobre au 30 septembre (statuts § 1.4 et § 5).",
+    "noMember": "Aucune adhésion n'est liée à ce compte. Pour toute question, contactez le bureau.",
+    "yearTitle": "Exercice {year}",
+    "status": {
+      "due": "À payer",
+      "declared": "Déclarée",
+      "confirmed": "Payée",
+      "exempt": "Exonéré",
+      "not_admitted": "Pas de cotisation",
+      "not_member": "Pas de cotisation"
+    },
+    "statusText": {
+      "due": "Vous pouvez payer par PayPal ou par virement. Prévenez-nous ensuite, pour que la trésorière puisse retrouver le paiement.",
+      "declared": "Merci ! Votre paiement est déclaré. Dès que la trésorière l'aura confirmé, votre cotisation apparaîtra comme payée.",
+      "confirmed": "Votre cotisation pour cet exercice est payée. Merci !",
+      "exempt": "En tant que membre d'honneur, vous ne payez pas de cotisation.",
+      "not_admitted": "La cotisation n'est due qu'après l'admission par l'assemblée des membres (statuts § 5 (5)).",
+      "not_member": "Votre adhésion commence lors d'un exercice ultérieur."
+    },
+    "paypalTitle": "Payer par PayPal",
+    "paypalText": "PayPal s'ouvre dans un nouvel onglet, avec le montant déjà indiqué.",
+    "paypalButton": "Payer {amount} par PayPal",
+    "paypalMissing": "Le paiement par PayPal n'est pas encore en place.",
+    "transferTitle": "Payer par virement",
+    "transferMissing": "Les coordonnées bancaires de l'association seront bientôt affichées ici.",
+    "fields": {
+      "holder": "Titulaire",
+      "bank": "Banque",
+      "iban": "IBAN",
+      "bic": "BIC",
+      "amount": "Montant",
+      "reference": "Motif du virement"
+    },
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyLabel": "Copier : {field}",
+    "declareTitle": "J'ai payé",
+    "declareText": "Vous avez déjà payé ? Signalez-le ici.",
+    "declareHint": "La trésorière vérifie la réception du paiement et le confirme.",
+    "methodLabel": "Moyen de paiement",
+    "paidOnLabel": "Date du paiement",
+    "methods": {
+      "paypal": "PayPal",
+      "bank_transfer": "Virement"
+    },
+    "submit": "Signaler le paiement",
+    "sending": "Envoi …",
+    "declared": "Merci ! Votre paiement est déclaré. La trésorière le confirmera dès sa réception.",
+    "errors": {
+      "generic": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
+      "method": "Merci de choisir un moyen de paiement.",
+      "already_declared": "Un paiement est déjà déclaré pour cet exercice.",
+      "already_confirmed": "Votre cotisation pour cet exercice est déjà payée.",
+      "not_admitted": "La cotisation n'est due qu'après l'admission.",
+      "not_member": "Aucune cotisation n'est due pour cet exercice.",
+      "exempt": "En tant que membre d'honneur, vous ne payez pas de cotisation.",
+      "date_in_future": "La date du paiement ne peut pas être dans le futur.",
+      "date_invalid": "Merci d'indiquer une date valide."
+    },
+    "historyTitle": "Paiements",
+    "history": {
+      "date": "Date",
+      "method": "Moyen",
+      "amount": "Montant",
+      "state": "État"
+    },
+    "states": {
+      "declared": "Déclaré",
+      "confirmed": "Confirmé",
+      "rejected": "Non reçu"
     }
   }
 }
