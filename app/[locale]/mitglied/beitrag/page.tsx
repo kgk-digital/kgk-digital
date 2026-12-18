@@ -50,7 +50,8 @@ async function FeeContent({ locale }: { locale: string }) {
   }
 
   const fiscalYear = currentFiscalYear();
-  const overview = await getFeeOverview(memberId, fiscalYear, { store: supabaseFeeStore, settings: await getFeeSettings() });
+  const settings = await getFeeSettings();
+  const overview = await getFeeOverview(memberId, fiscalYear, { store: supabaseFeeStore, settings });
   if (!overview) redirect({ href: "/mitglied", locale });
   const { status, amount, reference, paypalUrl, bankTransfer, history } = overview!;
 
@@ -68,6 +69,11 @@ async function FeeContent({ locale }: { locale: string }) {
         </div>
         {status !== "not_admitted" && status !== "not_member" && status !== "exempt" && (
           <p className="mt-3 text-3xl font-bold text-brand-900">{euros(amount)}</p>
+        )}
+        {status === "due" && settings.dueDate && (
+          <p className="mt-2 font-medium">
+            {t("dueDate", { date: format.dateTime(new Date(`${settings.dueDate}T12:00:00Z`), { dateStyle: "long" }) })}
+          </p>
         )}
         <p className="mt-2 text-muted">{t(`statusText.${status}`)}</p>
       </Card>
