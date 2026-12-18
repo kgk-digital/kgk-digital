@@ -4,6 +4,9 @@ import { z } from "zod";
 const publicSchema = z.object({
   NEXT_PUBLIC_SUPABASE_URL: z.url(),
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().startsWith("sb_publishable_"),
+  // Cloudflare Web Analytics (card #93). Optional: without it, no statistics
+  // script is loaded (local development, preview deployments).
+  NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN: z.string().regex(/^[a-f0-9]{32}$/).optional(),
 });
 
 // Next.js only exposes NEXT_PUBLIC_* variables when they are read one by one,
@@ -11,6 +14,8 @@ const publicSchema = z.object({
 const result = publicSchema.safeParse({
   NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  // An empty line in .env counts as "not set".
+  NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN: process.env.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN || undefined,
 });
 
 if (!result.success) {

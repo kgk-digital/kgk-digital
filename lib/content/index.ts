@@ -1,0 +1,176 @@
+import "server-only";
+import type { MembershipRules } from "@/domain/membership/application";
+import { cacheLife } from "next/cache";
+import { demoStatutes } from "./statutes";
+import { berlinDate } from "@/lib/calendar";
+import {
+  demoActivities,
+  demoBoard,
+  demoFees,
+  demoLegal,
+  demoNews,
+  demoProjects,
+} from "./demo";
+import type {
+  Activity,
+  BoardMember,
+  MembershipFees,
+  NewsItem,
+  LegalInfo,
+  Project,
+  StatuteArticle,
+} from "./types";
+
+export type {
+  Activity,
+  ActivityCategory,
+  BoardMember,
+  Localized,
+  MembershipFees,
+  NewsItem,
+  Project,
+  StatuteArticle,
+  StatuteBlock,
+  LegalInfo,
+} from "./types";
+
+// Content of the public pages (card #70). The pages only call these functions:
+// when the tables of card #60 / #61 exist, only this file changes (demo data ->
+// Supabase), the pages stay the same.
+//
+// "use cache": the result is shared by all visitors and computed again at most
+// every hour, so the pages stay fast (no database call per visit) and an
+// activity disappears from "upcoming" within an hour after it started.
+
+// Next public activities, soonest first. Members-only activities are left out.
+export async function getUpcomingActivities(
+  limit: number,
+): Promise<Activity[]> {
+  "use cache";
+  cacheLife("hours");
+
+  const now = Date.now();
+  return demoActivities
+    .filter(
+      (activity) => activity.isPublic && Date.parse(activity.startsAt) >= now,
+    )
+    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))
+    .slice(0, limit);
+}
+
+// Public activities between two days (YYYY-MM-DD, both included, Kaiserslautern
+// time), earliest first. Members-only activities are never returned (card #71).
+export async function getPublicActivitiesBetween(
+  from: string,
+  to: string,
+): Promise<Activity[]> {
+  "use cache";
+  cacheLife("hours");
+
+  return demoActivities
+    .filter((activity) => {
+      const day = berlinDate(new Date(activity.startsAt));
+      return activity.isPublic && day >= from && day <= to;
+    })
+    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+}
+
+// One public activity, or null (unknown id or members only).
+export async function getPublicActivity(id: string): Promise<Activity | null> {
+  "use cache";
+  cacheLife("hours");
+
+  return (
+    demoActivities.find(
+      (activity) => activity.id === id && activity.isPublic,
+    ) ?? null
+  );
+}
+
+// Ids of the public activities, to build their detail pages in advance.
+export async function getPublicActivityIds(): Promise<string[]> {
+  "use cache";
+  cacheLife("hours");
+
+  return demoActivities
+    .filter((activity) => activity.isPublic)
+    .map((activity) => activity.id);
+}
+
+// Number of public activities still to come (home page key figures).
+export async function countUpcomingActivities(): Promise<number> {
+  "use cache";
+  cacheLife("hours");
+
+  const now = Date.now();
+  return demoActivities.filter(
+    (activity) => activity.isPublic && Date.parse(activity.startsAt) >= now,
+  ).length;
+}
+
+// All news, newest first.
+export async function getNews(): Promise<NewsItem[]> {
+  "use cache";
+  cacheLife("hours");
+
+  return [...demoNews].sort((a, b) =>
+    b.publishedOn.localeCompare(a.publishedOn),
+  );
+}
+
+// Latest news for the home page.
+export async function getLatestNews(limit: number): Promise<NewsItem[]> {
+  return (await getNews()).slice(0, limit);
+}
+
+export async function getMembershipFees(): Promise<MembershipFees> {
+  "use cache";
+  cacheLife("hours");
+
+  return demoFees;
+}
+
+// Statute rules of the membership form (§ 3.1). Card #61 moves them to the
+// rules table (membership.min_age, membership.guardian_until_age).
+export async function getMembershipRules(): Promise<MembershipRules> {
+  "use cache";
+  cacheLife("hours");
+
+  return { minAge: 17, guardianUntilAge: 18 };
+}
+
+// Board members in the order of the statute (chair first).
+export async function getBoard(): Promise<BoardMember[]> {
+  "use cache";
+  cacheLife("hours");
+
+  return demoBoard;
+}
+
+export async function getProjects(): Promise<Project[]> {
+  "use cache";
+  cacheLife("hours");
+
+  return demoProjects;
+}
+
+// The statute, article by article in its official order (card #74).
+export async function getStatutes(): Promise<StatuteArticle[]> {
+  "use cache";
+  cacheLife("hours");
+
+  return demoStatutes;
+}
+
+// Legal data for the Impressum and the privacy notice (card #93).
+export async function getLegalInfo(): Promise<LegalInfo> {
+  "use cache";
+  cacheLife("hours");
+
+  return demoLegal;
+}
+
+// True while the board has not given every legal detail yet.
+export function isLegalInfoComplete(info: LegalInfo): boolean {
+  return info.address !== null && info.email !== null && info.representatives.length > 0;
+}
