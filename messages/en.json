@@ -201,7 +201,8 @@
   },
   "BoardArea": {
     "title": "Board area",
-    "intro": "You are signed in with two factors. The board's tools will come here."
+    "intro": "You are signed in with two factors. The board's tools will come here.",
+    "feesLink": "Membership fees"
   },
   "JoinPage": {
     "eyebrow": "Join",
@@ -370,5 +371,40 @@
     "clear": "Clear search",
     "noResults": "No results. Try another word (the text is in German).",
     "inShort": "In short"
+  },
+  "BoardFees": {
+    "title": "Membership fees",
+    "back": "Board area",
+    "loading": "Loading …",
+    "openTitle": "Reported payments ({count})",
+    "openText": "Only confirm once the money is in the account. The fee only counts as paid from then on.",
+    "openEmpty": "No payment is waiting for a decision.",
+    "paymentLine": "Fiscal year {year} · {method} · paid on {date}",
+    "amountDiffers": "Different amount: {amount} expected",
+    "confirm": "Confirm receipt",
+    "reject": "Not received",
+    "askConfirm": "Confirm the payment from {name} ({amount})? This cannot be undone.",
+    "askReject": "Mark the payment from {name} ({amount}) as not received? This cannot be undone.",
+    "result": {
+      "confirmed": "The payment is confirmed and the fee is paid.",
+      "rejected": "The payment is marked as not received. The member can report it again.",
+      "not_open": "This payment has already been decided.",
+      "error": "That did not work. Please try again later."
+    },
+    "unpaidTitle": "Unpaid fees {year} ({count})",
+    "unpaidText": "Admitted members with no paid fee and no reported payment. Honorary members pay no fee.",
+    "unpaidEmpty": "All fees are paid or reported.",
+    "unpaidYears": "{count} fiscal years unpaid in a row",
+    "reminder": "Write a reminder",
+    "reminderFor": "Write a reminder to {name}",
+    "reminderLanguage": "Language of the message",
+    "copy": "Copy text",
+    "copied": "Copied",
+    "openMail": "Open as e-mail",
+    "reminderText": {
+      "language": "English",
+      "subject": "Your {year} membership fee at KGK e.V.",
+      "body": "Hello {name},\n\nyour membership fee for the fiscal year {year} is still open: {amount}.\nPayment reference: {reference}\n\nYou will find the ways to pay in the member area, on the page “My fee”. Please also report your payment there. Have you already paid? Then reporting it is enough.\n\nBest regards,\nKGK e.V."
+    }
   }
 }

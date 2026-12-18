@@ -201,7 +201,8 @@
   },
   "BoardArea": {
     "title": "Espace bureau",
-    "intro": "Vous êtes connecté avec deux facteurs. Les outils du bureau arriveront ici."
+    "intro": "Vous êtes connecté avec deux facteurs. Les outils du bureau arriveront ici.",
+    "feesLink": "Cotisations"
   },
   "JoinPage": {
     "eyebrow": "Adhérer",
@@ -370,5 +371,40 @@
     "clear": "Effacer la recherche",
     "noResults": "Aucun résultat. Essayez un autre mot (le texte est en allemand).",
     "inShort": "En bref"
+  },
+  "BoardFees": {
+    "title": "Cotisations",
+    "back": "Espace bureau",
+    "loading": "Chargement …",
+    "openTitle": "Paiements déclarés ({count})",
+    "openText": "Ne confirmez que lorsque l'argent est sur le compte. La cotisation n'est considérée comme payée qu'à ce moment-là.",
+    "openEmpty": "Aucun paiement n'attend de décision.",
+    "paymentLine": "Exercice {year} · {method} · payé le {date}",
+    "amountDiffers": "Montant différent : {amount} attendus",
+    "confirm": "Confirmer la réception",
+    "reject": "Non reçu",
+    "askConfirm": "Confirmer le paiement de {name} ({amount}) ? Cette décision est définitive.",
+    "askReject": "Marquer le paiement de {name} ({amount}) comme non reçu ? Cette décision est définitive.",
+    "result": {
+      "confirmed": "Le paiement est confirmé, la cotisation est payée.",
+      "rejected": "Le paiement est marqué comme non reçu. Le membre peut le déclarer à nouveau.",
+      "not_open": "Une décision a déjà été prise pour ce paiement.",
+      "error": "Cela n'a pas fonctionné. Merci de réessayer plus tard."
+    },
+    "unpaidTitle": "Cotisations impayées {year} ({count})",
+    "unpaidText": "Membres admis sans cotisation payée ni paiement déclaré. Les membres d'honneur sont exonérés.",
+    "unpaidEmpty": "Toutes les cotisations sont payées ou déclarées.",
+    "unpaidYears": "{count} exercices impayés de suite",
+    "reminder": "Écrire une relance",
+    "reminderFor": "Écrire une relance à {name}",
+    "reminderLanguage": "Langue du message",
+    "copy": "Copier le texte",
+    "copied": "Copié",
+    "openMail": "Ouvrir dans un e-mail",
+    "reminderText": {
+      "language": "Français",
+      "subject": "Votre cotisation {year} à la KGK e.V.",
+      "body": "Bonjour {name},\n\nvotre cotisation pour l'exercice {year} n'est pas encore réglée : {amount}.\nMotif du virement : {reference}\n\nLes moyens de paiement sont indiqués dans l'espace membre, page « Ma cotisation ». Merci d'y signaler aussi votre paiement. Vous avez déjà payé ? Il suffit alors de le signaler.\n\nBien cordialement,\nKGK e.V."
+    }
   }
 }
