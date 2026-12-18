@@ -73,7 +73,7 @@ export function EventForm({ id, event = emptyEvent }: { id?: string; event?: Eve
           <Checkbox id="is_public" name="is_public" defaultChecked={values.is_public} label={t("fields.is_public")} />
 
           {languages.map((language) => (
-            <fieldset key={language} lang={language} className="flex flex-col gap-4 border-t border-line pt-4">
+            <fieldset key={language} className="flex flex-col gap-4 border-t border-line pt-4">
               <legend className="sr-only">{t(`languages.${language}`)}</legend>
               <Field {...field(`title_${language}`)} label={t(`fields.title_${language}`)} autoComplete="off" />
               <Labelled
