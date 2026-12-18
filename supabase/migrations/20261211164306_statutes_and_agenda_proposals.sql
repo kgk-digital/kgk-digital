@@ -8,7 +8,7 @@ create table public.proposal_statuses (
   label_en text not null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  created_by uuid references auth.users (id)
+  created_by uuid references auth.users (id) on delete set null
 );
 
 create trigger proposal_statuses_set_updated_at before update on public.proposal_statuses
@@ -26,19 +26,23 @@ insert into public.proposal_statuses (code, label_de, label_fr, label_en) values
 create table public.statute_articles (
   id uuid primary key default gen_random_uuid(),
   article_number text not null,
+  -- article_number is a text ("10" sorts before "2"): this gives the order.
+  sort_order integer not null,
   version integer not null default 1 check (version > 0),
   is_current boolean not null default false,
   title_de text not null,
   title_fr text,
   title_en text,
+  -- Only the German text is official. The summaries help the readers.
   body_de text not null,
-  body_fr text,
-  body_en text,
+  summary_de text,
+  summary_fr text,
+  summary_en text,
   effective_from date,
   superseded_by_id uuid references public.statute_articles (id) on delete set null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  created_by uuid references auth.users (id),
+  created_by uuid references auth.users (id) on delete set null,
   unique (article_number, version)
 );
 
@@ -57,8 +61,12 @@ create table public.agenda_proposals (
   description_en text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  created_by uuid references auth.users (id)
+  created_by uuid references auth.users (id) on delete set null
 );
+
+-- One current version per article.
+create unique index statute_articles_one_current on public.statute_articles (article_number)
+  where is_current;
 
 create index statute_articles_superseded_by_id_idx on public.statute_articles (superseded_by_id);
 create index statute_articles_created_by_idx on public.statute_articles (created_by);

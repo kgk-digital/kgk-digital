@@ -8,7 +8,7 @@ create table public.email_statuses (
   label_en text not null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  created_by uuid references auth.users (id)
+  created_by uuid references auth.users (id) on delete set null
 );
 
 create trigger email_statuses_set_updated_at before update on public.email_statuses
@@ -37,7 +37,7 @@ create table public.news (
   published_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  created_by uuid references auth.users (id)
+  created_by uuid references auth.users (id) on delete set null
 );
 
 -- Static / informational pages table.
@@ -53,7 +53,7 @@ create table public.pages (
   is_published boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  created_by uuid references auth.users (id)
+  created_by uuid references auth.users (id) on delete set null
 );
 
 -- Board profiles table.
@@ -71,7 +71,7 @@ create table public.board_profiles (
   display_order integer not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  created_by uuid references auth.users (id),
+  created_by uuid references auth.users (id) on delete set null,
   check (term_end is null or term_start is null or term_end >= term_start)
 );
 
@@ -85,22 +85,26 @@ create table public.messages (
   read_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  created_by uuid references auth.users (id)
+  created_by uuid references auth.users (id) on delete set null
 );
 
--- Outgoing email audit log table.
+-- Outgoing e-mails: what was sent to whom, never the text (no personal data in
+-- a log without a reason, specs § 6).
 create table public.email_log (
   id uuid primary key default gen_random_uuid(),
+  -- Template of the e-mail, e.g. login-link or fee-reminder (specs § 7).
+  template text not null,
+  locale text not null check (locale in ('de', 'fr', 'en')),
   recipient_email text not null,
   recipient_user_id uuid references auth.users (id) on delete set null,
-  subject text not null,
-  body text,
+  -- Id given by the e-mail provider, to find the e-mail there.
+  provider_id text,
   status_id uuid not null references public.email_statuses (id),
   error_message text,
   sent_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  created_by uuid references auth.users (id)
+  created_by uuid references auth.users (id) on delete set null
 );
 
 create index news_created_by_idx on public.news (created_by);
