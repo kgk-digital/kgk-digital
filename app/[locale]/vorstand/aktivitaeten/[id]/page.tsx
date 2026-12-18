@@ -11,6 +11,10 @@ import { DeleteEvent, EventForm } from "../EventForm";
 
 type Params = Promise<{ locale: string; id: string }>;
 
+// The address is only known per request, and the menu of the site reads it: no
+// placeholder to prepare at build time.
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("BoardEvents");
   return { title: t("edit"), robots: { index: false } };
