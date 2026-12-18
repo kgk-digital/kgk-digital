@@ -202,10 +202,41 @@
   },
   "BoardArea": {
     "title": "Vorstandsbereich",
-    "intro": "Sie sind mit zwei Faktoren angemeldet. Die Werkzeuge des Vorstands folgen hier.",
+    "intro": "Alles Wichtige für den Vorstand auf einen Blick.",
     "feesLink": "Mitgliedsbeiträge",
     "settingsLink": "Einstellungen",
-    "registerLink": "Mitgliederregister"
+    "registerLink": "Mitgliederregister",
+    "loading": "Wird geladen …",
+    "toolsTitle": "Werkzeuge",
+    "alertsTitle": "Zu erledigen",
+    "noAlerts": "Im Moment ist nichts offen.",
+    "alerts": {
+      "payments": "{count, plural, one {# gemeldete Zahlung wartet} other {# gemeldete Zahlungen warten}} auf eine Prüfung.",
+      "applications": "{count, plural, one {# Mitgliedsantrag wartet} other {# Mitgliedsanträge warten}} auf die Entscheidung der Versammlung.",
+      "invitation": "Die Einladung zur nächsten Versammlung ist noch nicht verschickt. Letzter Tag: {date}.",
+      "invitationLate": "Die Einladung zur nächsten Versammlung ist noch nicht verschickt. Die Frist ist am {date} abgelaufen."
+    },
+    "alertLinks": {
+      "payments": "Zahlungen prüfen",
+      "applications": "Anträge ansehen"
+    },
+    "figuresTitle": "Kennzahlen {year}",
+    "figures": {
+      "members": "Mitglieder",
+      "membersHint": "aktiv, ruhend und Ehrenmitglieder",
+      "active": "Aktiv",
+      "activeHint": "Beitrag bezahlt",
+      "dormant": "Ruhend",
+      "dormantHint": "Beitrag offen",
+      "voters": "Stimmberechtigt",
+      "votersHint": "Beitrag und Anwesenheit (Satzung § 9)",
+      "quorumOrdinary": "Beschlussfähig ab",
+      "quorumHint": "{fraction} der Mitglieder",
+      "quorumElection": "Wahl oder Satzung ab",
+      "collected": "Beiträge eingegangen",
+      "expected": "Beiträge erwartet",
+      "expectedHint": "eingegangen und offen"
+    }
   },
   "JoinPage": {
     "eyebrow": "Mitglied werden",
