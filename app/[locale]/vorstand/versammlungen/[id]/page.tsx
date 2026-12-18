@@ -19,6 +19,10 @@ import { Invitation } from "../Invitation";
 
 type Params = Promise<{ locale: string; id: string }>;
 
+// The address is only known per request, and the menu of the site reads it: no
+// placeholder to prepare at build time.
+export const instant = false;
+
 // Sending an invitation goes on after the answer, up to 80 e-mails.
 export const maxDuration = 300;
 
