@@ -89,7 +89,18 @@ async function FeeContent({ locale }: { locale: string }) {
                 </a>
               </>
             ) : (
-              <p className="mt-2 text-muted">{t("paypalMissing")}</p>
+              <>
+                <p id="paypal-missing" className="mt-2 text-muted">{t("paypalMissing")}</p>
+                {/* Disabled while payment.paypal_me_url is empty (specs § 8, step 2). */}
+                <button
+                  type="button"
+                  disabled
+                  aria-describedby="paypal-missing"
+                  className={buttonClasses({ variant: "gold", className: "mt-4 cursor-not-allowed opacity-50" })}
+                >
+                  {t("paypalButton", { amount: euros(amount) })}
+                </button>
+              </>
             )}
           </Card>
 
