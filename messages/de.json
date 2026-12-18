@@ -180,7 +180,42 @@
     "signedInAs": "Angemeldet als {email}",
     "signOut": "Abmelden",
     "feeLink": "Mein Beitrag",
-    "profileLink": "Mein Profil"
+    "profileLink": "Mein Profil",
+    "hello": "Hallo {name}!",
+    "loading": "Wird geladen …",
+    "boardLink": "Zum Vorstandsbereich",
+    "noMember": "Zu diesem Konto gibt es keine Mitgliedschaft. Bei Fragen wende dich an den Vorstand.",
+    "year": "Geschäftsjahr {year}",
+    "status": {
+      "title": "Mitgliedschaft",
+      "pay": "Beitrag zahlen",
+      "active": "Dein Beitrag ist bezahlt. Danke!",
+      "dormant": "Dein Beitrag ist noch offen. Bis er bezahlt ist, ruht deine Mitgliedschaft (Satzung § 4).",
+      "honorary": "Du bist Ehrenmitglied und zahlst keinen Beitrag.",
+      "pending": "Dein Antrag ist eingegangen. Die nächste Mitgliederversammlung entscheidet über deine Aufnahme.",
+      "rejected": "Dein Antrag wurde nicht angenommen. Bei Fragen wende dich an den Vorstand.",
+      "excluded": "Deine Mitgliedschaft ist beendet, weil mehrere Beiträge offen sind (Satzung § 4). Bei Fragen wende dich an den Vorstand.",
+      "later": "Deine Mitgliedschaft beginnt in einem späteren Geschäftsjahr."
+    },
+    "vote": {
+      "title": "Stimmrecht",
+      "yes": "Ja",
+      "no": "Nein",
+      "allowed": "Du darfst bei der nächsten Versammlung abstimmen.",
+      "not_active": "Du darfst abstimmen, sobald dein Beitrag bezahlt ist (Satzung § 9).",
+      "honorary": "Ehrenmitglieder haben kein Stimmrecht (Satzung § 9).",
+      "low_attendance": "Du warst bei zu wenigen Versammlungen in diesem Geschäftsjahr dabei (Satzung § 9)."
+    },
+    "attendance": {
+      "title": "Anwesenheit",
+      "value": "{attended} von {held}",
+      "text": "Versammlungen in diesem Geschäftsjahr, bei denen du dabei warst.",
+      "none": "In diesem Geschäftsjahr gab es noch keine Versammlung."
+    },
+    "assembly": {
+      "title": "Nächste Versammlung",
+      "none": "Es ist noch kein Termin geplant."
+    }
   },
   "TwoFactor": {
     "title": "Zwei-Faktor-Anmeldung",
