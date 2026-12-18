@@ -48,6 +48,9 @@ async function BoardAccess({ locale }: { locale: string }) {
           </Link>
         </div>
       )}
+      <Link href="/vorstand/mitglieder" className={buttonClasses({ className: "mt-6" })}>
+        {t("registerLink")}
+      </Link>
     </>
   );
 }
