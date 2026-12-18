@@ -17,6 +17,7 @@ const samples: { [T in keyof EmailData]: EmailData[T] } = {
     wantsMentor: false,
   },
   "application-already-known": { signInUrl: "https://kgk-ev.com/fr/anmelden" },
+  "application-decided": { firstName: "Lea", admitted: true, signInUrl: "https://kgk-ev.com/fr/anmelden" },
   "contact-received": {
     kind: "mentoring",
     name: "Jean Ngono",
@@ -53,6 +54,17 @@ describe("renderEmail", () => {
 
     const known = await renderEmail("application-already-known", "en", samples["application-already-known"]);
     expect(known.html).toContain('href="https://kgk-ev.com/fr/anmelden"');
+  });
+
+  it("tells an applicant the decision, with a sign-in link only when admitted", async () => {
+    const data = samples["application-decided"];
+    const admitted = await renderEmail("application-decided", "de", data);
+    expect(admitted.subject).toBe("Willkommen bei der KGK e.V.!");
+    expect(admitted.html).toContain(`href="${data.signInUrl}"`);
+
+    const rejected = await renderEmail("application-decided", "de", { ...data, admitted: false });
+    expect(rejected.text).toContain("leider nicht angenommen");
+    expect(rejected.html).not.toContain(data.signInUrl);
   });
 
   it("escapes what visitors type", async () => {

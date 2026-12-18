@@ -278,7 +278,8 @@
       "expected": "Fees expected",
       "expectedHint": "received and still open"
     },
-    "eventsLink": "Manage activities"
+    "eventsLink": "Manage activities",
+    "applicationsLink": "Membership applications"
   },
   "JoinPage": {
     "eyebrow": "Join",
@@ -602,6 +603,22 @@
         "mentoring": "A mentoring request has arrived through the page “New in Kaiserslautern”:"
       },
       "reply": "With “Reply” you write directly to the sender."
+    },
+    "applicationDecided": {
+      "greeting": "Hello {firstName},",
+      "button": "Go to the members' area",
+      "admitted": {
+        "subject": "Welcome to KGK e.V.!",
+        "preview": "You have been admitted.",
+        "text": "The general assembly has admitted you as a member. Welcome!",
+        "next": "In the members' area you find your fee, your status and the next activities. Sign in with this e-mail address:"
+      },
+      "rejected": {
+        "subject": "Your membership application to KGK e.V.",
+        "preview": "The general assembly has decided.",
+        "text": "The general assembly has decided on your application and unfortunately did not accept it.",
+        "next": "Our public activities are still open to you. If you have questions, please contact the board."
+      }
     }
   },
   "PublicMessages": {
@@ -834,6 +851,40 @@
       "not_found": "This activity no longer exists.",
       "not_member": "Only admitted members can sign up.",
       "not_signed_off": "It is no longer possible to sign off.",
+      "error": "That did not work. Please try again later."
+    }
+  },
+  "BoardApplications": {
+    "title": "Membership applications",
+    "back": "Board area",
+    "intro": "Record here what the general assembly decided (statutes § 3). The person then gets an e-mail.",
+    "none": "There is no open application.",
+    "noAssembly": "A decision is only possible after an assembly has taken place.",
+    "assembly": "Decided by the assembly",
+    "email": "E-mail",
+    "birthDate": "Date of birth",
+    "guardianConsent": "consent of the parents received",
+    "feeCategory": "Fee group",
+    "feeCategories": {
+      "student": "Students / trainees",
+      "worker": "Employed"
+    },
+    "receivedAt": "Received on",
+    "emailLanguage": "Language of the e-mail",
+    "admit": "Admit",
+    "reject": "Reject",
+    "admitName": "Admit {name}",
+    "rejectName": "Reject {name}",
+    "emailSent": "The person is told by e-mail.",
+    "emailFailed": "The e-mail could not be sent: please tell the person yourself.",
+    "result": {
+      "admitted": "{name} is admitted.",
+      "rejected": "The application of {name} is rejected.",
+      "not_found": "This application no longer exists.",
+      "already_decided": "The application of {name} has already been decided.",
+      "assembly_invalid": "This assembly cannot have decided. Please choose another one.",
+      "forbidden": "Only the chair and the secretary general record decisions.",
+      "invalid": "Please choose an assembly.",
       "error": "That did not work. Please try again later."
     }
   }

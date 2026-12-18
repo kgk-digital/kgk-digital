@@ -20,6 +20,7 @@ const samples: { [T in keyof EmailData]: EmailData[T] } = {
     wantsMentor: true,
   },
   "application-already-known": { signInUrl: "https://kgk-ev.com/de/anmelden" },
+  "application-decided": { firstName: "Lea", admitted: true, signInUrl: "https://kgk-ev.com/de/anmelden" },
   "contact-received": {
     kind: "contact",
     name: "Anna Mbarga",

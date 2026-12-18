@@ -9,6 +9,7 @@ export type EmailTemplate =
   | "application-received"
   | "application-received-board"
   | "application-already-known"
+  | "application-decided"
   | "contact-received";
 
 export type EmailMessage = {
