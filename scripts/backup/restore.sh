@@ -19,9 +19,19 @@ tables=$(psql "$DATABASE_URL" --no-psqlrc --tuples-only --no-align --command \
 gpg_with_key --decrypt --output "$work/backup.tar.gz" "$in" 2>/dev/null || fail "cannot decrypt: wrong key or damaged file"
 tar -C "$work" -xzf "$work/backup.tar.gz"
 
+# A new Supabase project gives visitors and members every right on each new
+# table and function of public. The backup only says which rights to add, so
+# the rights our migrations took away would come back. Switch that off first:
+# the backup adds the exact rights, and switches it on again at its end.
+cat >"$work/backup/no-default-rights.sql" <<'SQL'
+alter default privileges for role postgres in schema public revoke all on tables from anon, authenticated, service_role;
+alter default privileges for role postgres in schema public revoke all on sequences from anon, authenticated, service_role;
+alter default privileges for role postgres in schema public revoke all on functions from anon, authenticated, service_role;
+SQL
+
 # All or nothing. replica: no trigger runs, so the audit log gets no new entry.
 if ! (cd "$work/backup" && psql "$DATABASE_URL" --no-psqlrc --quiet --single-transaction --set ON_ERROR_STOP=1 \
-  --file roles.sql --file schema.sql --file migrations-schema.sql \
+  --file roles.sql --file no-default-rights.sql --file schema.sql --file migrations-schema.sql \
   --command 'set session_replication_role = replica' \
   --file data.sql --file migrations-data.sql) >"$work/log" 2>&1; then
   # An SQL error can quote a row with personal data: shown only on request.

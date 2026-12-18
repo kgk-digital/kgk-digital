@@ -23,6 +23,12 @@ fingerprint() {
       where not tgisinternal and c.relnamespace = 'public'::regnamespace order by 1;
     select 'grant ' || table_name || ' ' || grantee || ' ' || privilege_type from information_schema.role_table_grants
       where table_schema = 'public' and grantee in ('anon', 'authenticated', 'service_role') order by 1;
+    select 'column ' || table_name || '.' || column_name || ' ' || grantee || ' ' || privilege_type
+      from information_schema.role_column_grants
+      where table_schema = 'public' and grantee in ('anon', 'authenticated', 'service_role') order by 1;
+    select 'default ' || d.defaclrole::regrole || ' ' || d.defaclobjtype || ' ' || a.grantee::regrole || ' ' || a.privilege_type
+      from pg_default_acl d, aclexplode(d.defaclacl) a
+      where d.defaclnamespace = 'public'::regnamespace and a.grantee <> 0 order by 1;
     select 'execute ' || p.oid::regprocedure || ' ' || r.rolname from pg_proc p
       cross join pg_roles r where p.pronamespace = 'public'::regnamespace
       and r.rolname in ('anon', 'authenticated', 'service_role')
