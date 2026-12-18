@@ -357,5 +357,18 @@
       "confirmed": "Confirmé",
       "rejected": "Non reçu"
     }
+  },
+  "StatutesPage": {
+    "eyebrow": "Statuts",
+    "title": "Nos statuts",
+    "lead": "Version du 11 septembre 2019. Avec recherche et un résumé de chaque article.",
+    "germanBinding": "Seul le texte allemand fait foi. Les résumés en français aident à la compréhension et n'ont pas de valeur juridique.",
+    "searchLabel": "Rechercher dans les statuts",
+    "searchPlaceholder": "Rechercher dans les statuts …",
+    "toc": "Sommaire des statuts",
+    "results": "{count, plural, =0 {Aucun résultat} one {# article} other {# articles}} pour « {query} »",
+    "clear": "Effacer la recherche",
+    "noResults": "Aucun résultat. Essayez un autre mot (le texte est en allemand).",
+    "inShort": "En bref"
   }
 }

@@ -357,5 +357,18 @@
       "confirmed": "Confirmed",
       "rejected": "Not received"
     }
+  },
+  "StatutesPage": {
+    "eyebrow": "Statutes",
+    "title": "Our statutes",
+    "lead": "Version of 11 September 2019. With search and a short summary of each section.",
+    "germanBinding": "Only the German text is legally binding. The English summaries help understanding and have no legal force.",
+    "searchLabel": "Search the statutes",
+    "searchPlaceholder": "Search the statutes …",
+    "toc": "Table of contents of the statutes",
+    "results": "{count, plural, =0 {No results} one {# section} other {# sections}} for “{query}”",
+    "clear": "Clear search",
+    "noResults": "No results. Try another word (the text is in German).",
+    "inShort": "In short"
   }
 }

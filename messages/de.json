@@ -357,5 +357,18 @@
       "confirmed": "Bestätigt",
       "rejected": "Nicht eingegangen"
     }
+  },
+  "StatutesPage": {
+    "eyebrow": "Satzung",
+    "title": "Unsere Satzung",
+    "lead": "Stand vom 11. September 2019. Mit Suche und einer Kurzerklärung zu jedem Paragraphen.",
+    "germanBinding": "Nur der deutsche Text ist rechtsverbindlich.",
+    "searchLabel": "Satzung durchsuchen",
+    "searchPlaceholder": "Satzung durchsuchen …",
+    "toc": "Inhaltsverzeichnis der Satzung",
+    "results": "{count, plural, =0 {Keine Treffer} one {# Paragraph} other {# Paragraphen}} für „{query}“",
+    "clear": "Suche löschen",
+    "noResults": "Keine Treffer. Versuchen Sie ein anderes Wort.",
+    "inShort": "Kurz erklärt"
   }
 }
