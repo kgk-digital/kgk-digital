@@ -4,7 +4,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(19);
+select plan(21);
 
 -- Anna: member. Tina: treasurer. Pat: chair.
 insert into auth.users (id, email, aud, role) values
@@ -41,6 +41,7 @@ select throws_ok($$select public.save_settings('{"fee.worker": {"amount": 1, "cu
 set local role authenticated;
 select pg_temp.act_as('a', 'aal2');
 select is((select count(*)::int from public.settings where key like 'payment.%'), 3, 'member reads how to pay');
+select is((select count(*)::int from public.settings where key not like 'payment.%' and key not like 'fee.%'), 0, 'member reads no other setting');
 select throws_ok($$select public.save_settings('{"fee.worker": {"amount": 1, "currency": "EUR"}}')$$, '42501', null, 'member changes nothing');
 
 select pg_temp.act_as('b', 'aal1');
@@ -59,8 +60,9 @@ select throws_ok($$select public.save_settings('{"association.legal": null}')$$,
 
 select pg_temp.act_as('c', 'aal2');
 select lives_ok($$select public.save_settings('{"payment.bank": {"holder": "KGK"}}')$$, 'chair changes the bank details');
-select throws_ok($$select public.save_settings('{"payment.bank": {"holder": "Other"}, "fee.student": {"amount": 1}}')$$,
-  '42501', null, 'chair does not change the fees');
+select lives_ok($$select public.save_settings('{"fee.student": {"amount": 26, "currency": "EUR"}}')$$, 'chair changes the fees as backup');
+select throws_ok($$select public.save_settings('{"payment.bank": {"holder": "Other"}, "association.legal": null}')$$,
+  '42501', null, 'chair does not change the other settings');
 select is((select value ->> 'holder' from public.settings where key = 'payment.bank'), 'KGK', 'all or nothing: the bank details stay');
 select throws_ok($$select public.save_settings('{"unknown": 1}')$$, '42501', null, 'no new key');
 select pg_temp.act_as('a', 'aal1');

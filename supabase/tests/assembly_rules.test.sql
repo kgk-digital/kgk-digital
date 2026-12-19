@@ -22,6 +22,10 @@ select ('10000000-0000-0000-0000-00000000000' || v.n)::uuid,
 from (values ('1', 'Sara', 'admitted'), ('a', 'Ana', 'admitted'), ('b', 'Ben', 'admitted'), ('c', 'Cleo', 'admitted'),
   ('d', 'Dan', 'admitted'), ('e', 'Eva', 'admitted'), ('f', 'Hugo', 'admitted'), ('8', 'Paul', 'pending'),
   ('9', 'Tom', 'admitted')) as v(n, name, admission);
+-- Invitations and the number of members count everybody: the demo members of a
+-- local database (supabase/seed) are no members during this test.
+update public.members set admission_status_id = (select id from public.admission_statuses where code = 'rejected')
+where email not like '%@test.local';
 -- Everybody has paid every year so far, except Eva and Tom the last one.
 insert into public.memberships (member_id, fiscal_year, amount_due, paid, paid_at)
 select m.id, y, 30, true, now() from public.members m, generate_series(2020, 2027) y

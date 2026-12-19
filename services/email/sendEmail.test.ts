@@ -10,11 +10,7 @@ const samples: { [T in keyof EmailData]: EmailData[T] } = {
   "application-received": { firstName: "Lea" },
   "application-received-board": {
     fullName: "Lea Mbarga",
-    email: "lea@example.de",
-    birthDate: "2009-03-01",
     feeCategory: "student",
-    minorWithGuardianConsent: true,
-    wantsMentor: false,
   },
   "application-already-known": { signInUrl: "https://kgk-ev.com/fr/anmelden" },
   "application-decided": { firstName: "Lea", admitted: true, signInUrl: "https://kgk-ev.com/fr/anmelden" },
@@ -84,7 +80,7 @@ describe("renderEmail", () => {
     expect(email.text).not.toContain("Hello Lea");
 
     const french = await renderEmail("assembly-invitation", "fr", data);
-    expect(french.text.indexOf("Bonjour Lea")).toBeLessThan(french.text.indexOf("Hallo Lea"));
+    expect(french.text.indexOf("Bonjour Lea")).toBeLessThan(french.text.indexOf("Guten Tag Lea"));
   });
 
   it("escapes what visitors type", async () => {
