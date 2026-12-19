@@ -23,19 +23,27 @@ export async function getMyProfile(): Promise<MyProfile | null> {
 
   const { data, error } = await supabase
     .from("members")
-    .select("first_name, last_name, email, phone, birth_date, address, wants_mentor, newsletter_opt_in, fee_categories(code)")
+    .select("id, first_name, last_name, email, birth_date, wants_mentor, newsletter_opt_in, fee_categories(code)")
     .eq("auth_user_id", session.claims.sub)
     .maybeSingle();
   if (error) throw new Error(`profile select failed: ${error.code} ${error.message}`);
   if (!data) return null;
 
+  // Phone and address are closed columns: only this function gives them (card
+  // #112). A treasurer gets every member from it, so name the own record.
+  const { data: contact, error: contactError } = await supabase
+    .rpc("member_contact_details")
+    .eq("member_id", data.id)
+    .single<{ phone: string | null; address: string }>();
+  if (contactError) throw new Error(`contact select failed: ${contactError.code} ${contactError.message}`);
+
   return {
     firstName: data.first_name,
     lastName: data.last_name,
     email: data.email,
-    phone: data.phone ?? "",
+    phone: contact.phone ?? "",
     birthDate: data.birth_date,
-    address: data.address,
+    address: contact.address,
     feeCategory: code(data.fee_categories),
     wantsMentor: data.wants_mentor,
     newsletterOptIn: data.newsletter_opt_in,
