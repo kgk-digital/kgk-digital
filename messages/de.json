@@ -203,6 +203,7 @@
   "BoardArea": {
     "title": "Vorstandsbereich",
     "intro": "Sie sind mit zwei Faktoren angemeldet. Die Werkzeuge des Vorstands folgen hier.",
+    "feesLink": "Mitgliedsbeiträge",
     "registerLink": "Mitgliederregister"
   },
   "JoinPage": {
@@ -383,6 +384,41 @@
     "clear": "Suche löschen",
     "noResults": "Keine Treffer. Versuchen Sie ein anderes Wort.",
     "inShort": "Kurz erklärt"
+  },
+  "BoardFees": {
+    "title": "Mitgliedsbeiträge",
+    "back": "Vorstandsbereich",
+    "loading": "Wird geladen …",
+    "openTitle": "Gemeldete Zahlungen ({count})",
+    "openText": "Bestätigen Sie erst, wenn das Geld auf dem Konto ist. Erst dann gilt der Beitrag als bezahlt.",
+    "openEmpty": "Keine Zahlung wartet auf eine Entscheidung.",
+    "paymentLine": "Geschäftsjahr {year} · {method} · bezahlt am {date}",
+    "amountDiffers": "Betrag weicht ab: {amount} erwartet",
+    "confirm": "Eingang bestätigen",
+    "reject": "Nicht eingegangen",
+    "askConfirm": "Zahlung von {name} über {amount} bestätigen? Das lässt sich nicht rückgängig machen.",
+    "askReject": "Zahlung von {name} über {amount} als nicht eingegangen markieren? Das lässt sich nicht rückgängig machen.",
+    "result": {
+      "confirmed": "Die Zahlung ist bestätigt, der Beitrag gilt als bezahlt.",
+      "rejected": "Die Zahlung ist als nicht eingegangen markiert. Das Mitglied kann sie neu melden.",
+      "not_open": "Über diese Zahlung wurde schon entschieden.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    },
+    "unpaidTitle": "Offene Beiträge {year} ({count})",
+    "unpaidText": "Aufgenommene Mitglieder ohne bezahlten Beitrag und ohne gemeldete Zahlung. Ehrenmitglieder sind beitragsfrei.",
+    "unpaidEmpty": "Alle Beiträge sind bezahlt oder gemeldet.",
+    "unpaidYears": "{count} Geschäftsjahre in Folge offen",
+    "reminder": "Erinnerung schreiben",
+    "reminderFor": "Erinnerung an {name} schreiben",
+    "reminderLanguage": "Sprache der Nachricht",
+    "copy": "Text kopieren",
+    "copied": "Kopiert",
+    "openMail": "Als E-Mail öffnen",
+    "reminderText": {
+      "language": "Deutsch",
+      "subject": "Ihr Mitgliedsbeitrag {year} bei der KGK e.V.",
+      "body": "Guten Tag {name},\n\nIhr Mitgliedsbeitrag für das Geschäftsjahr {year} ist noch offen: {amount}.\nVerwendungszweck: {reference}\n\nWie Sie zahlen können, steht im Mitgliederbereich unter „Mein Beitrag“. Bitte melden Sie dort auch Ihre Zahlung. Haben Sie schon gezahlt? Dann reicht die Meldung.\n\nViele Grüße\nKGK e.V."
+    }
   },
   "MemberRegister": {
     "title": "Mitgliederregister",
