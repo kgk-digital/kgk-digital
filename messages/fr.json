@@ -106,7 +106,8 @@
   "MemberArea": {
     "title": "Mon espace",
     "signedInAs": "Connecté avec {email}",
-    "signOut": "Se déconnecter"
+    "signOut": "Se déconnecter",
+    "profileLink": "Mon profil"
   },
   "TwoFactor": {
     "title": "Double authentification",
@@ -328,5 +329,22 @@
       "student": "Étudiants / apprentis",
       "worker": "Actifs"
     }
+  },
+  "MemberProfile": {
+    "title": "Mon profil",
+    "back": "Mon espace",
+    "loading": "Chargement …",
+    "intro": "Gardez vos données à jour. Les modifications sont appliquées immédiatement.",
+    "noMember": "Aucune adhésion n'est liée à ce compte. Pour toute question, contactez le bureau.",
+    "phone": "Téléphone (facultatif)",
+    "feeCategory": "Catégorie de cotisation",
+    "feeCategoryHint": "Par exercice. Une cotisation déjà payée ne change pas. Le bureau peut demander un justificatif.",
+    "save": "Enregistrer",
+    "saving": "Enregistrement …",
+    "saved": "Votre profil est enregistré.",
+    "invalid": "Merci de vérifier les champs signalés.",
+    "error": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
+    "fixedTitle": "E-mail et date de naissance",
+    "fixedText": "L'adresse e-mail sert à vous connecter, et des règles des statuts dépendent de la date de naissance. En cas d'erreur, écrivez au bureau, qui la corrigera."
   }
 }
