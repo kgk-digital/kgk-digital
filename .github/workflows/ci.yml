@@ -66,6 +66,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Linux gives outgoing connections a random port from 32768 up, and that
+      # range contains 54322, the port of the test database. If a connection has
+      # it, the database cannot start ("address already in use"). Keep it free.
+      - run: sudo sysctl -w net.ipv4.ip_local_port_range="55000 65000"
       # Starts an empty PostgreSQL in Docker and applies every file of
       # supabase/migrations in order, then the seed. Any SQL error fails the job.
       - run: npx supabase db start
