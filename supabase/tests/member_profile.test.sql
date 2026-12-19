@@ -33,7 +33,7 @@ select lives_ok($$
 $$, 'member: changes their own fee category');
 
 select throws_ok(format('update public.members set %s where id = %L', v.change, '10000000-0000-0000-0000-00000000000a'),
-  '42501', 'Only the board can change these fields', 'member: cannot change ' || v.change)
+  '42501', 'Only the chair or the secretary can change these fields', 'member: cannot change ' || v.change)
 from (values
   ('email = ''x@test.local'''),
   ('birth_date = ''2000-01-01'''),

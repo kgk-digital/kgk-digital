@@ -43,7 +43,7 @@ begin
   end if;
 
   if to_jsonb(new) - v_allowed is distinct from to_jsonb(old) - v_allowed then
-    raise exception 'Only the board can change these fields'
+    raise exception 'Only the chair or the secretary can change these fields'
       using errcode = '42501'; -- insufficient_privilege
   end if;
 
