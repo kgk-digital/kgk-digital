@@ -45,15 +45,16 @@ export const supabaseFeeStore: FeeStore = {
     };
   },
 
-  async getPayments(memberId, fiscalYear) {
+  async getPayments(memberId) {
     const { data, error } = await (await createClient())
       .from("payments")
-      .select("amount, paid_on, reference, payment_methods(code), payment_states(code)")
+      .select("fiscal_year, amount, paid_on, reference, payment_methods(code), payment_states(code)")
       .eq("member_id", memberId)
-      .eq("fiscal_year", fiscalYear)
-      .order("created_at");
+      .order("fiscal_year", { ascending: false })
+      .order("created_at", { ascending: false });
     if (error) fail("payments select", error);
     return data.map((row) => ({
+      fiscalYear: row.fiscal_year,
       method: code(row.payment_methods) as PaymentMethod,
       state: code(row.payment_states) as PaymentState,
       amount: euroToCents(row.amount),

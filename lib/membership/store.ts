@@ -3,7 +3,7 @@ import type { ApplicationStore } from "@/domain/membership/submit";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 // Saves membership applications in Supabase (card #77) through the function
-// submit_membership_application (migration 20261214120000). Visitors have no
+// submit_membership_application (migration 20261219131000). Visitors have no
 // right on the members table, so the server calls it with the secret key.
 export const supabaseApplicationStore: ApplicationStore = {
   async save(application) {

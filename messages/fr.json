@@ -348,7 +348,7 @@
       "phoneInvalid": "Utilisez seulement des chiffres, des espaces et + ( ) - /.",
       "birthDateRequired": "Indiquez votre date de naissance.",
       "birthDateInvalid": "Vérifiez votre date de naissance.",
-      "tooYoung": "L'adhésion est possible à partir de 17 ans (statuts § 3.1).",
+      "tooYoung": "L'adhésion est possible à partir de 18 ans.",
       "addressRequired": "Indiquez votre adresse.",
       "tooLong": "Ce texte est trop long.",
       "feeCategoryRequired": "Choisissez une catégorie de cotisation.",
@@ -372,15 +372,16 @@
       "confirmed": "Payée",
       "exempt": "Exonéré",
       "not_admitted": "Pas de cotisation",
-      "not_member": "Pas de cotisation"
+      "not_member": "Pas de cotisation",
+      "excluded": "Pas de cotisation"
     },
     "statusText": {
-      "due": "Vous pouvez payer par PayPal ou par virement. Prévenez-nous ensuite, pour que la trésorière puisse retrouver le paiement.",
-      "declared": "Merci ! Votre paiement est déclaré. Dès que la trésorière l'aura confirmé, votre cotisation apparaîtra comme payée.",
+      "declared": "Merci ! Votre paiement est déclaré. Dès que la trésorerie l'aura confirmé, votre cotisation apparaîtra comme payée.",
       "confirmed": "Votre cotisation pour cet exercice est payée. Merci !",
       "exempt": "En tant que membre d'honneur, vous ne payez pas de cotisation.",
       "not_admitted": "La cotisation n'est due qu'après l'admission par l'assemblée des membres (statuts § 5 (5)).",
-      "not_member": "Votre adhésion commence lors d'un exercice ultérieur."
+      "not_member": "Votre adhésion commence lors d'un exercice ultérieur.",
+      "excluded": "Deux exercices de suite sont impayés (statuts § 4 (1)). Merci de contacter le bureau."
     },
     "paypalTitle": "Payer par PayPal",
     "paypalText": "PayPal s'ouvre dans un nouvel onglet, avec le montant déjà indiqué.",
@@ -401,7 +402,7 @@
     "copyLabel": "Copier : {field}",
     "declareTitle": "J'ai payé",
     "declareText": "Vous avez déjà payé ? Signalez-le ici.",
-    "declareHint": "La trésorière vérifie la réception du paiement et le confirme.",
+    "declareHint": "La trésorerie vérifie la réception du paiement et le confirme.",
     "methodLabel": "Moyen de paiement",
     "paidOnLabel": "Date du paiement",
     "methods": {
@@ -410,7 +411,7 @@
     },
     "submit": "Signaler le paiement",
     "sending": "Envoi …",
-    "declared": "Merci ! Votre paiement est déclaré. La trésorière le confirmera dès sa réception.",
+    "declared": "Merci ! Votre paiement est déclaré. La trésorerie le confirmera dès sa réception.",
     "errors": {
       "generic": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
       "method": "Merci de choisir un moyen de paiement.",
@@ -420,21 +421,31 @@
       "not_member": "Aucune cotisation n'est due pour cet exercice.",
       "exempt": "En tant que membre d'honneur, vous ne payez pas de cotisation.",
       "date_in_future": "La date du paiement ne peut pas être dans le futur.",
-      "date_invalid": "Merci d'indiquer une date valide."
+      "date_invalid": "Merci d'indiquer une date valide.",
+      "excluded": "Deux exercices de suite sont impayés. Merci de contacter le bureau.",
+      "year_not_open": "Aucune cotisation n'est due pour cet exercice."
     },
     "historyTitle": "Paiements",
     "history": {
       "date": "Date",
       "method": "Moyen",
       "amount": "Montant",
-      "state": "État"
+      "state": "État",
+      "year": "Exercice"
     },
     "states": {
       "declared": "Déclaré",
       "confirmed": "Confirmé",
       "rejected": "Non reçu"
     },
-    "dueDate": "À payer avant le {date}"
+    "dueDate": "À payer avant le {date}",
+    "earlierYears": "Pour un exercice précédent, aucune cotisation n'est encore confirmée. Merci de régler ou de déclarer ce paiement ici : après deux exercices impayés de suite, l'adhésion prend fin (statuts § 4 (1)).",
+    "dueText": {
+      "both": "Vous pouvez payer par PayPal ou par virement. Déclarez ensuite le paiement ici, pour que la trésorerie puisse le retrouver.",
+      "paypal": "Vous pouvez payer par PayPal. Déclarez ensuite le paiement ici, pour que la trésorerie puisse le retrouver.",
+      "bank_transfer": "Vous pouvez payer par virement. Déclarez ensuite le paiement ici, pour que la trésorerie puisse le retrouver.",
+      "none": "Les moyens de paiement sont en cours de mise en place. Pour toute question, contactez le bureau."
+    }
   },
   "StatutesPage": {
     "eyebrow": "Statuts",
@@ -527,7 +538,6 @@
     },
     "save": "Enregistrer",
     "saving": "Enregistrement…",
-    "readOnly": "Seule la trésorière peut modifier ces données.",
     "result": {
       "saved": "Enregistré. Le changement s’applique dès maintenant.",
       "invalid": "Vérifiez les champs signalés.",
@@ -549,20 +559,65 @@
       }
     }
   },
+  "MemberRegister": {
+    "title": "Registre des membres",
+    "back": "Espace bureau",
+    "loading": "Chargement …",
+    "intro": "Tous les membres et les demandes. Le statut vaut pour l'exercice en cours et se calcule à partir de l'admission et des cotisations (statuts § 4).",
+    "search": "Chercher un nom ou un e-mail",
+    "export": "Export CSV",
+    "exportHint": "L'export contient tous les membres du statut choisi, sans tenir compte de la recherche. Ce sont des données personnelles : à utiliser seulement pour l'association, puis à supprimer.",
+    "count": "{count, plural, =0 {Aucune personne trouvée} one {# personne} other {# personnes}}",
+    "name": "Nom",
+    "lastName": "Nom",
+    "firstName": "Prénom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "address": "Adresse",
+    "status": "Statut",
+    "feeCategory": "Catégorie de cotisation",
+    "joined": "Membre depuis",
+    "fiscalYear": "{start}/{end}",
+    "statuses": {
+      "all": "Tous",
+      "active": "Actif",
+      "dormant": "Dormant",
+      "excluded": "Exclu",
+      "honorary": "Membre d'honneur",
+      "pending": "Demande en attente",
+      "rejected": "Refusé",
+      "later": "Commence plus tard"
+    },
+    "feeCategories": {
+      "student": "Étudiants / apprentis",
+      "worker": "Actifs"
+    }
+  },
+  "MemberProfile": {
+    "title": "Mon profil",
+    "back": "Mon espace",
+    "loading": "Chargement …",
+    "intro": "Gardez vos données à jour. Les modifications sont appliquées immédiatement.",
+    "noMember": "Aucune adhésion n'est liée à ce compte. Pour toute question, contactez le bureau.",
+    "phone": "Téléphone (facultatif)",
+    "feeCategory": "Catégorie de cotisation",
+    "feeCategoryHint": "Par exercice. Une cotisation déjà payée ne change pas. Le bureau peut demander un justificatif.",
+    "save": "Enregistrer",
+    "saving": "Enregistrement …",
+    "saved": "Votre profil est enregistré.",
+    "invalid": "Merci de vérifier les champs signalés.",
+    "error": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
+    "fixedTitle": "E-mail et date de naissance",
+    "fixedText": "L'adresse e-mail sert à vous connecter, et des règles des statuts dépendent de la date de naissance. En cas d'erreur, écrivez au bureau, qui la corrigera."
+  },
   "Emails": {
     "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Registre des associations VR 30581, Amtsgericht Kaiserslautern. Cet e-mail a été envoyé automatiquement par le site de la KGK.",
     "signature": "Bien cordialement,\nle bureau de la KGK e.V.",
-    "yes": "Oui",
-    "no": "Non",
-    "notMinor": "Pas nécessaire (majeur)",
     "notGiven": "non indiquée",
     "fields": {
       "name": "Nom",
       "email": "E-mail",
-      "birthDate": "Date de naissance",
       "feeCategory": "Catégorie de cotisation",
-      "guardianConsent": "Accord du représentant légal",
-      "wantsMentor": "Souhaite un parrain / une marraine",
       "topic": "Sujet",
       "arrivalDate": "Arrivée à Kaiserslautern",
       "message": "Message"
@@ -582,7 +637,7 @@
       "subject": "Nouvelle demande d'adhésion : {name}",
       "preview": "Une nouvelle demande attend l'assemblée des membres.",
       "intro": "Une nouvelle demande d'adhésion est arrivée par le site :",
-      "next": "La demande figure dans l'espace bureau avec le statut « Demande en attente ». À présenter à la prochaine assemblée des membres."
+      "next": "Toutes les informations figurent dans le registre des membres. À présenter à la prochaine assemblée des membres."
     },
     "applicationAlreadyKnown": {
       "subject": "Votre demande auprès de la KGK e.V.",
@@ -637,7 +692,8 @@
       "topicRequired": "Choisissez un sujet.",
       "dateInvalid": "Indiquez une date valide.",
       "tooLong": "Ce texte est trop long."
-    }
+    },
+    "needHint": "Merci de ne pas indiquer de numéro de pièce d’identité ou de titre de séjour."
   },
   "ContactPage": {
     "eyebrow": "Contact",
@@ -677,57 +733,6 @@
     "disclaimer": "Ces repères sont indicatifs. Vérifiez toujours règles et délais auprès des services officiels.",
     "mentoringTitle": "Demander un parrainage",
     "mentoringText": "Un membre de la KGK vous accompagne pendant vos premières semaines."
-  },
-  "MemberRegister": {
-    "title": "Registre des membres",
-    "back": "Espace bureau",
-    "loading": "Chargement …",
-    "intro": "Tous les membres et les demandes. Le statut vaut pour l'exercice en cours et se calcule à partir de l'admission et des cotisations (statuts § 4).",
-    "search": "Chercher un nom ou un e-mail",
-    "export": "Export CSV",
-    "exportHint": "L'export contient tous les membres du statut choisi, sans tenir compte de la recherche. Ce sont des données personnelles : à utiliser seulement pour l'association, puis à supprimer.",
-    "count": "{count, plural, =0 {Aucune personne trouvée} one {# personne} other {# personnes}}",
-    "name": "Nom",
-    "lastName": "Nom",
-    "firstName": "Prénom",
-    "email": "E-mail",
-    "phone": "Téléphone",
-    "address": "Adresse",
-    "status": "Statut",
-    "feeCategory": "Catégorie de cotisation",
-    "joined": "Membre depuis",
-    "fiscalYear": "{start}/{end}",
-    "statuses": {
-      "all": "Tous",
-      "active": "Actif",
-      "dormant": "Dormant",
-      "excluded": "Exclu",
-      "honorary": "Membre d'honneur",
-      "pending": "Demande en attente",
-      "rejected": "Refusé",
-      "later": "Commence plus tard"
-    },
-    "feeCategories": {
-      "student": "Étudiants / apprentis",
-      "worker": "Actifs"
-    }
-  },
-  "MemberProfile": {
-    "title": "Mon profil",
-    "back": "Mon espace",
-    "loading": "Chargement …",
-    "intro": "Gardez vos données à jour. Les modifications sont appliquées immédiatement.",
-    "noMember": "Aucune adhésion n'est liée à ce compte. Pour toute question, contactez le bureau.",
-    "phone": "Téléphone (facultatif)",
-    "feeCategory": "Catégorie de cotisation",
-    "feeCategoryHint": "Par exercice. Une cotisation déjà payée ne change pas. Le bureau peut demander un justificatif.",
-    "save": "Enregistrer",
-    "saving": "Enregistrement …",
-    "saved": "Votre profil est enregistré.",
-    "invalid": "Merci de vérifier les champs signalés.",
-    "error": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
-    "fixedTitle": "E-mail et date de naissance",
-    "fixedText": "L'adresse e-mail sert à vous connecter, et des règles des statuts dépendent de la date de naissance. En cas d'erreur, écrivez au bureau, qui la corrigera."
   },
   "BoardEvents": {
     "title": "Gérer les activités",

@@ -41,13 +41,9 @@ async function SettingsContent({ locale }: { locale: string }) {
   if (!data?.claims) return redirect({ href: "/anmelden", locale });
   if (data.claims.aal !== "aal2") return redirect({ href: "/zwei-faktor", locale });
 
-  // Same roles as the policies of the table settings (specs § 2.2).
-  const [treasurer, bankEditor] = await Promise.all([
-    supabase.rpc("has_board_role", { role_codes: ["treasurer"] }),
-    supabase.rpc("has_board_role", { role_codes: ["treasurer", "president"] }),
-  ]);
-  if (bankEditor.data !== true) return redirect({ href: "/vorstand", locale });
-  const isTreasurer = treasurer.data === true;
+  // Same roles as the policy settings_update: treasurer, chair as backup.
+  const { data: canEdit } = await supabase.rpc("has_board_role", { role_codes: ["treasurer", "president"] });
+  if (canEdit !== true) return redirect({ href: "/vorstand", locale });
 
   const t = await getTranslations("BoardSettings");
   const format = await getFormatter();
@@ -55,10 +51,9 @@ async function SettingsContent({ locale }: { locale: string }) {
   const euros = (value: number) => format.number(value, { minimumFractionDigits: 2, useGrouping: false });
   const bank = settings["payment.bank"];
 
-  const groups: { group: "fees" | "paypal" | "bank"; canEdit: boolean; fields: SettingsField[] }[] = [
+  const groups: { group: "fees" | "paypal" | "bank"; fields: SettingsField[] }[] = [
     {
       group: "fees",
-      canEdit: isTreasurer,
       fields: [
         { name: "student", value: euros(settings["fee.student"].amount), inputMode: "decimal" },
         { name: "worker", value: euros(settings["fee.worker"].amount), inputMode: "decimal" },
@@ -68,12 +63,10 @@ async function SettingsContent({ locale }: { locale: string }) {
     },
     {
       group: "paypal",
-      canEdit: isTreasurer,
       fields: [{ name: "paypalMeUrl", value: settings["payment.paypal_me_url"], type: "url", hint: true }],
     },
     {
       group: "bank",
-      canEdit: true,
       fields: [
         { name: "holder", value: bank?.holder ?? "" },
         { name: "bank", value: bank?.bank ?? "" },
@@ -85,11 +78,11 @@ async function SettingsContent({ locale }: { locale: string }) {
 
   return (
     <>
-      {groups.map(({ group, canEdit, fields }) => (
+      {groups.map(({ group, fields }) => (
         <Card key={group}>
           <h2 className="text-xl">{t(`groups.${group}`)}</h2>
           <p className="mt-1 mb-5 text-muted">{t(`texts.${group}`)}</p>
-          <SettingsForm group={group} canEdit={canEdit} fields={fields} />
+          <SettingsForm group={group} fields={fields} />
         </Card>
       ))}
 
