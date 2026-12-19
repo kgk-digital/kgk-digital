@@ -283,6 +283,119 @@
       "submitFailed": "La demande n'a pas pu être envoyée pour le moment. Vos informations sont conservées : réessayez dans un instant."
     }
   },
+  "Emails": {
+    "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Registre des associations VR 30581, Amtsgericht Kaiserslautern. Cet e-mail a été envoyé automatiquement par le site de la KGK.",
+    "signature": "Bien cordialement,\nle bureau de la KGK e.V.",
+    "notGiven": "non indiquée",
+    "fields": {
+      "name": "Nom",
+      "email": "E-mail",
+      "feeCategory": "Catégorie de cotisation",
+      "topic": "Sujet",
+      "arrivalDate": "Arrivée à Kaiserslautern",
+      "message": "Message"
+    },
+    "feeCategories": {
+      "student": "Étudiants et apprentis",
+      "worker": "Actifs"
+    },
+    "applicationReceived": {
+      "subject": "Nous avons bien reçu votre demande d'adhésion",
+      "preview": "Merci pour votre demande auprès de la KGK e.V.",
+      "greeting": "Bonjour {firstName},",
+      "received": "merci pour votre demande d'adhésion ! Elle a bien été transmise au bureau.",
+      "next": "L'admission est décidée par la prochaine assemblée des membres (statuts § 3). Vous recevrez ensuite un e-mail avec la décision et pourrez vous connecter à l'espace membre."
+    },
+    "applicationReceivedBoard": {
+      "subject": "Nouvelle demande d'adhésion : {name}",
+      "preview": "Une nouvelle demande attend l'assemblée des membres.",
+      "intro": "Une nouvelle demande d'adhésion est arrivée par le site :",
+      "next": "Toutes les informations figurent dans le registre des membres. À présenter à la prochaine assemblée des membres."
+    },
+    "applicationAlreadyKnown": {
+      "subject": "Votre demande auprès de la KGK e.V.",
+      "preview": "Il existe déjà une demande ou une adhésion avec cette adresse.",
+      "text": "Une demande d'adhésion vient d'être envoyée avec cette adresse e-mail. Cette adresse a cependant déjà une demande ou une adhésion. Vous pouvez suivre où elle en est dans l'espace membre :",
+      "button": "Aller à l'espace membre",
+      "notYou": "Ce n'était pas vous ? Vous pouvez ignorer cet e-mail ; rien n'a été modifié."
+    },
+    "contactReceived": {
+      "subject": {
+        "contact": "Formulaire de contact : message de {name}",
+        "mentoring": "Demande de parrainage de {name}"
+      },
+      "preview": "Nouveau message reçu par le site",
+      "intro": {
+        "contact": "Un message est arrivé par le formulaire de contact du site :",
+        "mentoring": "Une demande de parrainage est arrivée par la page « Nouveau à Kaiserslautern » :"
+      },
+      "reply": "Avec « Répondre », vous écrivez directement à l'expéditeur."
+    }
+  },
+  "StatutesPage": {
+    "eyebrow": "Statuts",
+    "title": "Nos statuts",
+    "lead": "Version du 11 septembre 2019. Avec recherche et un résumé de chaque article.",
+    "germanBinding": "Seul le texte allemand fait foi. Les résumés en français aident à la compréhension et n'ont pas de valeur juridique.",
+    "searchLabel": "Rechercher dans les statuts",
+    "searchPlaceholder": "Rechercher dans les statuts …",
+    "toc": "Sommaire des statuts",
+    "results": "{count, plural, =0 {Aucun résultat} one {# article} other {# articles}} pour « {query} »",
+    "clear": "Effacer la recherche",
+    "noResults": "Aucun résultat. Essayez un autre mot (le texte est en allemand).",
+    "inShort": "En bref"
+  },
+  "MemberRegister": {
+    "title": "Registre des membres",
+    "back": "Espace bureau",
+    "loading": "Chargement …",
+    "intro": "Tous les membres et les demandes. Le statut vaut pour l'exercice en cours et se calcule à partir de l'admission et des cotisations (statuts § 4).",
+    "search": "Chercher un nom ou un e-mail",
+    "export": "Export CSV",
+    "exportHint": "L'export contient tous les membres du statut choisi, sans tenir compte de la recherche. Ce sont des données personnelles : à utiliser seulement pour l'association, puis à supprimer.",
+    "count": "{count, plural, =0 {Aucune personne trouvée} one {# personne} other {# personnes}}",
+    "name": "Nom",
+    "lastName": "Nom",
+    "firstName": "Prénom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "address": "Adresse",
+    "status": "Statut",
+    "feeCategory": "Catégorie de cotisation",
+    "joined": "Membre depuis",
+    "fiscalYear": "{start}/{end}",
+    "statuses": {
+      "all": "Tous",
+      "active": "Actif",
+      "dormant": "Dormant",
+      "excluded": "Exclu",
+      "honorary": "Membre d'honneur",
+      "pending": "Demande en attente",
+      "rejected": "Refusé",
+      "later": "Commence plus tard"
+    },
+    "feeCategories": {
+      "student": "Étudiants / apprentis",
+      "worker": "Actifs"
+    }
+  },
+  "MemberProfile": {
+    "title": "Mon profil",
+    "back": "Mon espace",
+    "loading": "Chargement …",
+    "intro": "Gardez vos données à jour. Les modifications sont appliquées immédiatement.",
+    "noMember": "Aucune adhésion n'est liée à ce compte. Pour toute question, contactez le bureau.",
+    "phone": "Téléphone (facultatif)",
+    "feeCategory": "Catégorie de cotisation",
+    "feeCategoryHint": "Par exercice. Une cotisation déjà payée ne change pas. Le bureau peut demander un justificatif.",
+    "save": "Enregistrer",
+    "saving": "Enregistrement …",
+    "saved": "Votre profil est enregistré.",
+    "invalid": "Merci de vérifier les champs signalés.",
+    "error": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
+    "fixedTitle": "E-mail et date de naissance",
+    "fixedText": "L'adresse e-mail sert à vous connecter, et des règles des statuts dépendent de la date de naissance. En cas d'erreur, écrivez au bureau, qui la corrigera."
+  },
   "PublicMessages": {
     "required": "Les champs marqués * sont obligatoires.",
     "name": "Nom",
@@ -357,69 +470,5 @@
     "disclaimer": "Ces repères sont indicatifs. Vérifiez toujours règles et délais auprès des services officiels.",
     "mentoringTitle": "Demander un parrainage",
     "mentoringText": "Un membre de la KGK vous accompagne pendant vos premières semaines."
-  },
-  "StatutesPage": {
-    "eyebrow": "Statuts",
-    "title": "Nos statuts",
-    "lead": "Version du 11 septembre 2019. Avec recherche et un résumé de chaque article.",
-    "germanBinding": "Seul le texte allemand fait foi. Les résumés en français aident à la compréhension et n'ont pas de valeur juridique.",
-    "searchLabel": "Rechercher dans les statuts",
-    "searchPlaceholder": "Rechercher dans les statuts …",
-    "toc": "Sommaire des statuts",
-    "results": "{count, plural, =0 {Aucun résultat} one {# article} other {# articles}} pour « {query} »",
-    "clear": "Effacer la recherche",
-    "noResults": "Aucun résultat. Essayez un autre mot (le texte est en allemand).",
-    "inShort": "En bref"
-  },
-  "MemberRegister": {
-    "title": "Registre des membres",
-    "back": "Espace bureau",
-    "loading": "Chargement …",
-    "intro": "Tous les membres et les demandes. Le statut vaut pour l'exercice en cours et se calcule à partir de l'admission et des cotisations (statuts § 4).",
-    "search": "Chercher un nom ou un e-mail",
-    "export": "Export CSV",
-    "exportHint": "L'export contient tous les membres du statut choisi, sans tenir compte de la recherche. Ce sont des données personnelles : à utiliser seulement pour l'association, puis à supprimer.",
-    "count": "{count, plural, =0 {Aucune personne trouvée} one {# personne} other {# personnes}}",
-    "name": "Nom",
-    "lastName": "Nom",
-    "firstName": "Prénom",
-    "email": "E-mail",
-    "phone": "Téléphone",
-    "address": "Adresse",
-    "status": "Statut",
-    "feeCategory": "Catégorie de cotisation",
-    "joined": "Membre depuis",
-    "fiscalYear": "{start}/{end}",
-    "statuses": {
-      "all": "Tous",
-      "active": "Actif",
-      "dormant": "Dormant",
-      "excluded": "Exclu",
-      "honorary": "Membre d'honneur",
-      "pending": "Demande en attente",
-      "rejected": "Refusé",
-      "later": "Commence plus tard"
-    },
-    "feeCategories": {
-      "student": "Étudiants / apprentis",
-      "worker": "Actifs"
-    }
-  },
-  "MemberProfile": {
-    "title": "Mon profil",
-    "back": "Mon espace",
-    "loading": "Chargement …",
-    "intro": "Gardez vos données à jour. Les modifications sont appliquées immédiatement.",
-    "noMember": "Aucune adhésion n'est liée à ce compte. Pour toute question, contactez le bureau.",
-    "phone": "Téléphone (facultatif)",
-    "feeCategory": "Catégorie de cotisation",
-    "feeCategoryHint": "Par exercice. Une cotisation déjà payée ne change pas. Le bureau peut demander un justificatif.",
-    "save": "Enregistrer",
-    "saving": "Enregistrement …",
-    "saved": "Votre profil est enregistré.",
-    "invalid": "Merci de vérifier les champs signalés.",
-    "error": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
-    "fixedTitle": "E-mail et date de naissance",
-    "fixedText": "L'adresse e-mail sert à vous connecter, et des règles des statuts dépendent de la date de naissance. En cas d'erreur, écrivez au bureau, qui la corrigera."
   }
 }
