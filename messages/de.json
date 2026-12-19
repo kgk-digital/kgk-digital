@@ -416,8 +416,8 @@
     "openMail": "Als E-Mail öffnen",
     "reminderText": {
       "language": "Deutsch",
-      "subject": "Dein Mitgliedsbeitrag {year} bei der KGK e.V.",
-      "body": "Hallo {name},\n\ndein Mitgliedsbeitrag für das Geschäftsjahr {year} ist noch offen: {amount}.\nVerwendungszweck: {reference}\n\nWie du zahlen kannst, steht im Mitgliederbereich unter „Mein Beitrag“. Bitte melde dort auch deine Zahlung. Hast du schon gezahlt? Dann reicht die Meldung.\n\nViele Grüße\nKGK e.V."
+      "subject": "Ihr Mitgliedsbeitrag {year} bei der KGK e.V.",
+      "body": "Guten Tag {name},\n\nIhr Mitgliedsbeitrag für das Geschäftsjahr {year} ist noch offen: {amount}.\nVerwendungszweck: {reference}\n\nWie Sie zahlen können, steht im Mitgliederbereich unter „Mein Beitrag“. Bitte melden Sie dort auch Ihre Zahlung. Haben Sie schon gezahlt? Dann reicht die Meldung.\n\nViele Grüße\nKGK e.V."
     }
   },
   "MemberRegister": {
