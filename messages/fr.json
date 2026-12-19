@@ -297,15 +297,16 @@
       "confirmed": "Payée",
       "exempt": "Exonéré",
       "not_admitted": "Pas de cotisation",
-      "not_member": "Pas de cotisation"
+      "not_member": "Pas de cotisation",
+      "excluded": "Pas de cotisation"
     },
     "statusText": {
-      "due": "Vous pouvez payer par PayPal ou par virement. Prévenez-nous ensuite, pour que la trésorière puisse retrouver le paiement.",
-      "declared": "Merci ! Votre paiement est déclaré. Dès que la trésorière l'aura confirmé, votre cotisation apparaîtra comme payée.",
+      "declared": "Merci ! Votre paiement est déclaré. Dès que la trésorerie l'aura confirmé, votre cotisation apparaîtra comme payée.",
       "confirmed": "Votre cotisation pour cet exercice est payée. Merci !",
       "exempt": "En tant que membre d'honneur, vous ne payez pas de cotisation.",
       "not_admitted": "La cotisation n'est due qu'après l'admission par l'assemblée des membres (statuts § 5 (5)).",
-      "not_member": "Votre adhésion commence lors d'un exercice ultérieur."
+      "not_member": "Votre adhésion commence lors d'un exercice ultérieur.",
+      "excluded": "Deux exercices de suite sont impayés (statuts § 4 (1)). Merci de contacter le bureau."
     },
     "paypalTitle": "Payer par PayPal",
     "paypalText": "PayPal s'ouvre dans un nouvel onglet, avec le montant déjà indiqué.",
@@ -326,7 +327,7 @@
     "copyLabel": "Copier : {field}",
     "declareTitle": "J'ai payé",
     "declareText": "Vous avez déjà payé ? Signalez-le ici.",
-    "declareHint": "La trésorière vérifie la réception du paiement et le confirme.",
+    "declareHint": "La trésorerie vérifie la réception du paiement et le confirme.",
     "methodLabel": "Moyen de paiement",
     "paidOnLabel": "Date du paiement",
     "methods": {
@@ -335,7 +336,7 @@
     },
     "submit": "Signaler le paiement",
     "sending": "Envoi …",
-    "declared": "Merci ! Votre paiement est déclaré. La trésorière le confirmera dès sa réception.",
+    "declared": "Merci ! Votre paiement est déclaré. La trésorerie le confirmera dès sa réception.",
     "errors": {
       "generic": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
       "method": "Merci de choisir un moyen de paiement.",
@@ -345,19 +346,29 @@
       "not_member": "Aucune cotisation n'est due pour cet exercice.",
       "exempt": "En tant que membre d'honneur, vous ne payez pas de cotisation.",
       "date_in_future": "La date du paiement ne peut pas être dans le futur.",
-      "date_invalid": "Merci d'indiquer une date valide."
+      "date_invalid": "Merci d'indiquer une date valide.",
+      "excluded": "Deux exercices de suite sont impayés. Merci de contacter le bureau.",
+      "year_not_open": "Aucune cotisation n'est due pour cet exercice."
     },
     "historyTitle": "Paiements",
     "history": {
       "date": "Date",
       "method": "Moyen",
       "amount": "Montant",
-      "state": "État"
+      "state": "État",
+      "year": "Exercice"
     },
     "states": {
       "declared": "Déclaré",
       "confirmed": "Confirmé",
       "rejected": "Non reçu"
+    },
+    "earlierYears": "Pour un exercice précédent, aucune cotisation n'est encore confirmée. Merci de régler ou de déclarer ce paiement ici : après deux exercices impayés de suite, l'adhésion prend fin (statuts § 4 (1)).",
+    "dueText": {
+      "both": "Vous pouvez payer par PayPal ou par virement. Déclarez ensuite le paiement ici, pour que la trésorerie puisse le retrouver.",
+      "paypal": "Vous pouvez payer par PayPal. Déclarez ensuite le paiement ici, pour que la trésorerie puisse le retrouver.",
+      "bank_transfer": "Vous pouvez payer par virement. Déclarez ensuite le paiement ici, pour que la trésorerie puisse le retrouver.",
+      "none": "Les moyens de paiement sont en cours de mise en place. Pour toute question, contactez le bureau."
     }
   },
   "StatutesPage": {

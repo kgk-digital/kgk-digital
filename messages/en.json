@@ -297,15 +297,16 @@
       "confirmed": "Paid",
       "exempt": "Exempt",
       "not_admitted": "No fee",
-      "not_member": "No fee"
+      "not_member": "No fee",
+      "excluded": "No fee"
     },
     "statusText": {
-      "due": "You can pay by PayPal or bank transfer. Then let us know, so the treasurer can match the payment.",
       "declared": "Thank you! Your payment is reported. Once the treasurer confirms it, your fee shows as paid.",
       "confirmed": "Your fee for this fiscal year is paid. Thank you!",
       "exempt": "As an honorary member you pay no fee.",
       "not_admitted": "The fee is only due after the members' assembly has admitted you (statute § 5 (5)).",
-      "not_member": "Your membership starts in a later fiscal year."
+      "not_member": "Your membership starts in a later fiscal year.",
+      "excluded": "Two fiscal years in a row are unpaid (statute § 4 (1)). Please contact the board."
     },
     "paypalTitle": "Pay with PayPal",
     "paypalText": "PayPal opens in a new tab, with the amount already filled in.",
@@ -345,19 +346,29 @@
       "not_member": "No fee is due for this fiscal year.",
       "exempt": "As an honorary member you pay no fee.",
       "date_in_future": "The day of payment cannot be in the future.",
-      "date_invalid": "Please enter a valid date."
+      "date_invalid": "Please enter a valid date.",
+      "excluded": "Two fiscal years in a row are unpaid. Please contact the board.",
+      "year_not_open": "No fee is due for this fiscal year."
     },
     "historyTitle": "Payments",
     "history": {
       "date": "Date",
       "method": "Method",
       "amount": "Amount",
-      "state": "State"
+      "state": "State",
+      "year": "Fiscal year"
     },
     "states": {
       "declared": "Reported",
       "confirmed": "Confirmed",
       "rejected": "Not received"
+    },
+    "earlierYears": "The fee of an earlier fiscal year is not confirmed yet. Please pay it or report the payment here: after two unpaid fiscal years in a row, the membership ends (statute § 4 (1)).",
+    "dueText": {
+      "both": "You can pay by PayPal or bank transfer. Then report the payment here, so the treasurer can match it.",
+      "paypal": "You can pay by PayPal. Then report the payment here, so the treasurer can match it.",
+      "bank_transfer": "You can pay by bank transfer. Then report the payment here, so the treasurer can match it.",
+      "none": "The ways to pay are being set up. If you have questions, please contact the board."
     }
   },
   "StatutesPage": {
