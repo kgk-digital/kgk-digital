@@ -1,6 +1,7 @@
 import "server-only";
 import type { MembershipRules } from "@/domain/membership/application";
 import { cacheLife } from "next/cache";
+import { demoStatutes } from "./statutes";
 import { berlinDate } from "@/lib/calendar";
 import {
   demoActivities,
@@ -17,6 +18,7 @@ import type {
   NewsItem,
   LegalInfo,
   Project,
+  StatuteArticle,
 } from "./types";
 
 export type {
@@ -27,6 +29,8 @@ export type {
   MembershipFees,
   NewsItem,
   Project,
+  StatuteArticle,
+  StatuteBlock,
   LegalInfo,
 } from "./types";
 
@@ -157,6 +161,14 @@ export async function getProjects(): Promise<Project[]> {
   cacheLife("hours");
 
   return demoProjects;
+}
+
+// The statute, article by article in its official order (card #74).
+export async function getStatutes(): Promise<StatuteArticle[]> {
+  "use cache";
+  cacheLife("hours");
+
+  return demoStatutes;
 }
 
 // Legal data for the Impressum and the privacy notice (card #93).

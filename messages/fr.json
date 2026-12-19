@@ -91,6 +91,47 @@
     "imprint": "Mentions légales",
     "privacy": "Confidentialité"
   },
+  "SignIn": {
+    "title": "Se connecter",
+    "intro": "Pour les membres : saisissez votre adresse e-mail. Nous vous envoyons un lien de connexion, sans mot de passe.",
+    "emailLabel": "Adresse e-mail",
+    "emailHint": "L'adresse indiquée dans votre demande d'adhésion.",
+    "submit": "Envoyer le lien",
+    "sending": "Envoi en cours…",
+    "sent": "Si cette adresse appartient à un membre, un lien de connexion est en route. Il est valable 1 heure. Pensez à regarder dans les spams.",
+    "invalid": "Veuillez saisir une adresse e-mail valide.",
+    "error": "Le lien n'a pas pu être envoyé. Veuillez réessayer dans quelques minutes.",
+    "linkError": "Ce lien a expiré ou a déjà été utilisé. Demandez-en simplement un nouveau."
+  },
+  "MemberArea": {
+    "title": "Mon espace",
+    "signedInAs": "Connecté avec {email}",
+    "signOut": "Se déconnecter",
+    "profileLink": "Mon profil"
+  },
+  "TwoFactor": {
+    "title": "Double authentification",
+    "introEnroll": "Pour le bureau, une deuxième étape est obligatoire : un code à 6 chiffres donné par une application d'authentification. Vous la configurez une seule fois.",
+    "step1": "Installez une application d'authentification sur votre téléphone (par ex. Google Authenticator, Microsoft Authenticator ou 2FAS).",
+    "step2": "Scannez ce QR code avec l'application.",
+    "qrAlt": "QR code pour l'application d'authentification",
+    "secretLabel": "Impossible de scanner ? Saisissez cette clé dans l'application :",
+    "step3": "Saisissez le code à 6 chiffres affiché par l'application.",
+    "introVerify": "Saisissez le code à 6 chiffres de votre application d'authentification.",
+    "codeLabel": "Code",
+    "codeHint": "Le code change toutes les 30 secondes.",
+    "submit": "Valider",
+    "verifying": "Vérification …",
+    "invalid": "Ce code n'est pas bon. Utilisez le code affiché en ce moment dans l'application.",
+    "error": "La vérification est impossible pour le moment. Réessayez dans un instant.",
+    "lostDevice": "Téléphone perdu ? Adressez-vous au bureau : il peut réinitialiser votre double authentification.",
+    "signOut": "Se déconnecter"
+  },
+  "BoardArea": {
+    "title": "Espace bureau",
+    "intro": "Vous êtes connecté avec deux facteurs. Les outils du bureau arriveront ici.",
+    "registerLink": "Registre des membres"
+  },
   "Categories": {
     "sport": "Sport",
     "culture": "Culture",
@@ -133,6 +174,19 @@
     "title": "La vie de l'association",
     "none": "Pas encore d'actualités."
   },
+  "StatutesPage": {
+    "eyebrow": "Statuts",
+    "title": "Nos statuts",
+    "lead": "Version du 11 septembre 2019. Avec recherche et un résumé de chaque article.",
+    "germanBinding": "Seul le texte allemand fait foi. Les résumés en français aident à la compréhension et n'ont pas de valeur juridique.",
+    "searchLabel": "Rechercher dans les statuts",
+    "searchPlaceholder": "Rechercher dans les statuts …",
+    "toc": "Sommaire des statuts",
+    "results": "{count, plural, =0 {Aucun résultat} one {# article} other {# articles}} pour « {query} »",
+    "clear": "Effacer la recherche",
+    "noResults": "Aucun résultat. Essayez un autre mot (le texte est en allemand).",
+    "inShort": "En bref"
+  },
   "LegalPages": {
     "germanOnly": "Cette page n'existe qu'en allemand : c'est la version qui fait foi en droit allemand."
   },
@@ -162,45 +216,6 @@
     "full": "Complet",
     "noLimit": "Sans inscription, venez simplement.",
     "signUpSoon": "L'inscription en ligne arrive bientôt."
-  },
-  "SignIn": {
-    "title": "Se connecter",
-    "intro": "Pour les membres : saisissez votre adresse e-mail. Nous vous envoyons un lien de connexion, sans mot de passe.",
-    "emailLabel": "Adresse e-mail",
-    "emailHint": "L'adresse indiquée dans votre demande d'adhésion.",
-    "submit": "Envoyer le lien",
-    "sending": "Envoi en cours…",
-    "sent": "Si cette adresse appartient à un membre, un lien de connexion est en route. Il est valable 1 heure. Pensez à regarder dans les spams.",
-    "invalid": "Veuillez saisir une adresse e-mail valide.",
-    "error": "Le lien n'a pas pu être envoyé. Veuillez réessayer dans quelques minutes.",
-    "linkError": "Ce lien a expiré ou a déjà été utilisé. Demandez-en simplement un nouveau."
-  },
-  "MemberArea": {
-    "title": "Mon espace",
-    "signedInAs": "Connecté avec {email}",
-    "signOut": "Se déconnecter"
-  },
-  "TwoFactor": {
-    "title": "Double authentification",
-    "introEnroll": "Pour le bureau, une deuxième étape est obligatoire : un code à 6 chiffres donné par une application d'authentification. Vous la configurez une seule fois.",
-    "step1": "Installez une application d'authentification sur votre téléphone (par ex. Google Authenticator, Microsoft Authenticator ou 2FAS).",
-    "step2": "Scannez ce QR code avec l'application.",
-    "qrAlt": "QR code pour l'application d'authentification",
-    "secretLabel": "Impossible de scanner ? Saisissez cette clé dans l'application :",
-    "step3": "Saisissez le code à 6 chiffres affiché par l'application.",
-    "introVerify": "Saisissez le code à 6 chiffres de votre application d'authentification.",
-    "codeLabel": "Code",
-    "codeHint": "Le code change toutes les 30 secondes.",
-    "submit": "Valider",
-    "verifying": "Vérification …",
-    "invalid": "Ce code n'est pas bon. Utilisez le code affiché en ce moment dans l'application.",
-    "error": "La vérification est impossible pour le moment. Réessayez dans un instant.",
-    "lostDevice": "Téléphone perdu ? Adressez-vous au bureau : il peut réinitialiser votre double authentification.",
-    "signOut": "Se déconnecter"
-  },
-  "BoardArea": {
-    "title": "Espace bureau",
-    "intro": "Vous êtes connecté avec deux facteurs. Les outils du bureau arriveront ici."
   },
   "JoinPage": {
     "eyebrow": "Adhérer",
@@ -280,5 +295,56 @@
       "privacyRequired": "Sans votre accord, nous ne pouvons pas traiter votre demande.",
       "submitFailed": "La demande n'a pas pu être envoyée pour le moment. Vos informations sont conservées : réessayez dans un instant."
     }
+  },
+  "MemberRegister": {
+    "title": "Registre des membres",
+    "back": "Espace bureau",
+    "loading": "Chargement …",
+    "intro": "Tous les membres et les demandes. Le statut vaut pour l'exercice en cours et se calcule à partir de l'admission et des cotisations (statuts § 4).",
+    "search": "Chercher un nom ou un e-mail",
+    "export": "Export CSV",
+    "exportHint": "L'export contient tous les membres du statut choisi, sans tenir compte de la recherche. Ce sont des données personnelles : à utiliser seulement pour l'association, puis à supprimer.",
+    "count": "{count, plural, =0 {Aucune personne trouvée} one {# personne} other {# personnes}}",
+    "name": "Nom",
+    "lastName": "Nom",
+    "firstName": "Prénom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "address": "Adresse",
+    "status": "Statut",
+    "feeCategory": "Catégorie de cotisation",
+    "joined": "Membre depuis",
+    "fiscalYear": "{start}/{end}",
+    "statuses": {
+      "all": "Tous",
+      "active": "Actif",
+      "dormant": "Dormant",
+      "excluded": "Exclu",
+      "honorary": "Membre d'honneur",
+      "pending": "Demande en attente",
+      "rejected": "Refusé",
+      "later": "Commence plus tard"
+    },
+    "feeCategories": {
+      "student": "Étudiants / apprentis",
+      "worker": "Actifs"
+    }
+  },
+  "MemberProfile": {
+    "title": "Mon profil",
+    "back": "Mon espace",
+    "loading": "Chargement …",
+    "intro": "Gardez vos données à jour. Les modifications sont appliquées immédiatement.",
+    "noMember": "Aucune adhésion n'est liée à ce compte. Pour toute question, contactez le bureau.",
+    "phone": "Téléphone (facultatif)",
+    "feeCategory": "Catégorie de cotisation",
+    "feeCategoryHint": "Par exercice. Une cotisation déjà payée ne change pas. Le bureau peut demander un justificatif.",
+    "save": "Enregistrer",
+    "saving": "Enregistrement …",
+    "saved": "Votre profil est enregistré.",
+    "invalid": "Merci de vérifier les champs signalés.",
+    "error": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
+    "fixedTitle": "E-mail et date de naissance",
+    "fixedText": "L'adresse e-mail sert à vous connecter, et des règles des statuts dépendent de la date de naissance. En cas d'erreur, écrivez au bureau, qui la corrigera."
   }
 }
