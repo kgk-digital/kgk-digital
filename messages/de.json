@@ -434,5 +434,129 @@
     "error": "Das hat nicht geklappt. Bitte versuche es später noch einmal.",
     "fixedTitle": "E-Mail und Geburtsdatum",
     "fixedText": "Mit der E-Mail-Adresse meldest du dich an, und vom Geburtsdatum hängen Regeln der Satzung ab. Ist etwas falsch, schreib bitte dem Vorstand: er korrigiert es."
+  },
+  "Emails": {
+    "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Vereinsregister VR 30581, Amtsgericht Kaiserslautern. Diese E-Mail wurde automatisch von der Website der KGK versendet.",
+    "signature": "Viele Grüße\nder Vorstand der KGK e.V.",
+    "notGiven": "nicht angegeben",
+    "fields": {
+      "name": "Name",
+      "email": "E-Mail",
+      "feeCategory": "Beitragsgruppe",
+      "topic": "Betreff",
+      "arrivalDate": "Ankunft in Kaiserslautern",
+      "message": "Nachricht"
+    },
+    "feeCategories": {
+      "student": "Studierende und Auszubildende",
+      "worker": "Berufstätige"
+    },
+    "applicationReceived": {
+      "subject": "Wir haben Ihren Mitgliedsantrag erhalten",
+      "preview": "Danke für Ihren Antrag bei der KGK e.V.",
+      "greeting": "Guten Tag {firstName},",
+      "received": "danke für Ihren Mitgliedsantrag! Er ist beim Vorstand angekommen.",
+      "next": "Über die Aufnahme entscheidet die nächste Mitgliederversammlung (Satzung § 3). Danach bekommen Sie eine E-Mail mit der Entscheidung und können sich im Mitgliederbereich anmelden."
+    },
+    "applicationReceivedBoard": {
+      "subject": "Neuer Mitgliedsantrag: {name}",
+      "preview": "Ein neuer Antrag wartet auf die Mitgliederversammlung.",
+      "intro": "Über die Website ist ein neuer Mitgliedsantrag eingegangen:",
+      "next": "Alle Angaben stehen im Mitgliederregister. Bitte zur nächsten Mitgliederversammlung vorlegen."
+    },
+    "applicationAlreadyKnown": {
+      "subject": "Ihr Antrag bei der KGK e.V.",
+      "preview": "Mit dieser Adresse gibt es schon einen Antrag oder eine Mitgliedschaft.",
+      "text": "Gerade wurde mit dieser E-Mail-Adresse ein Mitgliedsantrag gestellt. Zu dieser Adresse gibt es aber schon einen Antrag oder eine Mitgliedschaft. Ihren Stand sehen Sie im Mitgliederbereich:",
+      "button": "Zum Mitgliederbereich",
+      "notYou": "Waren Sie das nicht? Dann können Sie diese E-Mail ignorieren; es wurde nichts geändert."
+    },
+    "contactReceived": {
+      "subject": {
+        "contact": "Kontaktformular: Nachricht von {name}",
+        "mentoring": "Patenschaftsanfrage von {name}"
+      },
+      "preview": "Neue Nachricht über die Website",
+      "intro": {
+        "contact": "Über das Kontaktformular der Website ist eine Nachricht eingegangen:",
+        "mentoring": "Über die Seite „Neu in Kaiserslautern“ ist eine Patenschaftsanfrage eingegangen:"
+      },
+      "reply": "Mit „Antworten“ schreiben Sie direkt an die absendende Person."
+    }
+  },
+  "PublicMessages": {
+    "required": "Felder mit * sind Pflichtfelder.",
+    "name": "Name",
+    "fullName": "Vor- und Nachname",
+    "email": "E-Mail",
+    "topic": "Betreff",
+    "message": "Nachricht",
+    "need": "Wobei brauchen Sie Hilfe?",
+    "arrivalDate": "Ankunft in Kaiserslautern",
+    "arrivalDateHint": "Optional, auch ungefähr.",
+    "topics": {
+      "general": "Allgemeine Frage",
+      "membership": "Mitgliedschaft",
+      "partnership": "Kooperation",
+      "press": "Presse und Institutionen",
+      "events": "Veranstaltungen"
+    },
+    "consentContact": "Ich bin einverstanden, dass meine Daten zur Beantwortung meiner Anfrage genutzt werden (DSGVO). *",
+    "consentMentoring": "Ich bin einverstanden, dass die KGK mich kontaktiert (DSGVO). *",
+    "send": "Senden",
+    "sendRequest": "Anfrage senden",
+    "sending": "Wird gesendet …",
+    "thanks": "Danke! Ihre Nachricht ist beim Vorstand angekommen. Wir antworten so bald wie möglich.",
+    "another": "Weitere Nachricht schreiben",
+    "failed": "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es in einem Moment erneut.",
+    "errors": {
+      "nameRequired": "Bitte geben Sie Ihren Namen an.",
+      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+      "messageRequired": "Bitte schreiben Sie eine Nachricht.",
+      "consentRequired": "Ohne Ihre Einwilligung können wir nicht antworten.",
+      "topicRequired": "Bitte wählen Sie einen Betreff.",
+      "dateInvalid": "Bitte geben Sie ein gültiges Datum an.",
+      "tooLong": "Dieser Text ist zu lang."
+    },
+    "needHint": "Bitte keine Ausweis- oder Aufenthaltsnummern angeben."
+  },
+  "ContactPage": {
+    "eyebrow": "Kontakt",
+    "title": "Schreiben Sie uns",
+    "lead": "Fragen, Kooperationen, Einladungen: auf Deutsch, Französisch oder Englisch."
+  },
+  "NewcomersPage": {
+    "title": "Neu in Kaiserslautern?",
+    "lead": "Wir zeigen Ihnen die wichtigsten ersten Schritte und vermitteln eine erfahrene Patin oder einen erfahrenen Paten.",
+    "stepsTitle": "Die ersten Schritte",
+    "steps": {
+      "address": {
+        "title": "Wohnsitz anmelden",
+        "text": "Anmeldung beim Bürgerbüro, in der Regel innerhalb von zwei Wochen nach dem Einzug."
+      },
+      "health": {
+        "title": "Krankenversicherung",
+        "text": "In Deutschland Pflicht, vor Einschreibung oder Arbeitsbeginn klären."
+      },
+      "bank": {
+        "title": "Bankkonto",
+        "text": "Für Miete, Gehalt und Zahlungen im Alltag."
+      },
+      "residence": {
+        "title": "Aufenthaltstitel",
+        "text": "Rechtzeitig einen Termin bei der Ausländerbehörde vereinbaren."
+      },
+      "university": {
+        "title": "Uni und Mobilität",
+        "text": "Einschreibung, Studierendenausweis und Ticket je nach Situation."
+      },
+      "community": {
+        "title": "Teil der Gemeinschaft werden",
+        "text": "Kommen Sie zu einer KGK-Veranstaltung und fragen Sie nach einer Patin oder einem Paten."
+      }
+    },
+    "disclaimer": "Diese Hinweise dienen der Orientierung. Regeln und Fristen bitte immer bei den offiziellen Stellen prüfen.",
+    "mentoringTitle": "Patenschaft anfragen",
+    "mentoringText": "Ein KGK-Mitglied begleitet Sie in den ersten Wochen."
   }
 }
