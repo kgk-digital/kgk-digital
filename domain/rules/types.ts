@@ -21,6 +21,14 @@ export type Rules = {
   noticeDays: number;
 };
 
+// Rules of the assemblies (cards #90 and #91).
+export type AssemblyRules = {
+  // Proxies one member may hold at an assembly (statute § 6.1 d).
+  maxProxies: number;
+  // Without a quorum, days until the second assembly (statute § 6.1 g).
+  retryWithinDays: number;
+};
+
 export type AdmissionStatus = "pending" | "admitted" | "rejected";
 
 export type MemberStatus =
