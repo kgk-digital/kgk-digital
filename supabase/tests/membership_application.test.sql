@@ -81,7 +81,7 @@ select set_config('request.jwt.claims',
   '{"sub": "00000000-0000-0000-0000-0000000000e1", "role": "authenticated", "aal": "aal1"}', true);
 select throws_ok(
   $$ update public.members set guardian_consent_at = null where email = 'lea@test.local' $$,
-  '42501', 'Only the board can change these fields',
+  '42501', 'Only the chair or the secretary can change these fields',
   'a member cannot change the date of the guardian consent'
 );
 reset role;
