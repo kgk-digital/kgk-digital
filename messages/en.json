@@ -179,7 +179,8 @@
     "title": "My area",
     "signedInAs": "Signed in as {email}",
     "signOut": "Sign out",
-    "feeLink": "My fee"
+    "feeLink": "My fee",
+    "profileLink": "My profile"
   },
   "TwoFactor": {
     "title": "Two-factor sign-in",
@@ -203,7 +204,8 @@
     "title": "Board area",
     "intro": "You are signed in with two factors. The board's tools will come here.",
     "feesLink": "Membership fees",
-    "settingsLink": "Settings"
+    "settingsLink": "Settings",
+    "registerLink": "Member register"
   },
   "JoinPage": {
     "eyebrow": "Join",
@@ -473,5 +475,56 @@
         "payment_reference_template": "Payment reference"
       }
     }
+  },
+  "MemberRegister": {
+    "title": "Member register",
+    "back": "Board area",
+    "loading": "Loading …",
+    "intro": "All members and applications. The status is for the current fiscal year and is computed from the admission and the fees (statutes § 4).",
+    "search": "Search a name or email",
+    "export": "CSV export",
+    "exportHint": "The export contains every member with the chosen status, whatever you searched for. This is personal data: use it only for the association, then delete it.",
+    "count": "{count, plural, =0 {Nobody found} one {# person} other {# people}}",
+    "name": "Name",
+    "lastName": "Last name",
+    "firstName": "First name",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "status": "Status",
+    "feeCategory": "Fee category",
+    "joined": "Member since",
+    "fiscalYear": "{start}/{end}",
+    "statuses": {
+      "all": "All",
+      "active": "Active",
+      "dormant": "Dormant",
+      "excluded": "Excluded",
+      "honorary": "Honorary member",
+      "pending": "Application pending",
+      "rejected": "Rejected",
+      "later": "Starts later"
+    },
+    "feeCategories": {
+      "student": "Students / apprentices",
+      "worker": "Employed"
+    }
+  },
+  "MemberProfile": {
+    "title": "My profile",
+    "back": "My area",
+    "loading": "Loading …",
+    "intro": "Keep your details up to date. Changes apply immediately.",
+    "noMember": "No membership is linked to this account. If you have questions, contact the board.",
+    "phone": "Phone (optional)",
+    "feeCategory": "Fee category",
+    "feeCategoryHint": "Per fiscal year. A fee you have already paid does not change. The board may ask for proof.",
+    "save": "Save",
+    "saving": "Saving …",
+    "saved": "Your profile is saved.",
+    "invalid": "Please check the marked fields.",
+    "error": "That did not work. Please try again later.",
+    "fixedTitle": "Email and date of birth",
+    "fixedText": "You sign in with your email address, and rules of the statutes depend on your date of birth. If something is wrong, write to the board and they will correct it."
   }
 }

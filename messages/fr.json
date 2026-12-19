@@ -179,7 +179,8 @@
     "title": "Mon espace",
     "signedInAs": "Connecté avec {email}",
     "signOut": "Se déconnecter",
-    "feeLink": "Ma cotisation"
+    "feeLink": "Ma cotisation",
+    "profileLink": "Mon profil"
   },
   "TwoFactor": {
     "title": "Double authentification",
@@ -203,7 +204,8 @@
     "title": "Espace bureau",
     "intro": "Vous êtes connecté avec deux facteurs. Les outils du bureau arriveront ici.",
     "feesLink": "Cotisations",
-    "settingsLink": "Réglages"
+    "settingsLink": "Réglages",
+    "registerLink": "Registre des membres"
   },
   "JoinPage": {
     "eyebrow": "Adhérer",
@@ -473,5 +475,56 @@
         "payment_reference_template": "Motif du virement"
       }
     }
+  },
+  "MemberRegister": {
+    "title": "Registre des membres",
+    "back": "Espace bureau",
+    "loading": "Chargement …",
+    "intro": "Tous les membres et les demandes. Le statut vaut pour l'exercice en cours et se calcule à partir de l'admission et des cotisations (statuts § 4).",
+    "search": "Chercher un nom ou un e-mail",
+    "export": "Export CSV",
+    "exportHint": "L'export contient tous les membres du statut choisi, sans tenir compte de la recherche. Ce sont des données personnelles : à utiliser seulement pour l'association, puis à supprimer.",
+    "count": "{count, plural, =0 {Aucune personne trouvée} one {# personne} other {# personnes}}",
+    "name": "Nom",
+    "lastName": "Nom",
+    "firstName": "Prénom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "address": "Adresse",
+    "status": "Statut",
+    "feeCategory": "Catégorie de cotisation",
+    "joined": "Membre depuis",
+    "fiscalYear": "{start}/{end}",
+    "statuses": {
+      "all": "Tous",
+      "active": "Actif",
+      "dormant": "Dormant",
+      "excluded": "Exclu",
+      "honorary": "Membre d'honneur",
+      "pending": "Demande en attente",
+      "rejected": "Refusé",
+      "later": "Commence plus tard"
+    },
+    "feeCategories": {
+      "student": "Étudiants / apprentis",
+      "worker": "Actifs"
+    }
+  },
+  "MemberProfile": {
+    "title": "Mon profil",
+    "back": "Mon espace",
+    "loading": "Chargement …",
+    "intro": "Gardez vos données à jour. Les modifications sont appliquées immédiatement.",
+    "noMember": "Aucune adhésion n'est liée à ce compte. Pour toute question, contactez le bureau.",
+    "phone": "Téléphone (facultatif)",
+    "feeCategory": "Catégorie de cotisation",
+    "feeCategoryHint": "Par exercice. Une cotisation déjà payée ne change pas. Le bureau peut demander un justificatif.",
+    "save": "Enregistrer",
+    "saving": "Enregistrement …",
+    "saved": "Votre profil est enregistré.",
+    "invalid": "Merci de vérifier les champs signalés.",
+    "error": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
+    "fixedTitle": "E-mail et date de naissance",
+    "fixedText": "L'adresse e-mail sert à vous connecter, et des règles des statuts dépendent de la date de naissance. En cas d'erreur, écrivez au bureau, qui la corrigera."
   }
 }
