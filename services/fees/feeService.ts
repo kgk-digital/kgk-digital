@@ -2,9 +2,10 @@ import { bankTransferInstructions, type BankDetails, type BankTransferInstructio
 import { paypalMeLink } from "../../adapters/payment/paypalMe";
 import {
   checkDeclaration,
-  feeStatus,
+  feeYears,
   type DeclarationError,
   type FeeMember,
+  type FeeRules,
   type FeeStatus,
   type PaymentMethod,
   type PaymentState,
@@ -12,8 +13,8 @@ import {
 import type { Cents } from "../../domain/fees/money";
 import { paymentReference } from "../../domain/fees/reference";
 
-// Fee service (card #81, specs § 8): what a member owes for a fiscal year, how
-// to pay it, and the declaration "Ich habe bezahlt". Used by the page
+// Fee service (card #81, specs § 8): what a member owes for each open fiscal
+// year, how to pay it, and the declaration "Ich habe bezahlt". Used by the page
 // "Mein Beitrag" (#82); the treasurer confirms or rejects in #87.
 
 export type FeeCategory = "student" | "worker";
@@ -25,6 +26,7 @@ export type MemberForFee = FeeMember & {
 };
 
 export type PaymentRecord = {
+  fiscalYear: number;
   method: PaymentMethod;
   state: PaymentState;
   amount: Cents;
@@ -44,7 +46,8 @@ export type NewDeclaration = {
 // Database side (lib/fees/store.ts).
 export type FeeStore = {
   getMember(memberId: string): Promise<MemberForFee | null>;
-  getPayments(memberId: string, fiscalYear: number): Promise<PaymentRecord[]>;
+  // Every payment of the member, all fiscal years.
+  getPayments(memberId: string): Promise<PaymentRecord[]>;
   saveDeclaration(declaration: NewDeclaration): Promise<void>;
 };
 
@@ -59,11 +62,12 @@ export type FeeSettings = {
 export type FeeDeps = {
   store: FeeStore;
   settings: FeeSettings;
-  // Tells the treasurer that a payment waits for her (specs § 8, step 4).
+  rules: FeeRules;
+  // Tells the treasurer that a payment waits for them (specs § 8, step 4).
   notifyTreasurer: (declaration: NewDeclaration & { memberName: string }) => Promise<void>;
 };
 
-export type FeeOverview = {
+export type FeeYear = {
   fiscalYear: number;
   status: FeeStatus;
   amount: Cents;
@@ -71,47 +75,69 @@ export type FeeOverview = {
   // Null when the setting is missing: the page disables that way of paying.
   paypalUrl: string | null;
   bankTransfer: BankTransferInstructions | null;
+};
+
+export type FeeOverview = {
+  // Earlier fiscal years not confirmed yet, oldest first, then the current one.
+  years: FeeYear[];
   history: PaymentRecord[];
 };
 
 export async function getFeeOverview(
   memberId: string,
-  fiscalYear: number,
-  { store, settings }: Pick<FeeDeps, "store" | "settings">,
+  currentFiscalYear: number,
+  { store, settings, rules }: Omit<FeeDeps, "notifyTreasurer">,
 ): Promise<FeeOverview | null> {
   const member = await store.getMember(memberId);
   if (!member) return null;
 
-  const history = await store.getPayments(memberId, fiscalYear);
-  const status = feeStatus(member, fiscalYear, history);
+  const history = await store.getPayments(memberId);
   const amount = settings.fees[member.feeCategory];
-  const reference = paymentReference(settings.referenceTemplate, { fiscalYear, ...member });
-  const payable = status === "due";
 
-  return {
-    fiscalYear,
-    status,
-    amount,
-    reference,
-    paypalUrl: payable ? paypalMeLink(settings.paypalMeUrl, amount) : null,
-    bankTransfer: payable ? bankTransferInstructions(settings.bank, amount, reference) : null,
-    history,
-  };
+  const years = feeYears(member, currentFiscalYear, history, rules).map(({ fiscalYear, status }) => {
+    const reference = paymentReference(settings.referenceTemplate, { fiscalYear, ...member });
+    const payable = status === "due";
+    return {
+      fiscalYear,
+      status,
+      amount,
+      reference,
+      paypalUrl: payable ? paypalMeLink(settings.paypalMeUrl, amount) : null,
+      bankTransfer: payable ? bankTransferInstructions(settings.bank, amount, reference) : null,
+    };
+  });
+  return { years, history };
 }
 
 export type DeclareResult = { ok: true } | { ok: false; error: DeclarationError | "unknown_member" };
 
 // "Ich habe bezahlt": records a payment in the state "declared". The amount
-// and the reference come from the settings, never from the browser.
+// and the reference come from the settings, never from the browser. The fiscal
+// year is the member's choice, accepted only when its fee is really due.
 export async function declarePayment(
-  input: { memberId: string; fiscalYear: number; method: PaymentMethod; paidOn: string; today: string },
-  { store, settings, notifyTreasurer }: FeeDeps,
+  input: {
+    memberId: string;
+    fiscalYear: number;
+    currentFiscalYear: number;
+    method: PaymentMethod;
+    paidOn: string;
+    today: string;
+  },
+  { store, settings, rules, notifyTreasurer }: FeeDeps,
 ): Promise<DeclareResult> {
   const member = await store.getMember(input.memberId);
   if (!member) return { ok: false, error: "unknown_member" };
 
-  const payments = await store.getPayments(input.memberId, input.fiscalYear);
-  const error = checkDeclaration(member, input.fiscalYear, payments, input.paidOn, input.today);
+  const payments = await store.getPayments(input.memberId);
+  const error = checkDeclaration(
+    member,
+    input.fiscalYear,
+    input.currentFiscalYear,
+    payments,
+    rules,
+    input.paidOn,
+    input.today,
+  );
   if (error) return { ok: false, error };
 
   const declaration: NewDeclaration = {
@@ -128,7 +154,7 @@ export async function declarePayment(
   try {
     await notifyTreasurer({ ...declaration, memberName: `${member.firstName} ${member.lastName}` });
   } catch {
-    // The treasurer also sees open declarations on her page (#87).
+    // The treasurer also sees open declarations on their page (#87).
   }
 
   return { ok: true };

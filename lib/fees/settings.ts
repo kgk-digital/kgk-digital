@@ -1,7 +1,12 @@
 import "server-only";
+import type { FeeRules } from "@/domain/fees/declaration";
 import { euroToCents } from "@/domain/fees/money";
 import { getMembershipFees } from "@/lib/content";
 import type { FeeSettings } from "@/services/fees/feeService";
+
+// Statute § 4 (1): excluded after 2 unpaid fiscal years in a row.
+// TODO(#61): membership rules from the rules table.
+export const feeRules: FeeRules = { dormantYearsToExclusion: 2 };
 
 // Fee settings of the treasurer (specs § 2.2). TODO(#61): read fee.student,
 // fee.worker, payment.paypal_me_url, payment.bank and
