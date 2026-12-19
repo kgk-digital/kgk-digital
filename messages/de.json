@@ -306,7 +306,7 @@
       "phoneInvalid": "Bitte nur Ziffern, Leerzeichen und + ( ) - / verwenden.",
       "birthDateRequired": "Bitte gib dein Geburtsdatum an.",
       "birthDateInvalid": "Bitte prüfe dein Geburtsdatum.",
-      "tooYoung": "Mitglied werden ist ab 17 Jahren möglich (Satzung § 3.1).",
+      "tooYoung": "Mitglied werden ist ab 18 Jahren möglich.",
       "addressRequired": "Bitte gib deine Adresse an.",
       "tooLong": "Dieser Text ist zu lang.",
       "feeCategoryRequired": "Bitte wähle eine Beitragsgruppe.",
@@ -322,7 +322,7 @@
     "back": "Mein Bereich",
     "loading": "Wird geladen …",
     "intro": "Der Jahresbeitrag gilt für ein Geschäftsjahr, vom 1. Oktober bis zum 30. September (Satzung § 1.4 und § 5).",
-    "noMember": "Zu diesem Konto gibt es keine Mitgliedschaft. Bei Fragen wende dich an den Vorstand.",
+    "noMember": "Zu diesem Konto gibt es keine Mitgliedschaft. Bei Fragen wenden Sie sich bitte an den Vorstand.",
     "yearTitle": "Geschäftsjahr {year}",
     "status": {
       "due": "Offen",
@@ -330,15 +330,16 @@
       "confirmed": "Bezahlt",
       "exempt": "Beitragsfrei",
       "not_admitted": "Kein Beitrag",
-      "not_member": "Kein Beitrag"
+      "not_member": "Kein Beitrag",
+      "excluded": "Kein Beitrag"
     },
     "statusText": {
-      "due": "Du kannst per PayPal oder Überweisung zahlen. Sag uns danach Bescheid, damit die Kassenwartin die Zahlung zuordnen kann.",
-      "declared": "Danke! Deine Zahlung ist gemeldet. Sobald die Kassenwartin sie bestätigt, wird dein Beitrag als bezahlt angezeigt.",
-      "confirmed": "Dein Beitrag für dieses Geschäftsjahr ist bezahlt. Danke!",
-      "exempt": "Als Ehrenmitglied zahlst du keinen Beitrag.",
+      "declared": "Danke! Ihre Zahlung ist gemeldet. Sobald die Kasse sie bestätigt, wird Ihr Beitrag als bezahlt angezeigt.",
+      "confirmed": "Ihr Beitrag für dieses Geschäftsjahr ist bezahlt. Danke!",
+      "exempt": "Als Ehrenmitglied zahlen Sie keinen Beitrag.",
       "not_admitted": "Der Beitrag wird erst nach der Aufnahme durch die Mitgliederversammlung fällig (Satzung § 5 (5)).",
-      "not_member": "Deine Mitgliedschaft beginnt in einem späteren Geschäftsjahr."
+      "not_member": "Ihre Mitgliedschaft beginnt in einem späteren Geschäftsjahr.",
+      "excluded": "Zwei Geschäftsjahre in Folge sind unbezahlt (Satzung § 4 (1)). Bitte wenden Sie sich an den Vorstand."
     },
     "paypalTitle": "Mit PayPal zahlen",
     "paypalText": "PayPal öffnet sich in einem neuen Tab, der Betrag ist schon eingetragen.",
@@ -358,8 +359,8 @@
     "copied": "Kopiert",
     "copyLabel": "{field} kopieren",
     "declareTitle": "Ich habe bezahlt",
-    "declareText": "Hast du schon gezahlt? Dann melde es hier.",
-    "declareHint": "Die Kassenwartin prüft den Zahlungseingang und bestätigt ihn.",
+    "declareText": "Haben Sie schon gezahlt? Dann melden Sie es hier.",
+    "declareHint": "Die Kasse prüft den Zahlungseingang und bestätigt ihn.",
     "methodLabel": "Zahlungsweg",
     "paidOnLabel": "Tag der Zahlung",
     "methods": {
@@ -368,31 +369,41 @@
     },
     "submit": "Zahlung melden",
     "sending": "Wird gesendet …",
-    "declared": "Danke! Deine Zahlung ist gemeldet. Die Kassenwartin bestätigt sie, sobald sie eingegangen ist.",
+    "declared": "Danke! Ihre Zahlung ist gemeldet. Die Kasse bestätigt sie, sobald sie eingegangen ist.",
     "errors": {
-      "generic": "Das hat nicht geklappt. Bitte versuche es später noch einmal.",
-      "method": "Bitte wähle einen Zahlungsweg.",
+      "generic": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal.",
+      "method": "Bitte wählen Sie einen Zahlungsweg.",
       "already_declared": "Für dieses Geschäftsjahr ist schon eine Zahlung gemeldet.",
-      "already_confirmed": "Dein Beitrag für dieses Geschäftsjahr ist schon bezahlt.",
+      "already_confirmed": "Ihr Beitrag für dieses Geschäftsjahr ist schon bezahlt.",
       "not_admitted": "Der Beitrag wird erst nach der Aufnahme fällig.",
       "not_member": "Für dieses Geschäftsjahr ist kein Beitrag fällig.",
-      "exempt": "Als Ehrenmitglied zahlst du keinen Beitrag.",
+      "exempt": "Als Ehrenmitglied zahlen Sie keinen Beitrag.",
       "date_in_future": "Der Tag der Zahlung darf nicht in der Zukunft liegen.",
-      "date_invalid": "Bitte gib ein gültiges Datum ein."
+      "date_invalid": "Bitte geben Sie ein gültiges Datum ein.",
+      "excluded": "Zwei Geschäftsjahre in Folge sind unbezahlt. Bitte wenden Sie sich an den Vorstand.",
+      "year_not_open": "Für dieses Geschäftsjahr ist kein Beitrag fällig."
     },
     "historyTitle": "Bisherige Zahlungen",
     "history": {
       "date": "Datum",
       "method": "Zahlungsweg",
       "amount": "Betrag",
-      "state": "Stand"
+      "state": "Stand",
+      "year": "Geschäftsjahr"
     },
     "states": {
       "declared": "Gemeldet",
       "confirmed": "Bestätigt",
       "rejected": "Nicht eingegangen"
     },
-    "dueDate": "Zahlbar bis {date}"
+    "dueDate": "Zahlbar bis {date}",
+    "earlierYears": "Für ein früheres Geschäftsjahr ist noch kein Beitrag bestätigt. Bitte holen Sie die Zahlung nach oder melden Sie sie hier: Nach zwei unbezahlten Geschäftsjahren in Folge endet die Mitgliedschaft (Satzung § 4 (1)).",
+    "dueText": {
+      "both": "Sie können per PayPal oder Überweisung zahlen. Melden Sie die Zahlung danach hier, damit die Kasse sie zuordnen kann.",
+      "paypal": "Sie können per PayPal zahlen. Melden Sie die Zahlung danach hier, damit die Kasse sie zuordnen kann.",
+      "bank_transfer": "Sie können per Überweisung zahlen. Melden Sie die Zahlung danach hier, damit die Kasse sie zuordnen kann.",
+      "none": "Die Zahlungswege werden gerade eingerichtet. Bei Fragen wenden Sie sich bitte an den Vorstand."
+    }
   },
   "StatutesPage": {
     "eyebrow": "Satzung",
@@ -438,8 +449,8 @@
     "openMail": "Als E-Mail öffnen",
     "reminderText": {
       "language": "Deutsch",
-      "subject": "Dein Mitgliedsbeitrag {year} bei der KGK e.V.",
-      "body": "Hallo {name},\n\ndein Mitgliedsbeitrag für das Geschäftsjahr {year} ist noch offen: {amount}.\nVerwendungszweck: {reference}\n\nWie du zahlen kannst, steht im Mitgliederbereich unter „Mein Beitrag“. Bitte melde dort auch deine Zahlung. Hast du schon gezahlt? Dann reicht die Meldung.\n\nViele Grüße\nKGK e.V."
+      "subject": "Ihr Mitgliedsbeitrag {year} bei der KGK e.V.",
+      "body": "Guten Tag {name},\n\nIhr Mitgliedsbeitrag für das Geschäftsjahr {year} ist noch offen: {amount}.\nVerwendungszweck: {reference}\n\nWie Sie zahlen können, steht im Mitgliederbereich unter „Mein Beitrag“. Bitte melden Sie dort auch Ihre Zahlung. Haben Sie schon gezahlt? Dann reicht die Meldung.\n\nViele Grüße\nKGK e.V."
     }
   },
   "BoardSettings": {
@@ -485,7 +496,6 @@
     },
     "save": "Speichern",
     "saving": "Wird gespeichert …",
-    "readOnly": "Nur die Kassenwartin kann diese Angaben ändern.",
     "result": {
       "saved": "Gespeichert. Die Änderung gilt ab sofort.",
       "invalid": "Bitte prüfen Sie die markierten Felder.",
@@ -506,135 +516,6 @@
         "payment_reference_template": "Verwendungszweck"
       }
     }
-  },
-  "Emails": {
-    "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Vereinsregister VR 30581, Amtsgericht Kaiserslautern. Diese E-Mail wurde automatisch von der Website der KGK versendet.",
-    "signature": "Viele Grüße\nder Vorstand der KGK e.V.",
-    "yes": "Ja",
-    "no": "Nein",
-    "notMinor": "Nicht nötig (volljährig)",
-    "notGiven": "nicht angegeben",
-    "fields": {
-      "name": "Name",
-      "email": "E-Mail",
-      "birthDate": "Geburtsdatum",
-      "feeCategory": "Beitragsgruppe",
-      "guardianConsent": "Zustimmung der Erziehungsberechtigten",
-      "wantsMentor": "Wünscht eine Patin / einen Paten",
-      "topic": "Betreff",
-      "arrivalDate": "Ankunft in Kaiserslautern",
-      "message": "Nachricht"
-    },
-    "feeCategories": {
-      "student": "Studierende und Auszubildende",
-      "worker": "Berufstätige"
-    },
-    "applicationReceived": {
-      "subject": "Wir haben deinen Mitgliedsantrag erhalten",
-      "preview": "Danke für deinen Antrag bei der KGK e.V.",
-      "greeting": "Hallo {firstName},",
-      "received": "danke für deinen Mitgliedsantrag! Er ist beim Vorstand angekommen.",
-      "next": "Über die Aufnahme entscheidet die nächste Mitgliederversammlung (Satzung § 3). Danach bekommst du eine E-Mail mit der Entscheidung und kannst dich im Mitgliederbereich anmelden."
-    },
-    "applicationReceivedBoard": {
-      "subject": "Neuer Mitgliedsantrag: {name}",
-      "preview": "Ein neuer Antrag wartet auf die Mitgliederversammlung.",
-      "intro": "Über die Website ist ein neuer Mitgliedsantrag eingegangen:",
-      "next": "Der Antrag steht im Vorstandsbereich mit dem Status „Antrag offen“. Bitte zur nächsten Mitgliederversammlung vorlegen."
-    },
-    "applicationAlreadyKnown": {
-      "subject": "Dein Antrag bei der KGK e.V.",
-      "preview": "Mit dieser Adresse gibt es schon einen Antrag oder eine Mitgliedschaft.",
-      "text": "Gerade wurde mit dieser E-Mail-Adresse ein Mitgliedsantrag gestellt. Zu dieser Adresse gibt es aber schon einen Antrag oder eine Mitgliedschaft. Deinen Stand siehst du im Mitgliederbereich:",
-      "button": "Zum Mitgliederbereich",
-      "notYou": "Warst du das nicht? Dann kannst du diese E-Mail ignorieren; es wurde nichts geändert."
-    },
-    "contactReceived": {
-      "subject": {
-        "contact": "Kontaktformular: Nachricht von {name}",
-        "mentoring": "Patenschaftsanfrage von {name}"
-      },
-      "preview": "Neue Nachricht über die Website",
-      "intro": {
-        "contact": "Über das Kontaktformular der Website ist eine Nachricht eingegangen:",
-        "mentoring": "Über die Seite „Neu in Kaiserslautern“ ist eine Patenschaftsanfrage eingegangen:"
-      },
-      "reply": "Mit „Antworten“ schreibst du direkt an die absendende Person."
-    }
-  },
-  "PublicMessages": {
-    "required": "Felder mit * sind Pflichtfelder.",
-    "name": "Name",
-    "fullName": "Vor- und Nachname",
-    "email": "E-Mail",
-    "topic": "Betreff",
-    "message": "Nachricht",
-    "need": "Wobei brauchst du Hilfe?",
-    "arrivalDate": "Ankunft in Kaiserslautern",
-    "arrivalDateHint": "Optional, auch ungefähr.",
-    "topics": {
-      "general": "Allgemeine Frage",
-      "membership": "Mitgliedschaft",
-      "partnership": "Kooperation",
-      "press": "Presse und Institutionen",
-      "events": "Veranstaltungen"
-    },
-    "consentContact": "Ich bin einverstanden, dass meine Daten zur Beantwortung meiner Anfrage genutzt werden (DSGVO). *",
-    "consentMentoring": "Ich bin einverstanden, dass die KGK mich kontaktiert (DSGVO). *",
-    "send": "Senden",
-    "sendRequest": "Anfrage senden",
-    "sending": "Wird gesendet …",
-    "thanks": "Danke! Deine Nachricht ist beim Vorstand angekommen. Wir antworten so bald wie möglich.",
-    "another": "Weitere Nachricht schreiben",
-    "failed": "Die Nachricht konnte nicht gesendet werden. Bitte versuche es in einem Moment erneut.",
-    "errors": {
-      "nameRequired": "Bitte gib deinen Namen an.",
-      "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse an.",
-      "messageRequired": "Bitte schreib eine Nachricht.",
-      "consentRequired": "Ohne deine Einwilligung können wir nicht antworten.",
-      "topicRequired": "Bitte wähle einen Betreff.",
-      "dateInvalid": "Bitte gib ein gültiges Datum an.",
-      "tooLong": "Dieser Text ist zu lang."
-    }
-  },
-  "ContactPage": {
-    "eyebrow": "Kontakt",
-    "title": "Schreib uns",
-    "lead": "Fragen, Kooperationen, Einladungen: auf Deutsch, Französisch oder Englisch."
-  },
-  "NewcomersPage": {
-    "title": "Neu in Kaiserslautern?",
-    "lead": "Wir zeigen dir die wichtigsten ersten Schritte und vermitteln eine erfahrene Patin oder einen erfahrenen Paten.",
-    "stepsTitle": "Die ersten Schritte",
-    "steps": {
-      "address": {
-        "title": "Wohnsitz anmelden",
-        "text": "Anmeldung beim Bürgerbüro, in der Regel innerhalb von zwei Wochen nach dem Einzug."
-      },
-      "health": {
-        "title": "Krankenversicherung",
-        "text": "In Deutschland Pflicht, vor Einschreibung oder Arbeitsbeginn klären."
-      },
-      "bank": {
-        "title": "Bankkonto",
-        "text": "Für Miete, Gehalt und Zahlungen im Alltag."
-      },
-      "residence": {
-        "title": "Aufenthaltstitel",
-        "text": "Rechtzeitig einen Termin bei der Ausländerbehörde vereinbaren."
-      },
-      "university": {
-        "title": "Uni und Mobilität",
-        "text": "Einschreibung, Studierendenausweis und Ticket je nach Situation."
-      },
-      "community": {
-        "title": "Teil der Gemeinschaft werden",
-        "text": "Komm zu einer KGK-Veranstaltung und frag nach einer Patin oder einem Paten."
-      }
-    },
-    "disclaimer": "Diese Hinweise dienen der Orientierung. Regeln und Fristen bitte immer bei den offiziellen Stellen prüfen.",
-    "mentoringTitle": "Patenschaft anfragen",
-    "mentoringText": "Ein KGK-Mitglied begleitet dich in den ersten Wochen."
   },
   "MemberRegister": {
     "title": "Mitgliederregister",
@@ -686,5 +567,129 @@
     "error": "Das hat nicht geklappt. Bitte versuche es später noch einmal.",
     "fixedTitle": "E-Mail und Geburtsdatum",
     "fixedText": "Mit der E-Mail-Adresse meldest du dich an, und vom Geburtsdatum hängen Regeln der Satzung ab. Ist etwas falsch, schreib bitte dem Vorstand: er korrigiert es."
+  },
+  "Emails": {
+    "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Vereinsregister VR 30581, Amtsgericht Kaiserslautern. Diese E-Mail wurde automatisch von der Website der KGK versendet.",
+    "signature": "Viele Grüße\nder Vorstand der KGK e.V.",
+    "notGiven": "nicht angegeben",
+    "fields": {
+      "name": "Name",
+      "email": "E-Mail",
+      "feeCategory": "Beitragsgruppe",
+      "topic": "Betreff",
+      "arrivalDate": "Ankunft in Kaiserslautern",
+      "message": "Nachricht"
+    },
+    "feeCategories": {
+      "student": "Studierende und Auszubildende",
+      "worker": "Berufstätige"
+    },
+    "applicationReceived": {
+      "subject": "Wir haben Ihren Mitgliedsantrag erhalten",
+      "preview": "Danke für Ihren Antrag bei der KGK e.V.",
+      "greeting": "Guten Tag {firstName},",
+      "received": "danke für Ihren Mitgliedsantrag! Er ist beim Vorstand angekommen.",
+      "next": "Über die Aufnahme entscheidet die nächste Mitgliederversammlung (Satzung § 3). Danach bekommen Sie eine E-Mail mit der Entscheidung und können sich im Mitgliederbereich anmelden."
+    },
+    "applicationReceivedBoard": {
+      "subject": "Neuer Mitgliedsantrag: {name}",
+      "preview": "Ein neuer Antrag wartet auf die Mitgliederversammlung.",
+      "intro": "Über die Website ist ein neuer Mitgliedsantrag eingegangen:",
+      "next": "Alle Angaben stehen im Mitgliederregister. Bitte zur nächsten Mitgliederversammlung vorlegen."
+    },
+    "applicationAlreadyKnown": {
+      "subject": "Ihr Antrag bei der KGK e.V.",
+      "preview": "Mit dieser Adresse gibt es schon einen Antrag oder eine Mitgliedschaft.",
+      "text": "Gerade wurde mit dieser E-Mail-Adresse ein Mitgliedsantrag gestellt. Zu dieser Adresse gibt es aber schon einen Antrag oder eine Mitgliedschaft. Ihren Stand sehen Sie im Mitgliederbereich:",
+      "button": "Zum Mitgliederbereich",
+      "notYou": "Waren Sie das nicht? Dann können Sie diese E-Mail ignorieren; es wurde nichts geändert."
+    },
+    "contactReceived": {
+      "subject": {
+        "contact": "Kontaktformular: Nachricht von {name}",
+        "mentoring": "Patenschaftsanfrage von {name}"
+      },
+      "preview": "Neue Nachricht über die Website",
+      "intro": {
+        "contact": "Über das Kontaktformular der Website ist eine Nachricht eingegangen:",
+        "mentoring": "Über die Seite „Neu in Kaiserslautern“ ist eine Patenschaftsanfrage eingegangen:"
+      },
+      "reply": "Mit „Antworten“ schreiben Sie direkt an die absendende Person."
+    }
+  },
+  "PublicMessages": {
+    "required": "Felder mit * sind Pflichtfelder.",
+    "name": "Name",
+    "fullName": "Vor- und Nachname",
+    "email": "E-Mail",
+    "topic": "Betreff",
+    "message": "Nachricht",
+    "need": "Wobei brauchen Sie Hilfe?",
+    "arrivalDate": "Ankunft in Kaiserslautern",
+    "arrivalDateHint": "Optional, auch ungefähr.",
+    "topics": {
+      "general": "Allgemeine Frage",
+      "membership": "Mitgliedschaft",
+      "partnership": "Kooperation",
+      "press": "Presse und Institutionen",
+      "events": "Veranstaltungen"
+    },
+    "consentContact": "Ich bin einverstanden, dass meine Daten zur Beantwortung meiner Anfrage genutzt werden (DSGVO). *",
+    "consentMentoring": "Ich bin einverstanden, dass die KGK mich kontaktiert (DSGVO). *",
+    "send": "Senden",
+    "sendRequest": "Anfrage senden",
+    "sending": "Wird gesendet …",
+    "thanks": "Danke! Ihre Nachricht ist beim Vorstand angekommen. Wir antworten so bald wie möglich.",
+    "another": "Weitere Nachricht schreiben",
+    "failed": "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es in einem Moment erneut.",
+    "errors": {
+      "nameRequired": "Bitte geben Sie Ihren Namen an.",
+      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+      "messageRequired": "Bitte schreiben Sie eine Nachricht.",
+      "consentRequired": "Ohne Ihre Einwilligung können wir nicht antworten.",
+      "topicRequired": "Bitte wählen Sie einen Betreff.",
+      "dateInvalid": "Bitte geben Sie ein gültiges Datum an.",
+      "tooLong": "Dieser Text ist zu lang."
+    },
+    "needHint": "Bitte keine Ausweis- oder Aufenthaltsnummern angeben."
+  },
+  "ContactPage": {
+    "eyebrow": "Kontakt",
+    "title": "Schreiben Sie uns",
+    "lead": "Fragen, Kooperationen, Einladungen: auf Deutsch, Französisch oder Englisch."
+  },
+  "NewcomersPage": {
+    "title": "Neu in Kaiserslautern?",
+    "lead": "Wir zeigen Ihnen die wichtigsten ersten Schritte und vermitteln eine erfahrene Patin oder einen erfahrenen Paten.",
+    "stepsTitle": "Die ersten Schritte",
+    "steps": {
+      "address": {
+        "title": "Wohnsitz anmelden",
+        "text": "Anmeldung beim Bürgerbüro, in der Regel innerhalb von zwei Wochen nach dem Einzug."
+      },
+      "health": {
+        "title": "Krankenversicherung",
+        "text": "In Deutschland Pflicht, vor Einschreibung oder Arbeitsbeginn klären."
+      },
+      "bank": {
+        "title": "Bankkonto",
+        "text": "Für Miete, Gehalt und Zahlungen im Alltag."
+      },
+      "residence": {
+        "title": "Aufenthaltstitel",
+        "text": "Rechtzeitig einen Termin bei der Ausländerbehörde vereinbaren."
+      },
+      "university": {
+        "title": "Uni und Mobilität",
+        "text": "Einschreibung, Studierendenausweis und Ticket je nach Situation."
+      },
+      "community": {
+        "title": "Teil der Gemeinschaft werden",
+        "text": "Kommen Sie zu einer KGK-Veranstaltung und fragen Sie nach einer Patin oder einem Paten."
+      }
+    },
+    "disclaimer": "Diese Hinweise dienen der Orientierung. Regeln und Fristen bitte immer bei den offiziellen Stellen prüfen.",
+    "mentoringTitle": "Patenschaft anfragen",
+    "mentoringText": "Ein KGK-Mitglied begleitet Sie in den ersten Wochen."
   }
 }

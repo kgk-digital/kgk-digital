@@ -63,9 +63,11 @@ export default async function PrivacyPage() {
         </p>
         <p>
           Zur Sicherheit erstellen wir wöchentlich eine verschlüsselte Sicherungskopie der Datenbank, die 12 Wochen
-          aufbewahrt wird. Änderungen an Mitglieds- und Zahlungsdaten werden protokolliert, damit nachvollziehbar
-          bleibt, wer was geändert hat. Einträge zu Zahlungen bewahren wir 10 Jahre auf (steuerliche
-          Aufbewahrungspflicht), alle anderen Einträge 3 Jahre; danach werden sie gelöscht.
+          aufbewahrt wird. Sie liegt in einem nicht öffentlichen Bereich bei GitHub Inc. (Microsoft, USA); ohne den
+          Schlüssel des Vereins ist sie nicht lesbar. Änderungen an Mitglieds- und Zahlungsdaten werden
+          protokolliert, damit nachvollziehbar bleibt, wer was geändert hat. Einträge zu Zahlungen bewahren
+          wir 10 Jahre auf (steuerliche Aufbewahrungspflicht), alle anderen Einträge 3 Jahre; danach werden
+          sie gelöscht.
         </p>
       </LegalSection>
 
@@ -76,11 +78,7 @@ export default async function PrivacyPage() {
           Daten benötigen wir für die Entscheidung über die Aufnahme und für die Mitgliederverwaltung: Beiträge,
           Einladungen zu Versammlungen und Stimmrecht.
         </p>
-        <p>
-          Antragstellende unter 18 Jahren brauchen die Zustimmung einer erziehungsberechtigten Person (Satzung § 3.1).
-          Wir speichern nur, dass und wann diese Zustimmung bestätigt wurde, aber keine Daten der
-          erziehungsberechtigten Person.
-        </p>
+        <p>Mitglied werden können bei uns nur volljährige Personen (ab 18 Jahren).</p>
         <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Mitgliedschaft im Verein nach der Satzung).</p>
         <p>
           Die Daten werden während der Mitgliedschaft gespeichert. Nach dem Austritt, dem Ausschluss oder der
@@ -152,7 +150,10 @@ export default async function PrivacyPage() {
           einen Paten aus dem Verein für Sie zu finden. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a
           DSGVO), die Sie jederzeit widerrufen können.
         </p>
-        <p>Wir löschen diese Angaben, wenn sie für Ihre Anfrage nicht mehr gebraucht werden.</p>
+        <p>
+          Wir löschen diese Angaben spätestens 3 Jahre nach Eingang Ihrer Nachricht automatisch, auf Ihren Wunsch
+          auch früher.
+        </p>
       </LegalSection>
 
       <LegalSection title="12. Ihre Rechte">

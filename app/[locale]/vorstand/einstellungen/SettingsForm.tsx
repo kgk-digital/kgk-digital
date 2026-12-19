@@ -18,9 +18,8 @@ export type SettingsField = {
 
 const initialState: SettingsState = { status: "idle", version: 0 };
 
-// One settings form (card #92). Without the right to change it, the same
-// values are shown as disabled fields.
-export function SettingsForm({ group, fields, canEdit }: { group: SettingsGroup; fields: SettingsField[]; canEdit: boolean }) {
+// One settings form (card #92).
+export function SettingsForm({ group, fields }: { group: SettingsGroup; fields: SettingsField[] }) {
   const t = useTranslations("BoardSettings");
   const [state, formAction, pending] = useActionState(saveSettingsGroup, initialState);
 
@@ -33,7 +32,7 @@ export function SettingsForm({ group, fields, canEdit }: { group: SettingsGroup;
           or, once saved, from the saved ones. */}
       <form key={state.version} action={formAction} noValidate>
         <input type="hidden" name="group" value={group} />
-        <fieldset disabled={!canEdit || pending} className="grid gap-5 sm:grid-cols-2">
+        <fieldset disabled={pending} className="grid gap-5 sm:grid-cols-2">
           <legend className="sr-only">{t(`groups.${group}`)}</legend>
           {fields.map((field) => (
             <Field
@@ -50,14 +49,11 @@ export function SettingsForm({ group, fields, canEdit }: { group: SettingsGroup;
               autoComplete="off"
             />
           ))}
-          {canEdit && (
-            <Button type="submit" className="justify-self-start sm:col-span-2">
-              {pending ? t("saving") : t("save")}
-            </Button>
-          )}
+          <Button type="submit" className="justify-self-start sm:col-span-2">
+            {pending ? t("saving") : t("save")}
+          </Button>
         </fieldset>
       </form>
-      {!canEdit && <p className="text-[13.5px] text-muted">{t("readOnly")}</p>}
     </div>
   );
 }

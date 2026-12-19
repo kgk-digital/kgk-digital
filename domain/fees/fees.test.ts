@@ -1,9 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { canChangePaymentState, checkDeclaration, feeStatus, type FeeMember } from "./declaration";
+import {
+  canChangePaymentState,
+  checkDeclaration,
+  feeStatus,
+  feeYears,
+  type FeeMember,
+  type YearPayment,
+} from "./declaration";
 import { centsToDecimal, euroToCents } from "./money";
 import { fiscalYearLabel, paymentReference } from "./reference";
 
 const member: FeeMember = { admission: "admitted", isHonorary: false, joinedFiscalYear: 2025 };
+const rules = { dormantYearsToExclusion: 2 };
 
 describe("money", () => {
   it("counts in cents without rounding errors", () => {
@@ -64,30 +72,68 @@ describe("feeStatus", () => {
   });
 });
 
+describe("feeYears", () => {
+  const years = (joined: number, payments: YearPayment[] = [], extra: Partial<FeeMember> = {}) =>
+    feeYears({ ...member, joinedFiscalYear: joined, ...extra }, 2026, payments, rules).map((y) => `${y.fiscalYear} ${y.status}`);
+
+  it("shows the current year, and an earlier year until its fee is confirmed", () => {
+    expect(years(2026)).toEqual(["2026 due"]);
+    expect(years(2025)).toEqual(["2025 due", "2026 due"]);
+    expect(years(2025, [{ fiscalYear: 2025, state: "declared" }])).toEqual(["2025 declared", "2026 due"]);
+    expect(years(2025, [{ fiscalYear: 2025, state: "rejected" }])).toEqual(["2025 due", "2026 due"]);
+    expect(years(2025, [{ fiscalYear: 2025, state: "confirmed" }])).toEqual(["2026 due"]);
+    expect(years(2025, [{ fiscalYear: 2026, state: "confirmed" }])).toEqual(["2025 due", "2026 confirmed"]);
+  });
+
+  it("asks an excluded member for nothing (2 finished unpaid years, statute § 4 (1))", () => {
+    expect(years(2024)).toEqual(["2026 excluded"]);
+    expect(years(2024, [{ fiscalYear: 2024, state: "declared" }])).toEqual(["2026 excluded"]);
+    expect(years(2024, [{ fiscalYear: 2024, state: "confirmed" }])).toEqual(["2025 due", "2026 due"]);
+  });
+
+  it("keeps one line when no fee is owed", () => {
+    expect(years(2020, [], { isHonorary: true })).toEqual(["2026 exempt"]);
+    expect(years(2024, [], { admission: "pending" })).toEqual(["2026 not_admitted"]);
+    expect(years(2027)).toEqual(["2026 not_member"]);
+  });
+});
+
 describe("checkDeclaration", () => {
   const today = "2026-12-18";
+  const check = (year: number, payments: YearPayment[] = [], paidOn = today, who: FeeMember = member) =>
+    checkDeclaration(who, year, 2026, payments, rules, paidOn, today);
 
-  it("accepts a declaration for a fee that is due", () => {
-    expect(checkDeclaration(member, 2026, [], "2026-12-18", today)).toBeNull();
-    expect(checkDeclaration(member, 2026, [{ state: "rejected" }], "2026-12-01", today)).toBeNull();
+  it("accepts a declaration for a fee that is due, this year or an earlier one", () => {
+    expect(check(2026)).toBeNull();
+    expect(check(2026, [{ fiscalYear: 2026, state: "rejected" }], "2026-12-01")).toBeNull();
+    expect(check(2025)).toBeNull();
+    expect(check(2025, [{ fiscalYear: 2026, state: "confirmed" }])).toBeNull();
   });
 
   it("refuses a second declaration while one is open or confirmed", () => {
-    expect(checkDeclaration(member, 2026, [{ state: "declared" }], today, today)).toBe("already_declared");
-    expect(checkDeclaration(member, 2026, [{ state: "confirmed" }], today, today)).toBe("already_confirmed");
+    expect(check(2026, [{ fiscalYear: 2026, state: "declared" }])).toBe("already_declared");
+    expect(check(2026, [{ fiscalYear: 2026, state: "confirmed" }])).toBe("already_confirmed");
+    expect(check(2025, [{ fiscalYear: 2025, state: "declared" }])).toBe("already_declared");
+  });
+
+  it("refuses a year the member cannot pay for", () => {
+    expect(check(2027)).toBe("year_not_open");
+    expect(check(Number.NaN)).toBe("year_not_open");
+    expect(check(2025.5)).toBe("year_not_open");
+    expect(check(2024)).toBe("not_member");
   });
 
   it("refuses when no fee is owed", () => {
-    expect(checkDeclaration({ ...member, admission: "pending" }, 2026, [], today, today)).toBe("not_admitted");
-    expect(checkDeclaration({ ...member, isHonorary: true }, 2026, [], today, today)).toBe("exempt");
-    expect(checkDeclaration(member, 2024, [], today, today)).toBe("not_member");
+    expect(check(2026, [], today, { ...member, admission: "pending" })).toBe("not_admitted");
+    expect(check(2026, [], today, { ...member, isHonorary: true })).toBe("exempt");
+    expect(check(2026, [], today, { ...member, joinedFiscalYear: 2024 })).toBe("excluded");
   });
 
   it("refuses a payment date in the future or not a date", () => {
-    expect(checkDeclaration(member, 2026, [], "2026-12-19", today)).toBe("date_in_future");
-    expect(checkDeclaration(member, 2026, [], "18.12.2026", today)).toBe("date_invalid");
-    expect(checkDeclaration(member, 2026, [], "2026-13-45", today)).toBe("date_invalid");
-    expect(checkDeclaration(member, 2026, [], "2026-02-30", today)).toBe("date_invalid");
+    expect(check(2026, [], "2026-12-19")).toBe("date_in_future");
+    expect(check(2026, [], "18.12.2026")).toBe("date_invalid");
+    expect(check(2026, [], "2026-13-45")).toBe("date_invalid");
+    expect(check(2026, [], "2026-02-30")).toBe("date_invalid");
   });
 });
 

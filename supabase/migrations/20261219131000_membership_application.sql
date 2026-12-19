@@ -4,38 +4,10 @@
 -- that the legal guardian agrees. Null for adults.
 alter table public.members add column guardian_consent_at timestamptz;
 
--- Same function as in card #62 (RLS), plus guardian_consent_at: a member must
--- not be able to change this date on their own record. The trigger exists already.
-create or replace function public.members_guard_self_update()
-returns trigger
-language plpgsql
-set search_path = ''
-as $$
-begin
-  if (select auth.uid()) is null or public.has_board_access() then
-    return new;
-  end if;
-
-  if new.auth_user_id is distinct from old.auth_user_id
-    or new.email is distinct from old.email
-    or new.birth_date is distinct from old.birth_date
-    or new.fee_category_id is distinct from old.fee_category_id
-    or new.joined_fiscal_year is distinct from old.joined_fiscal_year
-    or new.admission_status_id is distinct from old.admission_status_id
-    or new.admitted_at_assembly_id is distinct from old.admitted_at_assembly_id
-    or new.is_honorary is distinct from old.is_honorary
-    or new.consent_at is distinct from old.consent_at
-    or new.guardian_consent_at is distinct from old.guardian_consent_at
-    or new.created_at is distinct from old.created_at
-    or new.created_by is distinct from old.created_by
-  then
-    raise exception 'Only the board can change these fields'
-      using errcode = '42501'; -- insufficient_privilege
-  end if;
-
-  return new;
-end;
-$$;
+-- Every signed-in role needs a grant to read a new column (card #112); the
+-- rows stay limited by RLS. Members cannot change it: members_guard_self_update
+-- (card #111) only lets them write the columns of their profile.
+grant select (guardian_consent_at) on public.members to authenticated;
 
 -- Saves one application with the status "pending" (until the assembly
 -- decides, card #85). The Server Action has already checked every field
