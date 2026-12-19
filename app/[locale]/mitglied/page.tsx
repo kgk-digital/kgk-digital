@@ -47,9 +47,14 @@ export default async function MemberAreaPage({ params }: { params: Promise<{ loc
             <Suspense>
               <SignedInAs locale={locale} />
             </Suspense>
-            <Link href="/mitglied/profil" className={buttonClasses({ className: "mt-6" })}>
-              {t("profileLink")}
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/mitglied/beitrag" className={buttonClasses()}>
+                {t("feeLink")}
+              </Link>
+              <Link href="/mitglied/profil" className={buttonClasses()}>
+                {t("profileLink")}
+              </Link>
+            </div>
             <form action={signOut} className="mt-6">
               <input type="hidden" name="locale" value={locale} />
               <Button type="submit" variant="secondary">
