@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isIsoDate } from "../isoDate";
 
 // Membership application (card #76, PRD A1): the checks of each step of the
 // form. The same schemas run in the browser (instant feedback) and in the
@@ -19,8 +20,6 @@ export type MembershipRules = {
 export const feeCategories = ["student", "worker"] as const;
 export type FeeCategory = (typeof feeCategories)[number];
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-
 // Age in full years on `today`. Both dates are ISO strings (YYYY-MM-DD) to
 // avoid time zone surprises. Someone born on 29 February has their birthday
 // on 1 March in other years.
@@ -32,7 +31,7 @@ export function ageOn(birthDate: string, today: string): number {
 }
 
 export function isMinorOn(birthDate: string, today: string, rules: MembershipRules) {
-  return ISO_DATE.test(birthDate) && ageOn(birthDate, today) < rules.guardianUntilAge;
+  return isIsoDate(birthDate) && ageOn(birthDate, today) < rules.guardianUntilAge;
 }
 
 const requiredText = (code: string, max: number) =>
@@ -47,7 +46,7 @@ export function identitySchema(rules: MembershipRules, today: string) {
     // Optional. Digits and the usual separators only: +49 631 123456, (0631) 12-34.
     phone: z.string().trim().max(40, "tooLong").regex(/^[0-9+()/.\s-]*$/, "phoneInvalid"),
     birthDate: z.string().superRefine((value, ctx) => {
-      if (!ISO_DATE.test(value)) {
+      if (!isIsoDate(value)) {
         ctx.addIssue({ code: "custom", message: "birthDateRequired" });
       } else if (value > today || value < "1900-01-01") {
         ctx.addIssue({ code: "custom", message: "birthDateInvalid" });

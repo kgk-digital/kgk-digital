@@ -91,47 +91,6 @@
     "imprint": "Mentions légales",
     "privacy": "Confidentialité"
   },
-  "SignIn": {
-    "title": "Se connecter",
-    "intro": "Pour les membres : saisissez votre adresse e-mail. Nous vous envoyons un lien de connexion, sans mot de passe.",
-    "emailLabel": "Adresse e-mail",
-    "emailHint": "L'adresse indiquée dans votre demande d'adhésion.",
-    "submit": "Envoyer le lien",
-    "sending": "Envoi en cours…",
-    "sent": "Si cette adresse appartient à un membre, un lien de connexion est en route. Il est valable 1 heure. Pensez à regarder dans les spams.",
-    "invalid": "Veuillez saisir une adresse e-mail valide.",
-    "error": "Le lien n'a pas pu être envoyé. Veuillez réessayer dans quelques minutes.",
-    "linkError": "Ce lien a expiré ou a déjà été utilisé. Demandez-en simplement un nouveau."
-  },
-  "MemberArea": {
-    "title": "Mon espace",
-    "signedInAs": "Connecté avec {email}",
-    "signOut": "Se déconnecter",
-    "profileLink": "Mon profil"
-  },
-  "TwoFactor": {
-    "title": "Double authentification",
-    "introEnroll": "Pour le bureau, une deuxième étape est obligatoire : un code à 6 chiffres donné par une application d'authentification. Vous la configurez une seule fois.",
-    "step1": "Installez une application d'authentification sur votre téléphone (par ex. Google Authenticator, Microsoft Authenticator ou 2FAS).",
-    "step2": "Scannez ce QR code avec l'application.",
-    "qrAlt": "QR code pour l'application d'authentification",
-    "secretLabel": "Impossible de scanner ? Saisissez cette clé dans l'application :",
-    "step3": "Saisissez le code à 6 chiffres affiché par l'application.",
-    "introVerify": "Saisissez le code à 6 chiffres de votre application d'authentification.",
-    "codeLabel": "Code",
-    "codeHint": "Le code change toutes les 30 secondes.",
-    "submit": "Valider",
-    "verifying": "Vérification …",
-    "invalid": "Ce code n'est pas bon. Utilisez le code affiché en ce moment dans l'application.",
-    "error": "La vérification est impossible pour le moment. Réessayez dans un instant.",
-    "lostDevice": "Téléphone perdu ? Adressez-vous au bureau : il peut réinitialiser votre double authentification.",
-    "signOut": "Se déconnecter"
-  },
-  "BoardArea": {
-    "title": "Espace bureau",
-    "intro": "Vous êtes connecté avec deux facteurs. Les outils du bureau arriveront ici.",
-    "registerLink": "Registre des membres"
-  },
   "Categories": {
     "sport": "Sport",
     "culture": "Culture",
@@ -174,19 +133,6 @@
     "title": "La vie de l'association",
     "none": "Pas encore d'actualités."
   },
-  "StatutesPage": {
-    "eyebrow": "Statuts",
-    "title": "Nos statuts",
-    "lead": "Version du 11 septembre 2019. Avec recherche et un résumé de chaque article.",
-    "germanBinding": "Seul le texte allemand fait foi. Les résumés en français aident à la compréhension et n'ont pas de valeur juridique.",
-    "searchLabel": "Rechercher dans les statuts",
-    "searchPlaceholder": "Rechercher dans les statuts …",
-    "toc": "Sommaire des statuts",
-    "results": "{count, plural, =0 {Aucun résultat} one {# article} other {# articles}} pour « {query} »",
-    "clear": "Effacer la recherche",
-    "noResults": "Aucun résultat. Essayez un autre mot (le texte est en allemand).",
-    "inShort": "En bref"
-  },
   "LegalPages": {
     "germanOnly": "Cette page n'existe qu'en allemand : c'est la version qui fait foi en droit allemand."
   },
@@ -215,7 +161,127 @@
     "placesLeft": "{left, plural, one {Encore # place libre} other {Encore # places libres}} (sur {capacity})",
     "full": "Complet",
     "noLimit": "Sans inscription, venez simplement.",
-    "signUpSoon": "L'inscription en ligne arrive bientôt."
+    "signUpSoon": "L'inscription en ligne arrive bientôt.",
+    "memberSignUp": "S’inscrire en tant que membre"
+  },
+  "SignIn": {
+    "title": "Se connecter",
+    "intro": "Pour les membres : saisissez votre adresse e-mail. Nous vous envoyons un lien de connexion, sans mot de passe.",
+    "emailLabel": "Adresse e-mail",
+    "emailHint": "L'adresse indiquée dans votre demande d'adhésion.",
+    "submit": "Envoyer le lien",
+    "sending": "Envoi en cours…",
+    "sent": "Si cette adresse appartient à un membre, un lien de connexion est en route. Il est valable 1 heure. Pensez à regarder dans les spams.",
+    "invalid": "Veuillez saisir une adresse e-mail valide.",
+    "error": "Le lien n'a pas pu être envoyé. Veuillez réessayer dans quelques minutes.",
+    "linkError": "Ce lien a expiré ou a déjà été utilisé. Demandez-en simplement un nouveau."
+  },
+  "MemberArea": {
+    "title": "Mon espace",
+    "signedInAs": "Connecté avec {email}",
+    "signOut": "Se déconnecter",
+    "feeLink": "Ma cotisation",
+    "profileLink": "Mon profil",
+    "hello": "Bonjour {name} !",
+    "loading": "Chargement…",
+    "boardLink": "Vers l’espace du bureau",
+    "noMember": "Ce compte n’est lié à aucune adhésion. Pour toute question, adresse-toi au bureau.",
+    "year": "Exercice {year}",
+    "status": {
+      "title": "Adhésion",
+      "pay": "Payer ma cotisation",
+      "active": "Ta cotisation est payée. Merci !",
+      "dormant": "Ta cotisation n’est pas encore payée. D’ici là, ton adhésion est dormante (statuts § 4).",
+      "honorary": "Tu es membre d’honneur et tu ne paies pas de cotisation.",
+      "pending": "Ta demande est bien arrivée. La prochaine assemblée générale décidera de ton admission.",
+      "rejected": "Ta demande n’a pas été acceptée. Pour toute question, adresse-toi au bureau.",
+      "excluded": "Ton adhésion a pris fin parce que plusieurs cotisations n’ont pas été payées (statuts § 4). Pour toute question, adresse-toi au bureau.",
+      "later": "Ton adhésion commence lors d’un prochain exercice."
+    },
+    "vote": {
+      "title": "Droit de vote",
+      "yes": "Oui",
+      "no": "Non",
+      "allowed": "Tu peux voter à la prochaine assemblée.",
+      "not_active": "Tu pourras voter dès que ta cotisation sera payée (statuts § 9).",
+      "honorary": "Les membres d’honneur n’ont pas le droit de vote (statuts § 9).",
+      "low_attendance": "Tu as participé à trop peu d’assemblées pendant cet exercice (statuts § 9)."
+    },
+    "attendance": {
+      "title": "Présence",
+      "value": "{attended} sur {held}",
+      "text": "Assemblées de cet exercice auxquelles tu as participé.",
+      "none": "Il n’y a pas encore eu d’assemblée pendant cet exercice."
+    },
+    "assembly": {
+      "title": "Prochaine assemblée",
+      "none": "Aucune date n’est encore prévue."
+    },
+    "eventsLink": "Activités",
+    "events": {
+      "title": "Mes prochaines activités",
+      "none": "Tu n’es inscrit(e) à aucune activité."
+    }
+  },
+  "TwoFactor": {
+    "title": "Double authentification",
+    "introEnroll": "Pour le bureau, une deuxième étape est obligatoire : un code à 6 chiffres donné par une application d'authentification. Vous la configurez une seule fois.",
+    "step1": "Installez une application d'authentification sur votre téléphone (par ex. Google Authenticator, Microsoft Authenticator ou 2FAS).",
+    "step2": "Scannez ce QR code avec l'application.",
+    "qrAlt": "QR code pour l'application d'authentification",
+    "secretLabel": "Impossible de scanner ? Saisissez cette clé dans l'application :",
+    "step3": "Saisissez le code à 6 chiffres affiché par l'application.",
+    "introVerify": "Saisissez le code à 6 chiffres de votre application d'authentification.",
+    "codeLabel": "Code",
+    "codeHint": "Le code change toutes les 30 secondes.",
+    "submit": "Valider",
+    "verifying": "Vérification …",
+    "invalid": "Ce code n'est pas bon. Utilisez le code affiché en ce moment dans l'application.",
+    "error": "La vérification est impossible pour le moment. Réessayez dans un instant.",
+    "lostDevice": "Téléphone perdu ? Adressez-vous au bureau : il peut réinitialiser votre double authentification.",
+    "signOut": "Se déconnecter"
+  },
+  "BoardArea": {
+    "title": "Espace bureau",
+    "intro": "L’essentiel pour le bureau, en un coup d’œil.",
+    "feesLink": "Cotisations",
+    "settingsLink": "Réglages",
+    "registerLink": "Registre des membres",
+    "loading": "Chargement…",
+    "toolsTitle": "Outils",
+    "alertsTitle": "À faire",
+    "noAlerts": "Rien en attente pour le moment.",
+    "alerts": {
+      "payments": "{count, plural, one {# paiement déclaré attend} other {# paiements déclarés attendent}} une vérification.",
+      "applications": "{count, plural, one {# demande d’adhésion attend} other {# demandes d’adhésion attendent}} la décision de l’assemblée.",
+      "invitation": "La convocation à la prochaine assemblée n’est pas encore envoyée. Dernier jour : {date}.",
+      "invitationLate": "La convocation à la prochaine assemblée n’est pas encore envoyée. Le délai a expiré le {date}."
+    },
+    "alertLinks": {
+      "payments": "Vérifier les paiements",
+      "applications": "Voir les demandes",
+      "invitation": "Voir l’assemblée"
+    },
+    "figuresTitle": "Chiffres clés {year}",
+    "figures": {
+      "members": "Membres",
+      "membersHint": "actifs, dormants et membres d’honneur",
+      "active": "Actifs",
+      "activeHint": "cotisation payée",
+      "dormant": "Dormants",
+      "dormantHint": "cotisation non payée",
+      "voters": "Droit de vote",
+      "votersHint": "cotisation et présence (statuts § 9)",
+      "quorumOrdinary": "Quorum ordinaire",
+      "quorumHint": "{fraction} des membres",
+      "quorumElection": "Quorum élection ou statuts",
+      "collected": "Cotisations encaissées",
+      "expected": "Cotisations attendues",
+      "expectedHint": "encaissées et à payer"
+    },
+    "eventsLink": "Gérer les activités",
+    "applicationsLink": "Demandes d’adhésion",
+    "assembliesLink": "Assemblées"
   },
   "JoinPage": {
     "eyebrow": "Adhérer",
@@ -296,6 +362,351 @@
       "submitFailed": "La demande n'a pas pu être envoyée pour le moment. Vos informations sont conservées : réessayez dans un instant."
     }
   },
+  "MemberFee": {
+    "title": "Ma cotisation",
+    "back": "Mon espace",
+    "loading": "Chargement …",
+    "intro": "La cotisation annuelle vaut pour un exercice, du 1er octobre au 30 septembre (statuts § 1.4 et § 5).",
+    "noMember": "Aucune adhésion n'est liée à ce compte. Pour toute question, contactez le bureau.",
+    "yearTitle": "Exercice {year}",
+    "status": {
+      "due": "À payer",
+      "declared": "Déclarée",
+      "confirmed": "Payée",
+      "exempt": "Exonéré",
+      "not_admitted": "Pas de cotisation",
+      "not_member": "Pas de cotisation"
+    },
+    "statusText": {
+      "due": "Vous pouvez payer par PayPal ou par virement. Prévenez-nous ensuite, pour que la trésorière puisse retrouver le paiement.",
+      "declared": "Merci ! Votre paiement est déclaré. Dès que la trésorière l'aura confirmé, votre cotisation apparaîtra comme payée.",
+      "confirmed": "Votre cotisation pour cet exercice est payée. Merci !",
+      "exempt": "En tant que membre d'honneur, vous ne payez pas de cotisation.",
+      "not_admitted": "La cotisation n'est due qu'après l'admission par l'assemblée des membres (statuts § 5 (5)).",
+      "not_member": "Votre adhésion commence lors d'un exercice ultérieur."
+    },
+    "paypalTitle": "Payer par PayPal",
+    "paypalText": "PayPal s'ouvre dans un nouvel onglet, avec le montant déjà indiqué.",
+    "paypalButton": "Payer {amount} par PayPal",
+    "paypalMissing": "Le paiement par PayPal n'est pas encore en place.",
+    "transferTitle": "Payer par virement",
+    "transferMissing": "Les coordonnées bancaires de l'association seront bientôt affichées ici.",
+    "fields": {
+      "holder": "Titulaire",
+      "bank": "Banque",
+      "iban": "IBAN",
+      "bic": "BIC",
+      "amount": "Montant",
+      "reference": "Motif du virement"
+    },
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyLabel": "Copier : {field}",
+    "declareTitle": "J'ai payé",
+    "declareText": "Vous avez déjà payé ? Signalez-le ici.",
+    "declareHint": "La trésorière vérifie la réception du paiement et le confirme.",
+    "methodLabel": "Moyen de paiement",
+    "paidOnLabel": "Date du paiement",
+    "methods": {
+      "paypal": "PayPal",
+      "bank_transfer": "Virement"
+    },
+    "submit": "Signaler le paiement",
+    "sending": "Envoi …",
+    "declared": "Merci ! Votre paiement est déclaré. La trésorière le confirmera dès sa réception.",
+    "errors": {
+      "generic": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
+      "method": "Merci de choisir un moyen de paiement.",
+      "already_declared": "Un paiement est déjà déclaré pour cet exercice.",
+      "already_confirmed": "Votre cotisation pour cet exercice est déjà payée.",
+      "not_admitted": "La cotisation n'est due qu'après l'admission.",
+      "not_member": "Aucune cotisation n'est due pour cet exercice.",
+      "exempt": "En tant que membre d'honneur, vous ne payez pas de cotisation.",
+      "date_in_future": "La date du paiement ne peut pas être dans le futur.",
+      "date_invalid": "Merci d'indiquer une date valide."
+    },
+    "historyTitle": "Paiements",
+    "history": {
+      "date": "Date",
+      "method": "Moyen",
+      "amount": "Montant",
+      "state": "État"
+    },
+    "states": {
+      "declared": "Déclaré",
+      "confirmed": "Confirmé",
+      "rejected": "Non reçu"
+    },
+    "dueDate": "À payer avant le {date}"
+  },
+  "StatutesPage": {
+    "eyebrow": "Statuts",
+    "title": "Nos statuts",
+    "lead": "Version du 11 septembre 2019. Avec recherche et un résumé de chaque article.",
+    "germanBinding": "Seul le texte allemand fait foi. Les résumés en français aident à la compréhension et n'ont pas de valeur juridique.",
+    "searchLabel": "Rechercher dans les statuts",
+    "searchPlaceholder": "Rechercher dans les statuts …",
+    "toc": "Sommaire des statuts",
+    "results": "{count, plural, =0 {Aucun résultat} one {# article} other {# articles}} pour « {query} »",
+    "clear": "Effacer la recherche",
+    "noResults": "Aucun résultat. Essayez un autre mot (le texte est en allemand).",
+    "inShort": "En bref"
+  },
+  "BoardFees": {
+    "title": "Cotisations",
+    "back": "Espace bureau",
+    "loading": "Chargement …",
+    "openTitle": "Paiements déclarés ({count})",
+    "openText": "Ne confirmez que lorsque l'argent est sur le compte. La cotisation n'est considérée comme payée qu'à ce moment-là.",
+    "openEmpty": "Aucun paiement n'attend de décision.",
+    "paymentLine": "Exercice {year} · {method} · payé le {date}",
+    "amountDiffers": "Montant différent : {amount} attendus",
+    "confirm": "Confirmer la réception",
+    "reject": "Non reçu",
+    "askConfirm": "Confirmer le paiement de {name} ({amount}) ? Cette décision est définitive.",
+    "askReject": "Marquer le paiement de {name} ({amount}) comme non reçu ? Cette décision est définitive.",
+    "result": {
+      "confirmed": "Le paiement est confirmé, la cotisation est payée.",
+      "rejected": "Le paiement est marqué comme non reçu. Le membre peut le déclarer à nouveau.",
+      "not_open": "Une décision a déjà été prise pour ce paiement.",
+      "error": "Cela n'a pas fonctionné. Merci de réessayer plus tard."
+    },
+    "unpaidTitle": "Cotisations impayées {year} ({count})",
+    "unpaidText": "Membres admis sans cotisation payée ni paiement déclaré. Les membres d'honneur sont exonérés.",
+    "unpaidEmpty": "Toutes les cotisations sont payées ou déclarées.",
+    "unpaidYears": "{count} exercices impayés de suite",
+    "reminder": "Écrire une relance",
+    "reminderFor": "Écrire une relance à {name}",
+    "reminderLanguage": "Langue du message",
+    "copy": "Copier le texte",
+    "copied": "Copié",
+    "openMail": "Ouvrir dans un e-mail",
+    "reminderText": {
+      "language": "Français",
+      "subject": "Votre cotisation {year} à la KGK e.V.",
+      "body": "Bonjour {name},\n\nvotre cotisation pour l'exercice {year} n'est pas encore réglée : {amount}.\nMotif du virement : {reference}\n\nLes moyens de paiement sont indiqués dans l'espace membre, page « Ma cotisation ». Merci d'y signaler aussi votre paiement. Vous avez déjà payé ? Il suffit alors de le signaler.\n\nBien cordialement,\nKGK e.V."
+    }
+  },
+  "BoardSettings": {
+    "title": "Réglages",
+    "back": "Espace du bureau",
+    "loading": "Chargement…",
+    "intro": "Les changements s’appliquent tout de suite à tous les membres.",
+    "groups": {
+      "fees": "Cotisations",
+      "paypal": "PayPal",
+      "bank": "Coordonnées bancaires"
+    },
+    "texts": {
+      "fees": "Cotisations annuelles en euros. Leur montant est voté par l’assemblée générale.",
+      "paypal": "Sans adresse, le paiement par PayPal est désactivé.",
+      "bank": "Les membres font leur virement sur ce compte. Vérifiez l’IBAN avant d’enregistrer."
+    },
+    "fields": {
+      "student": "Étudiants et apprentis (€)",
+      "worker": "Personnes en activité (€)",
+      "dueDate": "À payer avant le",
+      "referenceTemplate": "Motif du virement",
+      "paypalMeUrl": "Adresse PayPal.Me",
+      "holder": "Titulaire du compte",
+      "bank": "Banque",
+      "iban": "IBAN",
+      "bic": "BIC (facultatif)"
+    },
+    "hints": {
+      "dueDate": "Laissez vide s’il n’y a pas de date fixe.",
+      "referenceTemplate": "'{year}' devient l’exercice, '{name}' le nom du membre.",
+      "paypalMeUrl": "Par exemple https://paypal.me/nom"
+    },
+    "errors": {
+      "amount": "Saisissez un montant entre 0,01 et 999,99.",
+      "date": "Saisissez une date valide.",
+      "template": "Le texte doit contenir '{year}' et '{name}'.",
+      "tooLong": "100 caractères au maximum.",
+      "paypal": "Saisissez une adresse qui commence par https://paypal.me/.",
+      "iban": "Cet IBAN n’est pas valide.",
+      "bic": "Ce BIC n’est pas valide.",
+      "bankIncomplete": "Remplissez ce champ, ou videz tous les champs."
+    },
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "readOnly": "Seule la trésorière peut modifier ces données.",
+    "result": {
+      "saved": "Enregistré. Le changement s’applique dès maintenant.",
+      "invalid": "Vérifiez les champs signalés.",
+      "forbidden": "Vous n’avez pas le droit de modifier ces données.",
+      "error": "Cela n’a pas fonctionné. Réessayez plus tard."
+    },
+    "history": {
+      "title": "Derniers changements",
+      "empty": "Aucun changement pour le moment.",
+      "line": "modifié le {date}, {name}",
+      "unknown": "inconnu",
+      "keys": {
+        "fee_student": "Cotisation étudiants",
+        "fee_worker": "Cotisation personnes en activité",
+        "fee_due_date": "Date limite de paiement",
+        "payment_paypal_me_url": "Adresse PayPal.Me",
+        "payment_bank": "Coordonnées bancaires",
+        "payment_reference_template": "Motif du virement"
+      }
+    }
+  },
+  "Emails": {
+    "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Registre des associations VR 30581, Amtsgericht Kaiserslautern. Cet e-mail a été envoyé automatiquement par le site de la KGK.",
+    "signature": "Bien cordialement,\nle bureau de la KGK e.V.",
+    "yes": "Oui",
+    "no": "Non",
+    "notMinor": "Pas nécessaire (majeur)",
+    "notGiven": "non indiquée",
+    "fields": {
+      "name": "Nom",
+      "email": "E-mail",
+      "birthDate": "Date de naissance",
+      "feeCategory": "Catégorie de cotisation",
+      "guardianConsent": "Accord du représentant légal",
+      "wantsMentor": "Souhaite un parrain / une marraine",
+      "topic": "Sujet",
+      "arrivalDate": "Arrivée à Kaiserslautern",
+      "message": "Message"
+    },
+    "feeCategories": {
+      "student": "Étudiants et apprentis",
+      "worker": "Actifs"
+    },
+    "applicationReceived": {
+      "subject": "Nous avons bien reçu votre demande d'adhésion",
+      "preview": "Merci pour votre demande auprès de la KGK e.V.",
+      "greeting": "Bonjour {firstName},",
+      "received": "merci pour votre demande d'adhésion ! Elle a bien été transmise au bureau.",
+      "next": "L'admission est décidée par la prochaine assemblée des membres (statuts § 3). Vous recevrez ensuite un e-mail avec la décision et pourrez vous connecter à l'espace membre."
+    },
+    "applicationReceivedBoard": {
+      "subject": "Nouvelle demande d'adhésion : {name}",
+      "preview": "Une nouvelle demande attend l'assemblée des membres.",
+      "intro": "Une nouvelle demande d'adhésion est arrivée par le site :",
+      "next": "La demande figure dans l'espace bureau avec le statut « Demande en attente ». À présenter à la prochaine assemblée des membres."
+    },
+    "applicationAlreadyKnown": {
+      "subject": "Votre demande auprès de la KGK e.V.",
+      "preview": "Il existe déjà une demande ou une adhésion avec cette adresse.",
+      "text": "Une demande d'adhésion vient d'être envoyée avec cette adresse e-mail. Cette adresse a cependant déjà une demande ou une adhésion. Vous pouvez suivre où elle en est dans l'espace membre :",
+      "button": "Aller à l'espace membre",
+      "notYou": "Ce n'était pas vous ? Vous pouvez ignorer cet e-mail ; rien n'a été modifié."
+    },
+    "contactReceived": {
+      "subject": {
+        "contact": "Formulaire de contact : message de {name}",
+        "mentoring": "Demande de parrainage de {name}"
+      },
+      "preview": "Nouveau message reçu par le site",
+      "intro": {
+        "contact": "Un message est arrivé par le formulaire de contact du site :",
+        "mentoring": "Une demande de parrainage est arrivée par la page « Nouveau à Kaiserslautern » :"
+      },
+      "reply": "Avec « Répondre », vous écrivez directement à l'expéditeur."
+    },
+    "applicationDecided": {
+      "greeting": "Bonjour {firstName},",
+      "button": "Vers l'espace membre",
+      "admitted": {
+        "subject": "Bienvenue à la KGK e.V. !",
+        "preview": "Votre adhésion est acceptée.",
+        "text": "L'assemblée générale a accepté votre adhésion. Bienvenue !",
+        "next": "Dans l'espace membre, vous trouverez votre cotisation, votre statut et les prochaines activités. Connectez-vous avec cette adresse e-mail :"
+      },
+      "rejected": {
+        "subject": "Votre demande d'adhésion à la KGK e.V.",
+        "preview": "L'assemblée générale a pris sa décision.",
+        "text": "L'assemblée générale a examiné votre demande et ne l'a malheureusement pas acceptée.",
+        "next": "Nos activités publiques vous restent ouvertes. Pour toute question, vous pouvez vous adresser au bureau."
+      }
+    },
+    "assemblyInvitation": {
+      "subject": "Convocation à l'assemblée générale du {date}",
+      "preview": "{title}",
+      "greeting": "Bonjour {firstName},",
+      "text": "Le bureau de la KGK e.V. vous invite à l'assemblée générale : {title}.",
+      "when": "Quand",
+      "where": "Où",
+      "agenda": "Ordre du jour",
+      "proxy": "Vous ne pouvez pas venir ? Vous pouvez donner une procuration écrite à un autre membre pour qu'il vote à votre place (statuts § 6.1). Jusqu'à la veille, vous pouvez demander par écrit au bureau un ajout à l'ordre du jour."
+    }
+  },
+  "PublicMessages": {
+    "required": "Les champs marqués * sont obligatoires.",
+    "name": "Nom",
+    "fullName": "Prénom et nom",
+    "email": "E-mail",
+    "topic": "Sujet",
+    "message": "Message",
+    "need": "De quoi avez-vous besoin ?",
+    "arrivalDate": "Arrivée à Kaiserslautern",
+    "arrivalDateHint": "Facultatif, même approximative.",
+    "topics": {
+      "general": "Question générale",
+      "membership": "Adhésion",
+      "partnership": "Partenariat",
+      "press": "Presse et institutions",
+      "events": "Activités"
+    },
+    "consentContact": "J'accepte que mes données servent à répondre à ma demande (DSGVO). *",
+    "consentMentoring": "J'accepte que la KGK me contacte (DSGVO). *",
+    "send": "Envoyer",
+    "sendRequest": "Envoyer la demande",
+    "sending": "Envoi en cours …",
+    "thanks": "Merci ! Votre message est transmis au bureau. Nous répondons dès que possible.",
+    "another": "Écrire un autre message",
+    "failed": "Le message n'a pas pu être envoyé. Réessayez dans un instant.",
+    "errors": {
+      "nameRequired": "Indiquez votre nom.",
+      "emailInvalid": "Indiquez une adresse e-mail valide.",
+      "messageRequired": "Écrivez votre message.",
+      "consentRequired": "Sans votre accord, nous ne pouvons pas vous répondre.",
+      "topicRequired": "Choisissez un sujet.",
+      "dateInvalid": "Indiquez une date valide.",
+      "tooLong": "Ce texte est trop long."
+    }
+  },
+  "ContactPage": {
+    "eyebrow": "Contact",
+    "title": "Écrivez-nous",
+    "lead": "Questions, partenariats, invitations : en allemand, français ou anglais."
+  },
+  "NewcomersPage": {
+    "title": "Nouveau à Kaiserslautern ?",
+    "lead": "Nous vous orientons vers les premières démarches et vous mettons en relation avec un parrain ou une marraine.",
+    "stepsTitle": "Les premières démarches",
+    "steps": {
+      "address": {
+        "title": "Déclarer son domicile",
+        "text": "Déclaration (Anmeldung) au Bürgerbüro, en général dans les deux semaines après l'emménagement."
+      },
+      "health": {
+        "title": "Assurance maladie",
+        "text": "Obligatoire en Allemagne, à régler avant l'inscription ou l'emploi."
+      },
+      "bank": {
+        "title": "Compte bancaire",
+        "text": "Pour le loyer, le salaire et les paiements courants."
+      },
+      "residence": {
+        "title": "Titre de séjour",
+        "text": "Prendre rendez-vous à temps auprès de l'Ausländerbehörde."
+      },
+      "university": {
+        "title": "Université et transports",
+        "text": "Inscription, carte étudiante et abonnement selon votre situation."
+      },
+      "community": {
+        "title": "Rejoindre la communauté",
+        "text": "Venez à une activité KGK et demandez un parrain ou une marraine."
+      }
+    },
+    "disclaimer": "Ces repères sont indicatifs. Vérifiez toujours règles et délais auprès des services officiels.",
+    "mentoringTitle": "Demander un parrainage",
+    "mentoringText": "Un membre de la KGK vous accompagne pendant vos premières semaines."
+  },
   "MemberRegister": {
     "title": "Registre des membres",
     "back": "Espace bureau",
@@ -346,5 +757,301 @@
     "error": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
     "fixedTitle": "E-mail et date de naissance",
     "fixedText": "L'adresse e-mail sert à vous connecter, et des règles des statuts dépendent de la date de naissance. En cas d'erreur, écrivez au bureau, qui la corrigera."
+  },
+  "BoardEvents": {
+    "title": "Gérer les activités",
+    "back": "Espace du bureau",
+    "new": "Nouvelle activité",
+    "edit": "Modifier l’activité",
+    "intro": "Créer et modifier des activités, et voir qui participe.",
+    "none": "Il n’y a pas encore d’activité.",
+    "notFound": "Cette activité n’existe pas (ou plus).",
+    "public": "Publique",
+    "membersOnly": "Membres seulement",
+    "ofCapacity": "{taken} sur {capacity}",
+    "columns": {
+      "event": "Activité",
+      "date": "Début",
+      "visibility": "Visible par",
+      "participants": "Inscriptions",
+      "status": "Statut"
+    },
+    "statuses": {
+      "draft": "Brouillon",
+      "published": "Publiée",
+      "cancelled": "Annulée",
+      "completed": "Terminée"
+    },
+    "languages": {
+      "de": "Allemand",
+      "fr": "Français",
+      "en": "Anglais"
+    },
+    "fields": {
+      "starts_at": "Début",
+      "ends_at": "Fin (facultatif)",
+      "location": "Lieu",
+      "capacity": "Places",
+      "category": "Catégorie",
+      "status": "Statut",
+      "is_public": "Publique : les visiteurs voient aussi cette activité sur le site",
+      "title_de": "Titre en allemand",
+      "title_fr": "Titre en français (facultatif)",
+      "title_en": "Titre en anglais (facultatif)",
+      "description_de": "Description en allemand",
+      "description_fr": "Description en français",
+      "description_en": "Description en anglais"
+    },
+    "hints": {
+      "capacity": "Laissez vide s’il n’y a pas de limite.",
+      "languages": "S’il manque une traduction, les visiteurs voient le texte allemand."
+    },
+    "errors": {
+      "required": "Veuillez remplir ce champ.",
+      "tooLong": "Ce texte est trop long.",
+      "date": "Veuillez saisir une date valide avec l’heure.",
+      "endBeforeStart": "La fin est avant le début.",
+      "capacity": "Veuillez saisir un nombre entre 1 et 9999.",
+      "choice": "Veuillez choisir une valeur."
+    },
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "result": {
+      "saved": "Enregistré.",
+      "invalid": "Veuillez vérifier les champs signalés.",
+      "forbidden": "Vous n’avez pas le droit de modifier cette activité, ou elle n’existe plus.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    },
+    "participants": {
+      "title": "{count, plural, =0 {Inscriptions} one {# inscription} other {# inscriptions}}",
+      "none": "Personne ne s’est encore inscrit.",
+      "name": "Nom",
+      "email": "E-mail",
+      "since": "Inscription le",
+      "guest": "{name} (invité)"
+    },
+    "delete": {
+      "title": "Supprimer l’activité",
+      "confirm": "Oui, supprimer définitivement cette activité",
+      "button": "Supprimer",
+      "unconfirmed": "Veuillez confirmer la suppression.",
+      "has_participants": "Il y a déjà des inscriptions. Mettez le statut sur « Annulée » au lieu de supprimer l’activité.",
+      "refused": "Vous n’avez pas le droit de supprimer cette activité, ou elle n’existe plus.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    }
+  },
+  "MemberEvents": {
+    "title": "Activités",
+    "back": "Mon espace",
+    "loading": "Chargement…",
+    "intro": "Inscris-toi ou désinscris-toi. Les responsables des activités voient ton nom et ton adresse e-mail.",
+    "none": "Aucune activité n’est prévue pour le moment.",
+    "membersOnly": "Membres seulement",
+    "cancelled": "Annulée",
+    "registered": "Inscrit(e)",
+    "placesLeft": "{count, plural, one {Encore # place} other {Encore # places}}",
+    "full": "Complet",
+    "signUp": "M’inscrire",
+    "signOff": "Me désinscrire",
+    "signUpFor": "M’inscrire : {title}",
+    "signOffFrom": "Me désinscrire : {title}",
+    "result": {
+      "registered": "Ton inscription est enregistrée.",
+      "signed_off": "Ton inscription est annulée.",
+      "full": "Il n’y a malheureusement plus de place.",
+      "closed": "Les inscriptions sont closes.",
+      "not_found": "Cette activité n’existe plus.",
+      "not_member": "Seuls les membres admis peuvent s’inscrire.",
+      "not_signed_off": "Il n’est plus possible de se désinscrire.",
+      "error": "Cela n’a pas fonctionné. Réessaie plus tard."
+    }
+  },
+  "BoardApplications": {
+    "title": "Demandes d’adhésion",
+    "back": "Espace du bureau",
+    "intro": "Enregistrez ici la décision de l’assemblée générale (statuts § 3). La personne reçoit ensuite un e-mail.",
+    "none": "Il n’y a aucune demande en attente.",
+    "noAssembly": "Une décision n’est possible qu’après une assemblée.",
+    "assembly": "Décision prise par l’assemblée",
+    "email": "E-mail",
+    "birthDate": "Date de naissance",
+    "guardianConsent": "accord des parents reçu",
+    "feeCategory": "Catégorie de cotisation",
+    "feeCategories": {
+      "student": "Étudiants / apprentis",
+      "worker": "Salariés"
+    },
+    "receivedAt": "Reçue le",
+    "emailLanguage": "Langue de l’e-mail",
+    "admit": "Admettre",
+    "reject": "Refuser",
+    "admitName": "Admettre {name}",
+    "rejectName": "Refuser {name}",
+    "emailSent": "La personne est informée par e-mail.",
+    "emailFailed": "L’e-mail n’a pas pu être envoyé : veuillez informer la personne vous-même.",
+    "result": {
+      "admitted": "Admission enregistrée : {name}.",
+      "rejected": "Refus enregistré : {name}.",
+      "not_found": "Cette demande n’existe plus.",
+      "already_decided": "Une décision existe déjà pour {name}.",
+      "assembly_invalid": "Cette assemblée ne peut pas avoir décidé. Veuillez en choisir une autre.",
+      "forbidden": "Seuls la présidence et le secrétariat général enregistrent les décisions.",
+      "invalid": "Veuillez choisir une assemblée.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    }
+  },
+  "BoardAssemblies": {
+    "title": "Assemblées",
+    "one": "Assemblée",
+    "back": "Espace du bureau",
+    "new": "Nouvelle assemblée",
+    "intro": "Convocation, présence, quorum et liste des votants (statuts § 6.1 et § 9).",
+    "none": "Il n’y a pas encore d’assemblée.",
+    "notFound": "Cette assemblée n’existe pas.",
+    "details": "Informations sur l’assemblée",
+    "isSecond": "Seconde assemblée : elle peut décider quel que soit le nombre de présents (statuts § 6.1 g).",
+    "secondInfo": "Seconde assemblée avec le même ordre du jour. Veuillez saisir la nouvelle date.",
+    "cancelledInfo": "Cette assemblée est annulée.",
+    "columns": {
+      "assembly": "Assemblée",
+      "date": "Date",
+      "invitation": "Convoquée le",
+      "notSent": "pas encore",
+      "status": "Statut"
+    },
+    "statuses": {
+      "scheduled": "Planifiée",
+      "in_progress": "En cours",
+      "closed": "Clôturée",
+      "cancelled": "Annulée"
+    },
+    "types": {
+      "ordinary": "Assemblée ordinaire",
+      "general": "Assemblée générale",
+      "extraordinary": "Assemblée extraordinaire"
+    },
+    "form": {
+      "type": "Type",
+      "held_at": "Date et heure",
+      "location": "Lieu",
+      "is_election_or_statutes": "Élection du bureau ou modification des statuts à l’ordre du jour (2/3 des membres doivent être présents)",
+      "title_de": "Titre en allemand",
+      "title_fr": "Titre en français (facultatif)",
+      "title_en": "Titre en anglais (facultatif)",
+      "agenda_de": "Ordre du jour en allemand",
+      "agenda_fr": "Ordre du jour en français (facultatif)",
+      "agenda_en": "Ordre du jour en anglais (facultatif)",
+      "languages": "La convocation contient la version allemande et chaque langue pour laquelle il y a un ordre du jour.",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "errors": {
+        "required": "Veuillez remplir ce champ.",
+        "tooLong": "Ce texte est trop long.",
+        "date": "Veuillez saisir une date valide avec l’heure.",
+        "past": "La date doit être dans le futur.",
+        "choice": "Veuillez choisir une valeur."
+      },
+      "result": {
+        "saved": "Enregistré.",
+        "invalid": "Veuillez vérifier les champs signalés.",
+        "refused": "Impossible : la convocation est déjà envoyée, ou vous n’avez pas ce droit.",
+        "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+      }
+    },
+    "invitation": {
+      "title": "1. Convocation",
+      "deadline": "La convocation doit partir au moins {days} jours avant : au plus tard le {date}.",
+      "late": "Le délai de {days} jours n’est pas respecté : le dernier jour était le {date}. Les décisions de l’assemblée pourraient être contestées.",
+      "sendLate": "Convoquer quand même",
+      "hint": "Tous les membres reçoivent un e-mail avec l’ordre du jour. Ensuite, les informations ne peuvent plus être modifiées.",
+      "send": "Envoyer la convocation",
+      "sending": "Envoi…",
+      "notSent": "Aucune convocation n’a été envoyée par le site.",
+      "sentOn": "Convocation envoyée le {date}.",
+      "waiting": "{count, plural, one {# e-mail est} other {# e-mails sont}} encore en attente. 80 au maximum partent par jour, le reste suit le lendemain matin.",
+      "failed": "{count, plural, one {# e-mail n’a} other {# e-mails n’ont}} pas pu être envoyé. Veuillez convoquer ces membres vous-même.",
+      "result": {
+        "too_late": "Le délai est dépassé. Veuillez confirmer que vous voulez convoquer quand même.",
+        "not_possible": "Il n’est plus possible d’envoyer une convocation pour cette assemblée.",
+        "forbidden": "Seuls la présidence et le secrétariat général convoquent.",
+        "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+      }
+    },
+    "attendance": {
+      "title": "2. Présence",
+      "intro": "Qui est là ? Un membre peut en représenter {max} autres au maximum, avec une procuration écrite.",
+      "later": "La présence peut être saisie à partir du jour de l’assemblée.",
+      "name": "Nom",
+      "status": "Présence",
+      "proxy": "Représenté par",
+      "statusOf": "Présence de {name}",
+      "proxyOf": "{name} est représenté par",
+      "present": "Présent",
+      "excused": "Excusé",
+      "absent": "Absent",
+      "noProxy": "personne",
+      "save": "Enregistrer la présence",
+      "unsaved": "Pas encore enregistré.",
+      "result": {
+        "saved": "Enregistré.",
+        "not_open": "La présence ne peut pas (ou plus) être modifiée.",
+        "invalid": "La liste ne correspond plus au registre. Veuillez recharger la page.",
+        "proxy_of_present": "Une personne présente ne peut pas être représentée.",
+        "proxy_absent": "La personne qui représente doit être présente.",
+        "too_many_proxies": "Un membre en représente trop d’autres.",
+        "forbidden": "Seuls la présidence et le secrétariat général saisissent la présence.",
+        "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+      }
+    },
+    "quorum": {
+      "yes": "Quorum atteint.",
+      "no": "Quorum non atteint.",
+      "count": "{present} membres présents sur {members}, il en faut {required}.",
+      "repeat": "{present} présents. Une seconde assemblée n’a pas de nombre minimum.",
+      "retry": "Une seconde assemblée doit avoir lieu avant le {date} inclus."
+    },
+    "reasons": {
+      "not_active": "pas de droit de vote : cotisation non payée",
+      "honorary": "pas de droit de vote : membre d’honneur",
+      "low_attendance": "pas de droit de vote : trop peu de présences"
+    },
+    "voters": {
+      "title": "3. Votants : {count}",
+      "intro": "Membres à jour de cotisation et assez présents, qui sont là ou représentés. Chaque ligne compte pour une voix.",
+      "none": "Encore personne.",
+      "representedBy": "représenté par {name}",
+      "withoutVote": "Présents sans droit de vote"
+    },
+    "second": {
+      "title": "Seconde assemblée",
+      "text": "Le quorum n’était pas atteint. Convoquez une seconde assemblée avec le même ordre du jour, au plus tard le {date}.",
+      "plan": "Planifier la seconde assemblée",
+      "open": "Voir la seconde assemblée"
+    },
+    "change": {
+      "title": "Clôturer ou annuler l’assemblée",
+      "close": {
+        "text": "Ensuite, l’assemblée compte pour la présence de l’exercice et la liste des votants ne change plus. Enregistrez d’abord la présence.",
+        "confirm": "La présence est complète et enregistrée",
+        "button": "Clôturer l’assemblée"
+      },
+      "reopen": {
+        "text": "Seulement pour corriger une erreur dans la présence. L’assemblée ne compte de nouveau qu’une fois clôturée.",
+        "confirm": "Oui, rouvrir",
+        "button": "Rouvrir"
+      },
+      "cancel": {
+        "text": "Aucun message automatique ne part : si les membres sont déjà convoqués, veuillez les informer vous-même.",
+        "confirm": "Oui, annuler cette assemblée",
+        "button": "Annuler l’assemblée"
+      },
+      "result": {
+        "unconfirmed": "Veuillez confirmer.",
+        "not_possible": "Ce n’est pas possible pour cette assemblée.",
+        "no_attendance": "Enregistrez d’abord qui était présent.",
+        "forbidden": "Seuls la présidence et le secrétariat général peuvent le modifier.",
+        "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+      }
+    }
   }
 }

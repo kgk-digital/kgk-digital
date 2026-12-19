@@ -3,12 +3,32 @@ import "server-only";
 
 // Server-only variables: NEVER import this file from a client component.
 // Without the NEXT_PUBLIC_ prefix, Next.js never sends these values to the browser.
-const serverSchema = z.object({
-  SUPABASE_SECRET_KEY: z.string().startsWith("sb_secret_"),
-});
+const serverSchema = z
+  .object({
+    SUPABASE_SECRET_KEY: z.string().startsWith("sb_secret_"),
+    // E-mails (card #67). Optional: without a key (local development, previews)
+    // e-mails are not sent, only counted in the logs.
+    RESEND_API_KEY: z.string().startsWith("re_").optional(),
+    // Sender, e.g. "KGK e.V. <noreply@kgk-ev.com>". Its domain must be verified at Resend.
+    EMAIL_FROM: z.string().min(3).optional(),
+    // Mailbox of the board (secretary): new applications, contact messages.
+    // Until the setting association.email exists (card #61).
+    BOARD_EMAIL: z.email().optional(),
+    // Protects the daily jobs of Vercel (card #90). Without it they are refused.
+    CRON_SECRET: z.string().min(16).optional(),
+  })
+  .refine((env) => !env.RESEND_API_KEY || env.EMAIL_FROM, {
+    path: ["EMAIL_FROM"],
+    message: "required when RESEND_API_KEY is set",
+  });
 
 const result = serverSchema.safeParse({
   SUPABASE_SECRET_KEY: process.env.SUPABASE_SECRET_KEY,
+  // An empty line in .env counts as "not set".
+  RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
+  EMAIL_FROM: process.env.EMAIL_FROM || undefined,
+  BOARD_EMAIL: process.env.BOARD_EMAIL || undefined,
+  CRON_SECRET: process.env.CRON_SECRET || undefined,
 });
 
 if (!result.success) {
