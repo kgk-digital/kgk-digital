@@ -91,47 +91,6 @@
     "imprint": "Mentions légales",
     "privacy": "Confidentialité"
   },
-  "SignIn": {
-    "title": "Se connecter",
-    "intro": "Pour les membres : saisissez votre adresse e-mail. Nous vous envoyons un lien de connexion, sans mot de passe.",
-    "emailLabel": "Adresse e-mail",
-    "emailHint": "L'adresse indiquée dans votre demande d'adhésion.",
-    "submit": "Envoyer le lien",
-    "sending": "Envoi en cours…",
-    "sent": "Si cette adresse appartient à un membre, un lien de connexion est en route. Il est valable 1 heure. Pensez à regarder dans les spams.",
-    "invalid": "Veuillez saisir une adresse e-mail valide.",
-    "error": "Le lien n'a pas pu être envoyé. Veuillez réessayer dans quelques minutes.",
-    "linkError": "Ce lien a expiré ou a déjà été utilisé. Demandez-en simplement un nouveau."
-  },
-  "MemberArea": {
-    "title": "Mon espace",
-    "signedInAs": "Connecté avec {email}",
-    "signOut": "Se déconnecter",
-    "profileLink": "Mon profil"
-  },
-  "TwoFactor": {
-    "title": "Double authentification",
-    "introEnroll": "Pour le bureau, une deuxième étape est obligatoire : un code à 6 chiffres donné par une application d'authentification. Vous la configurez une seule fois.",
-    "step1": "Installez une application d'authentification sur votre téléphone (par ex. Google Authenticator, Microsoft Authenticator ou 2FAS).",
-    "step2": "Scannez ce QR code avec l'application.",
-    "qrAlt": "QR code pour l'application d'authentification",
-    "secretLabel": "Impossible de scanner ? Saisissez cette clé dans l'application :",
-    "step3": "Saisissez le code à 6 chiffres affiché par l'application.",
-    "introVerify": "Saisissez le code à 6 chiffres de votre application d'authentification.",
-    "codeLabel": "Code",
-    "codeHint": "Le code change toutes les 30 secondes.",
-    "submit": "Valider",
-    "verifying": "Vérification …",
-    "invalid": "Ce code n'est pas bon. Utilisez le code affiché en ce moment dans l'application.",
-    "error": "La vérification est impossible pour le moment. Réessayez dans un instant.",
-    "lostDevice": "Téléphone perdu ? Adressez-vous au bureau : il peut réinitialiser votre double authentification.",
-    "signOut": "Se déconnecter"
-  },
-  "BoardArea": {
-    "title": "Espace bureau",
-    "intro": "Vous êtes connecté avec deux facteurs. Les outils du bureau arriveront ici.",
-    "registerLink": "Registre des membres"
-  },
   "Categories": {
     "sport": "Sport",
     "culture": "Culture",
@@ -174,19 +133,6 @@
     "title": "La vie de l'association",
     "none": "Pas encore d'actualités."
   },
-  "StatutesPage": {
-    "eyebrow": "Statuts",
-    "title": "Nos statuts",
-    "lead": "Version du 11 septembre 2019. Avec recherche et un résumé de chaque article.",
-    "germanBinding": "Seul le texte allemand fait foi. Les résumés en français aident à la compréhension et n'ont pas de valeur juridique.",
-    "searchLabel": "Rechercher dans les statuts",
-    "searchPlaceholder": "Rechercher dans les statuts …",
-    "toc": "Sommaire des statuts",
-    "results": "{count, plural, =0 {Aucun résultat} one {# article} other {# articles}} pour « {query} »",
-    "clear": "Effacer la recherche",
-    "noResults": "Aucun résultat. Essayez un autre mot (le texte est en allemand).",
-    "inShort": "En bref"
-  },
   "LegalPages": {
     "germanOnly": "Cette page n'existe qu'en allemand : c'est la version qui fait foi en droit allemand."
   },
@@ -216,6 +162,49 @@
     "full": "Complet",
     "noLimit": "Sans inscription, venez simplement.",
     "signUpSoon": "L'inscription en ligne arrive bientôt."
+  },
+  "SignIn": {
+    "title": "Se connecter",
+    "intro": "Pour les membres : saisissez votre adresse e-mail. Nous vous envoyons un lien de connexion, sans mot de passe.",
+    "emailLabel": "Adresse e-mail",
+    "emailHint": "L'adresse indiquée dans votre demande d'adhésion.",
+    "submit": "Envoyer le lien",
+    "sending": "Envoi en cours…",
+    "sent": "Si cette adresse appartient à un membre, un lien de connexion est en route. Il est valable 1 heure. Pensez à regarder dans les spams.",
+    "invalid": "Veuillez saisir une adresse e-mail valide.",
+    "error": "Le lien n'a pas pu être envoyé. Veuillez réessayer dans quelques minutes.",
+    "linkError": "Ce lien a expiré ou a déjà été utilisé. Demandez-en simplement un nouveau."
+  },
+  "MemberArea": {
+    "title": "Mon espace",
+    "signedInAs": "Connecté avec {email}",
+    "signOut": "Se déconnecter",
+    "feeLink": "Ma cotisation",
+    "profileLink": "Mon profil"
+  },
+  "TwoFactor": {
+    "title": "Double authentification",
+    "introEnroll": "Pour le bureau, une deuxième étape est obligatoire : un code à 6 chiffres donné par une application d'authentification. Vous la configurez une seule fois.",
+    "step1": "Installez une application d'authentification sur votre téléphone (par ex. Google Authenticator, Microsoft Authenticator ou 2FAS).",
+    "step2": "Scannez ce QR code avec l'application.",
+    "qrAlt": "QR code pour l'application d'authentification",
+    "secretLabel": "Impossible de scanner ? Saisissez cette clé dans l'application :",
+    "step3": "Saisissez le code à 6 chiffres affiché par l'application.",
+    "introVerify": "Saisissez le code à 6 chiffres de votre application d'authentification.",
+    "codeLabel": "Code",
+    "codeHint": "Le code change toutes les 30 secondes.",
+    "submit": "Valider",
+    "verifying": "Vérification …",
+    "invalid": "Ce code n'est pas bon. Utilisez le code affiché en ce moment dans l'application.",
+    "error": "La vérification est impossible pour le moment. Réessayez dans un instant.",
+    "lostDevice": "Téléphone perdu ? Adressez-vous au bureau : il peut réinitialiser votre double authentification.",
+    "signOut": "Se déconnecter"
+  },
+  "BoardArea": {
+    "title": "Espace bureau",
+    "intro": "Vous êtes connecté avec deux facteurs. Les outils du bureau arriveront ici.",
+    "feesLink": "Cotisations",
+    "registerLink": "Registre des membres"
   },
   "JoinPage": {
     "eyebrow": "Adhérer",
@@ -294,6 +283,130 @@
       "statutesRequired": "Confirmez que vous avez lu les statuts.",
       "privacyRequired": "Sans votre accord, nous ne pouvons pas traiter votre demande.",
       "submitFailed": "La demande n'a pas pu être envoyée pour le moment. Vos informations sont conservées : réessayez dans un instant."
+    }
+  },
+  "MemberFee": {
+    "title": "Ma cotisation",
+    "back": "Mon espace",
+    "loading": "Chargement …",
+    "intro": "La cotisation annuelle vaut pour un exercice, du 1er octobre au 30 septembre (statuts § 1.4 et § 5).",
+    "noMember": "Aucune adhésion n'est liée à ce compte. Pour toute question, contactez le bureau.",
+    "yearTitle": "Exercice {year}",
+    "status": {
+      "due": "À payer",
+      "declared": "Déclarée",
+      "confirmed": "Payée",
+      "exempt": "Exonéré",
+      "not_admitted": "Pas de cotisation",
+      "not_member": "Pas de cotisation"
+    },
+    "statusText": {
+      "due": "Vous pouvez payer par PayPal ou par virement. Prévenez-nous ensuite, pour que la trésorière puisse retrouver le paiement.",
+      "declared": "Merci ! Votre paiement est déclaré. Dès que la trésorière l'aura confirmé, votre cotisation apparaîtra comme payée.",
+      "confirmed": "Votre cotisation pour cet exercice est payée. Merci !",
+      "exempt": "En tant que membre d'honneur, vous ne payez pas de cotisation.",
+      "not_admitted": "La cotisation n'est due qu'après l'admission par l'assemblée des membres (statuts § 5 (5)).",
+      "not_member": "Votre adhésion commence lors d'un exercice ultérieur."
+    },
+    "paypalTitle": "Payer par PayPal",
+    "paypalText": "PayPal s'ouvre dans un nouvel onglet, avec le montant déjà indiqué.",
+    "paypalButton": "Payer {amount} par PayPal",
+    "paypalMissing": "Le paiement par PayPal n'est pas encore en place.",
+    "transferTitle": "Payer par virement",
+    "transferMissing": "Les coordonnées bancaires de l'association seront bientôt affichées ici.",
+    "fields": {
+      "holder": "Titulaire",
+      "bank": "Banque",
+      "iban": "IBAN",
+      "bic": "BIC",
+      "amount": "Montant",
+      "reference": "Motif du virement"
+    },
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyLabel": "Copier : {field}",
+    "declareTitle": "J'ai payé",
+    "declareText": "Vous avez déjà payé ? Signalez-le ici.",
+    "declareHint": "La trésorière vérifie la réception du paiement et le confirme.",
+    "methodLabel": "Moyen de paiement",
+    "paidOnLabel": "Date du paiement",
+    "methods": {
+      "paypal": "PayPal",
+      "bank_transfer": "Virement"
+    },
+    "submit": "Signaler le paiement",
+    "sending": "Envoi …",
+    "declared": "Merci ! Votre paiement est déclaré. La trésorière le confirmera dès sa réception.",
+    "errors": {
+      "generic": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
+      "method": "Merci de choisir un moyen de paiement.",
+      "already_declared": "Un paiement est déjà déclaré pour cet exercice.",
+      "already_confirmed": "Votre cotisation pour cet exercice est déjà payée.",
+      "not_admitted": "La cotisation n'est due qu'après l'admission.",
+      "not_member": "Aucune cotisation n'est due pour cet exercice.",
+      "exempt": "En tant que membre d'honneur, vous ne payez pas de cotisation.",
+      "date_in_future": "La date du paiement ne peut pas être dans le futur.",
+      "date_invalid": "Merci d'indiquer une date valide."
+    },
+    "historyTitle": "Paiements",
+    "history": {
+      "date": "Date",
+      "method": "Moyen",
+      "amount": "Montant",
+      "state": "État"
+    },
+    "states": {
+      "declared": "Déclaré",
+      "confirmed": "Confirmé",
+      "rejected": "Non reçu"
+    }
+  },
+  "StatutesPage": {
+    "eyebrow": "Statuts",
+    "title": "Nos statuts",
+    "lead": "Version du 11 septembre 2019. Avec recherche et un résumé de chaque article.",
+    "germanBinding": "Seul le texte allemand fait foi. Les résumés en français aident à la compréhension et n'ont pas de valeur juridique.",
+    "searchLabel": "Rechercher dans les statuts",
+    "searchPlaceholder": "Rechercher dans les statuts …",
+    "toc": "Sommaire des statuts",
+    "results": "{count, plural, =0 {Aucun résultat} one {# article} other {# articles}} pour « {query} »",
+    "clear": "Effacer la recherche",
+    "noResults": "Aucun résultat. Essayez un autre mot (le texte est en allemand).",
+    "inShort": "En bref"
+  },
+  "BoardFees": {
+    "title": "Cotisations",
+    "back": "Espace bureau",
+    "loading": "Chargement …",
+    "openTitle": "Paiements déclarés ({count})",
+    "openText": "Ne confirmez que lorsque l'argent est sur le compte. La cotisation n'est considérée comme payée qu'à ce moment-là.",
+    "openEmpty": "Aucun paiement n'attend de décision.",
+    "paymentLine": "Exercice {year} · {method} · payé le {date}",
+    "amountDiffers": "Montant différent : {amount} attendus",
+    "confirm": "Confirmer la réception",
+    "reject": "Non reçu",
+    "askConfirm": "Confirmer le paiement de {name} ({amount}) ? Cette décision est définitive.",
+    "askReject": "Marquer le paiement de {name} ({amount}) comme non reçu ? Cette décision est définitive.",
+    "result": {
+      "confirmed": "Le paiement est confirmé, la cotisation est payée.",
+      "rejected": "Le paiement est marqué comme non reçu. Le membre peut le déclarer à nouveau.",
+      "not_open": "Une décision a déjà été prise pour ce paiement.",
+      "error": "Cela n'a pas fonctionné. Merci de réessayer plus tard."
+    },
+    "unpaidTitle": "Cotisations impayées {year} ({count})",
+    "unpaidText": "Membres admis sans cotisation payée ni paiement déclaré. Les membres d'honneur sont exonérés.",
+    "unpaidEmpty": "Toutes les cotisations sont payées ou déclarées.",
+    "unpaidYears": "{count} exercices impayés de suite",
+    "reminder": "Écrire une relance",
+    "reminderFor": "Écrire une relance à {name}",
+    "reminderLanguage": "Langue du message",
+    "copy": "Copier le texte",
+    "copied": "Copié",
+    "openMail": "Ouvrir dans un e-mail",
+    "reminderText": {
+      "language": "Français",
+      "subject": "Votre cotisation {year} à la KGK e.V.",
+      "body": "Bonjour {name},\n\nvotre cotisation pour l'exercice {year} n'est pas encore réglée : {amount}.\nMotif du virement : {reference}\n\nLes moyens de paiement sont indiqués dans l'espace membre, page « Ma cotisation ». Merci d'y signaler aussi votre paiement. Vous avez déjà payé ? Il suffit alors de le signaler.\n\nBien cordialement,\nKGK e.V."
     }
   },
   "MemberRegister": {
