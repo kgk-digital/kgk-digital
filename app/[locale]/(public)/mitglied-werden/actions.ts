@@ -1,35 +1,28 @@
 "use server";
 
-import {
-  applicationSchema,
-  fieldErrors,
-  stepFields,
-} from "@/domain/membership/application";
-import { getMembershipRules } from "@/lib/content";
+import { submitMembershipApplication, type SubmitResult } from "@/domain/membership/submit";
+import { getFiscalYearStartMonth, getMembershipRules } from "@/lib/content";
 import { todayInBerlin } from "@/lib/dates";
+import { pendingApplicationMailer } from "@/lib/membership/mailer";
+import { supabaseApplicationStore } from "@/lib/membership/store";
 
-export type SubmitResult =
-  | { status: "received" }
-  // Back to the first step that has an error, with one code per field.
-  | { status: "invalid"; step: 1 | 2 | 3; errors: Record<string, string> }
-  | { status: "error" };
+export type { SubmitResult };
 
-// Last step of the membership form (card #76). The browser already checked
-// every step, but its checks can be bypassed: everything is checked again here.
+// Last step of the membership form (card #76): checks the application again
+// and saves it with the status "pending" (card #77).
+// TODO(#77 follow-up): Turnstile and a limit per IP, as for every public form.
 export async function submitApplication(input: unknown): Promise<SubmitResult> {
-  const rules = await getMembershipRules();
-  const result = applicationSchema(rules, todayInBerlin()).safeParse(input);
+  const [rules, fiscalYearStartMonth] = await Promise.all([
+    getMembershipRules(),
+    getFiscalYearStartMonth(),
+  ]);
 
-  if (!result.success) {
-    const errors = fieldErrors(result.error);
-    const step = ([1, 2, 3] as const).find((n) =>
-      stepFields[n].some((field) => field in errors),
-    );
-    return { status: "invalid", step: step ?? 1, errors };
-  }
-
-  // Card #77 saves the application here: member with the status "pending",
-  // e-mail already used, Turnstile, limit per IP, e-mails to the applicant and
-  // to the secretary. Until then the application is checked but NOT saved.
-  return { status: "received" };
+  return submitMembershipApplication(input, {
+    rules: { ...rules, fiscalYearStartMonth },
+    today: todayInBerlin(),
+    store: supabaseApplicationStore,
+    mailer: pendingApplicationMailer,
+    // Only the error, never the application (personal data stays out of the logs).
+    logError: (message, error) => console.error(message, error instanceof Error ? error.message : error),
+  });
 }
