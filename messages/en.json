@@ -91,47 +91,6 @@
     "imprint": "Legal notice",
     "privacy": "Privacy policy"
   },
-  "SignIn": {
-    "title": "Sign in",
-    "intro": "For members: enter your email address. We send you a sign-in link, no password needed.",
-    "emailLabel": "Email address",
-    "emailHint": "The address you gave in your membership application.",
-    "submit": "Send sign-in link",
-    "sending": "Sending…",
-    "sent": "If this address belongs to a member, a sign-in link is on its way. It is valid for 1 hour. Check your spam folder too.",
-    "invalid": "Please enter a valid email address.",
-    "error": "The link could not be sent right now. Please try again in a few minutes.",
-    "linkError": "This link has expired or was already used. Just ask for a new one."
-  },
-  "MemberArea": {
-    "title": "My area",
-    "signedInAs": "Signed in as {email}",
-    "signOut": "Sign out",
-    "profileLink": "My profile"
-  },
-  "TwoFactor": {
-    "title": "Two-factor sign-in",
-    "introEnroll": "Board members need a second step: a 6-digit code from an authenticator app. You set it up once.",
-    "step1": "Install an authenticator app on your phone (e.g. Google Authenticator, Microsoft Authenticator or 2FAS).",
-    "step2": "Scan this QR code with the app.",
-    "qrAlt": "QR code for the authenticator app",
-    "secretLabel": "Cannot scan? Type this key into the app:",
-    "step3": "Enter the 6-digit code shown by the app.",
-    "introVerify": "Enter the 6-digit code from your authenticator app.",
-    "codeLabel": "Code",
-    "codeHint": "The code changes every 30 seconds.",
-    "submit": "Confirm",
-    "verifying": "Checking …",
-    "invalid": "This code is not right. Use the code the app shows now.",
-    "error": "The check is not possible right now. Please try again in a moment.",
-    "lostDevice": "Lost your phone? Contact the board: they can reset your two-factor sign-in.",
-    "signOut": "Sign out"
-  },
-  "BoardArea": {
-    "title": "Board area",
-    "intro": "You are signed in with two factors. The board's tools will come here.",
-    "registerLink": "Member register"
-  },
   "Categories": {
     "sport": "Sport",
     "culture": "Culture",
@@ -174,19 +133,6 @@
     "title": "Life of the association",
     "none": "No news yet."
   },
-  "StatutesPage": {
-    "eyebrow": "Statutes",
-    "title": "Our statutes",
-    "lead": "Version of 11 September 2019. With search and a short summary of each section.",
-    "germanBinding": "Only the German text is legally binding. The English summaries help understanding and have no legal force.",
-    "searchLabel": "Search the statutes",
-    "searchPlaceholder": "Search the statutes …",
-    "toc": "Table of contents of the statutes",
-    "results": "{count, plural, =0 {No results} one {# section} other {# sections}} for “{query}”",
-    "clear": "Clear search",
-    "noResults": "No results. Try another word (the text is in German).",
-    "inShort": "In short"
-  },
   "LegalPages": {
     "germanOnly": "This page is only available in German, which is the legally binding version."
   },
@@ -216,6 +162,47 @@
     "full": "Full",
     "noLimit": "No sign-up needed, just come along.",
     "signUpSoon": "Online sign-up is coming soon."
+  },
+  "SignIn": {
+    "title": "Sign in",
+    "intro": "For members: enter your email address. We send you a sign-in link, no password needed.",
+    "emailLabel": "Email address",
+    "emailHint": "The address you gave in your membership application.",
+    "submit": "Send sign-in link",
+    "sending": "Sending…",
+    "sent": "If this address belongs to a member, a sign-in link is on its way. It is valid for 1 hour. Check your spam folder too.",
+    "invalid": "Please enter a valid email address.",
+    "error": "The link could not be sent right now. Please try again in a few minutes.",
+    "linkError": "This link has expired or was already used. Just ask for a new one."
+  },
+  "MemberArea": {
+    "title": "My area",
+    "signedInAs": "Signed in as {email}",
+    "signOut": "Sign out",
+    "profileLink": "My profile"
+  },
+  "TwoFactor": {
+    "title": "Two-factor sign-in",
+    "introEnroll": "Board members need a second step: a 6-digit code from an authenticator app. You set it up once.",
+    "step1": "Install an authenticator app on your phone (e.g. Google Authenticator, Microsoft Authenticator or 2FAS).",
+    "step2": "Scan this QR code with the app.",
+    "qrAlt": "QR code for the authenticator app",
+    "secretLabel": "Cannot scan? Type this key into the app:",
+    "step3": "Enter the 6-digit code shown by the app.",
+    "introVerify": "Enter the 6-digit code from your authenticator app.",
+    "codeLabel": "Code",
+    "codeHint": "The code changes every 30 seconds.",
+    "submit": "Confirm",
+    "verifying": "Checking …",
+    "invalid": "This code is not right. Use the code the app shows now.",
+    "error": "The check is not possible right now. Please try again in a moment.",
+    "lostDevice": "Lost your phone? Contact the board: they can reset your two-factor sign-in.",
+    "signOut": "Sign out"
+  },
+  "BoardArea": {
+    "title": "Board area",
+    "intro": "You are signed in with two factors. The board's tools will come here.",
+    "registerLink": "Member register"
   },
   "JoinPage": {
     "eyebrow": "Join",
@@ -295,6 +282,94 @@
       "privacyRequired": "Without your consent we cannot process your application.",
       "submitFailed": "The application could not be sent right now. Your details are kept: please try again in a moment."
     }
+  },
+  "PublicMessages": {
+    "required": "Fields marked * are required.",
+    "name": "Name",
+    "fullName": "Full name",
+    "email": "Email",
+    "topic": "Subject",
+    "message": "Message",
+    "need": "What do you need help with?",
+    "arrivalDate": "Arrival in Kaiserslautern",
+    "arrivalDateHint": "Optional, an approximate date is fine.",
+    "topics": {
+      "general": "General question",
+      "membership": "Membership",
+      "partnership": "Partnership",
+      "press": "Press and institutions",
+      "events": "Events"
+    },
+    "consentContact": "I agree that my data is used to answer my request (GDPR). *",
+    "consentMentoring": "I agree that KGK may contact me (GDPR). *",
+    "send": "Send",
+    "sendRequest": "Send request",
+    "sending": "Sending …",
+    "thanks": "Thank you! Your message has reached the board. We will reply as soon as possible.",
+    "another": "Write another message",
+    "failed": "The message could not be sent. Please try again in a moment.",
+    "errors": {
+      "nameRequired": "Please enter your name.",
+      "emailInvalid": "Please enter a valid email address.",
+      "messageRequired": "Please write a message.",
+      "consentRequired": "Without your consent we cannot reply.",
+      "topicRequired": "Please choose a subject.",
+      "dateInvalid": "Please enter a valid date.",
+      "tooLong": "This text is too long."
+    },
+    "needHint": "Please do not include ID or residence permit numbers."
+  },
+  "ContactPage": {
+    "eyebrow": "Contact",
+    "title": "Get in touch",
+    "lead": "Questions, partnerships, invitations: in German, French or English."
+  },
+  "NewcomersPage": {
+    "title": "New in Kaiserslautern?",
+    "lead": "We guide you through the first steps and connect you with an experienced mentor.",
+    "stepsTitle": "The first steps",
+    "steps": {
+      "address": {
+        "title": "Register your address",
+        "text": "Register at the Bürgerbüro, usually within two weeks of moving in."
+      },
+      "health": {
+        "title": "Health insurance",
+        "text": "Mandatory in Germany; sort it out before enrolment or starting work."
+      },
+      "bank": {
+        "title": "Bank account",
+        "text": "For rent, salary and daily payments."
+      },
+      "residence": {
+        "title": "Residence permit",
+        "text": "Book an appointment at the Ausländerbehörde in good time."
+      },
+      "university": {
+        "title": "University and transport",
+        "text": "Enrolment, student ID and transport ticket depending on your situation."
+      },
+      "community": {
+        "title": "Join the community",
+        "text": "Come to a KGK event and ask for a mentor."
+      }
+    },
+    "disclaimer": "These tips are for guidance only. Always check rules and deadlines with the official offices.",
+    "mentoringTitle": "Request a mentor",
+    "mentoringText": "A KGK member supports you during your first weeks."
+  },
+  "StatutesPage": {
+    "eyebrow": "Statutes",
+    "title": "Our statutes",
+    "lead": "Version of 11 September 2019. With search and a short summary of each section.",
+    "germanBinding": "Only the German text is legally binding. The English summaries help understanding and have no legal force.",
+    "searchLabel": "Search the statutes",
+    "searchPlaceholder": "Search the statutes …",
+    "toc": "Table of contents of the statutes",
+    "results": "{count, plural, =0 {No results} one {# section} other {# sections}} for “{query}”",
+    "clear": "Clear search",
+    "noResults": "No results. Try another word (the text is in German).",
+    "inShort": "In short"
   },
   "MemberRegister": {
     "title": "Member register",
