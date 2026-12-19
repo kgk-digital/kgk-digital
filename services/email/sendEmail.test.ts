@@ -10,11 +10,7 @@ const samples: { [T in keyof EmailData]: EmailData[T] } = {
   "application-received": { firstName: "Lea" },
   "application-received-board": {
     fullName: "Lea Mbarga",
-    email: "lea@example.de",
-    birthDate: "2009-03-01",
     feeCategory: "student",
-    minorWithGuardianConsent: true,
-    wantsMentor: false,
   },
   "application-already-known": { signInUrl: "https://kgk-ev.com/fr/anmelden" },
   "application-decided": { firstName: "Lea", admitted: true, signInUrl: "https://kgk-ev.com/fr/anmelden" },

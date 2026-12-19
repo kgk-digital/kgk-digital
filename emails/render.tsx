@@ -11,14 +11,11 @@ import { EmailLayout, Fields, Paragraph, buttonStyle } from "./Layout";
 export type EmailData = {
   // To the applicant, in the language of the form.
   "application-received": { firstName: string };
-  // To the secretary: what to check before the assembly decides.
+  // To the secretary: only who applied. The rest of the application stays in
+  // the register, behind the sign-in (data minimisation, GDPR Art. 5).
   "application-received-board": {
     fullName: string;
-    email: string;
-    birthDate: string; // YYYY-MM-DD
     feeCategory: "student" | "worker";
-    minorWithGuardianConsent: boolean;
-    wantsMentor: boolean;
   };
   // Someone applied with an address that is already known: told only to the
   // owner of the address, so the form tells strangers nothing (GDPR).
@@ -80,8 +77,6 @@ function build(template: EmailTemplate, data: EmailData[EmailTemplate], t: Trans
 
     case "application-received-board": {
       const d = data as EmailData["application-received-board"];
-      const yes = t("yes");
-      const no = t("no");
       return {
         subject: t("applicationReceivedBoard.subject", { name: d.fullName }),
         preview: t("applicationReceivedBoard.preview"),
@@ -91,11 +86,7 @@ function build(template: EmailTemplate, data: EmailData[EmailTemplate], t: Trans
             <Fields
               rows={[
                 [t("fields.name"), d.fullName],
-                [t("fields.email"), d.email],
-                [t("fields.birthDate"), d.birthDate],
                 [t("fields.feeCategory"), t(`feeCategories.${d.feeCategory}`)],
-                [t("fields.guardianConsent"), d.minorWithGuardianConsent ? yes : t("notMinor")],
-                [t("fields.wantsMentor"), d.wantsMentor ? yes : no],
               ]}
             />
             <Paragraph>{t("applicationReceivedBoard.next")}</Paragraph>
