@@ -73,3 +73,22 @@ jobs:
       # and without 2FA) against the RLS policies and the audit trail.
       # Files in supabase/tests, run with pgTAP; any failed test fails the job.
       - run: npx supabase test db
+
+  backup:
+    name: Backup and restore
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HUSKY: 0
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Card #94: backs up a database with made-up data, restores it into an
+      # empty one and compares rows, policies, triggers and rights.
+      - run: bash scripts/backup/test.sh
+      # The daily check and the alert e-mail, against a local fake server.
+      - run: bash scripts/backup/test-alerts.sh
