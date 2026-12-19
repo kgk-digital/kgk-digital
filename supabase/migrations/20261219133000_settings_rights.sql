@@ -42,32 +42,30 @@ $$;
 
 revoke execute on function public.log_setting_change() from public, anon, authenticated;
 
--- The public website shows the fees. Everything else is for signed-in members.
+-- The public website shows the fees, signed-in members also see how to pay.
+-- Keys are listed one by one: a new setting stays closed until it is added here.
 create policy settings_select_public on public.settings
   for select to anon, authenticated
   using (key in ('fee.student', 'fee.worker', 'fee.due_date'));
 create policy settings_select_members on public.settings
   for select to authenticated
-  using ((select public.current_member_id()) is not null);
+  using (
+    key in ('payment.paypal_me_url', 'payment.bank', 'payment.reference_template')
+    and (select public.current_member_id()) is not null
+  );
 
--- Fees, PayPal and reference: treasurer. Bank details: treasurer or chair
--- (specs § 2.2). The other settings have no page yet, so nobody changes them
--- here. No insert or delete: keys come with migrations.
+-- Fees, PayPal, reference and bank details: treasurer, with the chair as backup,
+-- as for the payments (decision of 19.12.2026). The other settings have no page
+-- yet, so nobody changes them here. No insert or delete: keys come with migrations.
 create policy settings_update on public.settings
   for update to authenticated
   using (
-    case
-      when key = 'payment.bank' then (select public.has_board_role(array['treasurer', 'president']))
-      when key like 'fee.%' or key like 'payment.%' then (select public.has_board_role(array['treasurer']))
-      else false
-    end
+    (key like 'fee.%' or key like 'payment.%')
+    and (select public.has_board_role(array['treasurer', 'president']))
   )
   with check (
-    case
-      when key = 'payment.bank' then (select public.has_board_role(array['treasurer', 'president']))
-      when key like 'fee.%' or key like 'payment.%' then (select public.has_board_role(array['treasurer']))
-      else false
-    end
+    (key like 'fee.%' or key like 'payment.%')
+    and (select public.has_board_role(array['treasurer', 'president']))
   );
 
 create policy settings_history_select on public.settings_history
