@@ -275,7 +275,7 @@
       "phoneInvalid": "Utilisez seulement des chiffres, des espaces et + ( ) - /.",
       "birthDateRequired": "Indiquez votre date de naissance.",
       "birthDateInvalid": "Vérifiez votre date de naissance.",
-      "tooYoung": "L'adhésion est possible à partir de 17 ans (statuts § 3.1).",
+      "tooYoung": "L'adhésion est possible à partir de 18 ans.",
       "addressRequired": "Indiquez votre adresse.",
       "tooLong": "Ce texte est trop long.",
       "feeCategoryRequired": "Choisissez une catégorie de cotisation.",
@@ -299,15 +299,16 @@
       "confirmed": "Payée",
       "exempt": "Exonéré",
       "not_admitted": "Pas de cotisation",
-      "not_member": "Pas de cotisation"
+      "not_member": "Pas de cotisation",
+      "excluded": "Pas de cotisation"
     },
     "statusText": {
-      "due": "Vous pouvez payer par PayPal ou par virement. Prévenez-nous ensuite, pour que la trésorière puisse retrouver le paiement.",
-      "declared": "Merci ! Votre paiement est déclaré. Dès que la trésorière l'aura confirmé, votre cotisation apparaîtra comme payée.",
+      "declared": "Merci ! Votre paiement est déclaré. Dès que la trésorerie l'aura confirmé, votre cotisation apparaîtra comme payée.",
       "confirmed": "Votre cotisation pour cet exercice est payée. Merci !",
       "exempt": "En tant que membre d'honneur, vous ne payez pas de cotisation.",
       "not_admitted": "La cotisation n'est due qu'après l'admission par l'assemblée des membres (statuts § 5 (5)).",
-      "not_member": "Votre adhésion commence lors d'un exercice ultérieur."
+      "not_member": "Votre adhésion commence lors d'un exercice ultérieur.",
+      "excluded": "Deux exercices de suite sont impayés (statuts § 4 (1)). Merci de contacter le bureau."
     },
     "paypalTitle": "Payer par PayPal",
     "paypalText": "PayPal s'ouvre dans un nouvel onglet, avec le montant déjà indiqué.",
@@ -328,7 +329,7 @@
     "copyLabel": "Copier : {field}",
     "declareTitle": "J'ai payé",
     "declareText": "Vous avez déjà payé ? Signalez-le ici.",
-    "declareHint": "La trésorière vérifie la réception du paiement et le confirme.",
+    "declareHint": "La trésorerie vérifie la réception du paiement et le confirme.",
     "methodLabel": "Moyen de paiement",
     "paidOnLabel": "Date du paiement",
     "methods": {
@@ -337,7 +338,7 @@
     },
     "submit": "Signaler le paiement",
     "sending": "Envoi …",
-    "declared": "Merci ! Votre paiement est déclaré. La trésorière le confirmera dès sa réception.",
+    "declared": "Merci ! Votre paiement est déclaré. La trésorerie le confirmera dès sa réception.",
     "errors": {
       "generic": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
       "method": "Merci de choisir un moyen de paiement.",
@@ -347,21 +348,31 @@
       "not_member": "Aucune cotisation n'est due pour cet exercice.",
       "exempt": "En tant que membre d'honneur, vous ne payez pas de cotisation.",
       "date_in_future": "La date du paiement ne peut pas être dans le futur.",
-      "date_invalid": "Merci d'indiquer une date valide."
+      "date_invalid": "Merci d'indiquer une date valide.",
+      "excluded": "Deux exercices de suite sont impayés. Merci de contacter le bureau.",
+      "year_not_open": "Aucune cotisation n'est due pour cet exercice."
     },
     "historyTitle": "Paiements",
     "history": {
       "date": "Date",
       "method": "Moyen",
       "amount": "Montant",
-      "state": "État"
+      "state": "État",
+      "year": "Exercice"
     },
     "states": {
       "declared": "Déclaré",
       "confirmed": "Confirmé",
       "rejected": "Non reçu"
     },
-    "dueDate": "À payer avant le {date}"
+    "dueDate": "À payer avant le {date}",
+    "earlierYears": "Pour un exercice précédent, aucune cotisation n'est encore confirmée. Merci de régler ou de déclarer ce paiement ici : après deux exercices impayés de suite, l'adhésion prend fin (statuts § 4 (1)).",
+    "dueText": {
+      "both": "Vous pouvez payer par PayPal ou par virement. Déclarez ensuite le paiement ici, pour que la trésorerie puisse le retrouver.",
+      "paypal": "Vous pouvez payer par PayPal. Déclarez ensuite le paiement ici, pour que la trésorerie puisse le retrouver.",
+      "bank_transfer": "Vous pouvez payer par virement. Déclarez ensuite le paiement ici, pour que la trésorerie puisse le retrouver.",
+      "none": "Les moyens de paiement sont en cours de mise en place. Pour toute question, contactez le bureau."
+    }
   },
   "StatutesPage": {
     "eyebrow": "Statuts",
@@ -526,5 +537,129 @@
     "error": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
     "fixedTitle": "E-mail et date de naissance",
     "fixedText": "L'adresse e-mail sert à vous connecter, et des règles des statuts dépendent de la date de naissance. En cas d'erreur, écrivez au bureau, qui la corrigera."
+  },
+  "Emails": {
+    "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Registre des associations VR 30581, Amtsgericht Kaiserslautern. Cet e-mail a été envoyé automatiquement par le site de la KGK.",
+    "signature": "Bien cordialement,\nle bureau de la KGK e.V.",
+    "notGiven": "non indiquée",
+    "fields": {
+      "name": "Nom",
+      "email": "E-mail",
+      "feeCategory": "Catégorie de cotisation",
+      "topic": "Sujet",
+      "arrivalDate": "Arrivée à Kaiserslautern",
+      "message": "Message"
+    },
+    "feeCategories": {
+      "student": "Étudiants et apprentis",
+      "worker": "Actifs"
+    },
+    "applicationReceived": {
+      "subject": "Nous avons bien reçu votre demande d'adhésion",
+      "preview": "Merci pour votre demande auprès de la KGK e.V.",
+      "greeting": "Bonjour {firstName},",
+      "received": "merci pour votre demande d'adhésion ! Elle a bien été transmise au bureau.",
+      "next": "L'admission est décidée par la prochaine assemblée des membres (statuts § 3). Vous recevrez ensuite un e-mail avec la décision et pourrez vous connecter à l'espace membre."
+    },
+    "applicationReceivedBoard": {
+      "subject": "Nouvelle demande d'adhésion : {name}",
+      "preview": "Une nouvelle demande attend l'assemblée des membres.",
+      "intro": "Une nouvelle demande d'adhésion est arrivée par le site :",
+      "next": "Toutes les informations figurent dans le registre des membres. À présenter à la prochaine assemblée des membres."
+    },
+    "applicationAlreadyKnown": {
+      "subject": "Votre demande auprès de la KGK e.V.",
+      "preview": "Il existe déjà une demande ou une adhésion avec cette adresse.",
+      "text": "Une demande d'adhésion vient d'être envoyée avec cette adresse e-mail. Cette adresse a cependant déjà une demande ou une adhésion. Vous pouvez suivre où elle en est dans l'espace membre :",
+      "button": "Aller à l'espace membre",
+      "notYou": "Ce n'était pas vous ? Vous pouvez ignorer cet e-mail ; rien n'a été modifié."
+    },
+    "contactReceived": {
+      "subject": {
+        "contact": "Formulaire de contact : message de {name}",
+        "mentoring": "Demande de parrainage de {name}"
+      },
+      "preview": "Nouveau message reçu par le site",
+      "intro": {
+        "contact": "Un message est arrivé par le formulaire de contact du site :",
+        "mentoring": "Une demande de parrainage est arrivée par la page « Nouveau à Kaiserslautern » :"
+      },
+      "reply": "Avec « Répondre », vous écrivez directement à l'expéditeur."
+    }
+  },
+  "PublicMessages": {
+    "required": "Les champs marqués * sont obligatoires.",
+    "name": "Nom",
+    "fullName": "Prénom et nom",
+    "email": "E-mail",
+    "topic": "Sujet",
+    "message": "Message",
+    "need": "De quoi avez-vous besoin ?",
+    "arrivalDate": "Arrivée à Kaiserslautern",
+    "arrivalDateHint": "Facultatif, même approximative.",
+    "topics": {
+      "general": "Question générale",
+      "membership": "Adhésion",
+      "partnership": "Partenariat",
+      "press": "Presse et institutions",
+      "events": "Activités"
+    },
+    "consentContact": "J'accepte que mes données servent à répondre à ma demande (DSGVO). *",
+    "consentMentoring": "J'accepte que la KGK me contacte (DSGVO). *",
+    "send": "Envoyer",
+    "sendRequest": "Envoyer la demande",
+    "sending": "Envoi en cours …",
+    "thanks": "Merci ! Votre message est transmis au bureau. Nous répondons dès que possible.",
+    "another": "Écrire un autre message",
+    "failed": "Le message n'a pas pu être envoyé. Réessayez dans un instant.",
+    "errors": {
+      "nameRequired": "Indiquez votre nom.",
+      "emailInvalid": "Indiquez une adresse e-mail valide.",
+      "messageRequired": "Écrivez votre message.",
+      "consentRequired": "Sans votre accord, nous ne pouvons pas vous répondre.",
+      "topicRequired": "Choisissez un sujet.",
+      "dateInvalid": "Indiquez une date valide.",
+      "tooLong": "Ce texte est trop long."
+    },
+    "needHint": "Merci de ne pas indiquer de numéro de pièce d’identité ou de titre de séjour."
+  },
+  "ContactPage": {
+    "eyebrow": "Contact",
+    "title": "Écrivez-nous",
+    "lead": "Questions, partenariats, invitations : en allemand, français ou anglais."
+  },
+  "NewcomersPage": {
+    "title": "Nouveau à Kaiserslautern ?",
+    "lead": "Nous vous orientons vers les premières démarches et vous mettons en relation avec un parrain ou une marraine.",
+    "stepsTitle": "Les premières démarches",
+    "steps": {
+      "address": {
+        "title": "Déclarer son domicile",
+        "text": "Déclaration (Anmeldung) au Bürgerbüro, en général dans les deux semaines après l'emménagement."
+      },
+      "health": {
+        "title": "Assurance maladie",
+        "text": "Obligatoire en Allemagne, à régler avant l'inscription ou l'emploi."
+      },
+      "bank": {
+        "title": "Compte bancaire",
+        "text": "Pour le loyer, le salaire et les paiements courants."
+      },
+      "residence": {
+        "title": "Titre de séjour",
+        "text": "Prendre rendez-vous à temps auprès de l'Ausländerbehörde."
+      },
+      "university": {
+        "title": "Université et transports",
+        "text": "Inscription, carte étudiante et abonnement selon votre situation."
+      },
+      "community": {
+        "title": "Rejoindre la communauté",
+        "text": "Venez à une activité KGK et demandez un parrain ou une marraine."
+      }
+    },
+    "disclaimer": "Ces repères sont indicatifs. Vérifiez toujours règles et délais auprès des services officiels.",
+    "mentoringTitle": "Demander un parrainage",
+    "mentoringText": "Un membre de la KGK vous accompagne pendant vos premières semaines."
   }
 }
