@@ -316,7 +316,8 @@
       "topicRequired": "Please choose a subject.",
       "dateInvalid": "Please enter a valid date.",
       "tooLong": "This text is too long."
-    }
+    },
+    "needHint": "Please do not include ID or residence permit numbers."
   },
   "ContactPage": {
     "eyebrow": "Contact",

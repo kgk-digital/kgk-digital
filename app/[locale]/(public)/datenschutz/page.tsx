@@ -146,7 +146,10 @@ export default async function PrivacyPage() {
           einen Paten aus dem Verein für Sie zu finden. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a
           DSGVO), die Sie jederzeit widerrufen können.
         </p>
-        <p>Wir löschen diese Angaben, wenn sie für Ihre Anfrage nicht mehr gebraucht werden.</p>
+        <p>
+          Wir löschen diese Angaben spätestens 3 Jahre nach Eingang Ihrer Nachricht automatisch, auf Ihren Wunsch
+          auch früher.
+        </p>
       </LegalSection>
 
       <LegalSection title="12. Ihre Rechte">

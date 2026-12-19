@@ -192,10 +192,19 @@ export function PublicMessageForm({ kind }: { kind: PublicMessageKind }) {
           value={values.message}
           onChange={(event) => set("message", event.target.value)}
           aria-invalid={errors.message ? true : undefined}
-          aria-describedby={errors.message ? `${id("message")}-error` : undefined}
+          aria-describedby={
+            [kind === "mentoring" && `${id("message")}-hint`, errors.message && `${id("message")}-error`]
+              .filter(Boolean)
+              .join(" ") || undefined
+          }
           required
           className={`${inputClasses} min-h-28 resize-y`}
         />
+        {kind === "mentoring" && (
+          <p id={`${id("message")}-hint`} className="text-[13.5px] text-muted">
+            {t("needHint")}
+          </p>
+        )}
         {errors.message && (
           <p id={`${id("message")}-error`} className="text-sm text-accent-red">
             {error("message")}

@@ -316,7 +316,8 @@
       "topicRequired": "Choisissez un sujet.",
       "dateInvalid": "Indiquez une date valide.",
       "tooLong": "Ce texte est trop long."
-    }
+    },
+    "needHint": "Merci de ne pas indiquer de numéro de pièce d’identité ou de titre de séjour."
   },
   "ContactPage": {
     "eyebrow": "Contact",

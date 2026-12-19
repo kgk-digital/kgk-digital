@@ -290,7 +290,7 @@
     "email": "E-Mail",
     "topic": "Betreff",
     "message": "Nachricht",
-    "need": "Wobei brauchst du Hilfe?",
+    "need": "Wobei brauchen Sie Hilfe?",
     "arrivalDate": "Ankunft in Kaiserslautern",
     "arrivalDateHint": "Optional, auch ungefähr.",
     "topics": {
@@ -305,27 +305,28 @@
     "send": "Senden",
     "sendRequest": "Anfrage senden",
     "sending": "Wird gesendet …",
-    "thanks": "Danke! Deine Nachricht ist beim Vorstand angekommen. Wir antworten so bald wie möglich.",
+    "thanks": "Danke! Ihre Nachricht ist beim Vorstand angekommen. Wir antworten so bald wie möglich.",
     "another": "Weitere Nachricht schreiben",
-    "failed": "Die Nachricht konnte nicht gesendet werden. Bitte versuche es in einem Moment erneut.",
+    "failed": "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es in einem Moment erneut.",
     "errors": {
-      "nameRequired": "Bitte gib deinen Namen an.",
-      "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse an.",
-      "messageRequired": "Bitte schreib eine Nachricht.",
-      "consentRequired": "Ohne deine Einwilligung können wir nicht antworten.",
-      "topicRequired": "Bitte wähle einen Betreff.",
-      "dateInvalid": "Bitte gib ein gültiges Datum an.",
+      "nameRequired": "Bitte geben Sie Ihren Namen an.",
+      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+      "messageRequired": "Bitte schreiben Sie eine Nachricht.",
+      "consentRequired": "Ohne Ihre Einwilligung können wir nicht antworten.",
+      "topicRequired": "Bitte wählen Sie einen Betreff.",
+      "dateInvalid": "Bitte geben Sie ein gültiges Datum an.",
       "tooLong": "Dieser Text ist zu lang."
-    }
+    },
+    "needHint": "Bitte keine Ausweis- oder Aufenthaltsnummern angeben."
   },
   "ContactPage": {
     "eyebrow": "Kontakt",
-    "title": "Schreib uns",
+    "title": "Schreiben Sie uns",
     "lead": "Fragen, Kooperationen, Einladungen: auf Deutsch, Französisch oder Englisch."
   },
   "NewcomersPage": {
     "title": "Neu in Kaiserslautern?",
-    "lead": "Wir zeigen dir die wichtigsten ersten Schritte und vermitteln eine erfahrene Patin oder einen erfahrenen Paten.",
+    "lead": "Wir zeigen Ihnen die wichtigsten ersten Schritte und vermitteln eine erfahrene Patin oder einen erfahrenen Paten.",
     "stepsTitle": "Die ersten Schritte",
     "steps": {
       "address": {
@@ -350,12 +351,12 @@
       },
       "community": {
         "title": "Teil der Gemeinschaft werden",
-        "text": "Komm zu einer KGK-Veranstaltung und frag nach einer Patin oder einem Paten."
+        "text": "Kommen Sie zu einer KGK-Veranstaltung und fragen Sie nach einer Patin oder einem Paten."
       }
     },
     "disclaimer": "Diese Hinweise dienen der Orientierung. Regeln und Fristen bitte immer bei den offiziellen Stellen prüfen.",
     "mentoringTitle": "Patenschaft anfragen",
-    "mentoringText": "Ein KGK-Mitglied begleitet dich in den ersten Wochen."
+    "mentoringText": "Ein KGK-Mitglied begleitet Sie in den ersten Wochen."
   },
   "StatutesPage": {
     "eyebrow": "Satzung",
