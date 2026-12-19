@@ -285,7 +285,7 @@
       "phoneInvalid": "Please use only digits, spaces and + ( ) - /.",
       "birthDateRequired": "Please enter your date of birth.",
       "birthDateInvalid": "Please check your date of birth.",
-      "tooYoung": "Membership is possible from age 17 (statutes § 3.1).",
+      "tooYoung": "Membership is possible from age 18.",
       "addressRequired": "Please enter your address.",
       "tooLong": "This text is too long.",
       "feeCategoryRequired": "Please choose a fee category.",

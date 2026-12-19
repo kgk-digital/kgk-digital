@@ -130,13 +130,15 @@ export async function getMembershipFees(): Promise<MembershipFees> {
   return demoFees;
 }
 
-// Statute rules of the membership form (§ 3.1). Card #61 moves them to the
-// rules table (membership.min_age, membership.guardian_until_age).
+// Age rules of the membership form. The statute (§ 3.1) allows 17 with the
+// guardian's consent; the chair decided on 18.12.2026 to only accept adults.
+// Card #61 moves them to the rules table (membership.min_age,
+// membership.guardian_until_age).
 export async function getMembershipRules(): Promise<MembershipRules> {
   "use cache";
   cacheLife("hours");
 
-  return { minAge: 17, guardianUntilAge: 18 };
+  return { minAge: 18, guardianUntilAge: 18 };
 }
 
 // Month on which the fiscal year starts (statute § 1.4: October).

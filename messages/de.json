@@ -285,7 +285,7 @@
       "phoneInvalid": "Bitte nur Ziffern, Leerzeichen und + ( ) - / verwenden.",
       "birthDateRequired": "Bitte gib dein Geburtsdatum an.",
       "birthDateInvalid": "Bitte prüfe dein Geburtsdatum.",
-      "tooYoung": "Mitglied werden ist ab 17 Jahren möglich (Satzung § 3.1).",
+      "tooYoung": "Mitglied werden ist ab 18 Jahren möglich.",
       "addressRequired": "Bitte gib deine Adresse an.",
       "tooLong": "Dieser Text ist zu lang.",
       "feeCategoryRequired": "Bitte wähle eine Beitragsgruppe.",
