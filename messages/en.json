@@ -351,7 +351,7 @@
       "phoneInvalid": "Please use only digits, spaces and + ( ) - /.",
       "birthDateRequired": "Please enter your date of birth.",
       "birthDateInvalid": "Please check your date of birth.",
-      "tooYoung": "Membership is possible from age 17 (statutes § 3.1).",
+      "tooYoung": "Membership is possible from age 18.",
       "addressRequired": "Please enter your address.",
       "tooLong": "This text is too long.",
       "feeCategoryRequired": "Please choose a fee category.",
@@ -375,15 +375,16 @@
       "confirmed": "Paid",
       "exempt": "Exempt",
       "not_admitted": "No fee",
-      "not_member": "No fee"
+      "not_member": "No fee",
+      "excluded": "No fee"
     },
     "statusText": {
-      "due": "You can pay by PayPal or bank transfer. Then let us know, so the treasurer can match the payment.",
       "declared": "Thank you! Your payment is reported. Once the treasurer confirms it, your fee shows as paid.",
       "confirmed": "Your fee for this fiscal year is paid. Thank you!",
       "exempt": "As an honorary member you pay no fee.",
       "not_admitted": "The fee is only due after the members' assembly has admitted you (statute § 5 (5)).",
-      "not_member": "Your membership starts in a later fiscal year."
+      "not_member": "Your membership starts in a later fiscal year.",
+      "excluded": "Two fiscal years in a row are unpaid (statute § 4 (1)). Please contact the board."
     },
     "paypalTitle": "Pay with PayPal",
     "paypalText": "PayPal opens in a new tab, with the amount already filled in.",
@@ -423,21 +424,31 @@
       "not_member": "No fee is due for this fiscal year.",
       "exempt": "As an honorary member you pay no fee.",
       "date_in_future": "The day of payment cannot be in the future.",
-      "date_invalid": "Please enter a valid date."
+      "date_invalid": "Please enter a valid date.",
+      "excluded": "Two fiscal years in a row are unpaid. Please contact the board.",
+      "year_not_open": "No fee is due for this fiscal year."
     },
     "historyTitle": "Payments",
     "history": {
       "date": "Date",
       "method": "Method",
       "amount": "Amount",
-      "state": "State"
+      "state": "State",
+      "year": "Fiscal year"
     },
     "states": {
       "declared": "Reported",
       "confirmed": "Confirmed",
       "rejected": "Not received"
     },
-    "dueDate": "Due by {date}"
+    "dueDate": "Due by {date}",
+    "earlierYears": "The fee of an earlier fiscal year is not confirmed yet. Please pay it or report the payment here: after two unpaid fiscal years in a row, the membership ends (statute § 4 (1)).",
+    "dueText": {
+      "both": "You can pay by PayPal or bank transfer. Then report the payment here, so the treasurer can match it.",
+      "paypal": "You can pay by PayPal. Then report the payment here, so the treasurer can match it.",
+      "bank_transfer": "You can pay by bank transfer. Then report the payment here, so the treasurer can match it.",
+      "none": "The ways to pay are being set up. If you have questions, please contact the board."
+    }
   },
   "StatutesPage": {
     "eyebrow": "Statutes",
@@ -530,7 +541,6 @@
     },
     "save": "Save",
     "saving": "Saving …",
-    "readOnly": "Only the treasurer can change these values.",
     "result": {
       "saved": "Saved. The change applies from now on.",
       "invalid": "Please check the marked fields.",
@@ -552,20 +562,65 @@
       }
     }
   },
+  "MemberRegister": {
+    "title": "Member register",
+    "back": "Board area",
+    "loading": "Loading …",
+    "intro": "All members and applications. The status is for the current fiscal year and is computed from the admission and the fees (statutes § 4).",
+    "search": "Search a name or email",
+    "export": "CSV export",
+    "exportHint": "The export contains every member with the chosen status, whatever you searched for. This is personal data: use it only for the association, then delete it.",
+    "count": "{count, plural, =0 {Nobody found} one {# person} other {# people}}",
+    "name": "Name",
+    "lastName": "Last name",
+    "firstName": "First name",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "status": "Status",
+    "feeCategory": "Fee category",
+    "joined": "Member since",
+    "fiscalYear": "{start}/{end}",
+    "statuses": {
+      "all": "All",
+      "active": "Active",
+      "dormant": "Dormant",
+      "excluded": "Excluded",
+      "honorary": "Honorary member",
+      "pending": "Application pending",
+      "rejected": "Rejected",
+      "later": "Starts later"
+    },
+    "feeCategories": {
+      "student": "Students / apprentices",
+      "worker": "Employed"
+    }
+  },
+  "MemberProfile": {
+    "title": "My profile",
+    "back": "My area",
+    "loading": "Loading …",
+    "intro": "Keep your details up to date. Changes apply immediately.",
+    "noMember": "No membership is linked to this account. If you have questions, contact the board.",
+    "phone": "Phone (optional)",
+    "feeCategory": "Fee category",
+    "feeCategoryHint": "Per fiscal year. A fee you have already paid does not change. The board may ask for proof.",
+    "save": "Save",
+    "saving": "Saving …",
+    "saved": "Your profile is saved.",
+    "invalid": "Please check the marked fields.",
+    "error": "That did not work. Please try again later.",
+    "fixedTitle": "Email and date of birth",
+    "fixedText": "You sign in with your email address, and rules of the statutes depend on your date of birth. If something is wrong, write to the board and they will correct it."
+  },
   "Emails": {
     "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Register of associations VR 30581, Amtsgericht Kaiserslautern. This email was sent automatically by the KGK website.",
     "signature": "Best regards,\nthe board of KGK e.V.",
-    "yes": "Yes",
-    "no": "No",
-    "notMinor": "Not needed (adult)",
     "notGiven": "not given",
     "fields": {
       "name": "Name",
       "email": "Email",
-      "birthDate": "Date of birth",
       "feeCategory": "Fee category",
-      "guardianConsent": "Consent of the legal guardian",
-      "wantsMentor": "Would like a mentor",
       "topic": "Subject",
       "arrivalDate": "Arrival in Kaiserslautern",
       "message": "Message"
@@ -585,7 +640,7 @@
       "subject": "New membership application: {name}",
       "preview": "A new application is waiting for the members' assembly.",
       "intro": "A new membership application has arrived through the website:",
-      "next": "The application is in the board area with the status “Application pending”. Please present it at the next members' assembly."
+      "next": "All details are in the member register. Please present it at the next members' assembly."
     },
     "applicationAlreadyKnown": {
       "subject": "Your application to KGK e.V.",
@@ -666,7 +721,8 @@
       "topicRequired": "Please choose a subject.",
       "dateInvalid": "Please enter a valid date.",
       "tooLong": "This text is too long."
-    }
+    },
+    "needHint": "Please do not include ID or residence permit numbers."
   },
   "ContactPage": {
     "eyebrow": "Contact",
@@ -706,57 +762,6 @@
     "disclaimer": "These tips are for guidance only. Always check rules and deadlines with the official offices.",
     "mentoringTitle": "Request a mentor",
     "mentoringText": "A KGK member supports you during your first weeks."
-  },
-  "MemberRegister": {
-    "title": "Member register",
-    "back": "Board area",
-    "loading": "Loading …",
-    "intro": "All members and applications. The status is for the current fiscal year and is computed from the admission and the fees (statutes § 4).",
-    "search": "Search a name or email",
-    "export": "CSV export",
-    "exportHint": "The export contains every member with the chosen status, whatever you searched for. This is personal data: use it only for the association, then delete it.",
-    "count": "{count, plural, =0 {Nobody found} one {# person} other {# people}}",
-    "name": "Name",
-    "lastName": "Last name",
-    "firstName": "First name",
-    "email": "Email",
-    "phone": "Phone",
-    "address": "Address",
-    "status": "Status",
-    "feeCategory": "Fee category",
-    "joined": "Member since",
-    "fiscalYear": "{start}/{end}",
-    "statuses": {
-      "all": "All",
-      "active": "Active",
-      "dormant": "Dormant",
-      "excluded": "Excluded",
-      "honorary": "Honorary member",
-      "pending": "Application pending",
-      "rejected": "Rejected",
-      "later": "Starts later"
-    },
-    "feeCategories": {
-      "student": "Students / apprentices",
-      "worker": "Employed"
-    }
-  },
-  "MemberProfile": {
-    "title": "My profile",
-    "back": "My area",
-    "loading": "Loading …",
-    "intro": "Keep your details up to date. Changes apply immediately.",
-    "noMember": "No membership is linked to this account. If you have questions, contact the board.",
-    "phone": "Phone (optional)",
-    "feeCategory": "Fee category",
-    "feeCategoryHint": "Per fiscal year. A fee you have already paid does not change. The board may ask for proof.",
-    "save": "Save",
-    "saving": "Saving …",
-    "saved": "Your profile is saved.",
-    "invalid": "Please check the marked fields.",
-    "error": "That did not work. Please try again later.",
-    "fixedTitle": "Email and date of birth",
-    "fixedText": "You sign in with your email address, and rules of the statutes depend on your date of birth. If something is wrong, write to the board and they will correct it."
   },
   "BoardEvents": {
     "title": "Manage activities",

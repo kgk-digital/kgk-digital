@@ -15,7 +15,8 @@ create table public.rules (
   effective_from date not null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  created_by uuid references auth.users (id),
+  -- on delete set null: deleting a login account keeps the rule.
+  created_by uuid references auth.users (id) on delete set null,
   -- One value per rule and date.
   constraint rules_key_effective_from_unique unique (key, effective_from),
   -- A fraction has both parts, and a positive denominator.
@@ -28,12 +29,11 @@ create table public.rules (
 create trigger rules_set_updated_at before update on public.rules
   for each row execute function public.set_updated_at();
 
--- Closed by default, policies come with card #62.
+-- Closed by default: no policy yet, only the server (secret key) reads it.
 alter table public.rules enable row level security;
 
 -- Initial values (specs § 3), effective from the statutes of 11.09.2019.
--- vote.majority_statutes is missing on purpose: § 12 says 2/3 and § 6.1 h says
--- 3/4, open question for the president.
+-- vote.majority_statutes and the client decisions are in the next insert.
 insert into public.rules (key, numerator, denominator, value, source_article, effective_from) values
   ('fiscal_year_start_month', null, null, '10', '§ 1.4', '2019-09-11'),
   ('membership.min_age', null, null, '17', '§ 3.1', '2019-09-11'),

@@ -1,0 +1,107 @@
+name: Maintenance
+
+# Daily database check, weekly encrypted backup, quarterly restore test (card #94).
+#
+# This repository is public, so nothing runs here: files and logs of its
+# workflows are open to everyone, and GitHub stops the schedules of a public
+# repository after 60 days without activity. The private repository of the
+# association calls this workflow on a schedule, with its own secrets.
+# Setup and restore: docs/backup.md.
+
+on:
+  workflow_call:
+    inputs:
+      task:
+        description: health, backup or restore-test
+        required: true
+        type: string
+    secrets:
+      DATABASE_URL:
+        required: false
+      BACKUP_ENCRYPTION_KEY:
+        required: false
+      RESEND_API_KEY:
+        required: false
+
+permissions:
+  contents: read
+  actions: read # the restore test downloads the latest backup
+
+jobs:
+  run:
+    name: ${{ inputs.task }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HUSKY: 0
+    steps:
+      # The scripts of this repository, not the files of the calling one.
+      - uses: actions/checkout@v7
+        with:
+          repository: kgk-digital/kgk-digital
+          ref: main
+          persist-credentials: false
+
+      - name: Refuse to run in a public repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" != true ]; then
+            echo "::error::Call this workflow from a private repository only"
+            exit 1
+          fi
+
+      - name: Check the database
+        if: inputs.task == 'health'
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: bash scripts/backup/check-db.sh
+
+      - uses: actions/setup-node@v7
+        if: inputs.task != 'health'
+        with:
+          node-version: 22
+      - run: npm ci
+        if: inputs.task != 'health'
+
+      - name: Back up the database
+        if: inputs.task == 'backup'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
+        run: bash scripts/backup/dump.sh "$RUNNER_TEMP/kgk-backup.tar.gz.gpg"
+      - uses: actions/upload-artifact@v7
+        if: inputs.task == 'backup'
+        with:
+          name: kgk-backup
+          path: ${{ runner.temp }}/kgk-backup.tar.gz.gpg
+          if-no-files-found: error
+          retention-days: 84 # 12 weeks, then GitHub deletes it
+          compression-level: 0
+
+      - name: Restore the latest backup into an empty database
+        if: inputs.task == 'restore-test'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+        run: |
+          # Newest first. Older than 8 days: the weekly backup has stopped.
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=kgk-backup&per_page=1" \
+            --jq '.artifacts[] | select(.expired | not) | select((.created_at | fromdate) > now - 8 * 86400) | .id')
+          if [ -z "$id" ]; then echo "::error::No backup from the last 8 days"; exit 1; fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/backup.zip"
+          unzip -q "$RUNNER_TEMP/backup.zip" -d "$RUNNER_TEMP"
+          bash scripts/backup/empty-db.sh
+          bash scripts/backup/restore.sh "$RUNNER_TEMP/kgk-backup.tar.gz.gpg"
+
+      - name: Alert the board
+        if: failure()
+        env:
+          TASK: ${{ inputs.task }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          ALERT_EMAIL: ${{ vars.ALERT_EMAIL }}
+        run: bash scripts/backup/alert.sh
