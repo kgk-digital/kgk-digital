@@ -8,6 +8,7 @@ import { Button, buttonClasses } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Link, redirect } from "@/i18n/navigation";
+import { canManageFees } from "@/lib/fees/boardStore";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "../mitglied/actions";
 
@@ -37,9 +38,21 @@ async function BoardAccess({ locale }: { locale: string }) {
   return (
     <>
       <p className="mt-2 text-muted">{t("intro")}</p>
-      <Link href="/vorstand/mitglieder" className={buttonClasses({ className: "mt-6" })}>
-        {t("registerLink")}
-      </Link>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link href="/vorstand/mitglieder" className={buttonClasses()}>
+          {t("registerLink")}
+        </Link>
+        {(await canManageFees()) && (
+          <>
+            <Link href="/vorstand/beitraege" className={buttonClasses()}>
+              {t("feesLink")}
+            </Link>
+            <Link href="/vorstand/einstellungen" className={buttonClasses()}>
+              {t("settingsLink")}
+            </Link>
+          </>
+        )}
+      </div>
     </>
   );
 }
