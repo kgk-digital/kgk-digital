@@ -286,17 +286,11 @@
   "Emails": {
     "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Vereinsregister VR 30581, Amtsgericht Kaiserslautern. Diese E-Mail wurde automatisch von der Website der KGK versendet.",
     "signature": "Viele Grüße\nder Vorstand der KGK e.V.",
-    "yes": "Ja",
-    "no": "Nein",
-    "notMinor": "Nicht nötig (volljährig)",
     "notGiven": "nicht angegeben",
     "fields": {
       "name": "Name",
       "email": "E-Mail",
-      "birthDate": "Geburtsdatum",
       "feeCategory": "Beitragsgruppe",
-      "guardianConsent": "Zustimmung der Erziehungsberechtigten",
-      "wantsMentor": "Wünscht eine Patin / einen Paten",
       "topic": "Betreff",
       "arrivalDate": "Ankunft in Kaiserslautern",
       "message": "Nachricht"
@@ -306,24 +300,24 @@
       "worker": "Berufstätige"
     },
     "applicationReceived": {
-      "subject": "Wir haben deinen Mitgliedsantrag erhalten",
-      "preview": "Danke für deinen Antrag bei der KGK e.V.",
-      "greeting": "Hallo {firstName},",
-      "received": "danke für deinen Mitgliedsantrag! Er ist beim Vorstand angekommen.",
-      "next": "Über die Aufnahme entscheidet die nächste Mitgliederversammlung (Satzung § 3). Danach bekommst du eine E-Mail mit der Entscheidung und kannst dich im Mitgliederbereich anmelden."
+      "subject": "Wir haben Ihren Mitgliedsantrag erhalten",
+      "preview": "Danke für Ihren Antrag bei der KGK e.V.",
+      "greeting": "Guten Tag {firstName},",
+      "received": "danke für Ihren Mitgliedsantrag! Er ist beim Vorstand angekommen.",
+      "next": "Über die Aufnahme entscheidet die nächste Mitgliederversammlung (Satzung § 3). Danach bekommen Sie eine E-Mail mit der Entscheidung und können sich im Mitgliederbereich anmelden."
     },
     "applicationReceivedBoard": {
       "subject": "Neuer Mitgliedsantrag: {name}",
       "preview": "Ein neuer Antrag wartet auf die Mitgliederversammlung.",
       "intro": "Über die Website ist ein neuer Mitgliedsantrag eingegangen:",
-      "next": "Der Antrag steht im Vorstandsbereich mit dem Status „Antrag offen“. Bitte zur nächsten Mitgliederversammlung vorlegen."
+      "next": "Alle Angaben stehen im Mitgliederregister. Bitte zur nächsten Mitgliederversammlung vorlegen."
     },
     "applicationAlreadyKnown": {
-      "subject": "Dein Antrag bei der KGK e.V.",
+      "subject": "Ihr Antrag bei der KGK e.V.",
       "preview": "Mit dieser Adresse gibt es schon einen Antrag oder eine Mitgliedschaft.",
-      "text": "Gerade wurde mit dieser E-Mail-Adresse ein Mitgliedsantrag gestellt. Zu dieser Adresse gibt es aber schon einen Antrag oder eine Mitgliedschaft. Deinen Stand siehst du im Mitgliederbereich:",
+      "text": "Gerade wurde mit dieser E-Mail-Adresse ein Mitgliedsantrag gestellt. Zu dieser Adresse gibt es aber schon einen Antrag oder eine Mitgliedschaft. Ihren Stand sehen Sie im Mitgliederbereich:",
       "button": "Zum Mitgliederbereich",
-      "notYou": "Warst du das nicht? Dann kannst du diese E-Mail ignorieren; es wurde nichts geändert."
+      "notYou": "Waren Sie das nicht? Dann können Sie diese E-Mail ignorieren; es wurde nichts geändert."
     },
     "contactReceived": {
       "subject": {
@@ -335,7 +329,7 @@
         "contact": "Über das Kontaktformular der Website ist eine Nachricht eingegangen:",
         "mentoring": "Über die Seite „Neu in Kaiserslautern“ ist eine Patenschaftsanfrage eingegangen:"
       },
-      "reply": "Mit „Antworten“ schreibst du direkt an die absendende Person."
+      "reply": "Mit „Antworten“ schreiben Sie direkt an die absendende Person."
     }
   },
   "StatutesPage": {

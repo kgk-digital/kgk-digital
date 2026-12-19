@@ -286,17 +286,11 @@
   "Emails": {
     "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Registre des associations VR 30581, Amtsgericht Kaiserslautern. Cet e-mail a été envoyé automatiquement par le site de la KGK.",
     "signature": "Bien cordialement,\nle bureau de la KGK e.V.",
-    "yes": "Oui",
-    "no": "Non",
-    "notMinor": "Pas nécessaire (majeur)",
     "notGiven": "non indiquée",
     "fields": {
       "name": "Nom",
       "email": "E-mail",
-      "birthDate": "Date de naissance",
       "feeCategory": "Catégorie de cotisation",
-      "guardianConsent": "Accord du représentant légal",
-      "wantsMentor": "Souhaite un parrain / une marraine",
       "topic": "Sujet",
       "arrivalDate": "Arrivée à Kaiserslautern",
       "message": "Message"
@@ -316,7 +310,7 @@
       "subject": "Nouvelle demande d'adhésion : {name}",
       "preview": "Une nouvelle demande attend l'assemblée des membres.",
       "intro": "Une nouvelle demande d'adhésion est arrivée par le site :",
-      "next": "La demande figure dans l'espace bureau avec le statut « Demande en attente ». À présenter à la prochaine assemblée des membres."
+      "next": "Toutes les informations figurent dans le registre des membres. À présenter à la prochaine assemblée des membres."
     },
     "applicationAlreadyKnown": {
       "subject": "Votre demande auprès de la KGK e.V.",
