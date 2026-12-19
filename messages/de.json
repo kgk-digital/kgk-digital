@@ -178,7 +178,8 @@
   "MemberArea": {
     "title": "Mein Bereich",
     "signedInAs": "Angemeldet als {email}",
-    "signOut": "Abmelden"
+    "signOut": "Abmelden",
+    "profileLink": "Mein Profil"
   },
   "TwoFactor": {
     "title": "Zwei-Faktor-Anmeldung",
@@ -200,7 +201,8 @@
   },
   "BoardArea": {
     "title": "Vorstandsbereich",
-    "intro": "Sie sind mit zwei Faktoren angemeldet. Die Werkzeuge des Vorstands folgen hier."
+    "intro": "Sie sind mit zwei Faktoren angemeldet. Die Werkzeuge des Vorstands folgen hier.",
+    "registerLink": "Mitgliederregister"
   },
   "JoinPage": {
     "eyebrow": "Mitglied werden",
@@ -354,5 +356,69 @@
     "disclaimer": "Diese Hinweise dienen der Orientierung. Regeln und Fristen bitte immer bei den offiziellen Stellen prüfen.",
     "mentoringTitle": "Patenschaft anfragen",
     "mentoringText": "Ein KGK-Mitglied begleitet dich in den ersten Wochen."
+  },
+  "StatutesPage": {
+    "eyebrow": "Satzung",
+    "title": "Unsere Satzung",
+    "lead": "Stand vom 11. September 2019. Mit Suche und einer Kurzerklärung zu jedem Paragraphen.",
+    "germanBinding": "Nur der deutsche Text ist rechtsverbindlich.",
+    "searchLabel": "Satzung durchsuchen",
+    "searchPlaceholder": "Satzung durchsuchen …",
+    "toc": "Inhaltsverzeichnis der Satzung",
+    "results": "{count, plural, =0 {Keine Treffer} one {# Paragraph} other {# Paragraphen}} für „{query}“",
+    "clear": "Suche löschen",
+    "noResults": "Keine Treffer. Versuchen Sie ein anderes Wort.",
+    "inShort": "Kurz erklärt"
+  },
+  "MemberRegister": {
+    "title": "Mitgliederregister",
+    "back": "Vorstandsbereich",
+    "loading": "Wird geladen …",
+    "intro": "Alle Mitglieder und Anträge. Der Status gilt für das laufende Geschäftsjahr und wird aus Aufnahme und Beiträgen berechnet (Satzung § 4).",
+    "search": "Name oder E-Mail suchen",
+    "export": "CSV-Export",
+    "exportHint": "Der Export enthält alle Mitglieder mit dem gewählten Status, unabhängig von der Suche. Es sind persönliche Daten: bitte nur für die Vereinsarbeit verwenden und danach löschen.",
+    "count": "{count, plural, =0 {Keine Person gefunden} one {# Person} other {# Personen}}",
+    "name": "Name",
+    "lastName": "Nachname",
+    "firstName": "Vorname",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "address": "Adresse",
+    "status": "Status",
+    "feeCategory": "Beitragsgruppe",
+    "joined": "Mitglied seit",
+    "fiscalYear": "{start}/{end}",
+    "statuses": {
+      "all": "Alle",
+      "active": "Aktiv",
+      "dormant": "Ruhend",
+      "excluded": "Ausgeschlossen",
+      "honorary": "Ehrenmitglied",
+      "pending": "Antrag offen",
+      "rejected": "Abgelehnt",
+      "later": "Beginnt später"
+    },
+    "feeCategories": {
+      "student": "Studierende / Azubis",
+      "worker": "Berufstätige"
+    }
+  },
+  "MemberProfile": {
+    "title": "Mein Profil",
+    "back": "Mein Bereich",
+    "loading": "Wird geladen …",
+    "intro": "Halte deine Daten aktuell. Änderungen gelten sofort.",
+    "noMember": "Zu diesem Konto gibt es keine Mitgliedschaft. Bei Fragen wende dich an den Vorstand.",
+    "phone": "Telefon (freiwillig)",
+    "feeCategory": "Beitragsgruppe",
+    "feeCategoryHint": "Pro Geschäftsjahr. Ein schon bezahlter Beitrag ändert sich nicht. Der Vorstand kann einen Nachweis verlangen.",
+    "save": "Speichern",
+    "saving": "Wird gespeichert …",
+    "saved": "Dein Profil ist gespeichert.",
+    "invalid": "Bitte prüfe die markierten Felder.",
+    "error": "Das hat nicht geklappt. Bitte versuche es später noch einmal.",
+    "fixedTitle": "E-Mail und Geburtsdatum",
+    "fixedText": "Mit der E-Mail-Adresse meldest du dich an, und vom Geburtsdatum hängen Regeln der Satzung ab. Ist etwas falsch, schreib bitte dem Vorstand: er korrigiert es."
   }
 }

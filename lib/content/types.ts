@@ -50,6 +50,21 @@ export type Project = {
   description: Localized;
 };
 
+// One article of the statute (table statute_articles, cards #60 / #73).
+export type StatuteBlock = {
+  // p = paragraph, h3 / h4 = sub-headings, li = list item (consecutive items form one list).
+  type: "p" | "h3" | "h4" | "li";
+  text: string;
+};
+
+export type StatuteArticle = {
+  // Anchor in the URL: /satzung#p3. Stable, other pages link to it.
+  id: string;
+  title: string; // German, e.g. "§ 3 Erwerb der Mitgliedschaft"
+  summary: Localized;
+  blocks: StatuteBlock[]; // official German text
+};
+
 // Legal data of the association (setting association.legal, card #61), for
 // the Impressum and the privacy notice. null = not given by the board yet:
 // the pages then show a visible placeholder and a "draft" notice.
