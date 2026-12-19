@@ -38,11 +38,18 @@ async function BoardAccess({ locale }: { locale: string }) {
   return (
     <>
       <p className="mt-2 text-muted">{t("intro")}</p>
-      {(await canManageFees()) && (
-        <Link href="/vorstand/beitraege" className={buttonClasses({ className: "mt-6" })}>
-          {t("feesLink")}
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link href="/vorstand/mitglieder" className={buttonClasses()}>
+          {t("registerLink")}
         </Link>
-      )}
+        {(await canManageFees()) && (
+          <>
+            <Link href="/vorstand/beitraege" className={buttonClasses()}>
+              {t("feesLink")}
+            </Link>
+          </>
+        )}
+      </div>
     </>
   );
 }
