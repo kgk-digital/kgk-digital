@@ -1,0 +1,173 @@
+import { Button, Section, render } from "@react-email/components";
+import { createTranslator } from "next-intl";
+import type { ReactElement } from "react";
+import type { EmailLocale, EmailTemplate } from "../adapters/email/types";
+import de from "../messages/de.json";
+import en from "../messages/en.json";
+import fr from "../messages/fr.json";
+import { EmailLayout, Fields, Paragraph, buttonStyle } from "./Layout";
+
+// The data each template needs (card #67, specs § 7).
+export type EmailData = {
+  // To the applicant, in the language of the form.
+  "application-received": { firstName: string };
+  // To the secretary: what to check before the assembly decides.
+  "application-received-board": {
+    fullName: string;
+    email: string;
+    birthDate: string; // YYYY-MM-DD
+    feeCategory: "student" | "worker";
+    minorWithGuardianConsent: boolean;
+    wantsMentor: boolean;
+  };
+  // Someone applied with an address that is already known: told only to the
+  // owner of the address, so the form tells strangers nothing (GDPR).
+  "application-already-known": { signInUrl: string };
+  // Decision of the assembly, to the applicant (card #85).
+  "application-decided": { firstName: string; admitted: boolean; signInUrl: string };
+  // Contact form or mentoring request, to the board. Reply-to = the sender.
+  "contact-received": {
+    kind: "contact" | "mentoring";
+    name: string;
+    email: string;
+    topic?: string; // translated label of the topic (contact form)
+    arrivalDate?: string; // YYYY-MM-DD (mentoring request), may be empty
+    message: string;
+  };
+};
+
+export type RenderedEmail = { subject: string; html: string; text: string };
+
+const messages = { de, fr, en };
+
+export async function renderEmail<T extends EmailTemplate>(
+  template: T,
+  locale: EmailLocale,
+  data: EmailData[T],
+): Promise<RenderedEmail> {
+  // Keys are checked by the tests (every template rendered in every language)
+  // and by `npm run check:i18n`, so a plain signature is enough here.
+  const t = createTranslator({ locale, messages: messages[locale], namespace: "Emails" }) as unknown as Translator;
+  const { subject, preview, body } = build(template, data, t);
+  const element = (
+    <EmailLayout lang={locale} preview={preview} footer={t("footer")}>
+      {body}
+    </EmailLayout>
+  );
+  return { subject, html: await render(element), text: await render(element, { plainText: true }) };
+}
+
+type Translator = (key: string, values?: Record<string, string>) => string;
+type Built = { subject: string; preview: string; body: ReactElement };
+
+function build(template: EmailTemplate, data: EmailData[EmailTemplate], t: Translator): Built {
+  switch (template) {
+    case "application-received": {
+      const { firstName } = data as EmailData["application-received"];
+      return {
+        subject: t("applicationReceived.subject"),
+        preview: t("applicationReceived.preview"),
+        body: (
+          <>
+            <Paragraph>{t("applicationReceived.greeting", { firstName })}</Paragraph>
+            <Paragraph>{t("applicationReceived.received")}</Paragraph>
+            <Paragraph>{t("applicationReceived.next")}</Paragraph>
+            <Paragraph>{t("signature")}</Paragraph>
+          </>
+        ),
+      };
+    }
+
+    case "application-received-board": {
+      const d = data as EmailData["application-received-board"];
+      const yes = t("yes");
+      const no = t("no");
+      return {
+        subject: t("applicationReceivedBoard.subject", { name: d.fullName }),
+        preview: t("applicationReceivedBoard.preview"),
+        body: (
+          <>
+            <Paragraph>{t("applicationReceivedBoard.intro")}</Paragraph>
+            <Fields
+              rows={[
+                [t("fields.name"), d.fullName],
+                [t("fields.email"), d.email],
+                [t("fields.birthDate"), d.birthDate],
+                [t("fields.feeCategory"), t(`feeCategories.${d.feeCategory}`)],
+                [t("fields.guardianConsent"), d.minorWithGuardianConsent ? yes : t("notMinor")],
+                [t("fields.wantsMentor"), d.wantsMentor ? yes : no],
+              ]}
+            />
+            <Paragraph>{t("applicationReceivedBoard.next")}</Paragraph>
+          </>
+        ),
+      };
+    }
+
+    case "application-already-known": {
+      const { signInUrl } = data as EmailData["application-already-known"];
+      return {
+        subject: t("applicationAlreadyKnown.subject"),
+        preview: t("applicationAlreadyKnown.preview"),
+        body: (
+          <>
+            <Paragraph>{t("applicationAlreadyKnown.text")}</Paragraph>
+            <Section style={{ margin: "20px 0" }}>
+              <Button href={signInUrl} style={buttonStyle}>
+                {t("applicationAlreadyKnown.button")}
+              </Button>
+            </Section>
+            <Paragraph>{t("applicationAlreadyKnown.notYou")}</Paragraph>
+            <Paragraph>{t("signature")}</Paragraph>
+          </>
+        ),
+      };
+    }
+
+    case "application-decided": {
+      const { firstName, admitted, signInUrl } = data as EmailData["application-decided"];
+      const decision = admitted ? "admitted" : "rejected";
+      return {
+        subject: t(`applicationDecided.${decision}.subject`),
+        preview: t(`applicationDecided.${decision}.preview`),
+        body: (
+          <>
+            <Paragraph>{t("applicationDecided.greeting", { firstName })}</Paragraph>
+            <Paragraph>{t(`applicationDecided.${decision}.text`)}</Paragraph>
+            <Paragraph>{t(`applicationDecided.${decision}.next`)}</Paragraph>
+            {admitted && (
+              <Section style={{ margin: "20px 0" }}>
+                <Button href={signInUrl} style={buttonStyle}>
+                  {t("applicationDecided.button")}
+                </Button>
+              </Section>
+            )}
+            <Paragraph>{t("signature")}</Paragraph>
+          </>
+        ),
+      };
+    }
+
+    case "contact-received": {
+      const d = data as EmailData["contact-received"];
+      const rows: [string, string][] = [
+        [t("fields.name"), d.name],
+        [t("fields.email"), d.email],
+      ];
+      if (d.kind === "contact" && d.topic) rows.push([t("fields.topic"), d.topic]);
+      if (d.kind === "mentoring") rows.push([t("fields.arrivalDate"), d.arrivalDate || t("notGiven")]);
+      rows.push([t("fields.message"), d.message]);
+      return {
+        subject: t(`contactReceived.subject.${d.kind}`, { name: d.name }),
+        preview: t("contactReceived.preview"),
+        body: (
+          <>
+            <Paragraph>{t(`contactReceived.intro.${d.kind}`)}</Paragraph>
+            <Fields rows={rows} />
+            <Paragraph>{t("contactReceived.reply")}</Paragraph>
+          </>
+        ),
+      };
+    }
+  }
+}

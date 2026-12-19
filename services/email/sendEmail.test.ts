@@ -1,0 +1,130 @@
+import { describe, expect, it, vi } from "vitest";
+import { createMemoryLog, createMemorySender } from "../../adapters/email/memory";
+import { emailLocales, type EmailSender } from "../../adapters/email/types";
+import { renderEmail, type EmailData } from "../../emails/render";
+import { sendEmail } from "./sendEmail";
+
+const now = () => new Date("2026-12-17T10:00:00Z");
+
+const samples: { [T in keyof EmailData]: EmailData[T] } = {
+  "application-received": { firstName: "Lea" },
+  "application-received-board": {
+    fullName: "Lea Mbarga",
+    email: "lea@example.de",
+    birthDate: "2009-03-01",
+    feeCategory: "student",
+    minorWithGuardianConsent: true,
+    wantsMentor: false,
+  },
+  "application-already-known": { signInUrl: "https://kgk-ev.com/fr/anmelden" },
+  "application-decided": { firstName: "Lea", admitted: true, signInUrl: "https://kgk-ev.com/fr/anmelden" },
+  "contact-received": {
+    kind: "mentoring",
+    name: "Jean Ngono",
+    email: "jean@example.de",
+    arrivalDate: "",
+    message: "Hilfe bei der Wohnungssuche",
+  },
+};
+
+describe("renderEmail", () => {
+  // Every template in every language: a missing translation key throws here.
+  for (const template of Object.keys(samples) as (keyof EmailData)[]) {
+    for (const locale of emailLocales) {
+      it(`renders ${template} in ${locale}`, async () => {
+        const email = await renderEmail(template, locale, samples[template]);
+        expect(email.subject).not.toBe("");
+        expect(email.subject).not.toContain("Emails.");
+        expect(email.html).toContain(`lang="${locale}"`);
+        expect(email.html).toContain("KGK e.V. Kaiserslautern");
+        expect(email.text).not.toContain("<");
+        expect(email.text).not.toContain("Emails.");
+      });
+    }
+  }
+
+  it("writes the data into the e-mail, in the right language", async () => {
+    const fr = await renderEmail("application-received", "fr", { firstName: "Lea" });
+    expect(fr.subject).toBe("Nous avons bien reçu votre demande d'adhésion");
+    expect(fr.text).toContain("Bonjour Lea,");
+
+    const board = await renderEmail("application-received-board", "de", samples["application-received-board"]);
+    expect(board.subject).toBe("Neuer Mitgliedsantrag: Lea Mbarga");
+    expect(board.text).toContain("Studierende und Auszubildende");
+
+    const known = await renderEmail("application-already-known", "en", samples["application-already-known"]);
+    expect(known.html).toContain('href="https://kgk-ev.com/fr/anmelden"');
+  });
+
+  it("tells an applicant the decision, with a sign-in link only when admitted", async () => {
+    const data = samples["application-decided"];
+    const admitted = await renderEmail("application-decided", "de", data);
+    expect(admitted.subject).toBe("Willkommen bei der KGK e.V.!");
+    expect(admitted.html).toContain(`href="${data.signInUrl}"`);
+
+    const rejected = await renderEmail("application-decided", "de", { ...data, admitted: false });
+    expect(rejected.text).toContain("leider nicht angenommen");
+    expect(rejected.html).not.toContain(data.signInUrl);
+  });
+
+  it("escapes what visitors type", async () => {
+    const email = await renderEmail("contact-received", "de", {
+      ...samples["contact-received"],
+      name: "<script>alert(1)</script>",
+    });
+    expect(email.html).not.toContain("<script>");
+  });
+
+  it("says when a mentoring request has no arrival date", async () => {
+    const email = await renderEmail("contact-received", "de", samples["contact-received"]);
+    expect(email.subject).toBe("Patenschaftsanfrage von Jean Ngono");
+    expect(email.text).toContain("nicht angegeben");
+  });
+});
+
+describe("sendEmail", () => {
+  it("sends the e-mail and logs it without its content", async () => {
+    const sender = createMemorySender();
+    const log = createMemoryLog();
+
+    const status = await sendEmail(
+      { template: "contact-received", to: "board@example.de", locale: "de", data: samples["contact-received"], replyTo: "jean@example.de" },
+      { sender, log, now },
+    );
+
+    expect(status).toBe("sent");
+    expect(sender.sent).toHaveLength(1);
+    expect(sender.sent[0]).toMatchObject({ to: "board@example.de", replyTo: "jean@example.de" });
+    expect(log.entries).toEqual([
+      { template: "contact-received", recipient: "board@example.de", locale: "de", status: "sent", providerId: null, sentAt: now() },
+    ]);
+  });
+
+  it("logs a failed e-mail and does not throw", async () => {
+    const failing: EmailSender = { send: async () => Promise.reject(new Error("Resend down")) };
+    const log = createMemoryLog();
+    const logError = vi.fn();
+
+    const status = await sendEmail(
+      { template: "application-received", to: "lea@example.de", locale: "fr", data: { firstName: "Lea" } },
+      { sender: failing, log, logError, now },
+    );
+
+    expect(status).toBe("failed");
+    expect(log.entries[0]).toMatchObject({ status: "failed", providerId: null });
+    expect(logError).toHaveBeenCalledWith("e-mail application-received not sent", expect.any(Error));
+  });
+
+  it("still reports a sent e-mail when the log fails", async () => {
+    const log = { record: vi.fn().mockRejectedValue(new Error("database down")) };
+    const logError = vi.fn();
+
+    const status = await sendEmail(
+      { template: "application-received", to: "lea@example.de", locale: "de", data: { firstName: "Lea" } },
+      { sender: createMemorySender(), log, logError, now },
+    );
+
+    expect(status).toBe("sent");
+    expect(logError).toHaveBeenCalledWith("e-mail application-received not logged", expect.any(Error));
+  });
+});
