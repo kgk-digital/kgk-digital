@@ -4,12 +4,15 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { Alert } from "@/components/ui/Alert";
 import { Button, buttonClasses } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Link, redirect } from "@/i18n/navigation";
+import { getNextAssembly } from "@/lib/assemblies/next";
+import { getMySituation } from "@/lib/membership/dashboard";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "./actions";
+import { MemberDashboard } from "./MemberDashboard";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("MemberArea");
@@ -17,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Reads the session: only known per request, so it renders inside <Suspense>.
-async function SignedInAs({ locale }: { locale: string }) {
+async function MemberContent({ locale }: { locale: string }) {
   // Per visitor: never prerendered (the Supabase client reads the clock and the cookies).
   await connection();
   const t = await getTranslations("MemberArea");
@@ -26,13 +29,59 @@ async function SignedInAs({ locale }: { locale: string }) {
 
   // proxy.ts already sends visitors without a session to the sign-in page.
   // Checked again here: a page must never rely on the proxy alone.
-  if (!data?.claims) redirect({ href: "/anmelden", locale });
+  if (!data?.claims) return redirect({ href: "/anmelden", locale });
 
-  return <p className="mt-2 text-muted">{t("signedInAs", { email: String(data?.claims.email ?? "") })}</p>;
+  const [situation, assembly, board] = await Promise.all([
+    getMySituation(),
+    getNextAssembly(),
+    supabase.rpc("is_board_member"),
+  ]);
+
+  return (
+    <>
+      <div>
+        <h1 className="text-[clamp(26px,3.4vw,34px)]">
+          {situation ? t("hello", { name: situation.firstName }) : t("title")}
+        </h1>
+        <p className="mt-2 text-muted">{t("signedInAs", { email: String(data.claims.email ?? "") })}</p>
+      </div>
+
+      <nav aria-label={t("title")}>
+        <ul className="flex flex-wrap gap-3">
+          {situation && (
+            <>
+              <li>
+                <Link href="/mitglied/beitrag" className={buttonClasses()}>
+                  {t("feeLink")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/mitglied/profil" className={buttonClasses()}>
+                  {t("profileLink")}
+                </Link>
+              </li>
+            </>
+          )}
+          {board.data === true && (
+            <li>
+              <Link href="/vorstand" className={buttonClasses({ variant: "secondary" })}>
+                {t("boardLink")}
+              </Link>
+            </li>
+          )}
+        </ul>
+      </nav>
+
+      {situation ? (
+        <MemberDashboard situation={situation} assembly={assembly} />
+      ) : (
+        <Alert tone="info">{t("noMember")}</Alert>
+      )}
+    </>
+  );
 }
 
-// Temporary member area (card #66): only proves that sign-in and sign-out work.
-// The real dashboard comes with card M2 (status, right to vote, next assembly).
+// Member area (card #79, PRD M2): status, right to vote, attendance, next assembly.
 export default async function MemberAreaPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations("MemberArea");
@@ -41,22 +90,16 @@ export default async function MemberAreaPage({ params }: { params: Promise<{ loc
     <>
       <SiteHeader />
       <main id="main" className="flex-1">
-        <Container className="py-12">
-          <Card className="mx-auto max-w-md">
-            <h1 className="text-[clamp(26px,3.4vw,34px)]">{t("title")}</h1>
-            <Suspense>
-              <SignedInAs locale={locale} />
-            </Suspense>
-            <Link href="/mitglied/profil" className={buttonClasses({ className: "mt-6" })}>
-              {t("profileLink")}
-            </Link>
-            <form action={signOut} className="mt-6">
-              <input type="hidden" name="locale" value={locale} />
-              <Button type="submit" variant="secondary">
-                {t("signOut")}
-              </Button>
-            </form>
-          </Card>
+        <Container className="flex flex-col gap-8 py-12">
+          <Suspense fallback={<p className="text-muted">{t("loading")}</p>}>
+            <MemberContent locale={locale} />
+          </Suspense>
+          <form action={signOut}>
+            <input type="hidden" name="locale" value={locale} />
+            <Button type="submit" variant="secondary">
+              {t("signOut")}
+            </Button>
+          </form>
         </Container>
       </main>
       <SiteFooter />

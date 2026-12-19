@@ -64,7 +64,8 @@ export default async function PrivacyPage() {
         <p>
           Zur Sicherheit erstellen wir wöchentlich eine verschlüsselte Sicherungskopie der Datenbank, die 12 Wochen
           aufbewahrt wird. Änderungen an Mitglieds- und Zahlungsdaten werden protokolliert, damit nachvollziehbar
-          bleibt, wer was geändert hat.
+          bleibt, wer was geändert hat. Einträge zu Zahlungen bewahren wir 10 Jahre auf (steuerliche
+          Aufbewahrungspflicht), alle anderen Einträge 3 Jahre; danach werden sie gelöscht.
         </p>
       </LegalSection>
 
@@ -74,6 +75,11 @@ export default async function PrivacyPage() {
           die Telefonnummer, die Beitragsgruppe sowie Ihre Angaben zu den Aufnahmebedingungen (Satzung § 3). Diese
           Daten benötigen wir für die Entscheidung über die Aufnahme und für die Mitgliederverwaltung: Beiträge,
           Einladungen zu Versammlungen und Stimmrecht.
+        </p>
+        <p>
+          Antragstellende unter 18 Jahren brauchen die Zustimmung einer erziehungsberechtigten Person (Satzung § 3.1).
+          Wir speichern nur, dass und wann diese Zustimmung bestätigt wurde, aber keine Daten der
+          erziehungsberechtigten Person.
         </p>
         <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Mitgliedschaft im Verein nach der Satzung).</p>
         <p>
@@ -134,11 +140,19 @@ export default async function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="11. Kontakt per E-Mail">
+      <LegalSection title="11. Kontakt, Kontaktformular und Patenschaft">
         <p>
-          Wenn Sie uns schreiben, verwenden wir Ihre Angaben nur zur Beantwortung Ihrer Anfrage (Art. 6 Abs. 1 lit. b
-          oder f DSGVO) und löschen sie, wenn sie dafür nicht mehr gebraucht werden.
+          Wenn Sie uns eine E-Mail schreiben, verwenden wir Ihre Angaben nur zur Beantwortung Ihrer Anfrage (Art. 6
+          Abs. 1 lit. b oder f DSGVO).
         </p>
+        <p>
+          Im Kontaktformular erheben wir Name, E-Mail-Adresse, Betreff und Nachricht. Bei einer Patenschaftsanfrage
+          (Seite „Neu in Kaiserslautern“) erheben wir Vor- und Nachname, E-Mail-Adresse, Ihre Nachricht und freiwillig
+          das Datum Ihrer Ankunft. Der Vorstand nutzt diese Angaben nur, um Ihnen zu antworten oder eine Patin oder
+          einen Paten aus dem Verein für Sie zu finden. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a
+          DSGVO), die Sie jederzeit widerrufen können.
+        </p>
+        <p>Wir löschen diese Angaben, wenn sie für Ihre Anfrage nicht mehr gebraucht werden.</p>
       </LegalSection>
 
       <LegalSection title="12. Ihre Rechte">
