@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
-select plan(28);
+select plan(29);
 
 -- One person per role. Anna is a plain member.
 create temporary table people (n integer, name text, role_code text);
@@ -105,5 +105,15 @@ select is((select count(*) from public.members where address like 'Street _'), 7
   'server: still reads the columns');
 
 reset role;
+
+-- A column added to members later is closed until its migration grants it.
+-- This test names the column, instead of a page that breaks without a reason.
+select is_empty($$
+  select attname from pg_catalog.pg_attribute
+  where attrelid = 'public.members'::regclass and attnum > 0 and not attisdropped
+    and attname not in ('phone', 'address')
+    and not has_column_privilege('authenticated', attrelid, attnum, 'select')
+$$, 'every column of members except phone and address can be read (missing: grant select (column))');
+
 select * from finish();
 rollback;
