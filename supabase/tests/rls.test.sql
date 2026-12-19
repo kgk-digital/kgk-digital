@@ -84,7 +84,7 @@ select lives_ok($$ update public.members set phone = '0631 123456' where first_n
   'member: can change her phone number');
 select throws_ok(
   $$ update public.members set admission_status_id = (select id from public.admission_statuses where code = 'pending') where first_name = 'Anna' $$,
-  '42501', 'Only the board can change these fields',
+  '42501', 'Only the chair or the secretary can change these fields',
   'member: cannot change her admission status');
 select is_empty($$ update public.members set phone = 'x' where first_name = 'Ben' returning id $$,
   'member: cannot change another member');
