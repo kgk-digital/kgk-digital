@@ -3,6 +3,7 @@ import type { MembershipRules } from "@/domain/membership/application";
 import { cacheLife } from "next/cache";
 import { demoStatutes } from "./statutes";
 import { berlinDate } from "@/lib/calendar";
+import { getPublicFees } from "@/lib/settings";
 import {
   demoActivities,
   demoBoard,
@@ -123,11 +124,10 @@ export async function getLatestNews(limit: number): Promise<NewsItem[]> {
   return (await getNews()).slice(0, limit);
 }
 
+// Fees of the settings table (card #92, cached there). If the database does not
+// answer, the fees confirmed by the client: the public pages stay up.
 export async function getMembershipFees(): Promise<MembershipFees> {
-  "use cache";
-  cacheLife("hours");
-
-  return demoFees;
+  return (await getPublicFees()) ?? demoFees;
 }
 
 // Statute rules of the membership form (§ 3.1). Card #61 moves them to the
@@ -137,6 +137,15 @@ export async function getMembershipRules(): Promise<MembershipRules> {
   cacheLife("hours");
 
   return { minAge: 17, guardianUntilAge: 18 };
+}
+
+// Month on which the fiscal year starts (statute § 1.4: October).
+// From the rules table once card #61 is merged.
+export async function getFiscalYearStartMonth(): Promise<number> {
+  "use cache";
+  cacheLife("hours");
+
+  return 10;
 }
 
 // Board members in the order of the statute (chair first).
