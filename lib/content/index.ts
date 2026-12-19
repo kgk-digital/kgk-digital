@@ -1,10 +1,11 @@
 import "server-only";
 import type { MembershipRules } from "@/domain/membership/application";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { demoStatutes } from "./statutes";
 import { berlinDate } from "@/lib/calendar";
+import { EVENTS_TAG, getPublicEvents } from "@/lib/events/public";
+import { getPublicFees } from "@/lib/settings";
 import {
-  demoActivities,
   demoBoard,
   demoFees,
   demoLegal,
@@ -42,70 +43,35 @@ export type {
 // every hour, so the pages stay fast (no database call per visit) and an
 // activity disappears from "upcoming" within an hour after it started.
 
+// The activities come from the database (card #89), cached in lib/events/public.
+
 // Next public activities, soonest first. Members-only activities are left out.
-export async function getUpcomingActivities(
-  limit: number,
-): Promise<Activity[]> {
+export async function getUpcomingActivities(limit: number): Promise<Activity[]> {
   "use cache";
-  cacheLife("hours");
+  cacheTag(EVENTS_TAG);
+  cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
 
   const now = Date.now();
-  return demoActivities
-    .filter(
-      (activity) => activity.isPublic && Date.parse(activity.startsAt) >= now,
-    )
-    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))
-    .slice(0, limit);
+  return (await getPublicEvents()).filter((activity) => Date.parse(activity.startsAt) >= now).slice(0, limit);
 }
 
 // Public activities between two days (YYYY-MM-DD, both included, Kaiserslautern
 // time), earliest first. Members-only activities are never returned (card #71).
-export async function getPublicActivitiesBetween(
-  from: string,
-  to: string,
-): Promise<Activity[]> {
-  "use cache";
-  cacheLife("hours");
-
-  return demoActivities
-    .filter((activity) => {
-      const day = berlinDate(new Date(activity.startsAt));
-      return activity.isPublic && day >= from && day <= to;
-    })
-    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+export async function getPublicActivitiesBetween(from: string, to: string): Promise<Activity[]> {
+  return (await getPublicEvents()).filter((activity) => {
+    const day = berlinDate(new Date(activity.startsAt));
+    return day >= from && day <= to;
+  });
 }
 
 // One public activity, or null (unknown id or members only).
 export async function getPublicActivity(id: string): Promise<Activity | null> {
-  "use cache";
-  cacheLife("hours");
-
-  return (
-    demoActivities.find(
-      (activity) => activity.id === id && activity.isPublic,
-    ) ?? null
-  );
-}
-
-// Ids of the public activities, to build their detail pages in advance.
-export async function getPublicActivityIds(): Promise<string[]> {
-  "use cache";
-  cacheLife("hours");
-
-  return demoActivities
-    .filter((activity) => activity.isPublic)
-    .map((activity) => activity.id);
+  return (await getPublicEvents()).find((activity) => activity.id === id) ?? null;
 }
 
 // Number of public activities still to come (home page key figures).
 export async function countUpcomingActivities(): Promise<number> {
-  "use cache";
-  cacheLife("hours");
-
-  const now = Date.now();
-  return demoActivities.filter(
-    (activity) => activity.isPublic && Date.parse(activity.startsAt) >= now,
-  ).length;
+  return (await getUpcomingActivities(1000)).length;
 }
 
 // All news, newest first.
@@ -123,11 +89,10 @@ export async function getLatestNews(limit: number): Promise<NewsItem[]> {
   return (await getNews()).slice(0, limit);
 }
 
+// Fees of the settings table (card #92, cached there). If the database does not
+// answer, the fees confirmed by the client: the public pages stay up.
 export async function getMembershipFees(): Promise<MembershipFees> {
-  "use cache";
-  cacheLife("hours");
-
-  return demoFees;
+  return (await getPublicFees()) ?? demoFees;
 }
 
 // Statute rules of the membership form (§ 3.1). Card #61 moves them to the
@@ -137,6 +102,15 @@ export async function getMembershipRules(): Promise<MembershipRules> {
   cacheLife("hours");
 
   return { minAge: 17, guardianUntilAge: 18 };
+}
+
+// Month on which the fiscal year starts (statute § 1.4: October).
+// From the rules table once card #61 is merged.
+export async function getFiscalYearStartMonth(): Promise<number> {
+  "use cache";
+  cacheLife("hours");
+
+  return 10;
 }
 
 // Board members in the order of the statute (chair first).

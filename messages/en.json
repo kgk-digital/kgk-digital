@@ -91,47 +91,6 @@
     "imprint": "Legal notice",
     "privacy": "Privacy policy"
   },
-  "SignIn": {
-    "title": "Sign in",
-    "intro": "For members: enter your email address. We send you a sign-in link, no password needed.",
-    "emailLabel": "Email address",
-    "emailHint": "The address you gave in your membership application.",
-    "submit": "Send sign-in link",
-    "sending": "Sending…",
-    "sent": "If this address belongs to a member, a sign-in link is on its way. It is valid for 1 hour. Check your spam folder too.",
-    "invalid": "Please enter a valid email address.",
-    "error": "The link could not be sent right now. Please try again in a few minutes.",
-    "linkError": "This link has expired or was already used. Just ask for a new one."
-  },
-  "MemberArea": {
-    "title": "My area",
-    "signedInAs": "Signed in as {email}",
-    "signOut": "Sign out",
-    "profileLink": "My profile"
-  },
-  "TwoFactor": {
-    "title": "Two-factor sign-in",
-    "introEnroll": "Board members need a second step: a 6-digit code from an authenticator app. You set it up once.",
-    "step1": "Install an authenticator app on your phone (e.g. Google Authenticator, Microsoft Authenticator or 2FAS).",
-    "step2": "Scan this QR code with the app.",
-    "qrAlt": "QR code for the authenticator app",
-    "secretLabel": "Cannot scan? Type this key into the app:",
-    "step3": "Enter the 6-digit code shown by the app.",
-    "introVerify": "Enter the 6-digit code from your authenticator app.",
-    "codeLabel": "Code",
-    "codeHint": "The code changes every 30 seconds.",
-    "submit": "Confirm",
-    "verifying": "Checking …",
-    "invalid": "This code is not right. Use the code the app shows now.",
-    "error": "The check is not possible right now. Please try again in a moment.",
-    "lostDevice": "Lost your phone? Contact the board: they can reset your two-factor sign-in.",
-    "signOut": "Sign out"
-  },
-  "BoardArea": {
-    "title": "Board area",
-    "intro": "You are signed in with two factors. The board's tools will come here.",
-    "registerLink": "Member register"
-  },
   "Categories": {
     "sport": "Sport",
     "culture": "Culture",
@@ -174,19 +133,6 @@
     "title": "Life of the association",
     "none": "No news yet."
   },
-  "StatutesPage": {
-    "eyebrow": "Statutes",
-    "title": "Our statutes",
-    "lead": "Version of 11 September 2019. With search and a short summary of each section.",
-    "germanBinding": "Only the German text is legally binding. The English summaries help understanding and have no legal force.",
-    "searchLabel": "Search the statutes",
-    "searchPlaceholder": "Search the statutes …",
-    "toc": "Table of contents of the statutes",
-    "results": "{count, plural, =0 {No results} one {# section} other {# sections}} for “{query}”",
-    "clear": "Clear search",
-    "noResults": "No results. Try another word (the text is in German).",
-    "inShort": "In short"
-  },
   "LegalPages": {
     "germanOnly": "This page is only available in German, which is the legally binding version."
   },
@@ -215,7 +161,124 @@
     "placesLeft": "{left, plural, one {# place left} other {# places left}} (of {capacity})",
     "full": "Full",
     "noLimit": "No sign-up needed, just come along.",
-    "signUpSoon": "Online sign-up is coming soon."
+    "signUpSoon": "Online sign-up is coming soon.",
+    "memberSignUp": "Sign up as a member"
+  },
+  "SignIn": {
+    "title": "Sign in",
+    "intro": "For members: enter your email address. We send you a sign-in link, no password needed.",
+    "emailLabel": "Email address",
+    "emailHint": "The address you gave in your membership application.",
+    "submit": "Send sign-in link",
+    "sending": "Sending…",
+    "sent": "If this address belongs to a member, a sign-in link is on its way. It is valid for 1 hour. Check your spam folder too.",
+    "invalid": "Please enter a valid email address.",
+    "error": "The link could not be sent right now. Please try again in a few minutes.",
+    "linkError": "This link has expired or was already used. Just ask for a new one."
+  },
+  "MemberArea": {
+    "title": "My area",
+    "signedInAs": "Signed in as {email}",
+    "signOut": "Sign out",
+    "feeLink": "My fee",
+    "profileLink": "My profile",
+    "hello": "Hello {name}!",
+    "loading": "Loading …",
+    "boardLink": "Go to the board area",
+    "noMember": "There is no membership for this account. If you have questions, please contact the board.",
+    "year": "Fiscal year {year}",
+    "status": {
+      "title": "Membership",
+      "pay": "Pay my fee",
+      "active": "Your fee is paid. Thank you!",
+      "dormant": "Your fee has not been paid yet. Until then your membership is dormant (statutes § 4).",
+      "honorary": "You are an honorary member and pay no fee.",
+      "pending": "We have received your application. The next general assembly decides on your admission.",
+      "rejected": "Your application was not accepted. If you have questions, please contact the board.",
+      "excluded": "Your membership has ended because several fees were not paid (statutes § 4). If you have questions, please contact the board.",
+      "later": "Your membership starts in a later fiscal year."
+    },
+    "vote": {
+      "title": "Right to vote",
+      "yes": "Yes",
+      "no": "No",
+      "allowed": "You may vote at the next assembly.",
+      "not_active": "You may vote as soon as your fee is paid (statutes § 9).",
+      "honorary": "Honorary members have no right to vote (statutes § 9).",
+      "low_attendance": "You attended too few assemblies in this fiscal year (statutes § 9)."
+    },
+    "attendance": {
+      "title": "Attendance",
+      "value": "{attended} of {held}",
+      "text": "Assemblies you attended in this fiscal year.",
+      "none": "There has been no assembly in this fiscal year yet."
+    },
+    "assembly": {
+      "title": "Next assembly",
+      "none": "No date is planned yet."
+    },
+    "eventsLink": "Activities",
+    "events": {
+      "title": "My next activities",
+      "none": "You have not signed up for any activity."
+    }
+  },
+  "TwoFactor": {
+    "title": "Two-factor sign-in",
+    "introEnroll": "Board members need a second step: a 6-digit code from an authenticator app. You set it up once.",
+    "step1": "Install an authenticator app on your phone (e.g. Google Authenticator, Microsoft Authenticator or 2FAS).",
+    "step2": "Scan this QR code with the app.",
+    "qrAlt": "QR code for the authenticator app",
+    "secretLabel": "Cannot scan? Type this key into the app:",
+    "step3": "Enter the 6-digit code shown by the app.",
+    "introVerify": "Enter the 6-digit code from your authenticator app.",
+    "codeLabel": "Code",
+    "codeHint": "The code changes every 30 seconds.",
+    "submit": "Confirm",
+    "verifying": "Checking …",
+    "invalid": "This code is not right. Use the code the app shows now.",
+    "error": "The check is not possible right now. Please try again in a moment.",
+    "lostDevice": "Lost your phone? Contact the board: they can reset your two-factor sign-in.",
+    "signOut": "Sign out"
+  },
+  "BoardArea": {
+    "title": "Board area",
+    "intro": "Everything important for the board at a glance.",
+    "feesLink": "Membership fees",
+    "settingsLink": "Settings",
+    "registerLink": "Member register",
+    "loading": "Loading …",
+    "toolsTitle": "Tools",
+    "alertsTitle": "To do",
+    "noAlerts": "Nothing is waiting right now.",
+    "alerts": {
+      "payments": "{count, plural, one {# reported payment is} other {# reported payments are}} waiting for a check.",
+      "applications": "{count, plural, one {# membership application is} other {# membership applications are}} waiting for the decision of the assembly.",
+      "invitation": "The invitation to the next assembly has not been sent yet. Last day: {date}.",
+      "invitationLate": "The invitation to the next assembly has not been sent yet. The deadline was {date}."
+    },
+    "alertLinks": {
+      "payments": "Check payments",
+      "applications": "See applications"
+    },
+    "figuresTitle": "Key figures {year}",
+    "figures": {
+      "members": "Members",
+      "membersHint": "active, dormant and honorary members",
+      "active": "Active",
+      "activeHint": "fee paid",
+      "dormant": "Dormant",
+      "dormantHint": "fee not paid",
+      "voters": "Right to vote",
+      "votersHint": "fee and attendance (statutes § 9)",
+      "quorumOrdinary": "Ordinary quorum",
+      "quorumHint": "{fraction} of the members",
+      "quorumElection": "Quorum for election or statutes",
+      "collected": "Fees received",
+      "expected": "Fees expected",
+      "expectedHint": "received and still open"
+    },
+    "eventsLink": "Manage activities"
   },
   "JoinPage": {
     "eyebrow": "Join",
@@ -296,6 +359,325 @@
       "submitFailed": "The application could not be sent right now. Your details are kept: please try again in a moment."
     }
   },
+  "MemberFee": {
+    "title": "My fee",
+    "back": "My area",
+    "loading": "Loading …",
+    "intro": "The annual fee covers one fiscal year, from 1 October to 30 September (statute § 1.4 and § 5).",
+    "noMember": "No membership is linked to this account. If you have questions, contact the board.",
+    "yearTitle": "Fiscal year {year}",
+    "status": {
+      "due": "Due",
+      "declared": "Reported",
+      "confirmed": "Paid",
+      "exempt": "Exempt",
+      "not_admitted": "No fee",
+      "not_member": "No fee"
+    },
+    "statusText": {
+      "due": "You can pay by PayPal or bank transfer. Then let us know, so the treasurer can match the payment.",
+      "declared": "Thank you! Your payment is reported. Once the treasurer confirms it, your fee shows as paid.",
+      "confirmed": "Your fee for this fiscal year is paid. Thank you!",
+      "exempt": "As an honorary member you pay no fee.",
+      "not_admitted": "The fee is only due after the members' assembly has admitted you (statute § 5 (5)).",
+      "not_member": "Your membership starts in a later fiscal year."
+    },
+    "paypalTitle": "Pay with PayPal",
+    "paypalText": "PayPal opens in a new tab, with the amount already filled in.",
+    "paypalButton": "Pay {amount} with PayPal",
+    "paypalMissing": "Payment by PayPal is not set up yet.",
+    "transferTitle": "Pay by bank transfer",
+    "transferMissing": "The association's bank details will be shown here soon.",
+    "fields": {
+      "holder": "Account holder",
+      "bank": "Bank",
+      "iban": "IBAN",
+      "bic": "BIC",
+      "amount": "Amount",
+      "reference": "Payment reference"
+    },
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyLabel": "Copy {field}",
+    "declareTitle": "I have paid",
+    "declareText": "Have you already paid? Then report it here.",
+    "declareHint": "The treasurer checks that the payment has arrived and confirms it.",
+    "methodLabel": "Payment method",
+    "paidOnLabel": "Day of payment",
+    "methods": {
+      "paypal": "PayPal",
+      "bank_transfer": "Bank transfer"
+    },
+    "submit": "Report payment",
+    "sending": "Sending …",
+    "declared": "Thank you! Your payment is reported. The treasurer will confirm it once it has arrived.",
+    "errors": {
+      "generic": "That did not work. Please try again later.",
+      "method": "Please choose a payment method.",
+      "already_declared": "A payment is already reported for this fiscal year.",
+      "already_confirmed": "Your fee for this fiscal year is already paid.",
+      "not_admitted": "The fee is only due after your admission.",
+      "not_member": "No fee is due for this fiscal year.",
+      "exempt": "As an honorary member you pay no fee.",
+      "date_in_future": "The day of payment cannot be in the future.",
+      "date_invalid": "Please enter a valid date."
+    },
+    "historyTitle": "Payments",
+    "history": {
+      "date": "Date",
+      "method": "Method",
+      "amount": "Amount",
+      "state": "State"
+    },
+    "states": {
+      "declared": "Reported",
+      "confirmed": "Confirmed",
+      "rejected": "Not received"
+    },
+    "dueDate": "Due by {date}"
+  },
+  "StatutesPage": {
+    "eyebrow": "Statutes",
+    "title": "Our statutes",
+    "lead": "Version of 11 September 2019. With search and a short summary of each section.",
+    "germanBinding": "Only the German text is legally binding. The English summaries help understanding and have no legal force.",
+    "searchLabel": "Search the statutes",
+    "searchPlaceholder": "Search the statutes …",
+    "toc": "Table of contents of the statutes",
+    "results": "{count, plural, =0 {No results} one {# section} other {# sections}} for “{query}”",
+    "clear": "Clear search",
+    "noResults": "No results. Try another word (the text is in German).",
+    "inShort": "In short"
+  },
+  "BoardFees": {
+    "title": "Membership fees",
+    "back": "Board area",
+    "loading": "Loading …",
+    "openTitle": "Reported payments ({count})",
+    "openText": "Only confirm once the money is in the account. The fee only counts as paid from then on.",
+    "openEmpty": "No payment is waiting for a decision.",
+    "paymentLine": "Fiscal year {year} · {method} · paid on {date}",
+    "amountDiffers": "Different amount: {amount} expected",
+    "confirm": "Confirm receipt",
+    "reject": "Not received",
+    "askConfirm": "Confirm the payment from {name} ({amount})? This cannot be undone.",
+    "askReject": "Mark the payment from {name} ({amount}) as not received? This cannot be undone.",
+    "result": {
+      "confirmed": "The payment is confirmed and the fee is paid.",
+      "rejected": "The payment is marked as not received. The member can report it again.",
+      "not_open": "This payment has already been decided.",
+      "error": "That did not work. Please try again later."
+    },
+    "unpaidTitle": "Unpaid fees {year} ({count})",
+    "unpaidText": "Admitted members with no paid fee and no reported payment. Honorary members pay no fee.",
+    "unpaidEmpty": "All fees are paid or reported.",
+    "unpaidYears": "{count} fiscal years unpaid in a row",
+    "reminder": "Write a reminder",
+    "reminderFor": "Write a reminder to {name}",
+    "reminderLanguage": "Language of the message",
+    "copy": "Copy text",
+    "copied": "Copied",
+    "openMail": "Open as e-mail",
+    "reminderText": {
+      "language": "English",
+      "subject": "Your {year} membership fee at KGK e.V.",
+      "body": "Hello {name},\n\nyour membership fee for the fiscal year {year} is still open: {amount}.\nPayment reference: {reference}\n\nYou will find the ways to pay in the member area, on the page “My fee”. Please also report your payment there. Have you already paid? Then reporting it is enough.\n\nBest regards,\nKGK e.V."
+    }
+  },
+  "BoardSettings": {
+    "title": "Settings",
+    "back": "Board area",
+    "loading": "Loading …",
+    "intro": "Changes apply to all members at once.",
+    "groups": {
+      "fees": "Fees",
+      "paypal": "PayPal",
+      "bank": "Bank details"
+    },
+    "texts": {
+      "fees": "Annual fees in euros. The general assembly decides the amount.",
+      "paypal": "Without an address, payment by PayPal is switched off.",
+      "bank": "Members transfer their fee to this account. Please check the IBAN before you save."
+    },
+    "fields": {
+      "student": "Students and apprentices (€)",
+      "worker": "Working people (€)",
+      "dueDate": "Due by",
+      "referenceTemplate": "Payment reference",
+      "paypalMeUrl": "PayPal.Me address",
+      "holder": "Account holder",
+      "bank": "Bank",
+      "iban": "IBAN",
+      "bic": "BIC (optional)"
+    },
+    "hints": {
+      "dueDate": "Leave empty if there is no fixed date.",
+      "referenceTemplate": "'{year}' becomes the fiscal year, '{name}' the name of the member.",
+      "paypalMeUrl": "For example https://paypal.me/name"
+    },
+    "errors": {
+      "amount": "Please enter an amount between 0.01 and 999.99.",
+      "date": "Please enter a valid date.",
+      "template": "The text must contain '{year}' and '{name}'.",
+      "tooLong": "100 characters at most.",
+      "paypal": "Please enter an address that starts with https://paypal.me/.",
+      "iban": "This IBAN is not valid.",
+      "bic": "This BIC is not valid.",
+      "bankIncomplete": "Please fill in this field, or empty all fields."
+    },
+    "save": "Save",
+    "saving": "Saving …",
+    "readOnly": "Only the treasurer can change these values.",
+    "result": {
+      "saved": "Saved. The change applies from now on.",
+      "invalid": "Please check the marked fields.",
+      "forbidden": "You are not allowed to change these values.",
+      "error": "That did not work. Please try again later."
+    },
+    "history": {
+      "title": "Latest changes",
+      "empty": "No change yet.",
+      "line": "changed on {date}, {name}",
+      "unknown": "unknown",
+      "keys": {
+        "fee_student": "Student fee",
+        "fee_worker": "Working people fee",
+        "fee_due_date": "Due date",
+        "payment_paypal_me_url": "PayPal.Me address",
+        "payment_bank": "Bank details",
+        "payment_reference_template": "Payment reference"
+      }
+    }
+  },
+  "Emails": {
+    "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Register of associations VR 30581, Amtsgericht Kaiserslautern. This email was sent automatically by the KGK website.",
+    "signature": "Best regards,\nthe board of KGK e.V.",
+    "yes": "Yes",
+    "no": "No",
+    "notMinor": "Not needed (adult)",
+    "notGiven": "not given",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "birthDate": "Date of birth",
+      "feeCategory": "Fee category",
+      "guardianConsent": "Consent of the legal guardian",
+      "wantsMentor": "Would like a mentor",
+      "topic": "Subject",
+      "arrivalDate": "Arrival in Kaiserslautern",
+      "message": "Message"
+    },
+    "feeCategories": {
+      "student": "Students and apprentices",
+      "worker": "Employed"
+    },
+    "applicationReceived": {
+      "subject": "We have received your membership application",
+      "preview": "Thank you for applying to KGK e.V.",
+      "greeting": "Hello {firstName},",
+      "received": "thank you for your membership application! It has reached the board.",
+      "next": "The next members' assembly decides on your admission (statute § 3). You will then get an email with the decision and can sign in to the member area."
+    },
+    "applicationReceivedBoard": {
+      "subject": "New membership application: {name}",
+      "preview": "A new application is waiting for the members' assembly.",
+      "intro": "A new membership application has arrived through the website:",
+      "next": "The application is in the board area with the status “Application pending”. Please present it at the next members' assembly."
+    },
+    "applicationAlreadyKnown": {
+      "subject": "Your application to KGK e.V.",
+      "preview": "There is already an application or a membership with this address.",
+      "text": "A membership application was just sent with this email address. This address already has an application or a membership. You can see where it stands in the member area:",
+      "button": "Go to the member area",
+      "notYou": "Was this not you? Then you can ignore this email; nothing was changed."
+    },
+    "contactReceived": {
+      "subject": {
+        "contact": "Contact form: message from {name}",
+        "mentoring": "Mentoring request from {name}"
+      },
+      "preview": "New message from the website",
+      "intro": {
+        "contact": "A message has arrived through the website's contact form:",
+        "mentoring": "A mentoring request has arrived through the page “New in Kaiserslautern”:"
+      },
+      "reply": "With “Reply” you write directly to the sender."
+    }
+  },
+  "PublicMessages": {
+    "required": "Fields marked * are required.",
+    "name": "Name",
+    "fullName": "Full name",
+    "email": "Email",
+    "topic": "Subject",
+    "message": "Message",
+    "need": "What do you need help with?",
+    "arrivalDate": "Arrival in Kaiserslautern",
+    "arrivalDateHint": "Optional, an approximate date is fine.",
+    "topics": {
+      "general": "General question",
+      "membership": "Membership",
+      "partnership": "Partnership",
+      "press": "Press and institutions",
+      "events": "Events"
+    },
+    "consentContact": "I agree that my data is used to answer my request (GDPR). *",
+    "consentMentoring": "I agree that KGK may contact me (GDPR). *",
+    "send": "Send",
+    "sendRequest": "Send request",
+    "sending": "Sending …",
+    "thanks": "Thank you! Your message has reached the board. We will reply as soon as possible.",
+    "another": "Write another message",
+    "failed": "The message could not be sent. Please try again in a moment.",
+    "errors": {
+      "nameRequired": "Please enter your name.",
+      "emailInvalid": "Please enter a valid email address.",
+      "messageRequired": "Please write a message.",
+      "consentRequired": "Without your consent we cannot reply.",
+      "topicRequired": "Please choose a subject.",
+      "dateInvalid": "Please enter a valid date.",
+      "tooLong": "This text is too long."
+    }
+  },
+  "ContactPage": {
+    "eyebrow": "Contact",
+    "title": "Get in touch",
+    "lead": "Questions, partnerships, invitations: in German, French or English."
+  },
+  "NewcomersPage": {
+    "title": "New in Kaiserslautern?",
+    "lead": "We guide you through the first steps and connect you with an experienced mentor.",
+    "stepsTitle": "The first steps",
+    "steps": {
+      "address": {
+        "title": "Register your address",
+        "text": "Register at the Bürgerbüro, usually within two weeks of moving in."
+      },
+      "health": {
+        "title": "Health insurance",
+        "text": "Mandatory in Germany; sort it out before enrolment or starting work."
+      },
+      "bank": {
+        "title": "Bank account",
+        "text": "For rent, salary and daily payments."
+      },
+      "residence": {
+        "title": "Residence permit",
+        "text": "Book an appointment at the Ausländerbehörde in good time."
+      },
+      "university": {
+        "title": "University and transport",
+        "text": "Enrolment, student ID and transport ticket depending on your situation."
+      },
+      "community": {
+        "title": "Join the community",
+        "text": "Come to a KGK event and ask for a mentor."
+      }
+    },
+    "disclaimer": "These tips are for guidance only. Always check rules and deadlines with the official offices.",
+    "mentoringTitle": "Request a mentor",
+    "mentoringText": "A KGK member supports you during your first weeks."
+  },
   "MemberRegister": {
     "title": "Member register",
     "back": "Board area",
@@ -346,5 +728,113 @@
     "error": "That did not work. Please try again later.",
     "fixedTitle": "Email and date of birth",
     "fixedText": "You sign in with your email address, and rules of the statutes depend on your date of birth. If something is wrong, write to the board and they will correct it."
+  },
+  "BoardEvents": {
+    "title": "Manage activities",
+    "back": "Board area",
+    "new": "New activity",
+    "edit": "Edit activity",
+    "intro": "Create and change activities, and see who is coming.",
+    "none": "There is no activity yet.",
+    "notFound": "This activity does not exist (any more).",
+    "public": "Public",
+    "membersOnly": "Members only",
+    "ofCapacity": "{taken} of {capacity}",
+    "columns": {
+      "event": "Activity",
+      "date": "Start",
+      "visibility": "Visible to",
+      "participants": "Sign-ups",
+      "status": "Status"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "cancelled": "Cancelled",
+      "completed": "Completed"
+    },
+    "languages": {
+      "de": "German",
+      "fr": "French",
+      "en": "English"
+    },
+    "fields": {
+      "starts_at": "Start",
+      "ends_at": "End (optional)",
+      "location": "Place",
+      "capacity": "Places available",
+      "category": "Category",
+      "status": "Status",
+      "is_public": "Public: guests also see this activity on the website",
+      "title_de": "Title in German",
+      "title_fr": "Title in French (optional)",
+      "title_en": "Title in English (optional)",
+      "description_de": "Description in German",
+      "description_fr": "Description in French",
+      "description_en": "Description in English"
+    },
+    "hints": {
+      "capacity": "Leave empty if there is no limit.",
+      "languages": "If a translation is missing, visitors see the German text."
+    },
+    "errors": {
+      "required": "Please fill in this field.",
+      "tooLong": "This text is too long.",
+      "date": "Please enter a valid date and time.",
+      "endBeforeStart": "The end is before the start.",
+      "capacity": "Please enter a number between 1 and 9999.",
+      "choice": "Please choose a value."
+    },
+    "save": "Save",
+    "saving": "Saving …",
+    "result": {
+      "saved": "Saved.",
+      "invalid": "Please check the marked fields.",
+      "forbidden": "You may not change this activity, or it no longer exists.",
+      "error": "That did not work. Please try again later."
+    },
+    "participants": {
+      "title": "{count, plural, =0 {Sign-ups} one {# sign-up} other {# sign-ups}}",
+      "none": "Nobody has signed up yet.",
+      "name": "Name",
+      "email": "E-mail",
+      "since": "Signed up on",
+      "guest": "{name} (guest)"
+    },
+    "delete": {
+      "title": "Delete activity",
+      "confirm": "Yes, delete this activity for good",
+      "button": "Delete",
+      "unconfirmed": "Please confirm.",
+      "has_participants": "People have already signed up. Set the status to “Cancelled” instead of deleting the activity.",
+      "refused": "You may not delete this activity, or it no longer exists.",
+      "error": "That did not work. Please try again later."
+    }
+  },
+  "MemberEvents": {
+    "title": "Activities",
+    "back": "My area",
+    "loading": "Loading …",
+    "intro": "Sign up or sign off again. Those in charge of the activities see your name and your e-mail address.",
+    "none": "No activity is planned right now.",
+    "membersOnly": "Members only",
+    "cancelled": "Cancelled",
+    "registered": "Signed up",
+    "placesLeft": "{count, plural, one {# place left} other {# places left}}",
+    "full": "Fully booked",
+    "signUp": "Sign up",
+    "signOff": "Sign off",
+    "signUpFor": "Sign up: {title}",
+    "signOffFrom": "Sign off: {title}",
+    "result": {
+      "registered": "You are signed up.",
+      "signed_off": "You have signed off.",
+      "full": "Sorry, there is no place left.",
+      "closed": "Sign-up is closed.",
+      "not_found": "This activity no longer exists.",
+      "not_member": "Only admitted members can sign up.",
+      "not_signed_off": "It is no longer possible to sign off.",
+      "error": "That did not work. Please try again later."
+    }
   }
 }
