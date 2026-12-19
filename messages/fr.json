@@ -465,7 +465,6 @@
     },
     "save": "Enregistrer",
     "saving": "Enregistrement…",
-    "readOnly": "Seule la trésorière peut modifier ces données.",
     "result": {
       "saved": "Enregistré. Le changement s’applique dès maintenant.",
       "invalid": "Vérifiez les champs signalés.",

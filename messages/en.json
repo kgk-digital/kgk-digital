@@ -465,7 +465,6 @@
     },
     "save": "Save",
     "saving": "Saving …",
-    "readOnly": "Only the treasurer can change these values.",
     "result": {
       "saved": "Saved. The change applies from now on.",
       "invalid": "Please check the marked fields.",
