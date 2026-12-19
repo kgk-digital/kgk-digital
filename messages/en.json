@@ -395,5 +395,80 @@
     "error": "That did not work. Please try again later.",
     "fixedTitle": "Email and date of birth",
     "fixedText": "You sign in with your email address, and rules of the statutes depend on your date of birth. If something is wrong, write to the board and they will correct it."
+  },
+  "PublicMessages": {
+    "required": "Fields marked * are required.",
+    "name": "Name",
+    "fullName": "Full name",
+    "email": "Email",
+    "topic": "Subject",
+    "message": "Message",
+    "need": "What do you need help with?",
+    "arrivalDate": "Arrival in Kaiserslautern",
+    "arrivalDateHint": "Optional, an approximate date is fine.",
+    "topics": {
+      "general": "General question",
+      "membership": "Membership",
+      "partnership": "Partnership",
+      "press": "Press and institutions",
+      "events": "Events"
+    },
+    "consentContact": "I agree that my data is used to answer my request (GDPR). *",
+    "consentMentoring": "I agree that KGK may contact me (GDPR). *",
+    "send": "Send",
+    "sendRequest": "Send request",
+    "sending": "Sending …",
+    "thanks": "Thank you! Your message has reached the board. We will reply as soon as possible.",
+    "another": "Write another message",
+    "failed": "The message could not be sent. Please try again in a moment.",
+    "errors": {
+      "nameRequired": "Please enter your name.",
+      "emailInvalid": "Please enter a valid email address.",
+      "messageRequired": "Please write a message.",
+      "consentRequired": "Without your consent we cannot reply.",
+      "topicRequired": "Please choose a subject.",
+      "dateInvalid": "Please enter a valid date.",
+      "tooLong": "This text is too long."
+    },
+    "needHint": "Please do not include ID or residence permit numbers."
+  },
+  "ContactPage": {
+    "eyebrow": "Contact",
+    "title": "Get in touch",
+    "lead": "Questions, partnerships, invitations: in German, French or English."
+  },
+  "NewcomersPage": {
+    "title": "New in Kaiserslautern?",
+    "lead": "We guide you through the first steps and connect you with an experienced mentor.",
+    "stepsTitle": "The first steps",
+    "steps": {
+      "address": {
+        "title": "Register your address",
+        "text": "Register at the Bürgerbüro, usually within two weeks of moving in."
+      },
+      "health": {
+        "title": "Health insurance",
+        "text": "Mandatory in Germany; sort it out before enrolment or starting work."
+      },
+      "bank": {
+        "title": "Bank account",
+        "text": "For rent, salary and daily payments."
+      },
+      "residence": {
+        "title": "Residence permit",
+        "text": "Book an appointment at the Ausländerbehörde in good time."
+      },
+      "university": {
+        "title": "University and transport",
+        "text": "Enrolment, student ID and transport ticket depending on your situation."
+      },
+      "community": {
+        "title": "Join the community",
+        "text": "Come to a KGK event and ask for a mentor."
+      }
+    },
+    "disclaimer": "These tips are for guidance only. Always check rules and deadlines with the official offices.",
+    "mentoringTitle": "Request a mentor",
+    "mentoringText": "A KGK member supports you during your first weeks."
   }
 }
