@@ -5,60 +5,63 @@ import { getTranslations } from "next-intl/server";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Button, buttonClasses } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
+import { fiscalYearLabel } from "@/domain/fees/reference";
 import { Link, redirect } from "@/i18n/navigation";
-import { canManageFees } from "@/lib/fees/boardStore";
-import { createClient } from "@/lib/supabase/server";
+import { getBoardDashboard, hasBoardRole } from "@/lib/board/dashboard";
+import { currentFiscalYear } from "@/lib/fees/today";
+import { boardAccess } from "@/lib/membership/register";
 import { signOut } from "../mitglied/actions";
+import { DashboardView } from "./DashboardView";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("BoardArea");
   return { title: t("title"), robots: { index: false } };
 }
 
-// Access check: only known per request, so it renders inside <Suspense>.
-async function BoardAccess({ locale }: { locale: string }) {
+// Access check and data: only known per request, so it renders inside <Suspense>.
+async function BoardDashboard({ locale }: { locale: string }) {
   // Per visitor: never prerendered (the Supabase client reads the clock and the cookies).
   await connection();
-  const t = await getTranslations("BoardArea");
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getClaims();
-  const claims = data?.claims;
-
   // proxy.ts already checks the session and the second factor.
   // Checked again here: a page must never rely on the proxy alone.
-  if (!claims) return redirect({ href: "/anmelden", locale });
-  if (claims.aal !== "aal2") return redirect({ href: "/zwei-faktor", locale });
+  const access = await boardAccess();
+  if (access !== "ok") return redirect({ href: access, locale });
 
-  // A board role today, read from board_roles (never a list of e-mails in the code).
-  const { data: isBoardMember } = await supabase.rpc("is_board_member");
-  if (isBoardMember !== true) return redirect({ href: "/mitglied", locale });
+  const t = await getTranslations("BoardArea");
+  // Rights come from board_roles (never a list of e-mails in the code).
+  const [managesFees, seesFees] = await Promise.all([
+    hasBoardRole("treasurer", "president"),
+    hasBoardRole("treasurer", "president", "auditor"),
+  ]);
+  const dashboard = await getBoardDashboard({ canDecidePayments: managesFees });
+
+  // Each tool only for those who can use it.
+  const tools = [
+    { href: "/vorstand/mitglieder", label: t("registerLink"), show: true },
+    { href: "/vorstand/beitraege", label: t("feesLink"), show: managesFees },
+    { href: "/vorstand/einstellungen", label: t("settingsLink"), show: managesFees },
+  ].filter((tool) => tool.show);
 
   return (
     <>
-      <p className="mt-2 text-muted">{t("intro")}</p>
-      <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/vorstand/mitglieder" className={buttonClasses()}>
-          {t("registerLink")}
-        </Link>
-        {(await canManageFees()) && (
-          <>
-            <Link href="/vorstand/beitraege" className={buttonClasses()}>
-              {t("feesLink")}
-            </Link>
-            <Link href="/vorstand/einstellungen" className={buttonClasses()}>
-              {t("settingsLink")}
-            </Link>
-          </>
-        )}
-      </div>
+      <nav aria-label={t("toolsTitle")}>
+        <ul className="flex flex-wrap gap-3">
+          {tools.map((tool) => (
+            <li key={tool.href}>
+              <Link href={tool.href} className={buttonClasses()}>
+                {tool.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <DashboardView dashboard={dashboard} year={fiscalYearLabel(currentFiscalYear())} showFees={seesFees} />
     </>
   );
 }
 
-// Temporary board area (card #66): only proves that the board access works
-// (session + second factor + board role). The real dashboard is card B1.
+// Dashboard of the board (card #84, PRD B1).
 export default async function BoardAreaPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations("BoardArea");
@@ -68,19 +71,22 @@ export default async function BoardAreaPage({ params }: { params: Promise<{ loca
     <>
       <SiteHeader />
       <main id="main" className="flex-1">
-        <Container className="py-12">
-          <Card className="mx-auto max-w-md">
-            <h1 className="text-[clamp(26px,3.4vw,34px)]">{t("title")}</h1>
-            <Suspense>
-              <BoardAccess locale={locale} />
-            </Suspense>
-            <form action={signOut} className="mt-6">
+        <Container className="flex flex-col gap-10 py-12">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h1 className="text-[clamp(26px,3.4vw,34px)]">{t("title")}</h1>
+              <p className="mt-2 text-muted">{t("intro")}</p>
+            </div>
+            <form action={signOut}>
               <input type="hidden" name="locale" value={locale} />
               <Button type="submit" variant="secondary">
                 {tMember("signOut")}
               </Button>
             </form>
-          </Card>
+          </div>
+          <Suspense fallback={<p className="text-muted">{t("loading")}</p>}>
+            <BoardDashboard locale={locale} />
+          </Suspense>
         </Container>
       </main>
       <SiteFooter />

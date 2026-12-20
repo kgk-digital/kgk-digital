@@ -202,10 +202,41 @@
   },
   "BoardArea": {
     "title": "Espace bureau",
-    "intro": "Vous êtes connecté avec deux facteurs. Les outils du bureau arriveront ici.",
+    "intro": "L’essentiel pour le bureau, en un coup d’œil.",
     "feesLink": "Cotisations",
     "settingsLink": "Réglages",
-    "registerLink": "Registre des membres"
+    "registerLink": "Registre des membres",
+    "loading": "Chargement…",
+    "toolsTitle": "Outils",
+    "alertsTitle": "À faire",
+    "noAlerts": "Rien en attente pour le moment.",
+    "alerts": {
+      "payments": "{count, plural, one {# paiement déclaré attend} other {# paiements déclarés attendent}} une vérification.",
+      "applications": "{count, plural, one {# demande d’adhésion attend} other {# demandes d’adhésion attendent}} la décision de l’assemblée.",
+      "invitation": "La convocation à la prochaine assemblée n’est pas encore envoyée. Dernier jour : {date}.",
+      "invitationLate": "La convocation à la prochaine assemblée n’est pas encore envoyée. Le délai a expiré le {date}."
+    },
+    "alertLinks": {
+      "payments": "Vérifier les paiements",
+      "applications": "Voir les demandes"
+    },
+    "figuresTitle": "Chiffres clés {year}",
+    "figures": {
+      "members": "Membres",
+      "membersHint": "actifs, dormants et membres d’honneur",
+      "active": "Actifs",
+      "activeHint": "cotisation payée",
+      "dormant": "Dormants",
+      "dormantHint": "cotisation non payée",
+      "voters": "Droit de vote",
+      "votersHint": "cotisation et présence (statuts § 9)",
+      "quorumOrdinary": "Quorum ordinaire",
+      "quorumHint": "{fraction} des membres",
+      "quorumElection": "Quorum élection ou statuts",
+      "collected": "Cotisations encaissées",
+      "expected": "Cotisations attendues",
+      "expectedHint": "encaissées et à payer"
+    }
   },
   "JoinPage": {
     "eyebrow": "Adhérer",

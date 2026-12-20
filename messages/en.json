@@ -202,10 +202,41 @@
   },
   "BoardArea": {
     "title": "Board area",
-    "intro": "You are signed in with two factors. The board's tools will come here.",
+    "intro": "Everything important for the board at a glance.",
     "feesLink": "Membership fees",
     "settingsLink": "Settings",
-    "registerLink": "Member register"
+    "registerLink": "Member register",
+    "loading": "Loading …",
+    "toolsTitle": "Tools",
+    "alertsTitle": "To do",
+    "noAlerts": "Nothing is waiting right now.",
+    "alerts": {
+      "payments": "{count, plural, one {# reported payment is} other {# reported payments are}} waiting for a check.",
+      "applications": "{count, plural, one {# membership application is} other {# membership applications are}} waiting for the decision of the assembly.",
+      "invitation": "The invitation to the next assembly has not been sent yet. Last day: {date}.",
+      "invitationLate": "The invitation to the next assembly has not been sent yet. The deadline was {date}."
+    },
+    "alertLinks": {
+      "payments": "Check payments",
+      "applications": "See applications"
+    },
+    "figuresTitle": "Key figures {year}",
+    "figures": {
+      "members": "Members",
+      "membersHint": "active, dormant and honorary members",
+      "active": "Active",
+      "activeHint": "fee paid",
+      "dormant": "Dormant",
+      "dormantHint": "fee not paid",
+      "voters": "Right to vote",
+      "votersHint": "fee and attendance (statutes § 9)",
+      "quorumOrdinary": "Ordinary quorum",
+      "quorumHint": "{fraction} of the members",
+      "quorumElection": "Quorum for election or statutes",
+      "collected": "Fees received",
+      "expected": "Fees expected",
+      "expectedHint": "received and still open"
+    }
   },
   "JoinPage": {
     "eyebrow": "Join",
