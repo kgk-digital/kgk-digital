@@ -25,7 +25,7 @@ async function Events({ locale }: { locale: string }) {
   );
 }
 
-// Events of the association (card #89, PRD B5), for vice chair, sport and culture.
+// Events of the association (card #89, PRD B5), for the whole board.
 export default async function BoardEventsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations("BoardEvents");

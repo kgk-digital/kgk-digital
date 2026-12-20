@@ -54,11 +54,14 @@ async function MemberContent({ locale }: { locale: string }) {
         <ul className="flex flex-wrap gap-3">
           {situation && (
             <>
-              <li>
-                <Link href="/mitglied/beitrag" className={buttonClasses()}>
-                  {t("feeLink")}
-                </Link>
-              </li>
+              {/* Nothing to pay before the admission (statute § 5). */}
+              {situation.status !== "pending" && situation.status !== "rejected" && (
+                <li>
+                  <Link href="/mitglied/beitrag" className={buttonClasses()}>
+                    {t("feeLink")}
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link href="/mitglied/profil" className={buttonClasses()}>
                   {t("profileLink")}
