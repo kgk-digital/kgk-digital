@@ -53,7 +53,7 @@ select is((select updated_by from public.settings where key = 'fee.worker'),
   '00000000-0000-0000-0000-00000000000b'::uuid, 'who changed it is recorded');
 select lives_ok($$select public.save_settings('{"payment.paypal_me_url": "https://paypal.me/kgk"}')$$, 'treasurer changes the PayPal address');
 select is((select (h.old_value ->> 'amount') || ' ' || (h.new_value ->> 'amount') from public.settings_history h
-  join public.settings s on s.id = h.setting_id where s.key = 'fee.worker'), '30 35', 'the history keeps both values');
+  join public.settings s on s.id = h.setting_id where s.key = 'fee.worker' order by h.changed_at desc limit 1), '30 35', 'the history keeps both values');
 select throws_ok($$insert into public.settings_history (setting_id, old_value, new_value)
   select id, '1', '2' from public.settings limit 1$$, '42501', null, 'nobody writes the history by hand');
 select throws_ok($$select public.save_settings('{"association.legal": null}')$$, '42501', null, 'other settings stay closed');
