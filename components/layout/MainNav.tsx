@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/Button";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { isActive, joinHref, navItems } from "./navItems";
+import { isActive, joinHref, navItems, navLinkClasses } from "./navItems";
 
 // Main navigation (card #68).
-// - Wide screens (>= 1120px; the prototype used 1080px, too narrow for the French labels): links in a row + language switcher.
+// - Wide screens (>= 1280px: the French labels need it, with the two links of a board member): links in a row + language switcher.
 // - Smaller screens: a "burger" button opens the same links as a list under the header.
-export function MainNav() {
+// `account`: the links that depend on the session, rendered on the server (card #121).
+export function MainNav({ account }: { account: ReactNode }) {
   const t = useTranslations("Nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -34,18 +35,11 @@ export function MainNav() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  const linkClass = (href: string) =>
-    `rounded-field px-3 py-2.5 text-[14.5px] font-medium whitespace-nowrap no-underline transition-colors min-[1120px]:px-2.5 min-[1120px]:py-2 ${
-      isActive(pathname, href)
-        ? "bg-brand-100 text-brand-900"
-        : "text-ink hover:bg-brand-50"
-    }`;
-
   return (
     <>
       <button
         type="button"
-        className="ml-auto flex-none cursor-pointer rounded-field border border-line bg-white p-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 min-[1120px]:hidden"
+        className="ml-auto flex-none cursor-pointer rounded-field border border-line bg-white p-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 xl:hidden"
         aria-expanded={open}
         aria-controls="main-nav"
         aria-label={open ? t("closeMenu") : t("openMenu")}
@@ -59,32 +53,33 @@ export function MainNav() {
       <nav
         id="main-nav"
         aria-label={t("label")}
-        className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 border-b border-line bg-white px-4 pt-2.5 pb-4 shadow-raised min-[1120px]:static min-[1120px]:ml-auto min-[1120px]:flex min-[1120px]:flex-row min-[1120px]:items-center min-[1120px]:gap-0.5 min-[1120px]:border-0 min-[1120px]:bg-transparent min-[1120px]:p-0 min-[1120px]:shadow-none`}
+        className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 border-b border-line bg-white px-4 pt-2.5 pb-4 shadow-raised xl:static xl:ml-auto xl:flex xl:flex-row xl:items-center xl:gap-0.5 xl:border-0 xl:bg-transparent xl:p-0 xl:shadow-none`}
       >
         {navItems.map((item) => (
           <Link
             key={item.href}
             href={item.href}
-            className={linkClass(item.href)}
+            className={navLinkClasses(isActive(pathname, item.href))}
             aria-current={isActive(pathname, item.href) ? "page" : undefined}
           >
             {t(item.key)}
           </Link>
         ))}
+        {account}
 
         <Link
           href={joinHref}
           className={buttonClasses({
             variant: "danger",
             size: "sm",
-            className: "mt-1.5 whitespace-nowrap no-underline min-[1120px]:mt-0 min-[1120px]:ml-1.5",
+            className: "mt-1.5 whitespace-nowrap no-underline xl:mt-0 xl:ml-1.5",
           })}
           aria-current={isActive(pathname, joinHref) ? "page" : undefined}
         >
           {t("join")}
         </Link>
 
-        <LanguageSwitcher className="mt-2 w-fit min-[1120px]:mt-0 min-[1120px]:ml-3" />
+        <LanguageSwitcher className="mt-2 w-fit xl:mt-0 xl:ml-3" />
       </nav>
     </>
   );
