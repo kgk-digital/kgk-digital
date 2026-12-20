@@ -515,7 +515,7 @@
       "bic": "BIC (freiwillig)"
     },
     "hints": {
-      "dueDate": "Leer lassen, wenn es keinen festen Termin gibt.",
+      "dueDate": "Nach diesem Tag zählt das laufende Geschäftsjahr als unbezahlt. Zwei unbezahlte Jahre in Folge beenden die Mitgliedschaft (Satzung § 4). Leer lassen, wenn es keinen festen Termin gibt.",
       "referenceTemplate": "'{year}' wird zum Geschäftsjahr, '{name}' zum Namen des Mitglieds.",
       "paypalMeUrl": "Zum Beispiel https://paypal.me/name"
     },

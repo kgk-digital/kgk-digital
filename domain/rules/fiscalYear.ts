@@ -17,3 +17,17 @@ export function fiscalYearOf(
   const month = Number(isoDate.slice(5, 7));
   return month >= rules.fiscalYearStartMonth ? year : year - 1;
 }
+
+// Last fiscal year that counts as unpaid when its fee is missing (card #118):
+// the running one once the deadline of the board has passed, else the year
+// before. Without a deadline, or with one of another fiscal year, the running
+// year counts when it is over. Same as last_counted_fiscal_year() in SQL.
+export function lastCountedFiscalYear(
+  today: string,
+  dueDate: string | null,
+  rules: Pick<Rules, "fiscalYearStartMonth">,
+): number {
+  const current = fiscalYearOf(today, rules);
+  const passed = dueDate !== null && dueDate < today && fiscalYearOf(dueDate, rules) === current;
+  return passed ? current : current - 1;
+}

@@ -515,7 +515,7 @@
       "bic": "BIC (facultatif)"
     },
     "hints": {
-      "dueDate": "Laissez vide s’il n’y a pas de date fixe.",
+      "dueDate": "Après ce jour, l’exercice en cours compte comme impayé. Deux exercices impayés de suite mettent fin à l’adhésion (statuts § 4). Laisser vide s’il n’y a pas de date fixe.",
       "referenceTemplate": "'{year}' devient l’exercice, '{name}' le nom du membre.",
       "paypalMeUrl": "Par exemple https://paypal.me/nom"
     },

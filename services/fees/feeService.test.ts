@@ -26,7 +26,7 @@ const settings: FeeSettings = {
   referenceTemplate: "Mitgliedsbeitrag {year} {name}",
 };
 
-const rules = { dormantYearsToExclusion: 2 };
+const rules = { dormantYearsToExclusion: 2, lastCountedYear: 2025 };
 
 // In-memory store: one member, payments as given.
 function memoryStore(member: MemberForFee | null, payments: PaymentRecord[] = []) {
