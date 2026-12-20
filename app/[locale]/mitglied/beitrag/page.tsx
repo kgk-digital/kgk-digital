@@ -38,7 +38,7 @@ const statusTones: Record<FeeStatus, Tone> = {
 const stateTones: Record<PaymentState, Tone> = { declared: "blue", confirmed: "green", rejected: "red" };
 
 // One fiscal year: its state and, while the fee is due, the ways to pay it.
-async function YearSection({ year, today }: { year: FeeYear; today: string }) {
+async function YearSection({ year, today, dueDate }: { year: FeeYear; today: string; dueDate: string | null }) {
   const t = await getTranslations("MemberFee");
   const format = await getFormatter();
   const { fiscalYear, status, amount, reference, paypalUrl, bankTransfer } = year;
@@ -58,6 +58,11 @@ async function YearSection({ year, today }: { year: FeeYear; today: string }) {
         </div>
         {(status === "due" || status === "declared" || status === "confirmed") && (
           <p className="mt-3 text-3xl font-bold text-brand-900">{euros(amount)}</p>
+        )}
+        {status === "due" && dueDate && (
+          <p className="mt-2 font-medium">
+            {t("dueDate", { date: format.dateTime(new Date(`${dueDate}T12:00:00Z`), { dateStyle: "long" }) })}
+          </p>
         )}
         <p className="mt-2 text-muted">{status === "due" ? t(`dueText.${dueText}`) : t(`statusText.${status}`)}</p>
       </Card>
@@ -136,9 +141,11 @@ async function FeeContent({ locale }: { locale: string }) {
     return <Alert tone="info">{t("noMember")}</Alert>;
   }
 
-  const overview = await getFeeOverview(memberId, currentFiscalYear(), {
+  const fiscalYear = currentFiscalYear();
+  const settings = await getFeeSettings();
+  const overview = await getFeeOverview(memberId, fiscalYear, {
     store: supabaseFeeStore,
-    settings: await getFeeSettings(),
+    settings,
     rules: feeRules,
   });
   if (!overview) redirect({ href: "/mitglied", locale });
@@ -150,7 +157,13 @@ async function FeeContent({ locale }: { locale: string }) {
     <>
       {years.slice(0, -1).some((year) => year.status === "due") && <Alert tone="info">{t("earlierYears")}</Alert>}
       {years.map((year) => (
-        <YearSection key={year.fiscalYear} year={year} today={today} />
+        <YearSection
+          key={year.fiscalYear}
+          year={year}
+          today={today}
+          // The due date is the one of the current fiscal year.
+          dueDate={year.fiscalYear === fiscalYear ? settings.dueDate : null}
+        />
       ))}
 
       {history.length > 0 && (

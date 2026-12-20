@@ -3,6 +3,7 @@ import type { MembershipRules } from "@/domain/membership/application";
 import { cacheLife } from "next/cache";
 import { demoStatutes } from "./statutes";
 import { berlinDate } from "@/lib/calendar";
+import { getPublicFees } from "@/lib/settings";
 import {
   demoActivities,
   demoBoard,
@@ -123,11 +124,10 @@ export async function getLatestNews(limit: number): Promise<NewsItem[]> {
   return (await getNews()).slice(0, limit);
 }
 
+// Fees of the settings table (card #92, cached there). If the database does not
+// answer, the fees confirmed by the client: the public pages stay up.
 export async function getMembershipFees(): Promise<MembershipFees> {
-  "use cache";
-  cacheLife("hours");
-
-  return demoFees;
+  return (await getPublicFees()) ?? demoFees;
 }
 
 // Age rules of the membership form. The statute (§ 3.1) allows 17 with the
