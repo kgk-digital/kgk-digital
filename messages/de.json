@@ -210,7 +210,7 @@
     "attendance": {
       "title": "Anwesenheit",
       "value": "{attended} von {held}",
-      "text": "Versammlungen in diesem Geschäftsjahr, bei denen Sie dabei waren.",
+      "text": "Versammlungen in diesem Geschäftsjahr, bei denen Sie anwesend oder vertreten waren.",
       "none": "In diesem Geschäftsjahr gab es noch keine Versammlung."
     },
     "assembly": {
@@ -847,7 +847,7 @@
     "title": "Aktivitäten",
     "back": "Mein Bereich",
     "loading": "Wird geladen …",
-    "intro": "Melden Sie sich an oder wieder ab. Wer für die Aktivitäten zuständig ist, sieht Ihren Namen und Ihre E-Mail-Adresse.",
+    "intro": "Melden Sie sich an oder wieder ab. Der Vorstand sieht Ihren Namen und Ihre E-Mail-Adresse.",
     "none": "Im Moment ist keine Aktivität geplant.",
     "membersOnly": "Nur Mitglieder",
     "cancelled": "Abgesagt",

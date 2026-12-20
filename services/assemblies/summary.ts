@@ -19,7 +19,8 @@ export type Voter = { id: string; name: string; representedBy: string | null };
 export type AssemblySummary = {
   present: number;
   represented: number;
-  required: number; // members who must be present, 0 for a second assembly
+  counted: number; // for the quorum: present and represented
+  required: number; // members who must be there, 0 for a second assembly
   quorate: boolean;
   voters: Voter[];
   // In the room without a vote, with the reason.
@@ -36,9 +37,8 @@ export function summarizeAssembly(
   const holderOf = (member: Attendee) =>
     member.status !== "present" && member.proxyId ? (present.get(member.proxyId) ?? null) : null;
 
-  // Present in person: a represented member gives their vote, but does not make
-  // the assembly quorate (§ 6.1 g, "anwesend"). A second assembly decides
-  // whatever the number of members present.
+  // Represented members count as present (§ 6.1 g, answer of the client on
+  // 20.12.2026). A second assembly decides whatever the number of members.
   const required = assembly.isRepeat
     ? 0
     : quorum(assembly.memberCount, assembly.isElectionOrStatutes ? "election" : "ordinary", rules);
@@ -57,5 +57,6 @@ export function summarizeAssembly(
     }
   }
 
-  return { present: present.size, represented, required, quorate: present.size >= required && present.size > 0, voters, withoutVote };
+  const counted = present.size + represented;
+  return { present: present.size, represented, counted, required, quorate: counted >= required && present.size > 0, voters, withoutVote };
 }
