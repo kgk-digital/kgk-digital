@@ -59,15 +59,15 @@ describe("summarizeAssembly", () => {
     expect(summary.withoutVote).toEqual([{ id: "Eva", name: "Eva", reason: "not_active" }]);
   });
 
-  it("counts only persons in the room for the quorum", () => {
-    // 1/3 of 7 = 3. Two present and two represented are not enough.
-    expect(summarizeAssembly(attendees, ordinary, rules)).toMatchObject({ present: 2, represented: 2, required: 3, quorate: false });
-    expect(summarizeAssembly(attendees, { ...ordinary, memberCount: 6 }, rules)).toMatchObject({ required: 2, quorate: true });
+  it("counts present and represented members for the quorum", () => {
+    // Ana and Eva are there, Ben and Fred are represented. Dan is not: Cleo is away.
+    expect(summarizeAssembly(attendees, { ...ordinary, memberCount: 12 }, rules)).toMatchObject({ present: 2, represented: 2, counted: 4, required: 4, quorate: true });
+    expect(summarizeAssembly(attendees, { ...ordinary, memberCount: 13 }, rules)).toMatchObject({ counted: 4, required: 5, quorate: false });
   });
 
   it("needs two thirds for an election or the statutes", () => {
-    expect(summarizeAssembly(attendees, { ...ordinary, memberCount: 3, isElectionOrStatutes: true }, rules)).toMatchObject({ required: 2, quorate: true });
-    expect(summarizeAssembly(attendees, { ...ordinary, memberCount: 4, isElectionOrStatutes: true }, rules)).toMatchObject({ required: 3, quorate: false });
+    expect(summarizeAssembly(attendees, { ...ordinary, memberCount: 6, isElectionOrStatutes: true }, rules)).toMatchObject({ required: 4, quorate: true });
+    expect(summarizeAssembly(attendees, { ...ordinary, memberCount: 7, isElectionOrStatutes: true }, rules)).toMatchObject({ required: 5, quorate: false });
   });
 
   it("has no quorum for a second assembly, but somebody must be there", () => {

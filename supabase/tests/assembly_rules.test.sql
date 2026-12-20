@@ -4,7 +4,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(35);
+select plan(36);
 
 -- Fiscal year 2090 for the members; nobody else is a member then.
 -- Sara: secretary general. Ana, Ben, Cleo, Dan: paid. Eva: not paid.
@@ -110,6 +110,10 @@ select is((select member_count from public.assemblies where id = pg_temp.assembl
 select results_eq($$select m.first_name from public.attendance att join public.members m on m.id = att.member_id
   where att.assembly_id = pg_temp.assembly(3) and att.had_vote order by 1$$,
   array['Ana', 'Ben', 'Cleo', 'Dan', 'Sara'], 'who paid had the vote; Eva, Hugo and Tom had not');
+select results_eq($$select m.first_name || ' ' || v.assemblies_attended
+  from public.voting_rights((select fiscal_year from public.assemblies where id = pg_temp.assembly(3))) v
+  join public.members m on m.id = v.member_id where m.first_name in ('Ana', 'Ben', 'Dan') and m.email like '%@test.local' order by 1$$,
+  array['Ana 1', 'Ben 1', 'Dan 0'], 'present and represented members attended, absent ones did not');
 select is(pg_temp.attend(3, 'a:absent'), 'not_open', 'a closed assembly does not change');
 select is(public.change_assembly(pg_temp.assembly(3), 'reopen'), 'done', 'reopened to correct a mistake');
 

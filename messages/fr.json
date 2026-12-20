@@ -210,7 +210,7 @@
     "attendance": {
       "title": "Présence",
       "value": "{attended} sur {held}",
-      "text": "Assemblées de cet exercice auxquelles tu as participé.",
+      "text": "Assemblées de cet exercice où tu étais présent ou représenté.",
       "none": "Il n’y a pas encore eu d’assemblée pendant cet exercice."
     },
     "assembly": {
@@ -849,7 +849,7 @@
     "title": "Activités",
     "back": "Mon espace",
     "loading": "Chargement…",
-    "intro": "Inscris-toi ou désinscris-toi. Les responsables des activités voient ton nom et ton adresse e-mail.",
+    "intro": "Inscris-toi ou désinscris-toi. Le bureau voit ton nom et ton adresse e-mail.",
     "none": "Aucune activité n’est prévue pour le moment.",
     "membersOnly": "Membres seulement",
     "cancelled": "Annulée",
@@ -1011,8 +1011,8 @@
     "quorum": {
       "yes": "Quorum atteint.",
       "no": "Quorum non atteint.",
-      "count": "{present} membres présents sur {members}, il en faut {required}.",
-      "repeat": "{present} présents. Une seconde assemblée n’a pas de nombre minimum.",
+      "count": "{counted} membres sur {members} comptent ({present} présents, {represented} représentés), il en faut {required}.",
+      "repeat": "{present} présents, {represented} représentés. Une seconde assemblée n’a pas de nombre minimum.",
       "retry": "Une seconde assemblée doit avoir lieu avant le {date} inclus."
     },
     "reasons": {

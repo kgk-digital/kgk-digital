@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { EventInput, EventStatus, EventValues } from "@/services/events/eventForm";
 
 // Events as the board manages them (card #89), with the board member's own
-// session: the policies of the table decide (vice chair, sport, culture).
+// session: the policies of the table decide (every board role).
 // Errors keep only the Postgres code and message, never the data.
 
 type DbError = { code: string; message: string };
@@ -19,8 +19,8 @@ function one<T>(relation: unknown): T | null {
 const code = (relation: unknown) => one<{ code: string }>(relation)?.code ?? "";
 
 export async function canManageEvents(): Promise<boolean> {
-  const { data, error } = await (await createClient()).rpc("has_board_role", { role_codes: ["vice", "sport", "culture"] });
-  if (error) fail("has_board_role", error);
+  const { data, error } = await (await createClient()).rpc("has_board_access");
+  if (error) fail("has_board_access", error);
   return data === true;
 }
 

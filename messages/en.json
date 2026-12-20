@@ -210,7 +210,7 @@
     "attendance": {
       "title": "Attendance",
       "value": "{attended} of {held}",
-      "text": "Assemblies you attended in this fiscal year.",
+      "text": "Assemblies of this fiscal year where you were present or represented.",
       "none": "There has been no assembly in this fiscal year yet."
     },
     "assembly": {
@@ -849,7 +849,7 @@
     "title": "Activities",
     "back": "My area",
     "loading": "Loading …",
-    "intro": "Sign up or sign off again. Those in charge of the activities see your name and your e-mail address.",
+    "intro": "Sign up or sign off again. The board sees your name and your e-mail address.",
     "none": "No activity is planned right now.",
     "membersOnly": "Members only",
     "cancelled": "Cancelled",
@@ -1011,8 +1011,8 @@
     "quorum": {
       "yes": "Quorum reached.",
       "no": "No quorum.",
-      "count": "{present} of {members} members present, {required} are needed.",
-      "repeat": "{present} present. A second assembly has no minimum number.",
+      "count": "{counted} of {members} members count ({present} present, {represented} represented), {required} are needed.",
+      "repeat": "{present} present, {represented} represented. A second assembly has no minimum number.",
       "retry": "A second assembly must take place by {date}."
     },
     "reasons": {

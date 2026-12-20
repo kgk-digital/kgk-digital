@@ -73,8 +73,8 @@ export function Attendance({ id, attendees, assembly, rules, canEdit, retryUntil
           <Alert tone={summary.quorate ? "success" : "warning"}>
             <b>{t(summary.quorate ? "quorum.yes" : "quorum.no")}</b>{" "}
             {assembly.isRepeat
-              ? t("quorum.repeat", { present: summary.present })
-              : t("quorum.count", { present: summary.present, required: summary.required, members: assembly.memberCount })}
+              ? t("quorum.repeat", { present: summary.present, represented: summary.represented })
+              : t("quorum.count", { counted: summary.counted, present: summary.present, represented: summary.represented, required: summary.required, members: assembly.memberCount })}
             {!summary.quorate && !assembly.isRepeat && ` ${t("quorum.retry", { date: retryUntil })}`}
           </Alert>
         </div>

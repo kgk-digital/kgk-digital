@@ -7,7 +7,7 @@ set search_path = public, extensions;
 
 select plan(12);
 
--- Anna pays and comes, Ben pays and stays away, Cleo does not pay, Sara is the
+-- Anna pays and comes, Ben pays and is represented once, Cleo does not pay, Sara is the
 -- secretary general. Fiscal year 2090: no other data can interfere.
 insert into auth.users (id, email, aud, role)
 select ('00000000-0000-0000-0000-00000000000' || v.n)::uuid, lower(v.name) || '@test.local', 'authenticated', 'authenticated'
@@ -40,10 +40,13 @@ from (values
 insert into public.attendance (assembly_id, member_id, status_id)
 values ('30000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-00000000000a',
   (select id from public.attendance_statuses where code = 'present'));
--- Ben is represented by Anna: that is not attending.
+-- Ben is represented by Anna: that counts as attending. Excused does not.
 insert into public.attendance (assembly_id, member_id, proxy_member_id, status_id)
 values ('30000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-00000000000b',
   '10000000-0000-0000-0000-00000000000a', (select id from public.attendance_statuses where code = 'absent'));
+insert into public.attendance (assembly_id, member_id, status_id)
+values ('30000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-00000000000b',
+  (select id from public.attendance_statuses where code = 'excused'));
 
 select results_eq($$select * from public.statute_rules()$$, $$values (10, 2, 1, 2)$$, 'rules in force come from the table');
 insert into public.rules (key, value, source_article, effective_from) values
@@ -72,14 +75,14 @@ prepare rights(text) as
 
 select results_eq($$execute rights('2090-10-15')$$, array['allowed', 'allowed', 'not_active', 'not_active'],
   'before the first assembly the fee alone decides');
-select results_eq($$execute rights('2090-12-31')$$, array['allowed', 'low_attendance', 'not_active', 'not_active'],
-  '1 of 2 is enough, 0 of 2 is not');
+select results_eq($$execute rights('2090-12-31')$$, array['allowed', 'allowed', 'not_active', 'not_active'],
+  '1 of 2 is enough, present or represented');
 select results_eq($$execute rights('2091-04-01')$$, array['low_attendance', 'low_attendance', 'not_active', 'not_active'],
   '1 of 3 is not enough');
 select is((select assemblies_held from public.voting_rights(2090, '2090-12-31')
   where member_id = '10000000-0000-0000-0000-00000000000a'), 2, 'cancelled and open assemblies do not count');
 select is((select assemblies_attended from public.voting_rights(2090, '2090-12-31')
-  where member_id = '10000000-0000-0000-0000-00000000000b'), 0, 'being represented is not attending');
+  where member_id = '10000000-0000-0000-0000-00000000000b'), 1, 'being represented is attending, being excused is not');
 select is((select assemblies_held from public.voting_rights(2090, '2090-12-01')
   where member_id = '10000000-0000-0000-0000-00000000000a'), 1, 'an assembly does not count for itself');
 
