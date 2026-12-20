@@ -180,7 +180,42 @@
     "signedInAs": "Angemeldet als {email}",
     "signOut": "Abmelden",
     "feeLink": "Mein Beitrag",
-    "profileLink": "Mein Profil"
+    "profileLink": "Mein Profil",
+    "hello": "Hallo {name}!",
+    "loading": "Wird geladen …",
+    "boardLink": "Zum Vorstandsbereich",
+    "noMember": "Zu diesem Konto gibt es keine Mitgliedschaft. Bei Fragen wenden Sie sich bitte an den Vorstand.",
+    "year": "Geschäftsjahr {year}",
+    "status": {
+      "title": "Mitgliedschaft",
+      "pay": "Beitrag zahlen",
+      "active": "Ihr Beitrag ist bezahlt. Danke!",
+      "dormant": "Ihr Beitrag ist noch offen. Bis er bezahlt ist, ruht Ihre Mitgliedschaft (Satzung § 4).",
+      "honorary": "Sie sind Ehrenmitglied und zahlen keinen Beitrag.",
+      "pending": "Ihr Antrag ist eingegangen. Die nächste Mitgliederversammlung entscheidet über Ihre Aufnahme.",
+      "rejected": "Ihr Antrag wurde nicht angenommen. Bei Fragen wenden Sie sich bitte an den Vorstand.",
+      "excluded": "Ihre Mitgliedschaft ist beendet, weil mehrere Beiträge offen sind (Satzung § 4). Bei Fragen wenden Sie sich bitte an den Vorstand.",
+      "later": "Ihre Mitgliedschaft beginnt in einem späteren Geschäftsjahr."
+    },
+    "vote": {
+      "title": "Stimmrecht",
+      "yes": "Ja",
+      "no": "Nein",
+      "allowed": "Sie dürfen bei der nächsten Versammlung abstimmen.",
+      "not_active": "Sie dürfen abstimmen, sobald Ihr Beitrag bezahlt ist (Satzung § 9).",
+      "honorary": "Ehrenmitglieder haben kein Stimmrecht (Satzung § 9).",
+      "low_attendance": "Sie waren bei zu wenigen Versammlungen in diesem Geschäftsjahr dabei (Satzung § 9)."
+    },
+    "attendance": {
+      "title": "Anwesenheit",
+      "value": "{attended} von {held}",
+      "text": "Versammlungen in diesem Geschäftsjahr, bei denen Sie dabei waren.",
+      "none": "In diesem Geschäftsjahr gab es noch keine Versammlung."
+    },
+    "assembly": {
+      "title": "Nächste Versammlung",
+      "none": "Es ist noch kein Termin geplant."
+    }
   },
   "TwoFactor": {
     "title": "Zwei-Faktor-Anmeldung",

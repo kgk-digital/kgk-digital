@@ -180,7 +180,42 @@
     "signedInAs": "Signed in as {email}",
     "signOut": "Sign out",
     "feeLink": "My fee",
-    "profileLink": "My profile"
+    "profileLink": "My profile",
+    "hello": "Hello {name}!",
+    "loading": "Loading …",
+    "boardLink": "Go to the board area",
+    "noMember": "There is no membership for this account. If you have questions, please contact the board.",
+    "year": "Fiscal year {year}",
+    "status": {
+      "title": "Membership",
+      "pay": "Pay my fee",
+      "active": "Your fee is paid. Thank you!",
+      "dormant": "Your fee has not been paid yet. Until then your membership is dormant (statutes § 4).",
+      "honorary": "You are an honorary member and pay no fee.",
+      "pending": "We have received your application. The next general assembly decides on your admission.",
+      "rejected": "Your application was not accepted. If you have questions, please contact the board.",
+      "excluded": "Your membership has ended because several fees were not paid (statutes § 4). If you have questions, please contact the board.",
+      "later": "Your membership starts in a later fiscal year."
+    },
+    "vote": {
+      "title": "Right to vote",
+      "yes": "Yes",
+      "no": "No",
+      "allowed": "You may vote at the next assembly.",
+      "not_active": "You may vote as soon as your fee is paid (statutes § 9).",
+      "honorary": "Honorary members have no right to vote (statutes § 9).",
+      "low_attendance": "You attended too few assemblies in this fiscal year (statutes § 9)."
+    },
+    "attendance": {
+      "title": "Attendance",
+      "value": "{attended} of {held}",
+      "text": "Assemblies you attended in this fiscal year.",
+      "none": "There has been no assembly in this fiscal year yet."
+    },
+    "assembly": {
+      "title": "Next assembly",
+      "none": "No date is planned yet."
+    }
   },
   "TwoFactor": {
     "title": "Two-factor sign-in",
