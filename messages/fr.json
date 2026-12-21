@@ -185,32 +185,32 @@
     "hello": "Bonjour {name} !",
     "loading": "Chargement…",
     "boardLink": "Vers l’espace du bureau",
-    "noMember": "Ce compte n’est lié à aucune adhésion. Pour toute question, adresse-toi au bureau.",
+    "noMember": "Ce compte n’est lié à aucune adhésion. Pour toute question, adressez-vous au bureau.",
     "year": "Exercice {year}",
     "status": {
       "title": "Adhésion",
       "pay": "Payer ma cotisation",
-      "active": "Ta cotisation est payée. Merci !",
-      "dormant": "Ta cotisation n’est pas encore payée. D’ici là, ton adhésion est dormante (statuts § 4).",
-      "honorary": "Tu es membre d’honneur et tu ne paies pas de cotisation.",
-      "pending": "Ta demande est bien arrivée. La prochaine assemblée générale décidera de ton admission.",
-      "rejected": "Ta demande n’a pas été acceptée. Pour toute question, adresse-toi au bureau.",
-      "excluded": "Ton adhésion a pris fin parce que plusieurs cotisations n’ont pas été payées (statuts § 4). Pour toute question, adresse-toi au bureau.",
-      "later": "Ton adhésion commence lors d’un prochain exercice."
+      "active": "Votre cotisation est payée. Merci !",
+      "dormant": "Votre cotisation n’est pas encore payée. D’ici là, votre adhésion est dormante (statuts § 4).",
+      "honorary": "Vous êtes membre d’honneur et vous ne payez pas de cotisation.",
+      "pending": "Votre demande est bien arrivée. La prochaine assemblée générale décidera de votre admission.",
+      "rejected": "Votre demande n’a pas été acceptée. Pour toute question, adressez-vous au bureau.",
+      "excluded": "Votre adhésion a pris fin parce que plusieurs cotisations n’ont pas été payées (statuts § 4). Pour toute question, adressez-vous au bureau.",
+      "later": "Votre adhésion commence lors d’un prochain exercice."
     },
     "vote": {
       "title": "Droit de vote",
       "yes": "Oui",
       "no": "Non",
-      "allowed": "Tu peux voter à la prochaine assemblée.",
-      "not_active": "Tu pourras voter dès que ta cotisation sera payée (statuts § 9).",
+      "allowed": "Vous pouvez voter à la prochaine assemblée.",
+      "not_active": "Vous pourrez voter dès que votre cotisation sera payée (statuts § 9).",
       "honorary": "Les membres d’honneur n’ont pas le droit de vote (statuts § 9).",
-      "low_attendance": "Tu as participé à trop peu d’assemblées pendant cet exercice (statuts § 9)."
+      "low_attendance": "Vous avez participé à trop peu d’assemblées pendant cet exercice (statuts § 9)."
     },
     "attendance": {
       "title": "Présence",
       "value": "{attended} sur {held}",
-      "text": "Assemblées de cet exercice auxquelles tu as participé.",
+      "text": "Assemblées de cet exercice auxquelles vous avez participé.",
       "none": "Il n’y a pas encore eu d’assemblée pendant cet exercice."
     },
     "assembly": {
@@ -220,7 +220,7 @@
     "eventsLink": "Activités",
     "events": {
       "title": "Mes prochaines activités",
-      "none": "Tu n’es inscrit(e) à aucune activité."
+      "none": "Vous n’êtes inscrit(e) à aucune activité."
     }
   },
   "TwoFactor": {
@@ -452,6 +452,7 @@
     "eyebrow": "Statuts",
     "title": "Nos statuts",
     "lead": "Version du 11 septembre 2019. Avec recherche et un résumé de chaque article.",
+    "unavailable": "Les statuts ne peuvent pas être affichés pour le moment. Veuillez réessayer dans quelques minutes.",
     "germanBinding": "Seul le texte allemand fait foi. Les résumés en français aident à la compréhension et n'ont pas de valeur juridique.",
     "searchLabel": "Rechercher dans les statuts",
     "searchPlaceholder": "Rechercher dans les statuts …",
@@ -837,7 +838,7 @@
     "title": "Activités",
     "back": "Mon espace",
     "loading": "Chargement…",
-    "intro": "Inscris-toi ou désinscris-toi. Le bureau voit ton nom et ton adresse e-mail.",
+    "intro": "Inscrivez-vous ou désinscrivez-vous. Le bureau voit votre nom et votre adresse e-mail.",
     "none": "Aucune activité n’est prévue pour le moment.",
     "membersOnly": "Membres seulement",
     "cancelled": "Annulée",
@@ -849,14 +850,14 @@
     "signUpFor": "M’inscrire : {title}",
     "signOffFrom": "Me désinscrire : {title}",
     "result": {
-      "registered": "Ton inscription est enregistrée.",
-      "signed_off": "Ton inscription est annulée.",
+      "registered": "Votre inscription est enregistrée.",
+      "signed_off": "Votre inscription est annulée.",
       "full": "Il n’y a malheureusement plus de place.",
       "closed": "Les inscriptions sont closes.",
       "not_found": "Cette activité n’existe plus.",
       "not_member": "Seuls les membres admis peuvent s’inscrire.",
       "not_signed_off": "Il n’est plus possible de se désinscrire.",
-      "error": "Cela n’a pas fonctionné. Réessaie plus tard."
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
     }
   },
   "BoardApplications": {
