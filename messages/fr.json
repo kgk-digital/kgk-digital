@@ -444,6 +444,7 @@
     "eyebrow": "Statuts",
     "title": "Nos statuts",
     "lead": "Version du 11 septembre 2019. Avec recherche et un résumé de chaque article.",
+    "unavailable": "Les statuts ne peuvent pas être affichés pour le moment. Veuillez réessayer dans quelques minutes.",
     "germanBinding": "Seul le texte allemand fait foi. Les résumés en français aident à la compréhension et n'ont pas de valeur juridique.",
     "searchLabel": "Rechercher dans les statuts",
     "searchPlaceholder": "Rechercher dans les statuts …",
