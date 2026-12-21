@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, type ReactNode } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
@@ -32,6 +32,7 @@ export function AssemblyForm({ id, repeatsId, assembly = emptyAssembly }: {
   assembly?: AssemblyValues;
 }) {
   const t = useTranslations("BoardAssemblies");
+  const locale = useLocale();
   const [state, formAction, pending] = useActionState(saveAssemblyAction, { status: "idle", version: 0 } as AssemblyState);
   const values = state.values ?? assembly;
   const error = (name: AssemblyTextField) => state.errors?.[name] && t(`form.errors.${state.errors[name]}`);
@@ -55,6 +56,7 @@ export function AssemblyForm({ id, repeatsId, assembly = emptyAssembly }: {
       {/* key: after each answer the fields start again from the right values. */}
       <form key={state.version} action={formAction} noValidate>
         <input type="hidden" name="id" value={id ?? ""} />
+        <input type="hidden" name="locale" value={locale} />
         <input type="hidden" name="repeatsId" value={repeatsId ?? ""} />
         <fieldset disabled={pending} className="flex flex-col gap-5">
           <div className="grid gap-5 sm:grid-cols-2">

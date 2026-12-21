@@ -2,9 +2,10 @@
 
 import { refresh } from "next/cache";
 import { after } from "next/server";
-import { getLocale } from "next-intl/server";
+import { hasLocale } from "next-intl";
 import { z } from "zod";
 import { redirect } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 import {
   changeAssembly,
   recordAttendance,
@@ -20,6 +21,13 @@ import { assemblyTextFields, parseAssembly, type AssemblyErrors, type AssemblyVa
 
 // Every function below is checked by the database: role, second factor and the
 // rules of the statute (cards #90 and #91).
+
+// Sent by the form: a Server Action cannot read the locale of the URL
+// (next-intl's getLocale() fails there).
+function formLocale(formData: FormData) {
+  const value = String(formData.get("locale") ?? "");
+  return hasLocale(routing.locales, value) ? value : routing.defaultLocale;
+}
 
 const log = (what: string, error: unknown) => console.error(what, error instanceof Error ? error.message : error);
 const optionalId = z.union([z.uuid(), z.literal("")]);
@@ -52,7 +60,7 @@ export async function saveAssemblyAction(previous: AssemblyState, formData: Form
     return { status: "error", values, version };
   }
   if (!savedId) return { status: "refused", values, version };
-  if (!id.data) return redirect({ href: `/vorstand/versammlungen/${savedId}`, locale: await getLocale() });
+  if (!id.data) return redirect({ href: `/vorstand/versammlungen/${savedId}`, locale: formLocale(formData) });
   refresh();
   return { status: "saved", version };
 }
