@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, type ReactNode } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
@@ -31,6 +31,7 @@ function Labelled({ id, label, error, children }: { id: string; label: string; e
 export function EventForm({ id, event = emptyEvent }: { id?: string; event?: EventValues }) {
   const t = useTranslations("BoardEvents");
   const tCategory = useTranslations("Categories");
+  const locale = useLocale();
   const [state, formAction, pending] = useActionState(saveEventAction, { status: "idle", version: 0 } as EventState);
   const values = state.values ?? event;
 
@@ -53,6 +54,7 @@ export function EventForm({ id, event = emptyEvent }: { id?: string; event?: Eve
       {/* key: after each answer the fields start again from the right values. */}
       <form key={state.version} action={formAction} noValidate>
         <input type="hidden" name="id" value={id ?? ""} />
+        <input type="hidden" name="locale" value={locale} />
         <fieldset disabled={pending} className="flex flex-col gap-5">
           <div className="grid gap-5 sm:grid-cols-2">
             <Field {...field("starts_at")} type="datetime-local" label={t("fields.starts_at")} />
@@ -97,11 +99,13 @@ export function EventForm({ id, event = emptyEvent }: { id?: string; event?: Eve
 // Deleting needs a tick: it cannot be undone.
 export function DeleteEvent({ id }: { id: string }) {
   const t = useTranslations("BoardEvents.delete");
+  const locale = useLocale();
   const [state, formAction, pending] = useActionState(deleteEventAction, { status: "idle" } as DeleteState);
 
   return (
     <form action={formAction} className="flex flex-col gap-4">
       <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="locale" value={locale} />
       {state.status !== "idle" && state.status !== "unconfirmed" && <Alert tone="error">{t(state.status)}</Alert>}
       <Checkbox
         id="confirm"
