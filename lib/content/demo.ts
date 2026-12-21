@@ -48,7 +48,7 @@ export const demoNews: NewsItem[] = [
       en: "Volunteers wanted for the Cultural Day",
     },
     text: {
-      de: "Küche, Logistik, Kommunikation: Werde Teil des Organisationsteams für den Kulturtag.",
+      de: "Küche, Logistik, Kommunikation: Werden Sie Teil des Organisationsteams für den Kulturtag.",
       fr: "Cuisine, logistique, communication : rejoignez l'équipe d'organisation de la Journée culturelle.",
       en: "Kitchen, logistics, communication: join the team organising the Cultural Day.",
     },

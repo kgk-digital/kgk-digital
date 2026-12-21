@@ -48,7 +48,7 @@
       "title": "Aus dem Verein"
     },
     "join": {
-      "title": "Werde Teil der KGK",
+      "title": "Werden Sie Teil der KGK",
       "text": "Online-Antrag in 3 Minuten. Jahresbeitrag {student} für Studierende, {worker} für Berufstätige, per PayPal oder Überweisung.",
       "button": "Mitglied werden"
     }
@@ -276,12 +276,12 @@
   },
   "JoinPage": {
     "eyebrow": "Mitglied werden",
-    "title": "Werde Mitglied der KGK",
+    "title": "Werden Sie Mitglied der KGK",
     "lead": "Vier Schritte, etwa drei Minuten.",
     "stepperLabel": "Fortschritt des Antrags",
     "stepCount": "Schritt {current} von {total}",
     "steps": {
-      "identity": "Deine Daten",
+      "identity": "Ihre Daten",
       "fee": "Beitrag",
       "conditions": "Bedingungen",
       "review": "Prüfen & senden"
@@ -290,19 +290,19 @@
       "firstName": "Vorname",
       "lastName": "Nachname",
       "email": "E-Mail",
-      "emailHint": "Mit dieser Adresse meldest du dich später an.",
+      "emailHint": "Mit dieser Adresse melden Sie sich später an.",
       "phone": "Telefon",
       "birthDate": "Geburtsdatum",
       "address": "Adresse",
       "addressHint": "Kaiserslautern oder Umgebung"
     },
     "fee": {
-      "intro": "Wähle deine Beitragsgruppe. Der Beitrag gilt für ein Geschäftsjahr (1. Oktober bis 30. September).",
+      "intro": "Wählen Sie Ihre Beitragsgruppe. Der Beitrag gilt für ein Geschäftsjahr (1. Oktober bis 30. September).",
       "student": "Studierende / Azubis",
       "studentHint": "pro Jahr · Nachweis (z. B. Immatrikulationsbescheinigung) auf Nachfrage",
       "worker": "Berufstätige",
       "workerHint": "pro Jahr",
-      "paymentLater": "Bezahlt wird erst nach der Aufnahme, per PayPal oder Überweisung in deinem Mitgliederbereich: Beiträge werden nicht erstattet (Satzung § 5)."
+      "paymentLater": "Bezahlt wird erst nach der Aufnahme, per PayPal oder Überweisung in Ihrem Mitgliederbereich: Beiträge werden nicht erstattet (Satzung § 5)."
     },
     "conditions": {
       "rule": "Mitglied werden kann, wer mindestens {minAge} Jahre alt ist und in Kaiserslautern und Umgebung wohnt oder arbeitet (Satzung § 3.1).",
@@ -322,7 +322,7 @@
       "yes": "Ja",
       "no": "Nein",
       "edit": "Ändern",
-      "note": "Mit dem Absenden geht dein Antrag an den Vorstand. Über die Aufnahme entscheidet die Mitgliederversammlung."
+      "note": "Mit dem Absenden geht Ihr Antrag an den Vorstand. Über die Aufnahme entscheidet die Mitgliederversammlung."
     },
     "back": "Zurück",
     "next": "Weiter",
@@ -330,27 +330,27 @@
     "sending": "Wird gesendet …",
     "done": {
       "title": "Danke, {name}!",
-      "text": "Dein Antrag ist eingegangen. Der Vorstand legt ihn der nächsten Mitgliederversammlung vor, die über die Aufnahme entscheidet (Satzung § 3).",
-      "payment": "Nach der Aufnahme zahlst du deinen Beitrag bequem per PayPal oder Überweisung in deinem Mitgliederbereich.",
+      "text": "Ihr Antrag ist eingegangen. Der Vorstand legt ihn der nächsten Mitgliederversammlung vor, die über die Aufnahme entscheidet (Satzung § 3).",
+      "payment": "Nach der Aufnahme zahlen Sie Ihren Beitrag bequem per PayPal oder Überweisung in Ihrem Mitgliederbereich.",
       "activities": "Termine ansehen",
       "home": "Zur Startseite"
     },
     "errors": {
-      "firstNameRequired": "Bitte gib deinen Vornamen an.",
-      "lastNameRequired": "Bitte gib deinen Nachnamen an.",
-      "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse an.",
+      "firstNameRequired": "Bitte geben Sie Ihren Vornamen an.",
+      "lastNameRequired": "Bitte geben Sie Ihren Nachnamen an.",
+      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
       "phoneInvalid": "Bitte nur Ziffern, Leerzeichen und + ( ) - / verwenden.",
-      "birthDateRequired": "Bitte gib dein Geburtsdatum an.",
-      "birthDateInvalid": "Bitte prüfe dein Geburtsdatum.",
+      "birthDateRequired": "Bitte geben Sie Ihr Geburtsdatum an.",
+      "birthDateInvalid": "Bitte prüfen Sie Ihr Geburtsdatum.",
       "tooYoung": "Mitglied werden ist ab 18 Jahren möglich.",
-      "addressRequired": "Bitte gib deine Adresse an.",
+      "addressRequired": "Bitte geben Sie Ihre Adresse an.",
       "tooLong": "Dieser Text ist zu lang.",
-      "feeCategoryRequired": "Bitte wähle eine Beitragsgruppe.",
+      "feeCategoryRequired": "Bitte wählen Sie eine Beitragsgruppe.",
       "livesOrWorksRequired": "Wohnsitz oder Tätigkeit in Kaiserslautern und Umgebung ist Voraussetzung.",
       "guardianConsentRequired": "Bei Minderjährigen ist die Zustimmung des gesetzlichen Vertreters nötig.",
-      "statutesRequired": "Bitte bestätige, dass du die Satzung gelesen hast.",
-      "privacyRequired": "Ohne Einwilligung können wir deinen Antrag nicht bearbeiten.",
-      "submitFailed": "Der Antrag konnte gerade nicht gesendet werden. Deine Angaben sind gespeichert: bitte versuche es gleich noch einmal."
+      "statutesRequired": "Bitte bestätigen Sie, dass Sie die Satzung gelesen haben.",
+      "privacyRequired": "Ohne Einwilligung können wir Ihren Antrag nicht bearbeiten.",
+      "submitFailed": "Der Antrag konnte gerade nicht gesendet werden. Ihre Angaben sind gespeichert: Bitte versuchen Sie es gleich noch einmal."
     }
   },
   "MemberFee": {
@@ -445,6 +445,7 @@
     "eyebrow": "Satzung",
     "title": "Unsere Satzung",
     "lead": "Stand vom 11. September 2019. Mit Suche und einer Kurzerklärung zu jedem Paragraphen.",
+    "unavailable": "Die Satzung kann gerade nicht angezeigt werden. Bitte versuchen Sie es in einigen Minuten erneut.",
     "germanBinding": "Nur der deutsche Text ist rechtsverbindlich.",
     "searchLabel": "Satzung durchsuchen",
     "searchPlaceholder": "Satzung durchsuchen …",
@@ -591,18 +592,18 @@
     "title": "Mein Profil",
     "back": "Mein Bereich",
     "loading": "Wird geladen …",
-    "intro": "Halte deine Daten aktuell. Änderungen gelten sofort.",
-    "noMember": "Zu diesem Konto gibt es keine Mitgliedschaft. Bei Fragen wende dich an den Vorstand.",
+    "intro": "Halten Sie Ihre Daten aktuell. Änderungen gelten sofort.",
+    "noMember": "Zu diesem Konto gibt es keine Mitgliedschaft. Bei Fragen wenden Sie sich bitte an den Vorstand.",
     "phone": "Telefon (freiwillig)",
     "feeCategory": "Beitragsgruppe",
     "feeCategoryHint": "Pro Geschäftsjahr. Ein schon bezahlter Beitrag ändert sich nicht. Der Vorstand kann einen Nachweis verlangen.",
     "save": "Speichern",
     "saving": "Wird gespeichert …",
-    "saved": "Dein Profil ist gespeichert.",
-    "invalid": "Bitte prüfe die markierten Felder.",
-    "error": "Das hat nicht geklappt. Bitte versuche es später noch einmal.",
+    "saved": "Ihr Profil ist gespeichert.",
+    "invalid": "Bitte prüfen Sie die markierten Felder.",
+    "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal.",
     "fixedTitle": "E-Mail und Geburtsdatum",
-    "fixedText": "Mit der E-Mail-Adresse meldest du dich an, und vom Geburtsdatum hängen Regeln der Satzung ab. Ist etwas falsch, schreib bitte dem Vorstand: er korrigiert es."
+    "fixedText": "Mit der E-Mail-Adresse melden Sie sich an, und vom Geburtsdatum hängen Regeln der Satzung ab. Ist etwas falsch, schreiben Sie bitte dem Vorstand: Er korrigiert es."
   },
   "Emails": {
     "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Vereinsregister VR 30581, Amtsgericht Kaiserslautern. Diese E-Mail wurde automatisch von der Website der KGK versendet.",
