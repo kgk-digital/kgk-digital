@@ -21,7 +21,8 @@ select ok((select body_de like '%bis zum 31 September%' from public.statute_arti
 
 set local role anon;
 select is((select count(*) from public.statute_articles), 13::bigint, 'a visitor reads the current statute');
-select throws_ok($$update public.statute_articles set body_de = 'x' where article_number = '1'$$, '42501', null,
+-- Row Level Security without a write policy: no error, no row changed.
+select is_empty($$update public.statute_articles set body_de = 'x' where article_number = '1' returning id$$,
   'nobody changes it through the API');
 
 reset role;
