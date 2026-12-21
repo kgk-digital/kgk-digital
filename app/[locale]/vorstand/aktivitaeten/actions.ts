@@ -1,9 +1,10 @@
 "use server";
 
 import { refresh, updateTag } from "next/cache";
-import { getLocale } from "next-intl/server";
+import { hasLocale } from "next-intl";
 import { z } from "zod";
 import { redirect } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 import { canManageEvents, deleteEvent, saveEvent } from "@/lib/events/board";
 import { EVENTS_TAG } from "@/lib/events/public";
 import { eventTextFields, parseEvent, type EventErrors, type EventValues } from "@/services/events/eventForm";
@@ -16,6 +17,13 @@ export type EventState = {
 };
 
 const idSchema = z.union([z.uuid(), z.literal("")]);
+
+// Sent by the form: a Server Action cannot read the locale of the URL
+// (next-intl's getLocale() fails there).
+function formLocale(formData: FormData) {
+  const value = String(formData.get("locale") ?? "");
+  return hasLocale(routing.locales, value) ? value : routing.defaultLocale;
+}
 
 const log = (what: string, error: unknown) => console.error(what, error instanceof Error ? error.message : error);
 
@@ -41,7 +49,7 @@ export async function saveEventAction(previous: EventState, formData: FormData):
   }
   // The public calendar shows the change at once.
   updateTag(EVENTS_TAG);
-  if (!id.data) return redirect({ href: "/vorstand/aktivitaeten", locale: await getLocale() });
+  if (!id.data) return redirect({ href: "/vorstand/aktivitaeten", locale: formLocale(formData) });
   refresh();
   return { status: "saved", version };
 }
@@ -63,5 +71,5 @@ export async function deleteEventAction(_previous: DeleteState, formData: FormDa
     return { status: "error" };
   }
   updateTag(EVENTS_TAG);
-  return redirect({ href: "/vorstand/aktivitaeten", locale: await getLocale() });
+  return redirect({ href: "/vorstand/aktivitaeten", locale: formLocale(formData) });
 }
