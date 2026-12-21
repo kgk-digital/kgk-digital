@@ -3,9 +3,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { buttonClasses } from "@/components/ui/Button";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { isActive, joinHref, navItems, navLinkClasses } from "./navItems";
+import { isActive, navItems, navLinkClasses } from "./navItems";
 
 // Main navigation (card #68).
 // - Wide screens (>= 1280px: the French labels need it, with the two links of a board member): links in a row + language switcher.
@@ -65,19 +64,8 @@ export function MainNav({ account }: { account: ReactNode }) {
             {t(item.key)}
           </Link>
         ))}
+        {/* Account links, and "Mitglied werden" for visitors only. */}
         {account}
-
-        <Link
-          href={joinHref}
-          className={buttonClasses({
-            variant: "danger",
-            size: "sm",
-            className: "mt-1.5 whitespace-nowrap no-underline xl:mt-0 xl:ml-1.5",
-          })}
-          aria-current={isActive(pathname, joinHref) ? "page" : undefined}
-        >
-          {t("join")}
-        </Link>
 
         <LanguageSwitcher className="mt-2 w-fit xl:mt-0 xl:ml-3" />
       </nav>
