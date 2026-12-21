@@ -11,9 +11,9 @@ const serverSchema = z
     RESEND_API_KEY: z.string().startsWith("re_").optional(),
     // Sender, e.g. "KGK e.V. <noreply@kgk-ev.com>". Its domain must be verified at Resend.
     EMAIL_FROM: z.string().min(3).optional(),
-    // Mailbox of the board (secretary): new applications, contact messages.
-    // Until the setting association.email exists (card #61).
-    BOARD_EMAIL: z.email().optional(),
+    // Cloudflare Turnstile against bots on the public forms (card #119).
+    // Optional: without it (local development, previews) there is no check.
+    TURNSTILE_SECRET_KEY: z.string().min(10).optional(),
   })
   .refine((env) => !env.RESEND_API_KEY || env.EMAIL_FROM, {
     path: ["EMAIL_FROM"],
@@ -25,7 +25,7 @@ const result = serverSchema.safeParse({
   // An empty line in .env counts as "not set".
   RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
   EMAIL_FROM: process.env.EMAIL_FROM || undefined,
-  BOARD_EMAIL: process.env.BOARD_EMAIL || undefined,
+  TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY || undefined,
 });
 
 if (!result.success) {

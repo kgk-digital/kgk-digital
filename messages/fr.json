@@ -349,6 +349,8 @@
       "guardianConsentRequired": "Pour un mineur, l'accord du représentant légal est nécessaire.",
       "statutesRequired": "Confirmez que vous avez lu les statuts.",
       "privacyRequired": "Sans votre accord, nous ne pouvons pas traiter votre demande.",
+      "botCheck": "La vérification de sécurité n’a pas abouti. Veuillez attendre qu’elle se termine, puis envoyer à nouveau.",
+      "limited": "Beaucoup de formulaires ont été envoyés depuis cette connexion. Veuillez réessayer dans une heure.",
       "submitFailed": "La demande n'a pas pu être envoyée pour le moment. Vos informations sont conservées : réessayez dans un instant."
     }
   },
@@ -676,6 +678,8 @@
     "sending": "Envoi en cours …",
     "thanks": "Merci ! Votre message est transmis au bureau. Nous répondons dès que possible.",
     "another": "Écrire un autre message",
+    "botCheck": "La vérification de sécurité n’a pas abouti. Veuillez attendre qu’elle se termine, puis envoyer à nouveau.",
+    "limited": "Beaucoup de formulaires ont été envoyés depuis cette connexion. Veuillez réessayer dans une heure.",
     "failed": "Le message n'a pas pu être envoyé. Réessayez dans un instant.",
     "errors": {
       "nameRequired": "Indiquez votre nom.",

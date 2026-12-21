@@ -349,6 +349,8 @@
       "guardianConsentRequired": "Bei Minderjährigen ist die Zustimmung des gesetzlichen Vertreters nötig.",
       "statutesRequired": "Bitte bestätige, dass du die Satzung gelesen hast.",
       "privacyRequired": "Ohne Einwilligung können wir deinen Antrag nicht bearbeiten.",
+      "botCheck": "Die Sicherheitsprüfung hat nicht geklappt. Bitte warten Sie, bis sie abgeschlossen ist, und senden Sie erneut.",
+      "limited": "Von diesem Anschluss wurden gerade viele Formulare gesendet. Bitte versuchen Sie es in einer Stunde erneut.",
       "submitFailed": "Der Antrag konnte gerade nicht gesendet werden. Deine Angaben sind gespeichert: bitte versuche es gleich noch einmal."
     }
   },
@@ -676,6 +678,8 @@
     "sending": "Wird gesendet …",
     "thanks": "Danke! Ihre Nachricht ist beim Vorstand angekommen. Wir antworten so bald wie möglich.",
     "another": "Weitere Nachricht schreiben",
+    "botCheck": "Die Sicherheitsprüfung hat nicht geklappt. Bitte warten Sie, bis sie abgeschlossen ist, und senden Sie erneut.",
+    "limited": "Von diesem Anschluss wurden gerade viele Formulare gesendet. Bitte versuchen Sie es in einer Stunde erneut.",
     "failed": "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es in einem Moment erneut.",
     "errors": {
       "nameRequired": "Bitte geben Sie Ihren Namen an.",

@@ -8,7 +8,8 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { Turnstile, type TurnstileHandle } from "@/components/forms/Turnstile";
 import { Alert } from "@/components/ui/Alert";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -68,6 +69,11 @@ export function MembershipForm({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [submitFailed, setSubmitFailed] = useState(false);
+  // Refused by the server: bot check failed, or too many applications (card #119).
+  const [refused, setRefused] = useState<"botCheck" | "limited" | null>(null);
+  const locale = useLocale();
+  const [token, setToken] = useState("");
+  const turnstile = useRef<TurnstileHandle>(null);
   const [pending, startTransition] = useTransition();
 
   // After a step change, the focus goes to the step title: screen readers
@@ -144,8 +150,11 @@ export function MembershipForm({
 
     startTransition(async () => {
       setSubmitFailed(false);
+      setRefused(null);
       try {
-        const result = await submitApplication(values);
+        const result = await submitApplication(values, token, locale);
+        // The token works only once.
+        turnstile.current?.reset();
         if (result.status === "received") {
           userMoved.current = true;
           setSentTo(values.firstName);
@@ -153,6 +162,8 @@ export function MembershipForm({
         } else if (result.status === "invalid") {
           goTo(result.step);
           showErrors(result.errors);
+        } else if (result.status === "botCheck" || result.status === "limited") {
+          setRefused(result.status);
         } else {
           setSubmitFailed(true);
         }
@@ -454,6 +465,14 @@ export function MembershipForm({
                 </ReviewRow>
               </dl>
               <p className="mt-4 text-sm text-muted">{t("review.note")}</p>
+              <div className="mt-4">
+                <Turnstile ref={turnstile} locale={locale} onToken={setToken} />
+              </div>
+              {refused && (
+                <Alert tone="error" className="mt-4">
+                  {t(`errors.${refused}`)}
+                </Alert>
+              )}
               {submitFailed && (
                 <Alert tone="error" className="mt-4">
                   {t("errors.submitFailed")}
