@@ -1,7 +1,9 @@
 import "server-only";
 import type { MembershipRules } from "@/domain/membership/application";
+import { createClient as createAnonClient } from "@supabase/supabase-js";
 import { cacheLife } from "next/cache";
-import { demoStatutes } from "./statutes";
+import { parseStatuteBody } from "@/domain/statutes/body";
+import { env } from "@/lib/env";
 import { berlinDate } from "@/lib/calendar";
 import { getPublicFees } from "@/lib/settings";
 import {
@@ -165,12 +167,35 @@ export async function getProjects(): Promise<Project[]> {
   return demoProjects;
 }
 
-// The statute, article by article in its official order (card #74).
-export async function getStatutes(): Promise<StatuteArticle[]> {
+// The statute in force, article by article in its official order (cards #74
+// and #73, table statute_articles). Null when the database does not answer
+// (also during the build in CI): asked again after a minute.
+export async function getStatutes(): Promise<StatuteArticle[] | null> {
   "use cache";
-  cacheLife("hours");
 
-  return demoStatutes;
+  // No session here: a cached value is shared by all visitors.
+  const supabase = createAnonClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, {
+    auth: { persistSession: false },
+  });
+  const { data, error } = await supabase
+    .from("statute_articles")
+    .select("article_number, title_de, summary_de, summary_fr, summary_en, body_de")
+    .eq("is_current", true)
+    .order("sort_order");
+  if (error || !data?.length) {
+    console.error("statute not available", error?.message ?? "no article");
+    cacheLife("minutes");
+    return null;
+  }
+
+  cacheLife("hours");
+  return data.map((row) => ({
+    // Anchors in the URL, other pages link to them: /satzung#p3, /satzung#praeambel.
+    id: /^\d+$/.test(row.article_number) ? `p${row.article_number}` : "praeambel",
+    title: row.title_de,
+    summary: { de: row.summary_de ?? "", fr: row.summary_fr ?? "", en: row.summary_en ?? "" },
+    blocks: parseStatuteBody(row.body_de),
+  }));
 }
 
 // Legal data for the Impressum and the privacy notice (card #93).

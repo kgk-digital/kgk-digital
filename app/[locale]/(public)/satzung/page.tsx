@@ -29,14 +29,18 @@ export default async function StatutesPage() {
             {t("germanBinding")}
           </Alert>
         )}
-        <StatutesBrowser
-          articles={statutes.map((article) => ({
-            id: article.id,
-            title: article.title,
-            summary: article.summary[locale],
-            blocks: article.blocks,
-          }))}
-        />
+        {statutes ? (
+          <StatutesBrowser
+            articles={statutes.map((article) => ({
+              id: article.id,
+              title: article.title,
+              summary: article.summary[locale],
+              blocks: article.blocks,
+            }))}
+          />
+        ) : (
+          <Alert tone="warning">{t("unavailable")}</Alert>
+        )}
         <p className="mt-6 text-sm text-muted">
           Kamerunische Gemeinschaft in Kaiserslautern e.V. · VR 30581 · Amtsgericht Kaiserslautern
         </p>

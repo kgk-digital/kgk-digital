@@ -444,6 +444,7 @@
     "eyebrow": "Statutes",
     "title": "Our statutes",
     "lead": "Version of 11 September 2019. With search and a short summary of each section.",
+    "unavailable": "The statutes cannot be shown right now. Please try again in a few minutes.",
     "germanBinding": "Only the German text is legally binding. The English summaries help understanding and have no legal force.",
     "searchLabel": "Search the statutes",
     "searchPlaceholder": "Search the statutes …",
