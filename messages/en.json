@@ -246,6 +246,7 @@
     "intro": "Everything important for the board at a glance.",
     "feesLink": "Membership fees",
     "settingsLink": "Settings",
+    "mandatesLink": "Mandates and access",
     "registerLink": "Member register",
     "loading": "Loading …",
     "toolsTitle": "Tools",
@@ -496,6 +497,49 @@
       "body": "Hello {name},\n\nyour membership fee for the fiscal year {year} is still open: {amount}.\nPayment reference: {reference}\n\nYou will find the ways to pay in the member area, on the page “My fee”. Please also report your payment there. Have you already paid? Then reporting it is enough.\n\nBest regards,\nKGK e.V."
     }
   },
+  "BoardMandates": {
+    "title": "Mandates and access",
+    "back": "Board area",
+    "loading": "Loading …",
+    "currentTitle": "Current mandates",
+    "currentEmpty": "No mandate is recorded at the moment.",
+    "pastTitle": "Past mandates",
+    "pastEmpty": "None yet.",
+    "readOnly": "Only the chair records and ends mandates.",
+    "since": "since {date}",
+    "from": "from {date}",
+    "period": "{start} to {end}",
+    "lastDay": "Last day of the mandate",
+    "end": "End mandate",
+    "askEnd": "End the mandate “{role}” of {name}? The rights stop after the chosen day.",
+    "newTitle": "Record a mandate",
+    "newText": "To do after the election. From the first day of the mandate the person has access to the board area. They must sign the confidentiality declaration first.",
+    "member": "Member",
+    "role": "Role",
+    "choose": "Please choose",
+    "startsOn": "First day of the mandate",
+    "save": "Record mandate",
+    "saving": "Saving …",
+    "askNew": "Record {name} as “{role}”?",
+    "handover": "When the chair changes, record the new chair first, then end the old mandate.",
+    "resetTitle": "Reset two-factor sign-in",
+    "resetText": "For members who lost or changed their phone. On their next visit to the board area they set up the authenticator app again. Every reset is logged.",
+    "resetCheck": "First check, in person or by phone, that the request really comes from this person.",
+    "reset": "Reset",
+    "resetting": "Resetting …",
+    "askReset": "Reset the two-factor sign-in of {name}? The person is signed out everywhere.",
+    "result": {
+      "recorded": "The mandate is recorded.",
+      "ended": "The end of the mandate is recorded.",
+      "reset": "The two-factor sign-in is reset.",
+      "none": "This person has not set up two-factor sign-in.",
+      "invalid": "Please check your entries.",
+      "duplicate": "This person already has this role.",
+      "keepChair": "The association always needs a chair. Please record the new chair first, without a gap.",
+      "forbidden": "You are not allowed to do this.",
+      "error": "That did not work. Please try again later."
+    }
+  },
   "BoardSettings": {
     "title": "Settings",
     "back": "Board area",
@@ -523,7 +567,7 @@
       "bic": "BIC (optional)"
     },
     "hints": {
-      "dueDate": "Leave empty if there is no fixed date.",
+      "dueDate": "After this day the current fiscal year counts as unpaid. Two unpaid years in a row end the membership (statutes § 4). Leave empty when there is no fixed date.",
       "referenceTemplate": "'{year}' becomes the fiscal year, '{name}' the name of the member.",
       "paypalMeUrl": "For example https://paypal.me/name"
     },
