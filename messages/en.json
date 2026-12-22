@@ -516,7 +516,7 @@
       "bic": "BIC (optional)"
     },
     "hints": {
-      "dueDate": "Leave empty if there is no fixed date.",
+      "dueDate": "After this day the current fiscal year counts as unpaid. Two unpaid years in a row end the membership (statutes § 4). Leave empty when there is no fixed date.",
       "referenceTemplate": "'{year}' becomes the fiscal year, '{name}' the name of the member.",
       "paypalMeUrl": "For example https://paypal.me/name"
     },
