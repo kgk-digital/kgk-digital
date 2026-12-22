@@ -50,7 +50,7 @@ export default async function HomePage() {
 
   const figures = [
     { value: "2014", label: t("figures.founded") },
-    { value: format.number(upcomingCount), label: t("figures.upcoming") },
+    { value: format.number(upcomingCount), label: t("figures.upcoming", { count: upcomingCount }) },
     { value: "3", label: t("figures.languages") },
     { value: euros(fees.student), label: t("figures.fee") },
   ];

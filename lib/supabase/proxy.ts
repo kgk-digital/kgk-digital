@@ -6,8 +6,7 @@ import { env } from "@/lib/env";
 // Reads the Supabase session from the request cookies, refreshes it when the
 // access token has expired, and writes the new cookies on `response`.
 // Returns the verified claims of the access token (null when nobody is signed in)
-// and the assurance level the user can reach: "aal2" once they have a verified
-// TOTP factor (board members, 2FA).
+// and `loadUser`, which asks Supabase Auth for the user (with their 2FA factors).
 export async function updateSession(request: NextRequest, response: NextResponse) {
   const supabase = createServerClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, {
     cookies: {
@@ -31,9 +30,9 @@ export async function updateSession(request: NextRequest, response: NextResponse
   // Do not run any code between createServerClient and this call.
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims ?? null;
-  if (!claims) return { claims, nextLevel: null };
 
-  // Reads the factors stored with the session: no extra network call.
-  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-  return { claims, nextLevel: aal?.nextLevel ?? null };
+  // getUser(), not getSession() or getAuthenticatorAssuranceLevel(): those read
+  // the user from the cookie, which the visitor can edit (card #122).
+  const loadUser = async () => (await supabase.auth.getUser()).data.user;
+  return { claims, loadUser };
 }

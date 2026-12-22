@@ -14,6 +14,10 @@ export const navItems = [
 
 export const joinHref = "/mitglied-werden";
 
+// Links that depend on the session (card #121), keys under "Nav".
+export const accountHrefs = { signIn: "/anmelden", memberArea: "/mitglied", board: "/vorstand" } as const;
+export type AccountLink = keyof typeof accountHrefs;
+
 // Legal pages linked from every page footer (German law: Impressum and
 // Datenschutzerklärung must be reachable from each page). Keys under "Footer".
 export const legalItems = [
@@ -25,4 +29,10 @@ export const legalItems = [
 export function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export function navLinkClasses(active: boolean) {
+  return `rounded-field px-3 py-2.5 text-[14.5px] font-medium whitespace-nowrap no-underline transition-colors xl:px-2 xl:py-2 ${
+    active ? "bg-brand-100 text-brand-900" : "text-ink hover:bg-brand-50"
+  }`;
 }
