@@ -164,7 +164,8 @@
     "placesLeft": "{left, plural, one {Encore # place libre} other {Encore # places libres}} (sur {capacity})",
     "full": "Complet",
     "noLimit": "Sans inscription, venez simplement.",
-    "signUpSoon": "L'inscription en ligne arrive bientôt."
+    "signUpSoon": "L'inscription en ligne arrive bientôt.",
+    "memberSignUp": "S’inscrire en tant que membre"
   },
   "SignIn": {
     "title": "Se connecter",
@@ -218,6 +219,11 @@
     "assembly": {
       "title": "Prochaine assemblée",
       "none": "Aucune date n’est encore prévue."
+    },
+    "eventsLink": "Activités",
+    "events": {
+      "title": "Mes prochaines activités",
+      "none": "Vous n’êtes inscrit(e) à aucune activité."
     }
   },
   "TwoFactor": {
@@ -856,6 +862,32 @@
       "unconfirmed": "Veuillez confirmer la suppression.",
       "has_participants": "Il y a déjà des inscriptions. Mettez le statut sur « Annulée » au lieu de supprimer l’activité.",
       "refused": "Vous n’avez pas le droit de supprimer cette activité, ou elle n’existe plus.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    }
+  },
+  "MemberEvents": {
+    "title": "Activités",
+    "back": "Mon espace",
+    "loading": "Chargement…",
+    "intro": "Inscrivez-vous ou désinscrivez-vous. Le bureau voit votre nom et votre adresse e-mail.",
+    "none": "Aucune activité n’est prévue pour le moment.",
+    "membersOnly": "Membres seulement",
+    "cancelled": "Annulée",
+    "registered": "Inscrit(e)",
+    "placesLeft": "{count, plural, one {Encore # place} other {Encore # places}}",
+    "full": "Complet",
+    "signUp": "M’inscrire",
+    "signOff": "Me désinscrire",
+    "signUpFor": "M’inscrire : {title}",
+    "signOffFrom": "Me désinscrire : {title}",
+    "result": {
+      "registered": "Votre inscription est enregistrée.",
+      "signed_off": "Votre inscription est annulée.",
+      "full": "Il n’y a malheureusement plus de place.",
+      "closed": "Les inscriptions sont closes.",
+      "not_found": "Cette activité n’existe plus.",
+      "not_member": "Seuls les membres admis peuvent s’inscrire.",
+      "not_signed_off": "Il n’est plus possible de se désinscrire.",
       "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
     }
   }

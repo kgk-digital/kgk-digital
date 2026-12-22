@@ -164,7 +164,8 @@
     "placesLeft": "{left, plural, one {Noch # Platz frei} other {Noch # Plätze frei}} (von {capacity})",
     "full": "Ausgebucht",
     "noLimit": "Ohne Anmeldung, einfach vorbeikommen.",
-    "signUpSoon": "Die Online-Anmeldung folgt in Kürze."
+    "signUpSoon": "Die Online-Anmeldung folgt in Kürze.",
+    "memberSignUp": "Als Mitglied anmelden"
   },
   "SignIn": {
     "title": "Anmelden",
@@ -218,6 +219,11 @@
     "assembly": {
       "title": "Nächste Versammlung",
       "none": "Es ist noch kein Termin geplant."
+    },
+    "eventsLink": "Aktivitäten",
+    "events": {
+      "title": "Meine nächsten Aktivitäten",
+      "none": "Sie sind für keine Aktivität angemeldet."
     }
   },
   "TwoFactor": {
@@ -856,6 +862,32 @@
       "unconfirmed": "Bitte bestätigen Sie das Löschen.",
       "has_participants": "Es gibt schon Anmeldungen. Setzen Sie den Status auf „Abgesagt“, statt die Aktivität zu löschen.",
       "refused": "Sie dürfen diese Aktivität nicht löschen, oder es gibt sie nicht mehr.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    }
+  },
+  "MemberEvents": {
+    "title": "Aktivitäten",
+    "back": "Mein Bereich",
+    "loading": "Wird geladen …",
+    "intro": "Melden Sie sich an oder wieder ab. Der Vorstand sieht Ihren Namen und Ihre E-Mail-Adresse.",
+    "none": "Im Moment ist keine Aktivität geplant.",
+    "membersOnly": "Nur Mitglieder",
+    "cancelled": "Abgesagt",
+    "registered": "Angemeldet",
+    "placesLeft": "{count, plural, one {Noch # Platz} other {Noch # Plätze}}",
+    "full": "Ausgebucht",
+    "signUp": "Anmelden",
+    "signOff": "Abmelden",
+    "signUpFor": "Anmelden: {title}",
+    "signOffFrom": "Abmelden: {title}",
+    "result": {
+      "registered": "Sie sind angemeldet.",
+      "signed_off": "Sie sind abgemeldet.",
+      "full": "Leider ist kein Platz mehr frei.",
+      "closed": "Die Anmeldung ist geschlossen.",
+      "not_found": "Diese Aktivität gibt es nicht mehr.",
+      "not_member": "Nur aufgenommene Mitglieder können sich anmelden.",
+      "not_signed_off": "Eine Abmeldung ist nicht mehr möglich.",
       "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
     }
   }
