@@ -4,7 +4,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
-select plan(28);
+select plan(35);
 
 -- fiscal_year_of = fiscalYearOf()
 select is(public.fiscal_year_of('2026-11-15', 10), 2026, 'November belongs to the fiscal year that started in October');
@@ -24,6 +24,24 @@ select is(public.compute_member_status('admitted', false, 2022, '{2022,2025}', 2
 select is(public.compute_member_status('admitted', false, 2022, '{2022,2024}', 2025, 2), 'dormant', 'not excluded when the unpaid years are not consecutive');
 select is(public.compute_member_status('admitted', false, 2022, '{2022}', 2024, 3), 'dormant', 'uses the number of years given, not a constant');
 select is(public.compute_member_status('admitted', false, 2022, null, 2022, 2), 'dormant', 'no payment at all counts as unpaid');
+
+-- Years that are not over yet (last_counted_year)
+select is(public.compute_member_status('admitted', false, 2022, '{2022}', 2024, 2, 2023), 'dormant', 'the second unpaid year does not exclude before it counts');
+select is(public.compute_member_status('admitted', false, 2022, '{2022}', 2025, 2, 2024), 'excluded', 'two counted unpaid years exclude');
+
+-- last_counted_fiscal_year() = lastCountedFiscalYear(): the deadline of the board
+update public.settings set value = 'null' where key = 'fee.due_date';
+select is(public.last_counted_fiscal_year(), public.current_fiscal_year() - 1, 'without a deadline the running year does not count');
+update public.settings set value = to_jsonb(((now() at time zone 'Europe/Berlin')::date)::text) where key = 'fee.due_date';
+select is(public.last_counted_fiscal_year(), public.current_fiscal_year() - 1, 'on the day of the deadline neither');
+update public.settings set value = to_jsonb(((now() at time zone 'Europe/Berlin')::date - 366)::text) where key = 'fee.due_date';
+select is(public.last_counted_fiscal_year(), public.current_fiscal_year() - 1, 'a deadline of an earlier fiscal year does not count');
+update public.settings set value = '"soon"' where key = 'fee.due_date';
+select is(public.last_counted_fiscal_year(), public.current_fiscal_year() - 1, 'a value that is no date is ignored');
+-- The first day of the fiscal year has passed on every day but itself.
+update public.settings set value = to_jsonb(public.current_fiscal_year() || '-10-01') where key = 'fee.due_date';
+select is(public.last_counted_fiscal_year(), public.current_fiscal_year()
+  - case when to_char(now() at time zone 'Europe/Berlin', 'MM-DD') = '10-01' then 1 else 0 end, 'after the deadline the running year counts');
 
 -- compute_voting_right = canVote(), rule 1/2
 select is(public.compute_voting_right('active', 2, 1, 1, 2), 'allowed', 'active member who attended exactly half of the assemblies');

@@ -246,6 +246,7 @@
     "intro": "L’essentiel pour le bureau, en un coup d’œil.",
     "feesLink": "Cotisations",
     "settingsLink": "Réglages",
+    "mandatesLink": "Mandats et accès",
     "registerLink": "Registre des membres",
     "loading": "Chargement…",
     "toolsTitle": "Outils",
@@ -497,6 +498,49 @@
       "body": "Bonjour {name},\n\nvotre cotisation pour l'exercice {year} n'est pas encore réglée : {amount}.\nMotif du virement : {reference}\n\nLes moyens de paiement sont indiqués dans l'espace membre, page « Ma cotisation ». Merci d'y signaler aussi votre paiement. Vous avez déjà payé ? Il suffit alors de le signaler.\n\nBien cordialement,\nKGK e.V."
     }
   },
+  "BoardMandates": {
+    "title": "Mandats et accès",
+    "back": "Espace bureau",
+    "loading": "Chargement …",
+    "currentTitle": "Mandats en cours",
+    "currentEmpty": "Aucun mandat n’est enregistré pour le moment.",
+    "pastTitle": "Anciens mandats",
+    "pastEmpty": "Aucun pour l’instant.",
+    "readOnly": "Seule la présidence enregistre et termine les mandats.",
+    "since": "depuis le {date}",
+    "from": "à partir du {date}",
+    "period": "du {start} au {end}",
+    "lastDay": "Dernier jour du mandat",
+    "end": "Terminer le mandat",
+    "askEnd": "Terminer le mandat « {role} » de {name} ? Les droits s’arrêtent après le jour choisi.",
+    "newTitle": "Enregistrer un mandat",
+    "newText": "À faire après l’élection. Dès le premier jour du mandat, la personne a accès à l’espace bureau. Elle doit d’abord signer la déclaration de confidentialité.",
+    "member": "Membre",
+    "role": "Fonction",
+    "choose": "Veuillez choisir",
+    "startsOn": "Premier jour du mandat",
+    "save": "Enregistrer le mandat",
+    "saving": "Enregistrement …",
+    "askNew": "Enregistrer {name} comme « {role} » ?",
+    "handover": "En cas de changement de présidence, enregistrez d’abord la nouvelle présidence, puis terminez l’ancien mandat.",
+    "resetTitle": "Réinitialiser la double authentification",
+    "resetText": "Pour les membres qui ont perdu ou changé leur téléphone. À leur prochaine visite de l’espace bureau, ils configurent de nouveau l’application d’authentification. Chaque réinitialisation est consignée.",
+    "resetCheck": "Vérifiez d’abord, en personne ou par téléphone, que la demande vient bien de cette personne.",
+    "reset": "Réinitialiser",
+    "resetting": "Réinitialisation …",
+    "askReset": "Réinitialiser la double authentification de {name} ? La personne sera déconnectée partout.",
+    "result": {
+      "recorded": "Le mandat est enregistré.",
+      "ended": "La fin du mandat est enregistrée.",
+      "reset": "La double authentification est réinitialisée.",
+      "none": "Cette personne n’a pas configuré la double authentification.",
+      "invalid": "Veuillez vérifier vos données.",
+      "duplicate": "Cette personne a déjà cette fonction.",
+      "keepChair": "L’association a toujours besoin d’une présidence. Enregistrez d’abord la nouvelle présidence, sans interruption.",
+      "forbidden": "Vous n’avez pas le droit de faire cela.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    }
+  },
   "BoardSettings": {
     "title": "Réglages",
     "back": "Espace du bureau",
@@ -524,7 +568,7 @@
       "bic": "BIC (facultatif)"
     },
     "hints": {
-      "dueDate": "Laissez vide s’il n’y a pas de date fixe.",
+      "dueDate": "Après ce jour, l’exercice en cours compte comme impayé. Deux exercices impayés de suite mettent fin à l’adhésion (statuts § 4). Laisser vide s’il n’y a pas de date fixe.",
       "referenceTemplate": "'{year}' devient l’exercice, '{name}' le nom du membre.",
       "paypalMeUrl": "Par exemple https://paypal.me/nom"
     },

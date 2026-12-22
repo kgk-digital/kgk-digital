@@ -34,15 +34,16 @@ export function feeStatus(member: FeeMember, fiscalYear: number, payments: { sta
 }
 
 export type YearPayment = { fiscalYear: number; state: PaymentState };
-export type FeeRules = Pick<Rules, "dormantYearsToExclusion">;
+export type FeeRules = Pick<Rules, "dormantYearsToExclusion"> & {
+  lastCountedYear: number; // lastCountedFiscalYear() in domain/rules
+};
 
-// Excluded for the fee: only finished fiscal years count. The current year can
-// still be paid until 30 September, and so can the year before it: without
-// this, a member who is one year late could not report the late payment that
-// keeps them in the association.
+// Excluded, as in the register (compute_member_status in SQL): the running year
+// only counts after the deadline of the board. Until then a member who is one
+// year late can still report the payment that keeps them in the association.
 function isExcluded(member: FeeMember, currentFiscalYear: number, payments: YearPayment[], rules: FeeRules): boolean {
   const paidFiscalYears = new Set(payments.filter((p) => p.state === "confirmed").map((p) => p.fiscalYear));
-  return memberStatus({ ...member, paidFiscalYears }, currentFiscalYear - 1, rules) === "excluded";
+  return memberStatus({ ...member, paidFiscalYears }, currentFiscalYear, rules, rules.lastCountedYear) === "excluded";
 }
 
 // The fiscal years the member sees, oldest first: earlier years whose fee is

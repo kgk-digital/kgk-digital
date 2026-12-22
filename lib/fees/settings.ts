@@ -1,12 +1,20 @@
 import "server-only";
 import type { FeeRules } from "@/domain/fees/declaration";
 import { euroToCents } from "@/domain/fees/money";
+import { lastCountedFiscalYear } from "@/domain/rules";
+import { getRules } from "@/lib/rules";
 import { getSettings } from "@/lib/settings";
+import { todayInBerlin } from "./today";
 import type { FeeSettings } from "@/services/fees/feeService";
 
-// Statute § 4 (1): excluded after 2 unpaid fiscal years in a row.
-// TODO(#118): from the rules table.
-export const feeRules: FeeRules = { dormantYearsToExclusion: 2 };
+// Exclusion (statute § 4 (1)): rules table and deadline of the board.
+export async function getFeeRules(dueDate: string | null): Promise<FeeRules> {
+  const rules = await getRules();
+  return {
+    dormantYearsToExclusion: rules.dormantYearsToExclusion,
+    lastCountedYear: lastCountedFiscalYear(todayInBerlin(), dueDate, rules),
+  };
+}
 
 // Fee settings of the treasurer (specs § 2.2), changed on the settings page
 // of the board (card #92).
