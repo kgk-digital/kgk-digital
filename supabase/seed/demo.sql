@@ -14,9 +14,9 @@
 --   pruefung@kgk.test    Auditor          fees paid, active
 --   sport@kgk.test       Sport            2026/27 reported, waits for the treasurer
 --   lea@kgk.test         Member           joined 2026/27, paid
---   paul@kgk.test        Member           joined 2025/26, nothing paid: the register
---                                         says excluded, "Mein Beitrag" still lets
---                                         him report 2025/26 (card #118)
+--   paul@kgk.test        Member           joined 2025/26, nothing paid: dormant
+--                                         while fee.due_date is empty or not passed,
+--                                         excluded once it has passed (card #118)
 --   tom@kgk.test         Member           last fee paid in 2023/24 (excluded)
 --   ehren@kgk.test       Honorary member  no fee
 --   anna@kgk.test        Applicant        waits for the assembly
