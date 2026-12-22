@@ -49,6 +49,12 @@ describe("memberStatus", () => {
     expect(memberStatus(member({ paidFiscalYears: new Set([2022, 2024]) }), 2025, rules)).toBe("dormant");
   });
 
+  it("does not exclude for a year that is not over yet", () => {
+    const m = member({ paidFiscalYears: new Set([2022]) });
+    expect(memberStatus(m, 2024, rules, 2023)).toBe("dormant");
+    expect(memberStatus(m, 2025, rules, 2024)).toBe("excluded");
+  });
+
   it("uses the number of years from the rules, not a constant", () => {
     const m = member({ paidFiscalYears: new Set([2022]) });
     expect(memberStatus(m, 2024, { dormantYearsToExclusion: 3 })).toBe("dormant");

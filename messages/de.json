@@ -48,7 +48,7 @@
       "title": "Aus dem Verein"
     },
     "join": {
-      "title": "Werde Teil der KGK",
+      "title": "Werden Sie Teil der KGK",
       "text": "Online-Antrag in 3 Minuten. Jahresbeitrag {student} für Studierende, {worker} für Berufstätige, per PayPal oder Überweisung.",
       "button": "Mitglied werden"
     }
@@ -240,6 +240,7 @@
     "intro": "Alles Wichtige für den Vorstand auf einen Blick.",
     "feesLink": "Mitgliedsbeiträge",
     "settingsLink": "Einstellungen",
+    "mandatesLink": "Ämter und Zugänge",
     "registerLink": "Mitgliederregister",
     "loading": "Wird geladen …",
     "toolsTitle": "Werkzeuge",
@@ -275,12 +276,12 @@
   },
   "JoinPage": {
     "eyebrow": "Mitglied werden",
-    "title": "Werde Mitglied der KGK",
+    "title": "Werden Sie Mitglied der KGK",
     "lead": "Vier Schritte, etwa drei Minuten.",
     "stepperLabel": "Fortschritt des Antrags",
     "stepCount": "Schritt {current} von {total}",
     "steps": {
-      "identity": "Deine Daten",
+      "identity": "Ihre Daten",
       "fee": "Beitrag",
       "conditions": "Bedingungen",
       "review": "Prüfen & senden"
@@ -289,19 +290,19 @@
       "firstName": "Vorname",
       "lastName": "Nachname",
       "email": "E-Mail",
-      "emailHint": "Mit dieser Adresse meldest du dich später an.",
+      "emailHint": "Mit dieser Adresse melden Sie sich später an.",
       "phone": "Telefon",
       "birthDate": "Geburtsdatum",
       "address": "Adresse",
       "addressHint": "Kaiserslautern oder Umgebung"
     },
     "fee": {
-      "intro": "Wähle deine Beitragsgruppe. Der Beitrag gilt für ein Geschäftsjahr (1. Oktober bis 30. September).",
+      "intro": "Wählen Sie Ihre Beitragsgruppe. Der Beitrag gilt für ein Geschäftsjahr (1. Oktober bis 30. September).",
       "student": "Studierende / Azubis",
       "studentHint": "pro Jahr · Nachweis (z. B. Immatrikulationsbescheinigung) auf Nachfrage",
       "worker": "Berufstätige",
       "workerHint": "pro Jahr",
-      "paymentLater": "Bezahlt wird erst nach der Aufnahme, per PayPal oder Überweisung in deinem Mitgliederbereich: Beiträge werden nicht erstattet (Satzung § 5)."
+      "paymentLater": "Bezahlt wird erst nach der Aufnahme, per PayPal oder Überweisung in Ihrem Mitgliederbereich: Beiträge werden nicht erstattet (Satzung § 5)."
     },
     "conditions": {
       "rule": "Mitglied werden kann, wer mindestens {minAge} Jahre alt ist und in Kaiserslautern und Umgebung wohnt oder arbeitet (Satzung § 3.1).",
@@ -321,7 +322,7 @@
       "yes": "Ja",
       "no": "Nein",
       "edit": "Ändern",
-      "note": "Mit dem Absenden geht dein Antrag an den Vorstand. Über die Aufnahme entscheidet die Mitgliederversammlung."
+      "note": "Mit dem Absenden geht Ihr Antrag an den Vorstand. Über die Aufnahme entscheidet die Mitgliederversammlung."
     },
     "back": "Zurück",
     "next": "Weiter",
@@ -329,29 +330,29 @@
     "sending": "Wird gesendet …",
     "done": {
       "title": "Danke, {name}!",
-      "text": "Dein Antrag ist eingegangen. Der Vorstand legt ihn der nächsten Mitgliederversammlung vor, die über die Aufnahme entscheidet (Satzung § 3).",
-      "payment": "Nach der Aufnahme zahlst du deinen Beitrag bequem per PayPal oder Überweisung in deinem Mitgliederbereich.",
+      "text": "Ihr Antrag ist eingegangen. Der Vorstand legt ihn der nächsten Mitgliederversammlung vor, die über die Aufnahme entscheidet (Satzung § 3).",
+      "payment": "Nach der Aufnahme zahlen Sie Ihren Beitrag bequem per PayPal oder Überweisung in Ihrem Mitgliederbereich.",
       "activities": "Termine ansehen",
       "home": "Zur Startseite"
     },
     "errors": {
-      "firstNameRequired": "Bitte gib deinen Vornamen an.",
-      "lastNameRequired": "Bitte gib deinen Nachnamen an.",
-      "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse an.",
+      "firstNameRequired": "Bitte geben Sie Ihren Vornamen an.",
+      "lastNameRequired": "Bitte geben Sie Ihren Nachnamen an.",
+      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
       "phoneInvalid": "Bitte nur Ziffern, Leerzeichen und + ( ) - / verwenden.",
-      "birthDateRequired": "Bitte gib dein Geburtsdatum an.",
-      "birthDateInvalid": "Bitte prüfe dein Geburtsdatum.",
+      "birthDateRequired": "Bitte geben Sie Ihr Geburtsdatum an.",
+      "birthDateInvalid": "Bitte prüfen Sie Ihr Geburtsdatum.",
       "tooYoung": "Mitglied werden ist ab 18 Jahren möglich.",
-      "addressRequired": "Bitte gib deine Adresse an.",
+      "addressRequired": "Bitte geben Sie Ihre Adresse an.",
       "tooLong": "Dieser Text ist zu lang.",
-      "feeCategoryRequired": "Bitte wähle eine Beitragsgruppe.",
+      "feeCategoryRequired": "Bitte wählen Sie eine Beitragsgruppe.",
       "livesOrWorksRequired": "Wohnsitz oder Tätigkeit in Kaiserslautern und Umgebung ist Voraussetzung.",
       "guardianConsentRequired": "Bei Minderjährigen ist die Zustimmung des gesetzlichen Vertreters nötig.",
-      "statutesRequired": "Bitte bestätige, dass du die Satzung gelesen hast.",
-      "privacyRequired": "Ohne Einwilligung können wir deinen Antrag nicht bearbeiten.",
+      "statutesRequired": "Bitte bestätigen Sie, dass Sie die Satzung gelesen haben.",
+      "privacyRequired": "Ohne Einwilligung können wir Ihren Antrag nicht bearbeiten.",
       "botCheck": "Die Sicherheitsprüfung hat nicht geklappt. Bitte warten Sie, bis sie abgeschlossen ist, und senden Sie erneut.",
       "limited": "Von diesem Anschluss wurden gerade viele Formulare gesendet. Bitte versuchen Sie es in einer Stunde erneut.",
-      "submitFailed": "Der Antrag konnte gerade nicht gesendet werden. Deine Angaben sind gespeichert: bitte versuche es gleich noch einmal."
+      "submitFailed": "Der Antrag konnte gerade nicht gesendet werden. Ihre Angaben sind gespeichert: Bitte versuchen Sie es gleich noch einmal."
     }
   },
   "MemberFee": {
@@ -446,6 +447,7 @@
     "eyebrow": "Satzung",
     "title": "Unsere Satzung",
     "lead": "Stand vom 11. September 2019. Mit Suche und einer Kurzerklärung zu jedem Paragraphen.",
+    "unavailable": "Die Satzung kann gerade nicht angezeigt werden. Bitte versuchen Sie es in einigen Minuten erneut.",
     "germanBinding": "Nur der deutsche Text ist rechtsverbindlich.",
     "searchLabel": "Satzung durchsuchen",
     "searchPlaceholder": "Satzung durchsuchen …",
@@ -490,6 +492,49 @@
       "body": "Guten Tag {name},\n\nIhr Mitgliedsbeitrag für das Geschäftsjahr {year} ist noch offen: {amount}.\nVerwendungszweck: {reference}\n\nWie Sie zahlen können, steht im Mitgliederbereich unter „Mein Beitrag“. Bitte melden Sie dort auch Ihre Zahlung. Haben Sie schon gezahlt? Dann reicht die Meldung.\n\nViele Grüße\nKGK e.V."
     }
   },
+  "BoardMandates": {
+    "title": "Ämter und Zugänge",
+    "back": "Vorstandsbereich",
+    "loading": "Wird geladen …",
+    "currentTitle": "Aktuelle Ämter",
+    "currentEmpty": "Im Moment ist kein Amt eingetragen.",
+    "pastTitle": "Frühere Ämter",
+    "pastEmpty": "Noch keine.",
+    "readOnly": "Nur der Vorsitz trägt Ämter ein und beendet sie.",
+    "since": "seit {date}",
+    "from": "ab {date}",
+    "period": "{start} bis {end}",
+    "lastDay": "Letzter Tag im Amt",
+    "end": "Amt beenden",
+    "askEnd": "Das Amt „{role}“ von {name} beenden? Die Rechte enden nach dem gewählten Tag.",
+    "newTitle": "Neues Amt eintragen",
+    "newText": "Nach der Wahl eintragen. Ab dem ersten Tag im Amt hat die Person Zugang zum Vorstandsbereich. Vorher muss sie die Erklärung zur Vertraulichkeit unterschreiben.",
+    "member": "Mitglied",
+    "role": "Amt",
+    "choose": "Bitte wählen",
+    "startsOn": "Erster Tag im Amt",
+    "save": "Amt eintragen",
+    "saving": "Wird gespeichert …",
+    "askNew": "{name} als „{role}“ eintragen?",
+    "handover": "Beim Wechsel im Vorsitz zuerst den neuen Vorsitz eintragen, dann das alte Amt beenden.",
+    "resetTitle": "Zwei-Faktor-Anmeldung zurücksetzen",
+    "resetText": "Für Mitglieder, die ihr Handy verloren oder gewechselt haben. Beim nächsten Besuch des Vorstandsbereichs richten sie die Authenticator-App neu ein. Jedes Zurücksetzen wird protokolliert.",
+    "resetCheck": "Prüfen Sie zuerst persönlich oder am Telefon, dass die Bitte wirklich von dieser Person kommt.",
+    "reset": "Zurücksetzen",
+    "resetting": "Wird zurückgesetzt …",
+    "askReset": "Die Zwei-Faktor-Anmeldung von {name} zurücksetzen? Die Person wird überall abgemeldet.",
+    "result": {
+      "recorded": "Das Amt ist eingetragen.",
+      "ended": "Das Ende des Amtes ist eingetragen.",
+      "reset": "Die Zwei-Faktor-Anmeldung ist zurückgesetzt.",
+      "none": "Für diese Person ist keine Zwei-Faktor-Anmeldung eingerichtet.",
+      "invalid": "Bitte prüfen Sie Ihre Angaben.",
+      "duplicate": "Diese Person hat dieses Amt schon.",
+      "keepChair": "Der Verein braucht immer einen Vorsitz. Bitte tragen Sie zuerst den neuen Vorsitz ein, ohne Lücke.",
+      "forbidden": "Dafür fehlt Ihnen das Recht.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    }
+  },
   "BoardSettings": {
     "title": "Einstellungen",
     "back": "Vorstandsbereich",
@@ -517,7 +562,7 @@
       "bic": "BIC (freiwillig)"
     },
     "hints": {
-      "dueDate": "Leer lassen, wenn es keinen festen Termin gibt.",
+      "dueDate": "Nach diesem Tag zählt das laufende Geschäftsjahr als unbezahlt. Zwei unbezahlte Jahre in Folge beenden die Mitgliedschaft (Satzung § 4). Leer lassen, wenn es keinen festen Termin gibt.",
       "referenceTemplate": "'{year}' wird zum Geschäftsjahr, '{name}' zum Namen des Mitglieds.",
       "paypalMeUrl": "Zum Beispiel https://paypal.me/name"
     },
@@ -592,18 +637,18 @@
     "title": "Mein Profil",
     "back": "Mein Bereich",
     "loading": "Wird geladen …",
-    "intro": "Halte deine Daten aktuell. Änderungen gelten sofort.",
-    "noMember": "Zu diesem Konto gibt es keine Mitgliedschaft. Bei Fragen wende dich an den Vorstand.",
+    "intro": "Halten Sie Ihre Daten aktuell. Änderungen gelten sofort.",
+    "noMember": "Zu diesem Konto gibt es keine Mitgliedschaft. Bei Fragen wenden Sie sich bitte an den Vorstand.",
     "phone": "Telefon (freiwillig)",
     "feeCategory": "Beitragsgruppe",
     "feeCategoryHint": "Pro Geschäftsjahr. Ein schon bezahlter Beitrag ändert sich nicht. Der Vorstand kann einen Nachweis verlangen.",
     "save": "Speichern",
     "saving": "Wird gespeichert …",
-    "saved": "Dein Profil ist gespeichert.",
-    "invalid": "Bitte prüfe die markierten Felder.",
-    "error": "Das hat nicht geklappt. Bitte versuche es später noch einmal.",
+    "saved": "Ihr Profil ist gespeichert.",
+    "invalid": "Bitte prüfen Sie die markierten Felder.",
+    "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal.",
     "fixedTitle": "E-Mail und Geburtsdatum",
-    "fixedText": "Mit der E-Mail-Adresse meldest du dich an, und vom Geburtsdatum hängen Regeln der Satzung ab. Ist etwas falsch, schreib bitte dem Vorstand: er korrigiert es."
+    "fixedText": "Mit der E-Mail-Adresse melden Sie sich an, und vom Geburtsdatum hängen Regeln der Satzung ab. Ist etwas falsch, schreiben Sie bitte dem Vorstand: Er korrigiert es."
   },
   "Emails": {
     "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Vereinsregister VR 30581, Amtsgericht Kaiserslautern. Diese E-Mail wurde automatisch von der Website der KGK versendet.",

@@ -52,6 +52,14 @@ values
   ('10000000-0000-0000-0000-00000000000e',
     (select id from public.board_role_types where code = 'president'), '2026-01-01');
 
+-- The chair tests need Pat to be the only current chair. A local database may
+-- hold demo data (supabase/seed): its chair mandates are removed here, inside
+-- the transaction, so the rollback at the end brings them back.
+delete from public.board_roles br
+using public.board_role_types t
+where t.id = br.role_id
+  and t.code = 'president'
+  and br.member_id <> '10000000-0000-0000-0000-00000000000e';
 -- ---------------------------------------------------------------------------
 -- Visitor (not signed in)
 -- ---------------------------------------------------------------------------

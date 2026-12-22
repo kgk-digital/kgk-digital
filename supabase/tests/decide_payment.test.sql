@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
-select plan(16);
+select plan(17);
 
 -- Anna and Ben are members, Tina is the treasurer, Sam is on the board (sport).
 insert into auth.users (id, email, aud, role) values
@@ -84,6 +84,16 @@ select is((select confirmed_by from public.payments where id = '20000000-0000-00
   '00000000-0000-0000-0000-00000000000c'::uuid, 'the payment records who decided');
 select is((select count(*) from public.audit_log where actor = '00000000-0000-0000-0000-00000000000c'
   and table_name = 'payments' and action = 'update'), 3::bigint, 'the audit log records the three decisions');
+
+-- A wrong amount, confirmed all the same: what was due stays the fee.
+insert into public.payments (id, member_id, fiscal_year, method_id, amount, paid_on, state_id)
+select '20000000-0000-0000-0000-000000000004', '10000000-0000-0000-0000-00000000000d', 2026, m.id, 5, '2026-12-01', s.id
+from public.payment_methods m, public.payment_states s where m.code = 'paypal' and s.code = 'declared';
+set local role authenticated;
+select public.decide_payment('20000000-0000-0000-0000-000000000004', true);
+reset role;
+select is((select amount_due from public.memberships where member_id = '10000000-0000-0000-0000-00000000000d' and fiscal_year = 2026),
+  (select (value ->> 'amount')::numeric from public.settings where key = 'fee.worker'), 'the amount due is the fee, not the declared amount');
 
 select * from finish();
 rollback;

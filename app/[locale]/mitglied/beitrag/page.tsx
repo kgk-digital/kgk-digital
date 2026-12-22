@@ -13,7 +13,7 @@ import { Table } from "@/components/ui/Table";
 import type { FeeStatus, PaymentMethod, PaymentState } from "@/domain/fees/declaration";
 import { fiscalYearLabel } from "@/domain/fees/reference";
 import { Link, redirect } from "@/i18n/navigation";
-import { feeRules, getFeeSettings } from "@/lib/fees/settings";
+import { getFeeRules, getFeeSettings } from "@/lib/fees/settings";
 import { currentFiscalYear, getSignedInMemberId, todayInBerlin } from "@/lib/fees/session";
 import { supabaseFeeStore } from "@/lib/fees/store";
 import { getFeeOverview, type FeeYear } from "@/services/fees/feeService";
@@ -146,7 +146,7 @@ async function FeeContent({ locale }: { locale: string }) {
   const overview = await getFeeOverview(memberId, fiscalYear, {
     store: supabaseFeeStore,
     settings,
-    rules: feeRules,
+    rules: await getFeeRules(settings.dueDate),
   });
   if (!overview) redirect({ href: "/mitglied", locale });
   const { years, history } = overview!;
