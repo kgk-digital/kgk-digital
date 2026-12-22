@@ -246,6 +246,7 @@
     "intro": "Alles Wichtige für den Vorstand auf einen Blick.",
     "feesLink": "Mitgliedsbeiträge",
     "settingsLink": "Einstellungen",
+    "mandatesLink": "Ämter und Zugänge",
     "registerLink": "Mitgliederregister",
     "loading": "Wird geladen …",
     "toolsTitle": "Werkzeuge",
@@ -499,6 +500,49 @@
       "body": "Guten Tag {name},\n\nIhr Mitgliedsbeitrag für das Geschäftsjahr {year} ist noch offen: {amount}.\nVerwendungszweck: {reference}\n\nWie Sie zahlen können, steht im Mitgliederbereich unter „Mein Beitrag“. Bitte melden Sie dort auch Ihre Zahlung. Haben Sie schon gezahlt? Dann reicht die Meldung.\n\nViele Grüße\nKGK e.V."
     }
   },
+  "BoardMandates": {
+    "title": "Ämter und Zugänge",
+    "back": "Vorstandsbereich",
+    "loading": "Wird geladen …",
+    "currentTitle": "Aktuelle Ämter",
+    "currentEmpty": "Im Moment ist kein Amt eingetragen.",
+    "pastTitle": "Frühere Ämter",
+    "pastEmpty": "Noch keine.",
+    "readOnly": "Nur der Vorsitz trägt Ämter ein und beendet sie.",
+    "since": "seit {date}",
+    "from": "ab {date}",
+    "period": "{start} bis {end}",
+    "lastDay": "Letzter Tag im Amt",
+    "end": "Amt beenden",
+    "askEnd": "Das Amt „{role}“ von {name} beenden? Die Rechte enden nach dem gewählten Tag.",
+    "newTitle": "Neues Amt eintragen",
+    "newText": "Nach der Wahl eintragen. Ab dem ersten Tag im Amt hat die Person Zugang zum Vorstandsbereich. Vorher muss sie die Erklärung zur Vertraulichkeit unterschreiben.",
+    "member": "Mitglied",
+    "role": "Amt",
+    "choose": "Bitte wählen",
+    "startsOn": "Erster Tag im Amt",
+    "save": "Amt eintragen",
+    "saving": "Wird gespeichert …",
+    "askNew": "{name} als „{role}“ eintragen?",
+    "handover": "Beim Wechsel im Vorsitz zuerst den neuen Vorsitz eintragen, dann das alte Amt beenden.",
+    "resetTitle": "Zwei-Faktor-Anmeldung zurücksetzen",
+    "resetText": "Für Mitglieder, die ihr Handy verloren oder gewechselt haben. Beim nächsten Besuch des Vorstandsbereichs richten sie die Authenticator-App neu ein. Jedes Zurücksetzen wird protokolliert.",
+    "resetCheck": "Prüfen Sie zuerst persönlich oder am Telefon, dass die Bitte wirklich von dieser Person kommt.",
+    "reset": "Zurücksetzen",
+    "resetting": "Wird zurückgesetzt …",
+    "askReset": "Die Zwei-Faktor-Anmeldung von {name} zurücksetzen? Die Person wird überall abgemeldet.",
+    "result": {
+      "recorded": "Das Amt ist eingetragen.",
+      "ended": "Das Ende des Amtes ist eingetragen.",
+      "reset": "Die Zwei-Faktor-Anmeldung ist zurückgesetzt.",
+      "none": "Für diese Person ist keine Zwei-Faktor-Anmeldung eingerichtet.",
+      "invalid": "Bitte prüfen Sie Ihre Angaben.",
+      "duplicate": "Diese Person hat dieses Amt schon.",
+      "keepChair": "Der Verein braucht immer einen Vorsitz. Bitte tragen Sie zuerst den neuen Vorsitz ein, ohne Lücke.",
+      "forbidden": "Dafür fehlt Ihnen das Recht.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    }
+  },
   "BoardSettings": {
     "title": "Einstellungen",
     "back": "Vorstandsbereich",
@@ -526,7 +570,7 @@
       "bic": "BIC (freiwillig)"
     },
     "hints": {
-      "dueDate": "Leer lassen, wenn es keinen festen Termin gibt.",
+      "dueDate": "Nach diesem Tag zählt das laufende Geschäftsjahr als unbezahlt. Zwei unbezahlte Jahre in Folge beenden die Mitgliedschaft (Satzung § 4). Leer lassen, wenn es keinen festen Termin gibt.",
       "referenceTemplate": "'{year}' wird zum Geschäftsjahr, '{name}' zum Namen des Mitglieds.",
       "paypalMeUrl": "Zum Beispiel https://paypal.me/name"
     },

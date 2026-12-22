@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import type { DeclarationError, PaymentMethod } from "@/domain/fees/declaration";
-import { feeRules, getFeeSettings } from "@/lib/fees/settings";
+import { getFeeRules, getFeeSettings } from "@/lib/fees/settings";
 import { currentFiscalYear, getSignedInMemberId, todayInBerlin } from "@/lib/fees/session";
 import { supabaseFeeStore } from "@/lib/fees/store";
 import { declarePayment } from "@/services/fees/feeService";
@@ -28,6 +28,7 @@ export async function declareFeePayment(_previous: DeclareState, formData: FormD
     if (!memberId) return { status: "error" };
 
     const today = todayInBerlin();
+    const settings = await getFeeSettings();
     const result = await declarePayment(
       {
         memberId,
@@ -39,8 +40,8 @@ export async function declareFeePayment(_previous: DeclareState, formData: FormD
       },
       {
         store: supabaseFeeStore,
-        settings: await getFeeSettings(),
-        rules: feeRules,
+        settings,
+        rules: await getFeeRules(settings.dueDate),
         // TODO(#67): e-mail to the treasurer once the e-mail service (PR #29)
         // is merged. Until then open declarations are on the page of the treasurer (#87).
         notifyTreasurer: async () => {},

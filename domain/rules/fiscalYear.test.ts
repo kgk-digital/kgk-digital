@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fiscalYearOf } from "./fiscalYear";
+import { fiscalYearOf, lastCountedFiscalYear } from "./fiscalYear";
 
 const rules = { fiscalYearStartMonth: 10 };
 
@@ -22,5 +22,20 @@ describe("fiscalYearOf", () => {
 
   it("rejects a date that is not in ISO format", () => {
     expect(() => fiscalYearOf("15/11/2026", rules)).toThrow("Invalid ISO date");
+  });
+});
+
+describe("lastCountedFiscalYear", () => {
+  const last = (today: string, dueDate: string | null) => lastCountedFiscalYear(today, dueDate, rules);
+
+  it("counts the running year only after the deadline of the board", () => {
+    expect(last("2027-02-28", "2027-02-28")).toBe(2025);
+    expect(last("2027-03-01", "2027-02-28")).toBe(2026);
+  });
+
+  it("without a deadline for this fiscal year, counts a year when it is over", () => {
+    expect(last("2027-09-30", null)).toBe(2025);
+    expect(last("2027-10-01", null)).toBe(2026);
+    expect(last("2027-11-15", "2027-02-28")).toBe(2026); // deadline of last year, not renewed
   });
 });

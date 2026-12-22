@@ -16,7 +16,7 @@ export const EVENTS_TAG = "events";
 export async function getPublicEvents(): Promise<Activity[]> {
   "use cache";
   cacheTag(EVENTS_TAG);
-  cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
+  cacheLife("minutes"); // stale 5 minutes: stays in the App Shell (card #122)
 
   const supabase = createAnonClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, {
     auth: { persistSession: false },

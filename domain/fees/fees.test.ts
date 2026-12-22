@@ -11,7 +11,7 @@ import { centsToDecimal, euroToCents } from "./money";
 import { fiscalYearLabel, paymentReference } from "./reference";
 
 const member: FeeMember = { admission: "admitted", isHonorary: false, joinedFiscalYear: 2025 };
-const rules = { dormantYearsToExclusion: 2 };
+const rules = { dormantYearsToExclusion: 2, lastCountedYear: 2025 };
 
 describe("money", () => {
   it("counts in cents without rounding errors", () => {
@@ -89,6 +89,14 @@ describe("feeYears", () => {
     expect(years(2024)).toEqual(["2026 excluded"]);
     expect(years(2024, [{ fiscalYear: 2024, state: "declared" }])).toEqual(["2026 excluded"]);
     expect(years(2024, [{ fiscalYear: 2024, state: "confirmed" }])).toEqual(["2025 due", "2026 due"]);
+  });
+
+  it("excludes after the deadline of the board, not before", () => {
+    const after = { ...rules, lastCountedYear: 2026 };
+    const late = { ...member, joinedFiscalYear: 2025 };
+    expect(feeYears(late, 2026, [], rules).map((y) => y.status)).toEqual(["due", "due"]);
+    expect(feeYears(late, 2026, [], after)).toEqual([{ fiscalYear: 2026, status: "excluded" }]);
+    expect(feeYears(late, 2026, [{ fiscalYear: 2025, state: "confirmed" }], after)).toEqual([{ fiscalYear: 2026, status: "due" }]);
   });
 
   it("keeps one line when no fee is owed", () => {

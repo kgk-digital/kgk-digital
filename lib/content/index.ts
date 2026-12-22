@@ -51,7 +51,7 @@ export type {
 export async function getUpcomingActivities(limit: number): Promise<Activity[]> {
   "use cache";
   cacheTag(EVENTS_TAG);
-  cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
+  cacheLife("minutes"); // stale 5 minutes: stays in the App Shell (card #122)
 
   const now = Date.now();
   return (await getPublicEvents()).filter((activity) => Date.parse(activity.startsAt) >= now).slice(0, limit);

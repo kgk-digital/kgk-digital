@@ -1,5 +1,6 @@
-import type { FeeMember, PaymentMethod } from "../../domain/fees/declaration";
+import type { FeeMember, FeeRules, PaymentMethod } from "../../domain/fees/declaration";
 import type { Cents } from "../../domain/fees/money";
+import { memberStatus } from "../../domain/rules/memberStatus";
 import { paymentReference } from "../../domain/fees/reference";
 import type { FeeCategory, FeeSettings } from "./feeService";
 
@@ -63,7 +64,7 @@ function unpaidYearsInARow(member: BoardFeeMember, fiscalYear: number): number {
 
 export async function getBoardFees(
   fiscalYear: number,
-  { store, settings }: { store: BoardFeeStore; settings: FeeSettings },
+  { store, settings, rules }: { store: BoardFeeStore; settings: FeeSettings; rules: FeeRules },
 ): Promise<BoardFees> {
   const [members, declarations] = await Promise.all([store.getMembers(), store.getOpenDeclarations()]);
   const byId = new Map(members.map((member) => [member.id, member]));
@@ -81,6 +82,10 @@ export async function getBoardFees(
   // Someone who declared this year's fee waits for the treasurer: no reminder.
   const declared = new Set(declarations.filter((d) => d.fiscalYear === fiscalYear).map((d) => d.memberId));
 
+  // Excluded: no fee and no reminder, coming back needs a new application (§ 4 (1)).
+  const isExcluded = (member: BoardFeeMember) =>
+    memberStatus({ ...member, paidFiscalYears: new Set(member.paidFiscalYears) }, fiscalYear, rules, rules.lastCountedYear) === "excluded";
+
   const unpaid = members
     .filter(
       (member) =>
@@ -88,7 +93,8 @@ export async function getBoardFees(
         !member.isHonorary &&
         member.joinedFiscalYear <= fiscalYear &&
         !member.paidFiscalYears.includes(fiscalYear) &&
-        !declared.has(member.id),
+        !declared.has(member.id) &&
+        !isExcluded(member),
     )
     .map((member) => ({
       memberId: member.id,
