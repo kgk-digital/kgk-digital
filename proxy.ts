@@ -2,6 +2,7 @@ import createMiddleware from 'next-intl/middleware';
 import {NextResponse, type NextRequest} from 'next/server';
 import {routing} from './i18n/routing';
 import {updateSession} from './lib/supabase/proxy';
+import {checkAccess} from './services/auth/secondStep';
 
 const handleI18n = createMiddleware(routing);
 
@@ -24,18 +25,19 @@ export default async function proxy(request: NextRequest) {
   if (!match && !hasSessionCookie(request)) return response;
 
   // 2. Session: verify it and refresh it if it has expired.
-  const {claims, nextLevel} = await updateSession(request, response);
+  const {claims, loadUser} = await updateSession(request, response);
 
   // 3. Protected page without a valid session: go to the sign-in page.
-  if (match && !claims) return redirectKeepingCookies(`/${match[1]}/anmelden`, request, response);
+  if (!match) return response;
+  if (!claims) return redirectKeepingCookies(`/${match[1]}/anmelden`, request, response);
 
   // 4. Second factor (TOTP, specs § 6): signed in with the e-mail link only (aal1)
   //    - the board area always needs the code (aal2);
   //    - a user who has set up 2FA must also enter it for the member area.
   //    The 2FA page sends members without a board role on to /mitglied.
-  if (match && claims?.aal !== 'aal2' && (match[2] === 'vorstand' || nextLevel === 'aal2')) {
-    return redirectKeepingCookies(`/${match[1]}/zwei-faktor`, request, response);
-  }
+  const access = await checkAccess(match[2] as 'mitglied' | 'vorstand', claims.aal, loadUser);
+  if (access === 'signIn') return redirectKeepingCookies(`/${match[1]}/anmelden`, request, response);
+  if (access === 'secondStep') return redirectKeepingCookies(`/${match[1]}/zwei-faktor`, request, response);
 
   return response;
 }
