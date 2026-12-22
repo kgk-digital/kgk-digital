@@ -8,7 +8,7 @@ import type { SettingsValue } from "@/services/settings/settingsForm";
 
 // The only place that reads the table settings (specs § 2.2, cards #61 / #92).
 
-// Public values are cached for 60 seconds; saving a setting clears this tag.
+// Public values are computed again every minute; saving a setting clears this tag.
 export const SETTINGS_TAG = "settings";
 
 const fee = z.object({ amount: z.number().positive() });
@@ -41,7 +41,9 @@ const publicFees = schema.pick({ "fee.student": true, "fee.worker": true });
 export async function getPublicFees(): Promise<{ student: number; worker: number } | null> {
   "use cache";
   cacheTag(SETTINGS_TAG);
-  cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
+  // "minutes": stale 5 minutes. Below that, Next.js leaves the value out of the
+  // App Shell and the home page is no longer instant (card #122).
+  cacheLife("minutes");
 
   // No session here: a cached value is shared by all visitors.
   const supabase = createAnonClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, {
