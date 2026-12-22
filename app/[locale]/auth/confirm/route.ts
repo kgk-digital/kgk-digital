@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { createClient } from "@/lib/supabase/server";
+import { hasVerifiedFactor } from "@/services/auth/secondStep";
 
 // The magic link of the e-mail lands here (card #66):
 // /<locale>/auth/confirm?token_hash=...&type=email
@@ -17,12 +18,12 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 
   if (tokenHash && type === "email") {
     const supabase = await createClient();
-    const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
+    const { data, error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
     if (!error) {
       // Board members (and anyone who has set up 2FA) go on to the second step.
       const { data: isBoardMember } = await supabase.rpc("is_board_member");
-      const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-      const next = isBoardMember === true || aal?.nextLevel === "aal2" ? "zwei-faktor" : "mitglied";
+      const has2fa = data.user !== null && hasVerifiedFactor(data.user);
+      const next = isBoardMember === true || has2fa ? "zwei-faktor" : "mitglied";
       return NextResponse.redirect(new URL(`/${locale}/${next}`, request.url));
     }
     console.error("auth/confirm: link refused", error.code, error.message);

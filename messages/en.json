@@ -13,7 +13,7 @@
     },
     "figures": {
       "founded": "founded",
-      "upcoming": "upcoming events",
+      "upcoming": "{count, plural, one {upcoming event} other {upcoming events}}",
       "languages": "languages: DE · FR · EN",
       "fee": "annual fee for students"
     },
@@ -77,6 +77,9 @@
     "newcomers": "New in town",
     "statutes": "Statutes",
     "contact": "Contact",
+    "signIn": "Sign in",
+    "memberArea": "My area",
+    "board": "Board",
     "join": "Join us"
   },
   "Footer": {
@@ -611,7 +614,8 @@
     "intro": "All members and applications. The status is for the current fiscal year and is computed from the admission and the fees (statutes § 4).",
     "search": "Search a name or email",
     "export": "CSV export",
-    "exportHint": "The export contains every member with the chosen status, whatever you searched for. This is personal data: use it only for the association, then delete it.",
+    "exportReminder": "Personal data of the KGK e.V.: use for the association only, do not pass on, delete after use.",
+    "exportHint": "The export contains every member with the chosen status, whatever you searched for. This is personal data: use it only for the association, then delete it. Every export is logged.",
     "count": "{count, plural, =0 {Nobody found} one {# person} other {# people}}",
     "name": "Name",
     "lastName": "Last name",

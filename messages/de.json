@@ -13,7 +13,7 @@
     },
     "figures": {
       "founded": "gegründet",
-      "upcoming": "kommende Termine",
+      "upcoming": "{count, plural, one {kommender Termin} other {kommende Termine}}",
       "languages": "Sprachen: DE · FR · EN",
       "fee": "Jahresbeitrag für Studierende"
     },
@@ -77,6 +77,9 @@
     "newcomers": "Neu in KL",
     "statutes": "Satzung",
     "contact": "Kontakt",
+    "signIn": "Anmelden",
+    "memberArea": "Mein Bereich",
+    "board": "Vorstand",
     "join": "Mitglied werden"
   },
   "Footer": {
@@ -611,7 +614,8 @@
     "intro": "Alle Mitglieder und Anträge. Der Status gilt für das laufende Geschäftsjahr und wird aus Aufnahme und Beiträgen berechnet (Satzung § 4).",
     "search": "Name oder E-Mail suchen",
     "export": "CSV-Export",
-    "exportHint": "Der Export enthält alle Mitglieder mit dem gewählten Status, unabhängig von der Suche. Es sind persönliche Daten: bitte nur für die Vereinsarbeit verwenden und danach löschen.",
+    "exportReminder": "Personenbezogene Daten der KGK e.V.: nur für Vereinszwecke verwenden, nicht weitergeben, nach Gebrauch löschen.",
+    "exportHint": "Der Export enthält alle Mitglieder mit dem gewählten Status, unabhängig von der Suche. Es sind persönliche Daten: bitte nur für die Vereinsarbeit verwenden und danach löschen. Jeder Export wird protokolliert.",
     "count": "{count, plural, =0 {Keine Person gefunden} one {# Person} other {# Personen}}",
     "name": "Name",
     "lastName": "Nachname",
