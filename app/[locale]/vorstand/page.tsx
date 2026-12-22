@@ -31,10 +31,11 @@ async function BoardDashboard({ locale }: { locale: string }) {
 
   const t = await getTranslations("BoardArea");
   // Rights come from board_roles (never a list of e-mails in the code).
-  const [managesFees, seesFees, managesEvents] = await Promise.all([
+  const [managesFees, seesFees, managesEvents, managesAccess] = await Promise.all([
     hasBoardRole("treasurer", "president"),
     hasBoardRole("treasurer", "president", "auditor"),
     canManageEvents(),
+    hasBoardRole("president", "vice"),
   ]);
   const dashboard = await getBoardDashboard({ canDecidePayments: managesFees });
 
@@ -44,6 +45,7 @@ async function BoardDashboard({ locale }: { locale: string }) {
     { href: "/vorstand/beitraege", label: t("feesLink"), show: managesFees },
     { href: "/vorstand/einstellungen", label: t("settingsLink"), show: managesFees },
     { href: "/vorstand/aktivitaeten", label: t("eventsLink"), show: managesEvents },
+    { href: "/vorstand/aemter", label: t("mandatesLink"), show: managesAccess },
   ].filter((tool) => tool.show);
 
   return (

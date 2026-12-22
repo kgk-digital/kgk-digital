@@ -15,6 +15,8 @@ export function memberStatus(
   member: MemberStatusInput,
   fiscalYear: number,
   rules: Pick<Rules, "dormantYearsToExclusion">,
+  // Later years are not over yet: an unpaid one makes dormant, never excluded.
+  lastCountedYear = fiscalYear,
 ): MemberStatus | null {
   if (fiscalYear < member.joinedFiscalYear) return null;
   if (member.admission === "pending") return "pending";
@@ -25,7 +27,7 @@ export function memberStatus(
   // consecutive fiscal years, a later payment does not bring them back. Coming
   // back requires a new written application, which starts a new membership.
   let unpaidInARow = 0;
-  for (let year = member.joinedFiscalYear; year <= fiscalYear; year++) {
+  for (let year = member.joinedFiscalYear; year <= Math.min(fiscalYear, lastCountedYear); year++) {
     if (member.paidFiscalYears.has(year)) {
       unpaidInARow = 0;
     } else {

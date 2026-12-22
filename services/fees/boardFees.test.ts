@@ -31,6 +31,7 @@ function declaration(memberId: string, overrides: Partial<OpenDeclaration> = {})
 function fees(members: BoardFeeMember[], declarations: OpenDeclaration[] = []) {
   return getBoardFees(2026, {
     settings,
+    rules: { dormantYearsToExclusion: 2, lastCountedYear: 2025 },
     store: { getMembers: async () => members, getOpenDeclarations: async () => declarations },
   });
 }
@@ -76,9 +77,14 @@ describe("unpaid members", () => {
   it("counts the unpaid years in a row and puts the longest first", async () => {
     const { unpaid } = await fees([
       member("Anna", { joinedFiscalYear: 2023, paidFiscalYears: [2023, 2025] }),
-      member("Ben", { joinedFiscalYear: 2023, paidFiscalYears: [2023] }),
+      member("Ben", { joinedFiscalYear: 2024, paidFiscalYears: [2024] }),
     ]);
-    expect(unpaid.map((m) => [m.firstName, m.unpaidYears])).toEqual([["Ben", 3], ["Anna", 1]]);
+    expect(unpaid.map((m) => [m.firstName, m.unpaidYears])).toEqual([["Ben", 2], ["Anna", 1]]);
+  });
+
+  it("does not remind an excluded member (statute § 4 (1))", async () => {
+    const { unpaid } = await fees([member("Tom", { joinedFiscalYear: 2023, paidFiscalYears: [2023] })]);
+    expect(unpaid).toEqual([]);
   });
 });
 

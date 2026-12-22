@@ -11,7 +11,7 @@ import { fiscalYearLabel } from "@/domain/fees/reference";
 import { Link, redirect } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { canManageFees, supabaseBoardFeeStore } from "@/lib/fees/boardStore";
-import { getFeeSettings } from "@/lib/fees/settings";
+import { getFeeRules, getFeeSettings } from "@/lib/fees/settings";
 import { currentFiscalYear } from "@/lib/fees/today";
 import { createClient } from "@/lib/supabase/server";
 import { getBoardFees, type UnpaidMember } from "@/services/fees/boardFees";
@@ -60,9 +60,11 @@ async function BoardFeesContent({ locale }: { locale: string }) {
 
   const fiscalYear = currentFiscalYear();
   const year = fiscalYearLabel(fiscalYear);
+  const settings = await getFeeSettings();
   const { open, unpaid } = await getBoardFees(fiscalYear, {
     store: supabaseBoardFeeStore,
-    settings: await getFeeSettings(),
+    settings,
+    rules: await getFeeRules(settings.dueDate),
   });
   const unpaidWithTexts = await Promise.all(
     unpaid.map(async (member) => ({ member, texts: await reminderTexts(member, year) })),
