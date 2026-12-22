@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { AccountMenu } from "./AccountMenu";
 import { MainNav } from "./MainNav";
 import logo from "@/public/logo.png";
 
@@ -12,9 +13,9 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur-md">
-      <div className="relative mx-auto flex min-h-[72px] w-full max-w-[1200px] items-center gap-3.5 px-4 sm:px-6">
+      <div className="relative mx-auto flex min-h-[72px] w-full max-w-[1280px] items-center gap-3.5 px-4 sm:px-6">
         {/* min-w-0: on a phone the name may shrink (tagline on 2 lines) so the menu button stays visible. */}
-        <Link href="/" className="flex min-w-0 items-center gap-3 no-underline min-[1120px]:flex-none">
+        <Link href="/" className="flex min-w-0 items-center gap-3 no-underline xl:flex-none">
           {/* alt="": the name next to it already says what the link is. */}
           <Image src={logo} alt="" width={46} height={45} priority className="flex-none" />
           <span className="min-w-0">
@@ -23,13 +24,13 @@ export function SiteHeader() {
             </span>
             {/* Hidden when the navigation is on one line: brand + 8 links + switcher
                 do not fit in 1200px with it (French needs ~1270px). */}
-            <span className="block text-[11.5px] leading-snug text-muted min-[1120px]:hidden">
+            <span className="block text-[11.5px] leading-snug text-muted xl:hidden">
               {t("tagline")}
             </span>
           </span>
         </Link>
 
-        <MainNav />
+        <MainNav account={<AccountMenu />} />
       </div>
     </header>
   );
