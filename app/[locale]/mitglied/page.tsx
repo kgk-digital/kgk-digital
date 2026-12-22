@@ -9,9 +9,11 @@ import { Button, buttonClasses } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Link, redirect } from "@/i18n/navigation";
 import { getNextAssembly } from "@/lib/assemblies/next";
+import { getMemberEvents } from "@/lib/events/member";
 import { getMySituation } from "@/lib/membership/dashboard";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "./actions";
+import { MemberEventList } from "./aktivitaeten/MemberEventList";
 import { MemberDashboard } from "./MemberDashboard";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -31,11 +33,13 @@ async function MemberContent({ locale }: { locale: string }) {
   // Checked again here: a page must never rely on the proxy alone.
   if (!data?.claims) return redirect({ href: "/anmelden", locale });
 
-  const [situation, assembly, board] = await Promise.all([
+  const [situation, assembly, board, events] = await Promise.all([
     getMySituation(),
     getNextAssembly(),
     supabase.rpc("is_board_member"),
+    getMemberEvents(),
   ]);
+  const myEvents = events.filter((event) => event.registered);
 
   return (
     <>
@@ -50,14 +54,22 @@ async function MemberContent({ locale }: { locale: string }) {
         <ul className="flex flex-wrap gap-3">
           {situation && (
             <>
-              <li>
-                <Link href="/mitglied/beitrag" className={buttonClasses()}>
-                  {t("feeLink")}
-                </Link>
-              </li>
+              {/* Nothing to pay before the admission (statute § 5). */}
+              {situation.status !== "pending" && situation.status !== "rejected" && (
+                <li>
+                  <Link href="/mitglied/beitrag" className={buttonClasses()}>
+                    {t("feeLink")}
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link href="/mitglied/profil" className={buttonClasses()}>
                   {t("profileLink")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/mitglied/aktivitaeten" className={buttonClasses()}>
+                  {t("eventsLink")}
                 </Link>
               </li>
             </>
@@ -73,7 +85,13 @@ async function MemberContent({ locale }: { locale: string }) {
       </nav>
 
       {situation ? (
-        <MemberDashboard situation={situation} assembly={assembly} />
+        <>
+          <MemberDashboard situation={situation} assembly={assembly} />
+          <section>
+            <h2 className="mb-3 text-xl">{t("events.title")}</h2>
+            {myEvents.length > 0 ? <MemberEventList events={myEvents} /> : <p className="text-muted">{t("events.none")}</p>}
+          </section>
+        </>
       ) : (
         <Alert tone="info">{t("noMember")}</Alert>
       )}

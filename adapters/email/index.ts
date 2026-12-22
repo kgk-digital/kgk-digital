@@ -20,23 +20,20 @@ export function getEmailSender(): EmailSender {
   return RESEND_API_KEY && EMAIL_FROM ? createResendSender(RESEND_API_KEY, EMAIL_FROM) : skippingSender;
 }
 
-// One line per e-mail in email_log (card #119): never the text of the e-mail.
+// One line per e-mail in the table email_log. The table is closed to everyone,
+// so the server writes it with the secret key.
 export const emailLog: EmailLog = {
-  async record(entry) {
-    const admin = createAdminClient();
-    const { data: status, error: statusError } = await admin
-      .from("email_statuses")
-      .select("id")
-      .eq("code", entry.status)
-      .single();
-    if (statusError) throw new Error(`email status ${entry.status}: ${statusError.message}`);
-    const { error } = await admin.from("email_log").insert({
-      template: entry.template,
-      locale: entry.locale,
-      recipient_email: entry.recipient,
-      provider_id: entry.providerId,
-      status_id: status.id,
-      sent_at: entry.status === "sent" ? entry.sentAt.toISOString() : null,
+  async record({ template, recipient, locale, status, providerId, sentAt }) {
+    const supabase = createAdminClient();
+    const { data, error: statusError } = await supabase.from("email_statuses").select("id").eq("code", status).single();
+    if (statusError) throw new Error(`email status lookup failed: ${statusError.code} ${statusError.message}`);
+    const { error } = await supabase.from("email_log").insert({
+      template,
+      recipient_email: recipient,
+      locale,
+      status_id: data.id,
+      provider_id: providerId,
+      sent_at: status === "sent" ? sentAt.toISOString() : null,
     });
     if (error) throw new Error(`email_log insert failed: ${error.code} ${error.message}`);
   },

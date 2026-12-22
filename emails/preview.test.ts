@@ -16,6 +16,14 @@ const samples: { [T in keyof EmailData]: EmailData[T] } = {
     feeCategory: "student",
   },
   "application-already-known": { signInUrl: "https://kgk-ev.com/de/anmelden" },
+  "application-decided": { firstName: "Lea", admitted: true, signInUrl: "https://kgk-ev.com/de/anmelden" },
+  "assembly-invitation": {
+    firstName: "Lea",
+    title: { de: "Ordentliche Versammlung", fr: "Assemblée ordinaire", en: null },
+    agenda: { de: "1. Begrüßung\n2. Bericht der Kasse", fr: "1. Accueil\n2. Rapport de la trésorerie", en: null },
+    location: "Rathaus Kaiserslautern",
+    heldAt: "2027-01-16T14:00:00Z",
+  },
   "contact-received": {
     kind: "contact",
     name: "Anna Mbarga",

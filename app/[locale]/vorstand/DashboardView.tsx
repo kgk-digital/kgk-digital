@@ -4,13 +4,6 @@ import { Card } from "@/components/ui/Card";
 import { Link } from "@/i18n/navigation";
 import type { Dashboard } from "@/services/board/dashboard";
 
-// Where each alert leads.
-const alertLinks = {
-  payments: "/vorstand/beitraege",
-  applications: "/vorstand/mitglieder",
-  invitation: null,
-} as const;
-
 function Figure({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <Card className="p-5">
@@ -23,7 +16,16 @@ function Figure({ label, value, hint }: { label: string; value: string; hint?: s
 
 // Alerts and key figures of the board (card #84). `showFees`: only treasurer,
 // chair and auditors see money (client decision of 17.12.2026).
-export function DashboardView({ dashboard, year, showFees }: { dashboard: Dashboard; year: string; showFees: boolean }) {
+// `applicationsHref`: the decisions, or the register for those who only read.
+export function DashboardView({ dashboard, year, showFees, applicationsHref, managesAssemblies }: {
+  dashboard: Dashboard;
+  year: string;
+  showFees: boolean;
+  applicationsHref: string;
+  managesAssemblies: boolean;
+}) {
+  // Where each alert leads.
+  const alertLinks = { payments: "/vorstand/beitraege", applications: applicationsHref, invitation: managesAssemblies ? "/vorstand/versammlungen" : null };
   const t = useTranslations("BoardArea");
   const format = useFormatter();
   const euros = (cents: number) =>
@@ -47,7 +49,7 @@ export function DashboardView({ dashboard, year, showFees }: { dashboard: Dashbo
                     : t(`alerts.${alert.kind}`, { count: alert.count })}{" "}
                   {href && (
                     <Link href={href} className="font-semibold underline">
-                      {t(`alertLinks.${alert.kind as "payments" | "applications"}`)}
+                      {t(`alertLinks.${alert.kind}`)}
                     </Link>
                   )}
                 </Alert>

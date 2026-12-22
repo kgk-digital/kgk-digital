@@ -5,7 +5,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(27);
+select plan(29);
 
 -- Anna: member. Nora: application pending. Sam: sport. Sara: secretary general.
 insert into auth.users (id, email, aud, role) values
@@ -110,10 +110,15 @@ select lives_ok($$update public.events set title_de = 'Test 1' where id = '20000
   'sport changes an event');
 select is_empty($$update public.assemblies set title_de = 'x' returning id$$, 'sport changes no assembly');
 
--- Secretary general
+-- Secretary general, without and with the second factor
+select pg_temp.act_as('d', 'aal1');
+select is_empty($$update public.events set title_de = 'x' returning id$$, 'secretary without 2FA changes no event');
 select pg_temp.act_as('d', 'aal2');
-select is((select count(*)::int from public.registrations), 0, 'secretary does not read the registrations (guest e-mails)');
-select is_empty($$update public.events set title_de = 'x' returning id$$, 'secretary changes no event');
+select is((select count(*)::int from public.registrations where event_id = '20000000-0000-0000-0000-000000000001'), 2,
+  'secretary reads all registrations, like the whole board');
+select isnt_empty($$update public.events set title_de = 'Test 1' where id = '20000000-0000-0000-0000-000000000001' returning id$$,
+  'secretary changes an event');
+select isnt_empty($$delete from public.events where id = '20000000-0000-0000-0000-000000000003' returning id$$, 'secretary deletes an event');
 select isnt_empty($$update public.assemblies set location = 'Rathaus' returning id$$, 'secretary changes an assembly');
 select is((select count(*)::int from public.attendance), 2, 'secretary reads the attendance of everyone');
 

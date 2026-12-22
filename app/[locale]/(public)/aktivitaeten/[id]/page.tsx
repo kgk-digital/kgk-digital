@@ -8,18 +8,13 @@ import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { Link } from "@/i18n/navigation";
 import { berlinDate, formatMonth, monthOf, placesLeft } from "@/lib/calendar";
-import { getPublicActivity, getPublicActivityIds } from "@/lib/content";
+import { getPublicActivity } from "@/lib/content";
 
 type Params = Promise<{ locale: string; id: string }>;
 
 // The whole page depends on the activity: no placeholder to show first. A
 // blocking route also keeps a real 404 status for an unknown or members-only id.
 export const instant = false;
-
-export async function generateStaticParams() {
-  const ids = await getPublicActivityIds();
-  return ids.map((id) => ({ id }));
-}
 
 export async function generateMetadata({
   params,
@@ -136,6 +131,13 @@ export default async function ActivityPage({ params }: { params: Params }) {
                     <p className="mt-3 text-sm text-muted">{t("signUpSoon")}</p>
                   )}
                 </>
+              )}
+              {left !== 0 && startsAt > new Date() && (
+                <p className="mt-3">
+                  <Link href="/mitglied/aktivitaeten" className="font-semibold text-brand-600 underline">
+                    {t("memberSignUp")}
+                  </Link>
+                </p>
               )}
             </div>
           </article>

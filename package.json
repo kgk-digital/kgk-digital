@@ -16,7 +16,8 @@
     "db:status": "supabase status",
     "db:reset": "supabase db reset",
     "db:env": "node scripts/db-env.mjs",
-    "db:test": "supabase test db"
+    "db:test": "supabase test db",
+    "members:import": "tsx scripts/import-members.mts"
   },
   "dependencies": {
     "@react-email/components": "^1.0.12",
@@ -40,6 +41,7 @@
     "husky": "^9.1.7",
     "supabase": "^3.5.0",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^5.1.2"
   }
