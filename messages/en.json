@@ -13,7 +13,7 @@
     },
     "figures": {
       "founded": "founded",
-      "upcoming": "upcoming events",
+      "upcoming": "{count, plural, one {upcoming event} other {upcoming events}}",
       "languages": "languages: DE · FR · EN",
       "fee": "annual fee for students"
     },
@@ -275,7 +275,8 @@
       "collected": "Fees received",
       "expected": "Fees expected",
       "expectedHint": "received and still open"
-    }
+    },
+    "eventsLink": "Manage activities"
   },
   "JoinPage": {
     "eyebrow": "Join",
@@ -775,5 +776,87 @@
     "disclaimer": "These tips are for guidance only. Always check rules and deadlines with the official offices.",
     "mentoringTitle": "Request a mentor",
     "mentoringText": "A KGK member supports you during your first weeks."
+  },
+  "BoardEvents": {
+    "title": "Manage activities",
+    "back": "Board area",
+    "new": "New activity",
+    "edit": "Edit activity",
+    "intro": "Create and change activities, and see who is coming.",
+    "none": "There is no activity yet.",
+    "notFound": "This activity does not exist (any more).",
+    "public": "Public",
+    "membersOnly": "Members only",
+    "ofCapacity": "{taken} of {capacity}",
+    "columns": {
+      "event": "Activity",
+      "date": "Start",
+      "visibility": "Visible to",
+      "participants": "Sign-ups",
+      "status": "Status"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "published": "Published",
+      "cancelled": "Cancelled",
+      "completed": "Completed"
+    },
+    "languages": {
+      "de": "German",
+      "fr": "French",
+      "en": "English"
+    },
+    "fields": {
+      "starts_at": "Start",
+      "ends_at": "End (optional)",
+      "location": "Place",
+      "capacity": "Places available",
+      "category": "Category",
+      "status": "Status",
+      "is_public": "Public: guests also see this activity on the website",
+      "title_de": "Title in German",
+      "title_fr": "Title in French (optional)",
+      "title_en": "Title in English (optional)",
+      "description_de": "Description in German",
+      "description_fr": "Description in French",
+      "description_en": "Description in English"
+    },
+    "hints": {
+      "capacity": "Leave empty if there is no limit.",
+      "languages": "If a translation is missing, visitors see the German text."
+    },
+    "errors": {
+      "required": "Please fill in this field.",
+      "tooLong": "This text is too long.",
+      "date": "Please enter a valid date and time.",
+      "endBeforeStart": "The end is before the start.",
+      "capacity": "Please enter a number between 1 and 9999.",
+      "choice": "Please choose a value."
+    },
+    "save": "Save",
+    "saving": "Saving …",
+    "result": {
+      "saved": "Saved.",
+      "invalid": "Please check the marked fields.",
+      "forbidden": "You may not change this activity, or it no longer exists.",
+      "error": "That did not work. Please try again later."
+    },
+    "participants": {
+      "title": "{count, plural, =0 {Sign-ups} one {# sign-up} other {# sign-ups}}",
+      "none": "Nobody has signed up yet.",
+      "name": "Name",
+      "email": "E-mail",
+      "since": "Signed up on",
+      "guest": "{name} (guest)"
+    },
+    "delete": {
+      "title": "Delete activity",
+      "confirm": "Yes, delete this activity for good",
+      "button": "Delete",
+      "unconfirmed": "Please confirm.",
+      "has_participants": "People have already signed up. Set the status to “Cancelled” instead of deleting the activity.",
+      "refused": "You may not delete this activity, or it no longer exists.",
+      "error": "That did not work. Please try again later."
+    }
   }
 }

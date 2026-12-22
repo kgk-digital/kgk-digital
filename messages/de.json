@@ -13,7 +13,7 @@
     },
     "figures": {
       "founded": "gegründet",
-      "upcoming": "kommende Termine",
+      "upcoming": "{count, plural, one {kommender Termin} other {kommende Termine}}",
       "languages": "Sprachen: DE · FR · EN",
       "fee": "Jahresbeitrag für Studierende"
     },
@@ -275,7 +275,8 @@
       "collected": "Beiträge eingegangen",
       "expected": "Beiträge erwartet",
       "expectedHint": "eingegangen und offen"
-    }
+    },
+    "eventsLink": "Aktivitäten verwalten"
   },
   "JoinPage": {
     "eyebrow": "Mitglied werden",
@@ -775,5 +776,87 @@
     "disclaimer": "Diese Hinweise dienen der Orientierung. Regeln und Fristen bitte immer bei den offiziellen Stellen prüfen.",
     "mentoringTitle": "Patenschaft anfragen",
     "mentoringText": "Ein KGK-Mitglied begleitet Sie in den ersten Wochen."
+  },
+  "BoardEvents": {
+    "title": "Aktivitäten verwalten",
+    "back": "Vorstandsbereich",
+    "new": "Neue Aktivität",
+    "edit": "Aktivität bearbeiten",
+    "intro": "Aktivitäten anlegen und ändern und sehen, wer teilnimmt.",
+    "none": "Es gibt noch keine Aktivität.",
+    "notFound": "Diese Aktivität gibt es nicht (mehr).",
+    "public": "Öffentlich",
+    "membersOnly": "Nur Mitglieder",
+    "ofCapacity": "{taken} von {capacity}",
+    "columns": {
+      "event": "Aktivität",
+      "date": "Beginn",
+      "visibility": "Sichtbar für",
+      "participants": "Anmeldungen",
+      "status": "Status"
+    },
+    "statuses": {
+      "draft": "Entwurf",
+      "published": "Veröffentlicht",
+      "cancelled": "Abgesagt",
+      "completed": "Abgeschlossen"
+    },
+    "languages": {
+      "de": "Deutsch",
+      "fr": "Französisch",
+      "en": "Englisch"
+    },
+    "fields": {
+      "starts_at": "Beginn",
+      "ends_at": "Ende (freiwillig)",
+      "location": "Ort",
+      "capacity": "Plätze",
+      "category": "Kategorie",
+      "status": "Status",
+      "is_public": "Öffentlich: auch Gäste sehen diese Aktivität auf der Website",
+      "title_de": "Titel auf Deutsch",
+      "title_fr": "Titel auf Französisch (freiwillig)",
+      "title_en": "Titel auf Englisch (freiwillig)",
+      "description_de": "Beschreibung auf Deutsch",
+      "description_fr": "Beschreibung auf Französisch",
+      "description_en": "Beschreibung auf Englisch"
+    },
+    "hints": {
+      "capacity": "Leer lassen, wenn es keine Grenze gibt.",
+      "languages": "Fehlt eine Übersetzung, sehen Besucher den deutschen Text."
+    },
+    "errors": {
+      "required": "Bitte ausfüllen.",
+      "tooLong": "Dieser Text ist zu lang.",
+      "date": "Bitte geben Sie ein gültiges Datum mit Uhrzeit ein.",
+      "endBeforeStart": "Das Ende liegt vor dem Beginn.",
+      "capacity": "Bitte geben Sie eine Zahl zwischen 1 und 9999 ein.",
+      "choice": "Bitte wählen Sie einen Eintrag aus."
+    },
+    "save": "Speichern",
+    "saving": "Wird gespeichert …",
+    "result": {
+      "saved": "Gespeichert.",
+      "invalid": "Bitte prüfen Sie die markierten Felder.",
+      "forbidden": "Sie dürfen diese Aktivität nicht ändern, oder es gibt sie nicht mehr.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    },
+    "participants": {
+      "title": "{count, plural, =0 {Anmeldungen} one {# Anmeldung} other {# Anmeldungen}}",
+      "none": "Noch hat sich niemand angemeldet.",
+      "name": "Name",
+      "email": "E-Mail",
+      "since": "Angemeldet am",
+      "guest": "{name} (Gast)"
+    },
+    "delete": {
+      "title": "Aktivität löschen",
+      "confirm": "Ja, diese Aktivität endgültig löschen",
+      "button": "Löschen",
+      "unconfirmed": "Bitte bestätigen Sie das Löschen.",
+      "has_participants": "Es gibt schon Anmeldungen. Setzen Sie den Status auf „Abgesagt“, statt die Aktivität zu löschen.",
+      "refused": "Sie dürfen diese Aktivität nicht löschen, oder es gibt sie nicht mehr.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    }
   }
 }
