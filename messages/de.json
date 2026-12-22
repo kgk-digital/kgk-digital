@@ -13,7 +13,7 @@
     },
     "figures": {
       "founded": "gegründet",
-      "upcoming": "kommende Termine",
+      "upcoming": "{count, plural, one {kommender Termin} other {kommende Termine}}",
       "languages": "Sprachen: DE · FR · EN",
       "fee": "Jahresbeitrag für Studierende"
     },

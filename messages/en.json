@@ -13,7 +13,7 @@
     },
     "figures": {
       "founded": "founded",
-      "upcoming": "upcoming events",
+      "upcoming": "{count, plural, one {upcoming event} other {upcoming events}}",
       "languages": "languages: DE · FR · EN",
       "fee": "annual fee for students"
     },

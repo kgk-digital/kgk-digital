@@ -13,7 +13,7 @@
     },
     "figures": {
       "founded": "fondation",
-      "upcoming": "activités à venir",
+      "upcoming": "{count, plural, one {activité à venir} other {activités à venir}}",
       "languages": "langues : DE · FR · EN",
       "fee": "cotisation annuelle étudiant"
     },
