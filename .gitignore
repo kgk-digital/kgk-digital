@@ -34,6 +34,9 @@ yarn-error.log*
 .env*
 !.env.example
 
+# member lists: personal data (docs/import-members.md)
+/import/
+
 # vercel
 .vercel
 
