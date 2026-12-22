@@ -68,3 +68,13 @@ export async function getContactDetails(): Promise<Map<string, ContactDetails>> 
   const rows = data as { member_id: string; phone: string | null; address: string }[];
   return new Map(rows.map((row) => [row.member_id, { phone: row.phone ?? "", address: row.address }]));
 }
+
+// Log entry of a CSV export (card #114), with the session of the board member.
+// Throws when it cannot be written: then the file is not sent.
+export async function logExport(statusFilter: string, withContacts: boolean): Promise<void> {
+  const { error } = await (await createClient()).rpc("log_member_export", {
+    p_status_filter: statusFilter,
+    p_with_contacts: withContacts,
+  });
+  if (error) throw new Error(`export log failed: ${error.code} ${error.message}`);
+}
