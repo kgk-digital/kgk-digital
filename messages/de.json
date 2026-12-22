@@ -213,7 +213,7 @@
     "attendance": {
       "title": "Anwesenheit",
       "value": "{attended} von {held}",
-      "text": "Versammlungen in diesem Geschäftsjahr, bei denen Sie dabei waren.",
+      "text": "Versammlungen in diesem Geschäftsjahr, bei denen Sie anwesend oder vertreten waren.",
       "none": "In diesem Geschäftsjahr gab es noch keine Versammlung."
     },
     "assembly": {
@@ -723,6 +723,16 @@
         "text": "die Mitgliederversammlung hat über Ihren Antrag entschieden und ihn leider nicht angenommen.",
         "next": "Unsere öffentlichen Aktivitäten stehen Ihnen weiterhin offen. Bei Fragen können Sie sich an den Vorstand wenden."
       }
+    },
+    "assemblyInvitation": {
+      "subject": "Einladung zur Mitgliederversammlung am {date}",
+      "preview": "{title}",
+      "greeting": "Guten Tag {firstName},",
+      "text": "der Vorstand der KGK e.V. lädt Sie herzlich zur Mitgliederversammlung ein: {title}.",
+      "when": "Wann",
+      "where": "Wo",
+      "agenda": "Tagesordnung",
+      "proxy": "Sie können nicht kommen? Dann können Sie ein anderes Mitglied schriftlich bevollmächtigen, für Sie abzustimmen (Satzung § 6.1). Bis einen Tag vorher können Sie beim Vorstand schriftlich eine Ergänzung der Tagesordnung beantragen."
     }
   },
   "PublicMessages": {

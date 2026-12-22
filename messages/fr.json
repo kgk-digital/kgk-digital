@@ -213,7 +213,7 @@
     "attendance": {
       "title": "Présence",
       "value": "{attended} sur {held}",
-      "text": "Assemblées de cet exercice auxquelles vous avez participé.",
+      "text": "Assemblées de cet exercice où vous étiez présent(e) ou représenté(e).",
       "none": "Il n’y a pas encore eu d’assemblée pendant cet exercice."
     },
     "assembly": {
@@ -723,6 +723,16 @@
         "text": "L'assemblée générale a examiné votre demande et ne l'a malheureusement pas acceptée.",
         "next": "Nos activités publiques vous restent ouvertes. Pour toute question, vous pouvez vous adresser au bureau."
       }
+    },
+    "assemblyInvitation": {
+      "subject": "Convocation à l'assemblée générale du {date}",
+      "preview": "{title}",
+      "greeting": "Bonjour {firstName},",
+      "text": "Le bureau de la KGK e.V. vous invite à l'assemblée générale : {title}.",
+      "when": "Quand",
+      "where": "Où",
+      "agenda": "Ordre du jour",
+      "proxy": "Vous ne pouvez pas venir ? Vous pouvez donner une procuration écrite à un autre membre pour qu'il vote à votre place (statuts § 6.1). Jusqu'à la veille, vous pouvez demander par écrit au bureau un ajout à l'ordre du jour."
     }
   },
   "PublicMessages": {

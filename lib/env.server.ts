@@ -14,6 +14,8 @@ const serverSchema = z
     // Mailbox of the board (secretary): new applications, contact messages.
     // Until the setting association.email exists (card #61).
     BOARD_EMAIL: z.email().optional(),
+    // Protects the daily jobs of Vercel (card #90). Without it they are refused.
+    CRON_SECRET: z.string().min(16).optional(),
   })
   .refine((env) => !env.RESEND_API_KEY || env.EMAIL_FROM, {
     path: ["EMAIL_FROM"],
@@ -26,6 +28,7 @@ const result = serverSchema.safeParse({
   RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
   EMAIL_FROM: process.env.EMAIL_FROM || undefined,
   BOARD_EMAIL: process.env.BOARD_EMAIL || undefined,
+  CRON_SECRET: process.env.CRON_SECRET || undefined,
 });
 
 if (!result.success) {

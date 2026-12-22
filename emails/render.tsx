@@ -1,7 +1,7 @@
-import { Button, Section, render } from "@react-email/components";
+import { Button, Hr, Section, render } from "@react-email/components";
 import { createTranslator } from "next-intl";
 import type { ReactElement } from "react";
-import type { EmailLocale, EmailTemplate } from "../adapters/email/types";
+import { emailLocales, type EmailLocale, type EmailTemplate } from "../adapters/email/types";
 import de from "../messages/de.json";
 import en from "../messages/en.json";
 import fr from "../messages/fr.json";
@@ -22,6 +22,15 @@ export type EmailData = {
   "application-already-known": { signInUrl: string };
   // Decision of the assembly, to the applicant (card #85).
   "application-decided": { firstName: string; admitted: boolean; signInUrl: string };
+  // To every member (card #90). German always; French and English follow in
+  // the same e-mail when the board has written the agenda in these languages.
+  "assembly-invitation": {
+    firstName: string;
+    title: { de: string; fr: string | null; en: string | null };
+    agenda: { de: string; fr: string | null; en: string | null };
+    location: string;
+    heldAt: string; // timestamp
+  };
   // Contact form or mentoring request, to the board. Reply-to = the sender.
   "contact-received": {
     kind: "contact" | "mentoring";
@@ -44,8 +53,13 @@ export async function renderEmail<T extends EmailTemplate>(
 ): Promise<RenderedEmail> {
   // Keys are checked by the tests (every template rendered in every language)
   // and by `npm run check:i18n`, so a plain signature is enough here.
-  const t = createTranslator({ locale, messages: messages[locale], namespace: "Emails" }) as unknown as Translator;
-  const { subject, preview, body } = build(template, data, t);
+  const translator = (language: EmailLocale) =>
+    createTranslator({ locale: language, messages: messages[language], namespace: "Emails" }) as unknown as Translator;
+  const t = translator(locale);
+  const { subject, preview, body } =
+    template === "assembly-invitation"
+      ? buildInvitation(data as EmailData["assembly-invitation"], locale, translator)
+      : build(template, data, t);
   const element = (
     <EmailLayout lang={locale} preview={preview} footer={t("footer")}>
       {body}
@@ -57,7 +71,52 @@ export async function renderEmail<T extends EmailTemplate>(
 type Translator = (key: string, values?: Record<string, string>) => string;
 type Built = { subject: string; preview: string; body: ReactElement };
 
-function build(template: EmailTemplate, data: EmailData[EmailTemplate], t: Translator): Built {
+// One e-mail in several languages: the language of each member is not known,
+// and everybody must be able to read the agenda (statute § 6.1 e).
+function buildInvitation(
+  { firstName, title, agenda, location, heldAt }: EmailData["assembly-invitation"],
+  locale: EmailLocale,
+  translator: (language: EmailLocale) => Translator,
+): Built {
+  const languages = [...new Set([locale, ...emailLocales])].filter((language) => language === "de" || agenda[language]);
+  const when = (language: EmailLocale, dateStyle: "full" | "long", timeStyle?: "short") =>
+    new Intl.DateTimeFormat(language, { dateStyle, timeStyle, timeZone: "Europe/Berlin" }).format(new Date(heldAt));
+  const t = translator(locale);
+
+  return {
+    subject: t("assemblyInvitation.subject", { date: when(locale, "long") }),
+    preview: t("assemblyInvitation.preview", { title: title[locale] ?? title.de }),
+    body: (
+      <>
+        {languages.map((language, index) => {
+          const tr = translator(language);
+          return (
+            <Section key={language} lang={language}>
+              {index > 0 && <Hr style={{ margin: "20px 0" }} />}
+              <Paragraph>{tr("assemblyInvitation.greeting", { firstName })}</Paragraph>
+              <Paragraph>{tr("assemblyInvitation.text", { title: title[language] ?? title.de })}</Paragraph>
+              <Fields
+                rows={[
+                  [tr("assemblyInvitation.when"), when(language, "full", "short")],
+                  [tr("assemblyInvitation.where"), location],
+                  [tr("assemblyInvitation.agenda"), `\n${agenda[language] ?? agenda.de}`],
+                ]}
+              />
+              <Paragraph>{tr("assemblyInvitation.proxy")}</Paragraph>
+              <Paragraph>{tr("signature")}</Paragraph>
+            </Section>
+          );
+        })}
+      </>
+    ),
+  };
+}
+
+function build(
+  template: Exclude<EmailTemplate, "assembly-invitation">,
+  data: EmailData[EmailTemplate],
+  t: Translator,
+): Built {
   switch (template) {
     case "application-received": {
       const { firstName } = data as EmailData["application-received"];
