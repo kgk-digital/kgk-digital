@@ -17,14 +17,15 @@ function Figure({ label, value, hint }: { label: string; value: string; hint?: s
 // Alerts and key figures of the board (card #84). `showFees`: only treasurer,
 // chair and auditors see money (client decision of 17.12.2026).
 // `applicationsHref`: the decisions, or the register for those who only read.
-export function DashboardView({ dashboard, year, showFees, applicationsHref }: {
+export function DashboardView({ dashboard, year, showFees, applicationsHref, managesAssemblies }: {
   dashboard: Dashboard;
   year: string;
   showFees: boolean;
   applicationsHref: string;
+  managesAssemblies: boolean;
 }) {
   // Where each alert leads.
-  const alertLinks = { payments: "/vorstand/beitraege", applications: applicationsHref, invitation: null };
+  const alertLinks = { payments: "/vorstand/beitraege", applications: applicationsHref, invitation: managesAssemblies ? "/vorstand/versammlungen" : null };
   const t = useTranslations("BoardArea");
   const format = useFormatter();
   const euros = (cents: number) =>
@@ -48,7 +49,7 @@ export function DashboardView({ dashboard, year, showFees, applicationsHref }: {
                     : t(`alerts.${alert.kind}`, { count: alert.count })}{" "}
                   {href && (
                     <Link href={href} className="font-semibold underline">
-                      {t(`alertLinks.${alert.kind as "payments" | "applications"}`)}
+                      {t(`alertLinks.${alert.kind}`)}
                     </Link>
                   )}
                 </Alert>
