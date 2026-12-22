@@ -282,7 +282,8 @@
       "expected": "Beiträge erwartet",
       "expectedHint": "eingegangen und offen"
     },
-    "eventsLink": "Aktivitäten verwalten"
+    "eventsLink": "Aktivitäten verwalten",
+    "applicationsLink": "Mitgliedsanträge"
   },
   "JoinPage": {
     "eyebrow": "Mitglied werden",
@@ -706,6 +707,22 @@
         "mentoring": "Über die Seite „Neu in Kaiserslautern“ ist eine Patenschaftsanfrage eingegangen:"
       },
       "reply": "Mit „Antworten“ schreiben Sie direkt an die absendende Person."
+    },
+    "applicationDecided": {
+      "greeting": "Guten Tag {firstName},",
+      "button": "Zum Mitgliederbereich",
+      "admitted": {
+        "subject": "Willkommen bei der KGK e.V.!",
+        "preview": "Sie sind aufgenommen.",
+        "text": "die Mitgliederversammlung hat Sie als Mitglied aufgenommen. Herzlich willkommen!",
+        "next": "Im Mitgliederbereich finden Sie Ihren Beitrag, Ihren Status und die nächsten Aktivitäten. Melden Sie sich mit dieser E-Mail-Adresse an:"
+      },
+      "rejected": {
+        "subject": "Ihr Mitgliedsantrag bei der KGK e.V.",
+        "preview": "Die Mitgliederversammlung hat entschieden.",
+        "text": "die Mitgliederversammlung hat über Ihren Antrag entschieden und ihn leider nicht angenommen.",
+        "next": "Unsere öffentlichen Aktivitäten stehen Ihnen weiterhin offen. Bei Fragen können Sie sich an den Vorstand wenden."
+      }
     }
   },
   "PublicMessages": {
@@ -888,6 +905,40 @@
       "not_found": "Diese Aktivität gibt es nicht mehr.",
       "not_member": "Nur aufgenommene Mitglieder können sich anmelden.",
       "not_signed_off": "Eine Abmeldung ist nicht mehr möglich.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    }
+  },
+  "BoardApplications": {
+    "title": "Mitgliedsanträge",
+    "back": "Vorstandsbereich",
+    "intro": "Tragen Sie hier ein, wie die Mitgliederversammlung entschieden hat (Satzung § 3). Die Person bekommt danach eine E-Mail.",
+    "none": "Es gibt keinen offenen Antrag.",
+    "noAssembly": "Eine Entscheidung ist erst möglich, wenn eine Versammlung stattgefunden hat.",
+    "assembly": "Entschieden von der Versammlung",
+    "email": "E-Mail",
+    "birthDate": "Geburtsdatum",
+    "guardianConsent": "Zustimmung der Erziehungsberechtigten liegt vor",
+    "feeCategory": "Beitragsgruppe",
+    "feeCategories": {
+      "student": "Studierende / Azubis",
+      "worker": "Berufstätige"
+    },
+    "receivedAt": "Eingegangen am",
+    "emailLanguage": "Sprache der E-Mail",
+    "admit": "Aufnehmen",
+    "reject": "Ablehnen",
+    "admitName": "{name} aufnehmen",
+    "rejectName": "{name} ablehnen",
+    "emailSent": "Die Person wird per E-Mail informiert.",
+    "emailFailed": "Die E-Mail konnte nicht verschickt werden: Bitte informieren Sie die Person selbst.",
+    "result": {
+      "admitted": "{name} ist aufgenommen.",
+      "rejected": "Der Antrag von {name} ist abgelehnt.",
+      "not_found": "Diesen Antrag gibt es nicht mehr.",
+      "already_decided": "Über den Antrag von {name} ist schon entschieden.",
+      "assembly_invalid": "Diese Versammlung kann nicht entschieden haben. Bitte wählen Sie eine andere.",
+      "forbidden": "Nur Vorsitz und Generalsekretariat können Entscheidungen eintragen.",
+      "invalid": "Bitte wählen Sie eine Versammlung aus.",
       "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
     }
   }

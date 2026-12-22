@@ -11,6 +11,7 @@ import { Link, redirect } from "@/i18n/navigation";
 import { getBoardDashboard, hasBoardRole } from "@/lib/board/dashboard";
 import { canManageEvents } from "@/lib/events/board";
 import { currentFiscalYear } from "@/lib/fees/today";
+import { canDecideApplications } from "@/lib/membership/applications";
 import { boardAccess } from "@/lib/membership/register";
 import { signOut } from "../mitglied/actions";
 import { DashboardView } from "./DashboardView";
@@ -31,10 +32,11 @@ async function BoardDashboard({ locale }: { locale: string }) {
 
   const t = await getTranslations("BoardArea");
   // Rights come from board_roles (never a list of e-mails in the code).
-  const [managesFees, seesFees, managesEvents, managesAccess] = await Promise.all([
+  const [managesFees, seesFees, managesEvents, decidesApplications, managesAccess] = await Promise.all([
     hasBoardRole("treasurer", "president"),
     hasBoardRole("treasurer", "president", "auditor"),
     canManageEvents(),
+    canDecideApplications(),
     hasBoardRole("president", "vice"),
   ]);
   const dashboard = await getBoardDashboard({ canDecidePayments: managesFees });
@@ -42,6 +44,7 @@ async function BoardDashboard({ locale }: { locale: string }) {
   // Each tool only for those who can use it.
   const tools = [
     { href: "/vorstand/mitglieder", label: t("registerLink"), show: true },
+    { href: "/vorstand/antraege", label: t("applicationsLink"), show: decidesApplications },
     { href: "/vorstand/beitraege", label: t("feesLink"), show: managesFees },
     { href: "/vorstand/einstellungen", label: t("settingsLink"), show: managesFees },
     { href: "/vorstand/aktivitaeten", label: t("eventsLink"), show: managesEvents },
@@ -61,7 +64,7 @@ async function BoardDashboard({ locale }: { locale: string }) {
           ))}
         </ul>
       </nav>
-      <DashboardView dashboard={dashboard} year={fiscalYearLabel(currentFiscalYear())} showFees={seesFees} />
+      <DashboardView dashboard={dashboard} year={fiscalYearLabel(currentFiscalYear())} showFees={seesFees} applicationsHref={decidesApplications ? "/vorstand/antraege" : "/vorstand/mitglieder"} />
     </>
   );
 }

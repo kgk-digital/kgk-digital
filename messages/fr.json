@@ -282,7 +282,8 @@
       "expected": "Cotisations attendues",
       "expectedHint": "encaissées et à payer"
     },
-    "eventsLink": "Gérer les activités"
+    "eventsLink": "Gérer les activités",
+    "applicationsLink": "Demandes d’adhésion"
   },
   "JoinPage": {
     "eyebrow": "Adhérer",
@@ -706,6 +707,22 @@
         "mentoring": "Une demande de parrainage est arrivée par la page « Nouveau à Kaiserslautern » :"
       },
       "reply": "Avec « Répondre », vous écrivez directement à l'expéditeur."
+    },
+    "applicationDecided": {
+      "greeting": "Bonjour {firstName},",
+      "button": "Vers l'espace membre",
+      "admitted": {
+        "subject": "Bienvenue à la KGK e.V. !",
+        "preview": "Votre adhésion est acceptée.",
+        "text": "L'assemblée générale a accepté votre adhésion. Bienvenue !",
+        "next": "Dans l'espace membre, vous trouverez votre cotisation, votre statut et les prochaines activités. Connectez-vous avec cette adresse e-mail :"
+      },
+      "rejected": {
+        "subject": "Votre demande d'adhésion à la KGK e.V.",
+        "preview": "L'assemblée générale a pris sa décision.",
+        "text": "L'assemblée générale a examiné votre demande et ne l'a malheureusement pas acceptée.",
+        "next": "Nos activités publiques vous restent ouvertes. Pour toute question, vous pouvez vous adresser au bureau."
+      }
     }
   },
   "PublicMessages": {
@@ -888,6 +905,40 @@
       "not_found": "Cette activité n’existe plus.",
       "not_member": "Seuls les membres admis peuvent s’inscrire.",
       "not_signed_off": "Il n’est plus possible de se désinscrire.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    }
+  },
+  "BoardApplications": {
+    "title": "Demandes d’adhésion",
+    "back": "Espace du bureau",
+    "intro": "Enregistrez ici la décision de l’assemblée générale (statuts § 3). La personne reçoit ensuite un e-mail.",
+    "none": "Il n’y a aucune demande en attente.",
+    "noAssembly": "Une décision n’est possible qu’après une assemblée.",
+    "assembly": "Décision prise par l’assemblée",
+    "email": "E-mail",
+    "birthDate": "Date de naissance",
+    "guardianConsent": "accord des parents reçu",
+    "feeCategory": "Catégorie de cotisation",
+    "feeCategories": {
+      "student": "Étudiants / apprentis",
+      "worker": "Salariés"
+    },
+    "receivedAt": "Reçue le",
+    "emailLanguage": "Langue de l’e-mail",
+    "admit": "Admettre",
+    "reject": "Refuser",
+    "admitName": "Admettre {name}",
+    "rejectName": "Refuser {name}",
+    "emailSent": "La personne est informée par e-mail.",
+    "emailFailed": "L’e-mail n’a pas pu être envoyé : veuillez informer la personne vous-même.",
+    "result": {
+      "admitted": "Admission enregistrée : {name}.",
+      "rejected": "Refus enregistré : {name}.",
+      "not_found": "Cette demande n’existe plus.",
+      "already_decided": "Une décision existe déjà pour {name}.",
+      "assembly_invalid": "Cette assemblée ne peut pas avoir décidé. Veuillez en choisir une autre.",
+      "forbidden": "Seuls la présidence et le secrétariat général enregistrent les décisions.",
+      "invalid": "Veuillez choisir une assemblée.",
       "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
     }
   }

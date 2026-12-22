@@ -4,13 +4,6 @@ import { Card } from "@/components/ui/Card";
 import { Link } from "@/i18n/navigation";
 import type { Dashboard } from "@/services/board/dashboard";
 
-// Where each alert leads.
-const alertLinks = {
-  payments: "/vorstand/beitraege",
-  applications: "/vorstand/mitglieder",
-  invitation: null,
-} as const;
-
 function Figure({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <Card className="p-5">
@@ -23,7 +16,15 @@ function Figure({ label, value, hint }: { label: string; value: string; hint?: s
 
 // Alerts and key figures of the board (card #84). `showFees`: only treasurer,
 // chair and auditors see money (client decision of 17.12.2026).
-export function DashboardView({ dashboard, year, showFees }: { dashboard: Dashboard; year: string; showFees: boolean }) {
+// `applicationsHref`: the decisions, or the register for those who only read.
+export function DashboardView({ dashboard, year, showFees, applicationsHref }: {
+  dashboard: Dashboard;
+  year: string;
+  showFees: boolean;
+  applicationsHref: string;
+}) {
+  // Where each alert leads.
+  const alertLinks = { payments: "/vorstand/beitraege", applications: applicationsHref, invitation: null };
   const t = useTranslations("BoardArea");
   const format = useFormatter();
   const euros = (cents: number) =>

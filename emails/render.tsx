@@ -20,6 +20,8 @@ export type EmailData = {
   // Someone applied with an address that is already known: told only to the
   // owner of the address, so the form tells strangers nothing (GDPR).
   "application-already-known": { signInUrl: string };
+  // Decision of the assembly, to the applicant (card #85).
+  "application-decided": { firstName: string; admitted: boolean; signInUrl: string };
   // Contact form or mentoring request, to the board. Reply-to = the sender.
   "contact-received": {
     kind: "contact" | "mentoring";
@@ -107,6 +109,30 @@ function build(template: EmailTemplate, data: EmailData[EmailTemplate], t: Trans
               </Button>
             </Section>
             <Paragraph>{t("applicationAlreadyKnown.notYou")}</Paragraph>
+            <Paragraph>{t("signature")}</Paragraph>
+          </>
+        ),
+      };
+    }
+
+    case "application-decided": {
+      const { firstName, admitted, signInUrl } = data as EmailData["application-decided"];
+      const decision = admitted ? "admitted" : "rejected";
+      return {
+        subject: t(`applicationDecided.${decision}.subject`),
+        preview: t(`applicationDecided.${decision}.preview`),
+        body: (
+          <>
+            <Paragraph>{t("applicationDecided.greeting", { firstName })}</Paragraph>
+            <Paragraph>{t(`applicationDecided.${decision}.text`)}</Paragraph>
+            <Paragraph>{t(`applicationDecided.${decision}.next`)}</Paragraph>
+            {admitted && (
+              <Section style={{ margin: "20px 0" }}>
+                <Button href={signInUrl} style={buttonStyle}>
+                  {t("applicationDecided.button")}
+                </Button>
+              </Section>
+            )}
             <Paragraph>{t("signature")}</Paragraph>
           </>
         ),
