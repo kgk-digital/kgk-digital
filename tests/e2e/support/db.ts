@@ -38,10 +38,13 @@ export async function resetFormLimits(): Promise<void> {
 }
 
 // Date "years" years before today, as the date field expects it (YYYY-MM-DD).
+// Counted from today in Berlin, like the form: between midnight in Berlin and
+// midnight UTC the UTC date is still yesterday.
 export function birthDateYearsAgo(years: number, extraDays = 0): string {
-  const date = new Date();
-  date.setFullYear(date.getFullYear() - years);
-  date.setDate(date.getDate() + extraDays);
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date());
+  const date = new Date(`${today}T12:00:00Z`);
+  date.setUTCFullYear(date.getUTCFullYear() - years);
+  date.setUTCDate(date.getUTCDate() + extraDays);
   return date.toISOString().slice(0, 10);
 }
 
