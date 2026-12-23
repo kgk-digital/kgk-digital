@@ -39,7 +39,14 @@ export const emailLog: EmailLog = {
   },
 };
 
-// Mailbox of the board, or null while it is not configured.
-export function getBoardEmail(): string | null {
-  return serverEnv.BOARD_EMAIL ?? null;
+// Mailbox of the board: the setting site.contact_email (card #119), or null
+// while it is not set.
+export async function getBoardEmail(): Promise<string | null> {
+  const { data, error } = await createAdminClient()
+    .from("settings")
+    .select("value")
+    .eq("key", "site.contact_email")
+    .maybeSingle();
+  if (error) throw new Error(`site.contact_email: ${error.message}`);
+  return typeof data?.value === "string" && data.value.includes("@") ? data.value : null;
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { Turnstile, type TurnstileHandle } from "@/components/forms/Turnstile";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
@@ -34,6 +35,11 @@ export function PublicMessageForm({ kind }: { kind: PublicMessageKind }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Refused by the server: bot check failed, or too many messages (card #119).
+  const [refused, setRefused] = useState<"botCheck" | "limited" | null>(null);
+  const locale = useLocale();
+  const [token, setToken] = useState("");
+  const turnstile = useRef<TurnstileHandle>(null);
   const [pending, startTransition] = useTransition();
   const honeypot = useRef<HTMLInputElement>(null);
   const thanksRef = useRef<HTMLParagraphElement>(null);
@@ -80,13 +86,18 @@ export function PublicMessageForm({ kind }: { kind: PublicMessageKind }) {
 
     startTransition(async () => {
       setFailed(false);
+      setRefused(null);
       try {
-        const answer = await sendPublicMessage(result.data, honeypot.current?.value ?? "");
+        const answer = await sendPublicMessage(result.data, honeypot.current?.value ?? "", token, locale);
+        // The token works only once.
+        turnstile.current?.reset();
         if (answer.status === "sent") {
           setSent(true);
           setValues(empty);
         } else if (answer.status === "invalid") {
           showErrors(answer.errors);
+        } else if (answer.status === "botCheck" || answer.status === "limited") {
+          setRefused(answer.status);
         } else {
           setFailed(true);
         }
@@ -220,13 +231,16 @@ export function PublicMessageForm({ kind }: { kind: PublicMessageKind }) {
         error={error("consent")}
       />
 
-      {/* Honeypot against spam bots (Turnstile comes with the saving). */}
+      {/* Honeypot against simple spam bots; Turnstile below for the others. */}
       <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
         <label htmlFor={id("website")}>Website</label>
         <input ref={honeypot} id={id("website")} name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
 
+      <Turnstile ref={turnstile} locale={locale} onToken={setToken} />
+
       {failed && <Alert tone="error">{t("failed")}</Alert>}
+      {refused && <Alert tone="error">{t(refused)}</Alert>}
 
       <div>
         <Button type="submit" disabled={pending}>

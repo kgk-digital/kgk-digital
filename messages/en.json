@@ -363,6 +363,8 @@
       "guardianConsentRequired": "For a minor, the legal guardian's consent is required.",
       "statutesRequired": "Please confirm that you have read the statutes.",
       "privacyRequired": "Without your consent we cannot process your application.",
+      "botCheck": "The security check did not work. Please wait until it is finished, then send again.",
+      "limited": "Many forms were just sent from this connection. Please try again in an hour.",
       "submitFailed": "The application could not be sent right now. Your details are kept: please try again in a moment."
     }
   },
@@ -761,6 +763,8 @@
     "sending": "Sending …",
     "thanks": "Thank you! Your message has reached the board. We will reply as soon as possible.",
     "another": "Write another message",
+    "botCheck": "The security check did not work. Please wait until it is finished, then send again.",
+    "limited": "Many forms were just sent from this connection. Please try again in an hour.",
     "failed": "The message could not be sent. Please try again in a moment.",
     "errors": {
       "nameRequired": "Please enter your name.",
