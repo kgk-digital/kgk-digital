@@ -8,7 +8,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/*/mitglied", "/*/vorstand", "/*/zwei-faktor", "/*/auth/"],
+      // "/*/mitglied" alone would also block /de/mitglied-werden (rules are
+      // prefixes): the member area is the page itself ($) and what is below it.
+      disallow: ["/*/mitglied$", "/*/mitglied/", "/*/vorstand", "/*/zwei-faktor", "/*/auth/"],
     },
   };
 }
