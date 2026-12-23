@@ -8,16 +8,20 @@
 -- app at their first sign-in. Fiscal years start on 1 October (statute § 1.4),
 -- so 2026 is 2026/27.
 --
+-- Dates are relative to the day the seed runs (public.current_fiscal_year(),
+-- current_date): the demo stays valid without editing this file every year.
+-- Below, "this year" is the current fiscal year, "last year" the one before.
+--
 --   vorsitz@kgk.test     Chair            fees paid, active
 --   sekretariat@kgk.test Secretary        fees paid, active
 --   kasse@kgk.test       Treasurer        fees paid, active
 --   pruefung@kgk.test    Auditor          fees paid, active
---   sport@kgk.test       Sport            2026/27 reported, waits for the treasurer
---   lea@kgk.test         Member           joined 2026/27, paid
---   paul@kgk.test        Member           joined 2025/26, nothing paid: the register
---                                         says excluded, "Mein Beitrag" still lets
---                                         him report 2025/26 (card #118)
---   tom@kgk.test         Member           last fee paid in 2023/24 (excluded)
+--   sport@kgk.test       Sport            this year reported, waits for the treasurer
+--   lea@kgk.test         Member           joined this year, paid
+--   paul@kgk.test        Member           joined last year, nothing paid: dormant
+--                                         while fee.due_date is empty or not passed,
+--                                         excluded once it has passed (card #118)
+--   tom@kgk.test         Member           last fee paid 3 years ago (excluded)
 --   ehren@kgk.test       Honorary member  no fee
 --   anna@kgk.test        Applicant        waits for the assembly
 --
@@ -28,33 +32,37 @@
 -- ---------------------------------------------------------------------------
 -- Members
 -- ---------------------------------------------------------------------------
+-- Phone numbers: range (0)171 39200 00-99, reserved by the mobile operators
+-- for films and examples (Bundesnetzagentur, "Drama Numbers"): no real person.
+-- "joined": fiscal year of admission, relative to this year (0 = this year).
 insert into public.members (
   first_name, last_name, email, phone, birth_date, address,
   fee_category_id, joined_fiscal_year, admission_status_id,
   is_honorary, wants_mentor, newsletter_opt_in, consent_at
 )
 select d.first_name, d.last_name, d.email, d.phone, d.birth_date::date, d.address,
-  fc.id, d.joined, st.id, d.honorary, d.mentor, d.newsletter, now()
+  fc.id, public.current_fiscal_year() + d.joined, st.id, d.honorary, d.mentor, d.newsletter, now()
 from (values
-  ('Amara', 'Vorsitz', 'vorsitz@kgk.test', '+49 631 1000001', '1985-03-12', 'Musterstraße 1, 67655 Kaiserslautern', 'worker', 2024, 'admitted', false, false, true),
-  ('Boris', 'Schrift', 'sekretariat@kgk.test', '+49 631 1000002', '1990-07-08', 'Musterstraße 2, 67655 Kaiserslautern', 'worker', 2024, 'admitted', false, false, true),
-  ('Clara', 'Kasse', 'kasse@kgk.test', '+49 631 1000003', '1998-11-20', 'Musterstraße 3, 67655 Kaiserslautern', 'student', 2025, 'admitted', false, false, false),
-  ('David', 'Pruefer', 'pruefung@kgk.test', null, '1979-01-30', 'Musterstraße 4, 67655 Kaiserslautern', 'worker', 2024, 'admitted', false, false, false),
-  ('Eric', 'Sport', 'sport@kgk.test', '+49 631 1000005', '2001-05-17', 'Musterstraße 5, 67655 Kaiserslautern', 'student', 2025, 'admitted', false, false, true),
-  ('Lea', 'Student', 'lea@kgk.test', null, '2004-09-02', 'Musterstraße 6, 67655 Kaiserslautern', 'student', 2026, 'admitted', false, true, true),
-  ('Paul', 'Mitglied', 'paul@kgk.test', '+49 631 1000007', '1996-02-14', 'Musterstraße 7, 67655 Kaiserslautern', 'worker', 2025, 'admitted', false, false, false),
-  ('Tom', 'Alt', 'tom@kgk.test', null, '1988-12-01', 'Musterstraße 8, 67655 Kaiserslautern', 'worker', 2023, 'admitted', false, false, false),
-  ('Marie', 'Ehren', 'ehren@kgk.test', null, '1960-04-25', 'Musterstraße 9, 67655 Kaiserslautern', 'worker', 2024, 'admitted', true, false, true),
-  ('Anna', 'Antrag', 'anna@kgk.test', '+49 631 1000010', '2003-08-19', 'Musterstraße 10, 67655 Kaiserslautern', 'student', 2026, 'pending', false, true, false)
+  ('Amara', 'Vorsitz', 'vorsitz@kgk.test', '+49 171 3920001', '1985-03-12', 'Musterstraße 1, 67655 Kaiserslautern', 'worker', -2, 'admitted', false, false, true),
+  ('Boris', 'Schrift', 'sekretariat@kgk.test', '+49 171 3920002', '1990-07-08', 'Musterstraße 2, 67655 Kaiserslautern', 'worker', -2, 'admitted', false, false, true),
+  ('Clara', 'Kasse', 'kasse@kgk.test', '+49 171 3920003', '1998-11-20', 'Musterstraße 3, 67655 Kaiserslautern', 'student', -1, 'admitted', false, false, false),
+  ('David', 'Pruefer', 'pruefung@kgk.test', null, '1979-01-30', 'Musterstraße 4, 67655 Kaiserslautern', 'worker', -2, 'admitted', false, false, false),
+  ('Eric', 'Sport', 'sport@kgk.test', '+49 171 3920005', '2001-05-17', 'Musterstraße 5, 67655 Kaiserslautern', 'student', -1, 'admitted', false, false, true),
+  ('Lea', 'Student', 'lea@kgk.test', null, '2004-09-02', 'Musterstraße 6, 67655 Kaiserslautern', 'student', 0, 'admitted', false, true, true),
+  ('Paul', 'Mitglied', 'paul@kgk.test', '+49 171 3920007', '1996-02-14', 'Musterstraße 7, 67655 Kaiserslautern', 'worker', -1, 'admitted', false, false, false),
+  ('Tom', 'Alt', 'tom@kgk.test', null, '1988-12-01', 'Musterstraße 8, 67655 Kaiserslautern', 'worker', -3, 'admitted', false, false, false),
+  ('Marie', 'Ehren', 'ehren@kgk.test', null, '1960-04-25', 'Musterstraße 9, 67655 Kaiserslautern', 'worker', -2, 'admitted', true, false, true),
+  ('Anna', 'Antrag', 'anna@kgk.test', '+49 171 3920010', '2003-08-19', 'Musterstraße 10, 67655 Kaiserslautern', 'student', 0, 'pending', false, true, false)
 ) as d (first_name, last_name, email, phone, birth_date, address, category, joined, admission, honorary, mentor, newsletter)
 join public.fee_categories fc on fc.code = d.category
 join public.admission_statuses st on st.code = d.admission;
 
 -- ---------------------------------------------------------------------------
--- Board mandates (running, no end date)
+-- Board mandates (running, no end date), from the start of the fiscal year
+-- in which the member joined: nobody is on the board before being a member.
 -- ---------------------------------------------------------------------------
 insert into public.board_roles (member_id, role_id, starts_on)
-select m.id, t.id, '2024-10-01'
+select m.id, t.id, make_date(m.joined_fiscal_year, 10, 1)
 from (values
   ('vorsitz@kgk.test', 'president'),
   ('sekretariat@kgk.test', 'secretary'),
@@ -70,25 +78,32 @@ join public.board_role_types t on t.code = d.role;
 -- ---------------------------------------------------------------------------
 -- Confirmed by hand for the demo, so there is no confirmed_by account.
 insert into public.payments (member_id, fiscal_year, method_id, amount, paid_on, state_id, reference)
-select m.id, d.fiscal_year, pm.id, d.amount, d.paid_on::date, ps.id,
+select m.id, d.fiscal_year, pm.id, d.amount, d.paid_on, ps.id,
   format('Mitgliedsbeitrag %s/%s %s %s', d.fiscal_year, lpad(((d.fiscal_year + 1) % 100)::text, 2, '0'), m.first_name, m.last_name)
-from (values
-  ('vorsitz@kgk.test', 2024, 'bank_transfer', 30.00, '2024-10-20', 'confirmed'),
-  ('vorsitz@kgk.test', 2025, 'bank_transfer', 30.00, '2025-10-15', 'confirmed'),
-  ('vorsitz@kgk.test', 2026, 'paypal', 30.00, '2026-10-10', 'confirmed'),
-  ('sekretariat@kgk.test', 2024, 'bank_transfer', 30.00, '2024-11-02', 'confirmed'),
-  ('sekretariat@kgk.test', 2025, 'bank_transfer', 30.00, '2025-11-05', 'confirmed'),
-  ('sekretariat@kgk.test', 2026, 'bank_transfer', 30.00, '2026-11-03', 'confirmed'),
-  ('kasse@kgk.test', 2025, 'paypal', 25.00, '2025-10-30', 'confirmed'),
-  ('kasse@kgk.test', 2026, 'paypal', 25.00, '2026-10-28', 'confirmed'),
-  ('pruefung@kgk.test', 2024, 'bank_transfer', 30.00, '2024-12-01', 'confirmed'),
-  ('pruefung@kgk.test', 2025, 'bank_transfer', 30.00, '2025-12-01', 'confirmed'),
-  ('pruefung@kgk.test', 2026, 'bank_transfer', 30.00, '2026-12-01', 'confirmed'),
-  ('sport@kgk.test', 2025, 'paypal', 25.00, '2025-11-12', 'confirmed'),
-  ('sport@kgk.test', 2026, 'bank_transfer', 25.00, '2026-12-10', 'declared'),
-  ('lea@kgk.test', 2026, 'paypal', 25.00, '2026-11-20', 'confirmed'),
-  ('tom@kgk.test', 2023, 'bank_transfer', 30.00, '2023-10-25', 'confirmed')
-) as d (email, fiscal_year, method, amount, paid_on, state)
+from (
+  -- "year": relative to this year. "day": days after 1 October of that year;
+  -- a payment of this year is never dated after today.
+  select v.email, public.current_fiscal_year() + v.year as fiscal_year, v.method, v.amount,
+    least(make_date(public.current_fiscal_year() + v.year, 10, 1) + v.day, current_date) as paid_on,
+    v.state
+  from (values
+    ('vorsitz@kgk.test', -2, 'bank_transfer', 30.00, 19, 'confirmed'),
+    ('vorsitz@kgk.test', -1, 'bank_transfer', 30.00, 14, 'confirmed'),
+    ('vorsitz@kgk.test', 0, 'paypal', 30.00, 9, 'confirmed'),
+    ('sekretariat@kgk.test', -2, 'bank_transfer', 30.00, 32, 'confirmed'),
+    ('sekretariat@kgk.test', -1, 'bank_transfer', 30.00, 35, 'confirmed'),
+    ('sekretariat@kgk.test', 0, 'bank_transfer', 30.00, 33, 'confirmed'),
+    ('kasse@kgk.test', -1, 'paypal', 25.00, 29, 'confirmed'),
+    ('kasse@kgk.test', 0, 'paypal', 25.00, 27, 'confirmed'),
+    ('pruefung@kgk.test', -2, 'bank_transfer', 30.00, 61, 'confirmed'),
+    ('pruefung@kgk.test', -1, 'bank_transfer', 30.00, 61, 'confirmed'),
+    ('pruefung@kgk.test', 0, 'bank_transfer', 30.00, 61, 'confirmed'),
+    ('sport@kgk.test', -1, 'paypal', 25.00, 42, 'confirmed'),
+    ('sport@kgk.test', 0, 'bank_transfer', 25.00, 70, 'declared'),
+    ('lea@kgk.test', 0, 'paypal', 25.00, 50, 'confirmed'),
+    ('tom@kgk.test', -3, 'bank_transfer', 30.00, 24, 'confirmed')
+  ) as v (email, year, method, amount, day, state)
+) as d
 join public.members m on m.email = d.email
 join public.payment_methods pm on pm.code = d.method
 join public.payment_states ps on ps.code = d.state;
@@ -108,18 +123,21 @@ insert into public.events (
   starts_at, ends_at, is_public, capacity, status_id
 )
 select c.id, d.title_de, d.title_fr, d.title_en, d.description_de, d.location,
-  d.starts_at::timestamptz, d.ends_at::timestamptz, d.is_public, d.capacity, s.id
+  -- "day": days from today; "start"/"end": local time in Kaiserslautern.
+  ((current_date + d.day) + d.start_time) at time zone 'Europe/Berlin',
+  ((current_date + d.day) + d.end_time) at time zone 'Europe/Berlin',
+  d.is_public, d.capacity, s.id
 from (values
   ('sport', 'Fußballturnier', 'Tournoi de football', 'Football tournament',
     'Offenes Turnier für alle, Mannschaften werden vor Ort gebildet.', 'Sportplatz Uni-Ost',
-    '2027-01-16 14:00+01', '2027-01-16 18:00+01', true, 40, 'published'),
+    24, time '14:00', time '18:00', true, 40, 'published'),
   ('culture', 'Kulturabend mit Essen', 'Soirée culturelle avec repas', 'Cultural evening with dinner',
     'Musik, Tanz und Spezialitäten aus Kamerun. Nur für Mitglieder.', 'Gemeindesaal Kaiserslautern',
-    '2027-02-06 18:00+01', '2027-02-06 23:00+01', false, 80, 'published'),
+    45, time '18:00', time '23:00', false, 80, 'published'),
   ('career', 'Workshop Bewerbung in Deutschland', 'Atelier candidature en Allemagne', 'Workshop: applying for jobs in Germany',
     'Lebenslauf, Anschreiben und Vorstellungsgespräch.', 'Online',
-    '2027-02-20 10:00+01', '2027-02-20 12:00+01', true, null, 'draft')
-) as d (category, title_de, title_fr, title_en, description_de, location, starts_at, ends_at, is_public, capacity, status)
+    59, time '10:00', time '12:00', true, null, 'draft')
+) as d (category, title_de, title_fr, title_en, description_de, location, day, start_time, end_time, is_public, capacity, status)
 join public.event_categories c on c.code = d.category
 join public.event_statuses s on s.code = d.status;
 
