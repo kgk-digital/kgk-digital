@@ -6,7 +6,14 @@ import { z } from "zod";
 
 export const guestRegistrationSchema = z.object({
   eventId: z.uuid("eventUnknown"),
-  name: z.string().trim().min(1, "nameRequired").max(120, "tooLong"),
+  // No link in the name: it goes into an e-mail to an address nobody has
+  // checked (same rule in register_guest_for_event()).
+  name: z
+    .string()
+    .trim()
+    .min(1, "nameRequired")
+    .max(120, "tooLong")
+    .refine((name) => !/(:\/\/|www\.)/i.test(name), "nameLink"),
   email: z.string().trim().toLowerCase().max(254, "tooLong").pipe(z.email("emailInvalid")),
   // GDPR: the board may only keep the name and the e-mail with this consent.
   consent: z.literal(true, "consentRequired"),

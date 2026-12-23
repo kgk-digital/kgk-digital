@@ -27,6 +27,13 @@ describe("guestRegistrationSchema", () => {
     expect(result.error?.issues[0].message).toBe("tooLong");
   });
 
+  it("refuses a link in the name: it would go into an e-mail to a stranger", () => {
+    for (const name of ["Win https://spam.example", "see WWW.spam.example", "ftp://x"]) {
+      expect(guestRegistrationSchema.safeParse({ ...valid, name }).error?.issues[0].message).toBe("nameLink");
+    }
+    expect(guestRegistrationSchema.safeParse({ ...valid, name: "Dr. W. Www-Ngassa" }).success).toBe(true);
+  });
+
   it("refuses an event id that is not a uuid", () => {
     const result = guestRegistrationSchema.safeParse({ ...valid, eventId: "1" });
     expect(result.error?.issues[0].message).toBe("eventUnknown");
