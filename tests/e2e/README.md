@@ -13,6 +13,7 @@ they visit.
 | `access.e2e.ts` | Who may see and change what: member, board member, auditor, treasurer (Row Level Security) |
 | `assembly.e2e.ts` | The chair plans an assembly, invites, records attendance with a proxy, gets the voters |
 | `accessibility.e2e.ts` | axe report of every page: public pages (DE, FR, EN), member area, board area |
+| `robots.e2e.ts` | `/robots.txt` keeps search engines out of the member and board areas; unknown files answer 404 |
 
 Files end in `.e2e.ts`, not `.spec.ts`: Vitest runs every `*.spec.ts`.
 
