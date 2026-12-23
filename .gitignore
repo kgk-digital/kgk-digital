@@ -43,3 +43,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# playwright (card #78): reports and traces of the end-to-end tests
+/test-results/
+/playwright-report/
+/blob-report/
