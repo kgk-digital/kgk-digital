@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { Locale } from "next-intl";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { categoryClasses } from "@/components/activities/categoryStyles";
 import { Card } from "@/components/ui/Card";
@@ -45,7 +46,10 @@ export default async function ActivityPage({ params }: { params: Params }) {
   const tCategory = await getTranslations("Categories");
   const format = await getFormatter();
 
+  // "Still to come" depends on the time of the request, not of the cache.
+  await connection();
   const startsAt = new Date(activity.startsAt);
+  const upcoming = startsAt > new Date();
   const left = placesLeft(activity);
   const month = formatMonth(monthOf(berlinDate(startsAt)));
   const filled = activity.capacity
@@ -130,7 +134,7 @@ export default async function ActivityPage({ params }: { params: Params }) {
                   </div>
                 </>
               )}
-              {left !== 0 && startsAt > new Date() && (
+              {left !== 0 && upcoming && (
                 <p className="mt-3">
                   <Link href="/mitglied/aktivitaeten" className="font-semibold text-brand-600 underline">
                     {t("memberSignUp")}
@@ -141,11 +145,11 @@ export default async function ActivityPage({ params }: { params: Params }) {
           </article>
         </Card>
 
-        {/* Guests sign up only where places are counted (card #72). */}
-        {left !== null && left > 0 && startsAt > new Date() && (
-          <Card className="mt-6">
-            <GuestSignUpForm eventId={activity.id} />
-          </Card>
+        {/* Guests sign up only where places are counted (card #72). Still
+            rendered when full: the guest who took the last place keeps the
+            confirmation after the page is refreshed. */}
+        {left !== null && upcoming && (
+          <GuestSignUpForm eventId={activity.id} full={left === 0} />
         )}
       </div>
     </Container>

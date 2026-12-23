@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Turnstile, type TurnstileHandle } from "@/components/forms/Turnstile";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Field } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
@@ -22,7 +23,8 @@ const fieldOrder = ["name", "email", "consent"] as const;
 // Sign-up of a visitor without an account for a public event (card #72).
 // Same checks in the browser and in the Server Action; Turnstile and the limit
 // per IP on the server (card #119).
-export function GuestSignUpForm({ eventId }: { eventId: string }) {
+// `full`: no place left. The form is hidden, but a confirmation just shown stays.
+export function GuestSignUpForm({ eventId, full }: { eventId: string; full: boolean }) {
   const t = useTranslations("GuestSignUp");
   const locale = useLocale();
   const [values, setValues] = useState<Values>(empty);
@@ -96,7 +98,7 @@ export function GuestSignUpForm({ eventId }: { eventId: string }) {
 
   if (done) {
     return (
-      <div className="flex flex-col items-start gap-4">
+      <Card className="mt-6 flex flex-col items-start gap-4">
         <p
           ref={thanksRef}
           tabIndex={-1}
@@ -106,73 +108,79 @@ export function GuestSignUpForm({ eventId }: { eventId: string }) {
           <Icon name="check" className="mt-0.5 size-5 flex-none text-brand-600" />
           {t("done")}
         </p>
-        <Button variant="secondary" size="sm" onClick={() => setDone(false)}>
-          {t("another")}
-        </Button>
-      </div>
+        {!full && (
+          <Button variant="secondary" size="sm" onClick={() => setDone(false)}>
+            {t("another")}
+          </Button>
+        )}
+      </Card>
     );
   }
+
+  if (full) return null;
 
   const error = (field: string) => (errors[field] ? t(`errors.${errors[field]}`) : undefined);
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-3.5" aria-labelledby={id("title")}>
-      <div>
-        <h2 id={id("title")} className="text-xl">
-          {t("title")}
-        </h2>
-        <p className="mt-1 text-sm text-muted">{t("intro")}</p>
-      </div>
-      <p className="text-sm text-muted">{t("required")}</p>
+    <Card className="mt-6">
+      <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-3.5" aria-labelledby={id("title")}>
+        <div>
+          <h2 id={id("title")} className="text-xl">
+            {t("title")}
+          </h2>
+          <p className="mt-1 text-sm text-muted">{t("intro")}</p>
+        </div>
+        <p className="text-sm text-muted">{t("required")}</p>
 
-      <div className="grid gap-3.5 sm:grid-cols-2">
-        <Field
-          id={id("name")}
-          label={`${t("name")} *`}
-          autoComplete="name"
-          maxLength={120}
-          value={values.name}
-          onChange={(event) => set("name", event.target.value)}
-          error={error("name")}
-          required
+        <div className="grid gap-3.5 sm:grid-cols-2">
+          <Field
+            id={id("name")}
+            label={`${t("name")} *`}
+            autoComplete="name"
+            maxLength={120}
+            value={values.name}
+            onChange={(event) => set("name", event.target.value)}
+            error={error("name")}
+            required
+          />
+          <Field
+            id={id("email")}
+            label={`${t("email")} *`}
+            type="email"
+            autoComplete="email"
+            maxLength={254}
+            value={values.email}
+            onChange={(event) => set("email", event.target.value)}
+            error={error("email")}
+            required
+          />
+        </div>
+
+        <Checkbox
+          id={id("consent")}
+          label={t("consent")}
+          checked={values.consent}
+          onChange={(event) => set("consent", event.target.checked)}
+          error={error("consent")}
         />
-        <Field
-          id={id("email")}
-          label={`${t("email")} *`}
-          type="email"
-          autoComplete="email"
-          maxLength={254}
-          value={values.email}
-          onChange={(event) => set("email", event.target.value)}
-          error={error("email")}
-          required
-        />
-      </div>
+        {errors.eventId && <Alert tone="error">{error("eventId")}</Alert>}
 
-      <Checkbox
-        id={id("consent")}
-        label={t("consent")}
-        checked={values.consent}
-        onChange={(event) => set("consent", event.target.checked)}
-        error={error("consent")}
-      />
-      {errors.eventId && <Alert tone="error">{error("eventId")}</Alert>}
+        {/* Honeypot against simple spam bots; Turnstile below for the others. */}
+        <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
+          <label htmlFor={id("website")}>Website</label>
+          <input ref={honeypot} id={id("website")} name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+        </div>
 
-      {/* Honeypot against simple spam bots; Turnstile below for the others. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
-        <label htmlFor={id("website")}>Website</label>
-        <input ref={honeypot} id={id("website")} name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
-      </div>
+        <Turnstile ref={turnstile} locale={locale} onToken={setToken} />
 
-      <Turnstile ref={turnstile} locale={locale} onToken={setToken} />
+        {problem && <Alert tone="error">{t(problem)}</Alert>}
 
-      {problem && <Alert tone="error">{t(problem)}</Alert>}
-
-      <div>
-        <Button type="submit" disabled={pending}>
-          {pending ? t("sending") : t("submit")}
-        </Button>
-      </div>
-    </form>
+        <div>
+          <Button type="submit" disabled={pending}>
+            {pending ? t("sending") : t("submit")}
+          </Button>
+        </div>
+      </form>
+    </Card>
   );
 }
