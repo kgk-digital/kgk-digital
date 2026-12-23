@@ -4,6 +4,7 @@ import {
   createPublicEvent,
   deleteEvent,
   guestRegistrations,
+  refreshCachedPage,
   resetFormLimits,
   testEmail,
 } from "./support/db";
@@ -15,8 +16,9 @@ import {
 let eventId: string;
 const title = `E2E Gastabend ${Date.now()}`;
 
-test.beforeAll(async () => {
+test.beforeAll(async ({ request }) => {
   eventId = await createPublicEvent(title, 2);
+  await refreshCachedPage(request, `/de/aktivitaeten/${eventId}`);
 });
 
 test.afterAll(async () => {

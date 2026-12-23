@@ -1,3 +1,4 @@
+import type { APIRequestContext } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 // Direct access to the LOCAL database for the end-to-end tests: prepare data
@@ -91,4 +92,13 @@ export async function guestRegistrations(eventId: string) {
 
 export async function deleteMembersByEmail(emails: string[]): Promise<void> {
   if (emails.length > 0) await db().from("members").delete().in("email", emails);
+}
+
+// The public pages keep the events in the Next.js cache ("use cache", stale
+// 5 minutes). Rows written here, outside the app, are not seen until then.
+// In `next dev`, a request with "Cache-Control: no-cache" (like a hard reload)
+// computes the cached data again and stores the fresh result for the next visits.
+export async function refreshCachedPage(request: APIRequestContext, path: string): Promise<void> {
+  const response = await request.get(path, { headers: { "cache-control": "no-cache" } });
+  if (!response.ok()) throw new Error(`Refreshing ${path} failed: HTTP ${response.status()}`);
 }

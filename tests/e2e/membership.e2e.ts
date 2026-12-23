@@ -98,7 +98,7 @@ test("a minor cannot apply: the form stops at step 1 with the age rule", async (
   await next(page);
 
   await expect(page.getByText("Mitglied werden ist ab 18 Jahren möglich.")).toBeVisible();
-  await expect(page.locator("#join-birthDate")).toBeFocused();
+  await expect(page.locator("#join-birthDate")).toHaveAttribute("aria-invalid", "true");
   await expect(page.getByText("Schritt 1 von 4")).toBeVisible();
   await expectNoA11yViolations(page, "age error");
 

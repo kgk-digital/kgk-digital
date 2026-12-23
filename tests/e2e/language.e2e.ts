@@ -8,8 +8,13 @@ const ONE_YEAR_S = 365 * 24 * 60 * 60;
 const ONE_DAY_S = 24 * 60 * 60;
 
 // The header holds one switcher for wide screens and one for the mobile menu.
+// Accessible name of a link: "FR, Français" (visible code, then the name).
 const switchTo = (page: Page, language: string) =>
-  page.getByRole("link", { name: language, exact: true }).filter({ visible: true }).first().click();
+  page
+    .getByRole("link", { name: language })
+    .filter({ visible: true })
+    .first()
+    .click();
 
 test("the visitor switches language, stays on the same page and the choice is kept", async ({ page, context }) => {
   await page.goto("/de");
