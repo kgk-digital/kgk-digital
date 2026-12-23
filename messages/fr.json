@@ -517,7 +517,6 @@
     "unpaidEmpty": "Toutes les cotisations sont payées ou déclarées.",
     "unpaidYears": "{count} exercices impayés de suite",
     "reminder": "Écrire une relance",
-    "reminderFor": "Écrire une relance à {name}",
     "reminderLanguage": "Langue du message",
     "copy": "Copier le texte",
     "copied": "Copié",

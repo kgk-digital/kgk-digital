@@ -28,8 +28,11 @@ export function Reminder({ memberId, name, email, texts }: { memberId: string; n
 
   return (
     <details>
-      <summary className="cursor-pointer text-[14.5px] font-semibold text-brand-600" aria-label={t("reminderFor", { name })}>
+      {/* No aria-label: the visible text must stay part of the accessible name
+          (WCAG 2.5.3, voice control). Screen readers also hear the name. */}
+      <summary className="cursor-pointer text-[14.5px] font-semibold text-brand-600">
         {t("reminder")}
+        <span className="sr-only">: {name}</span>
       </summary>
       <div className="mt-3 flex flex-col gap-3">
         <label htmlFor={`language-${memberId}`} className="text-[13.5px] font-medium text-muted">

@@ -26,14 +26,14 @@ test("a reported payment counts only once the treasurer has confirmed it", async
   // The member reports a bank transfer of today.
   await signIn(memberPage, member);
   await memberPage.goto("/de/mitglied/beitrag");
-  await expect(memberPage.getByText("Offen", { exact: true })).toBeVisible();
+  await expect(memberPage.getByText("Offen", { exact: true }).first()).toBeVisible();
   await expectNoA11yViolations(memberPage, "my fee, due");
   await memberPage.locator(`#method-${fiscalYear}`).selectOption("bank_transfer");
   await memberPage.getByRole("button", { name: "Zahlung melden" }).click();
   await expect(memberPage.getByText("Danke! Ihre Zahlung ist gemeldet.", { exact: false }).first()).toBeVisible();
 
   await memberPage.reload();
-  await expect(memberPage.getByText("Gemeldet", { exact: true })).toBeVisible();
+  await expect(memberPage.getByText("Gemeldet", { exact: true }).first()).toBeVisible();
 
   // The treasurer sees it among the reported payments and confirms it.
   await signIn(treasurerPage, treasurer);
@@ -56,7 +56,7 @@ test("a reported payment counts only once the treasurer has confirmed it", async
 
   // The member now sees the fee as paid.
   await memberPage.reload();
-  await expect(memberPage.getByText("Bezahlt", { exact: true })).toBeVisible();
+  await expect(memberPage.getByText("Bezahlt", { exact: true }).first()).toBeVisible();
   await expectNoA11yViolations(memberPage, "my fee, paid");
 
   // In the database: payment confirmed by the treasurer, year paid.
