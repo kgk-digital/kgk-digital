@@ -2,11 +2,12 @@
 // against bots, and a limit per IP address against floods. The network and
 // the database are passed in, so this file is tested without them.
 
-export type PublicForm = "message" | "membership";
+export type PublicForm = "message" | "membership" | "event";
 
 // Per IP address and hour. A family or an office shares one address: the
-// limits leave room for a few real people.
-export const formLimits: Record<PublicForm, number> = { message: 5, membership: 3 };
+// limits leave room for a few real people. "event": a family signs up its
+// members one by one for an event (card #72).
+export const formLimits: Record<PublicForm, number> = { message: 5, membership: 3, event: 10 };
 
 export type GuardResult = "ok" | "botCheck" | "limited";
 

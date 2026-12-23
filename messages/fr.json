@@ -164,8 +164,31 @@
     "placesLeft": "{left, plural, one {Encore # place libre} other {Encore # places libres}} (sur {capacity})",
     "full": "Complet",
     "noLimit": "Sans inscription, venez simplement.",
-    "signUpSoon": "L'inscription en ligne arrive bientôt.",
     "memberSignUp": "S’inscrire en tant que membre"
+  },
+  "GuestSignUp": {
+    "title": "S'inscrire comme invité",
+    "intro": "Sans compte : votre nom et votre adresse e-mail suffisent. Vous recevrez une confirmation par e-mail.",
+    "required": "Les champs marqués * sont obligatoires.",
+    "name": "Prénom et nom",
+    "email": "E-mail",
+    "consent": "J'accepte que la KGK enregistre mon nom et mon adresse e-mail pour organiser cette activité (DSGVO). *",
+    "submit": "S'inscrire",
+    "sending": "Envoi…",
+    "done": "Merci ! Vous êtes inscrit. La confirmation arrive par e-mail.",
+    "another": "Inscrire une autre personne",
+    "full": "Désolé, l'activité est maintenant complète.",
+    "closed": "L'inscription à cette activité n'est plus possible.",
+    "botCheck": "La vérification de sécurité n'a pas abouti. Veuillez attendre qu'elle soit terminée, puis envoyer à nouveau.",
+    "limited": "Beaucoup d'inscriptions viennent d'être envoyées depuis cette connexion. Veuillez réessayer dans une heure.",
+    "failed": "L'inscription n'a pas pu être envoyée. Veuillez réessayer dans un instant.",
+    "errors": {
+      "eventUnknown": "Cette activité n'existe pas (ou plus).",
+      "nameRequired": "Veuillez indiquer votre nom.",
+      "emailInvalid": "Veuillez indiquer une adresse e-mail valide.",
+      "consentRequired": "Sans votre accord, nous ne pouvons pas enregistrer l'inscription.",
+      "tooLong": "Ce texte est trop long."
+    }
   },
   "SignIn": {
     "title": "Se connecter",
@@ -737,6 +760,17 @@
       "where": "Où",
       "agenda": "Ordre du jour",
       "proxy": "Vous ne pouvez pas venir ? Vous pouvez donner une procuration écrite à un autre membre pour qu'il vote à votre place (statuts § 6.1). Jusqu'à la veille, vous pouvez demander par écrit au bureau un ajout à l'ordre du jour."
+    },
+    "eventRegistration": {
+      "subject": "Votre inscription : {title}",
+      "preview": "Votre inscription est confirmée. Au plaisir de vous voir !",
+      "greeting": "Bonjour {name},",
+      "text": "merci ! Votre inscription à « {title} » est bien enregistrée.",
+      "when": "Quand",
+      "where": "Où",
+      "button": "Voir l'activité",
+      "cancel": "Vous ne pouvez finalement pas venir ? Merci de nous prévenir par le formulaire de contact, pour que nous puissions donner la place à quelqu'un d'autre : {contactUrl}",
+      "privacy": "Nous utilisons votre nom et votre adresse e-mail uniquement pour organiser cette activité."
     }
   },
   "PublicMessages": {

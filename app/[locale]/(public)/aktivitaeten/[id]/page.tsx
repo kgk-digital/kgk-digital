@@ -9,6 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Link } from "@/i18n/navigation";
 import { berlinDate, formatMonth, monthOf, placesLeft } from "@/lib/calendar";
 import { getPublicActivity } from "@/lib/content";
+import { GuestSignUpForm } from "./GuestSignUpForm";
 
 type Params = Promise<{ locale: string; id: string }>;
 
@@ -33,7 +34,7 @@ export async function generateMetadata({
 
 // Detail of a public activity (card #71): date, time, place, description and
 // places left. Members-only activities answer 404, like an unknown id.
-// The sign-up form for guests comes with card #72.
+// Visitors without an account sign up with the guest form (card #72).
 export default async function ActivityPage({ params }: { params: Params }) {
   const { id } = await params;
   const activity = await getPublicActivity(id);
@@ -127,9 +128,6 @@ export default async function ActivityPage({ params }: { params: Params }) {
                       style={{ width: `${filled}%` }}
                     />
                   </div>
-                  {left > 0 && (
-                    <p className="mt-3 text-sm text-muted">{t("signUpSoon")}</p>
-                  )}
                 </>
               )}
               {left !== 0 && startsAt > new Date() && (
@@ -142,6 +140,13 @@ export default async function ActivityPage({ params }: { params: Params }) {
             </div>
           </article>
         </Card>
+
+        {/* Guests sign up only where places are counted (card #72). */}
+        {left !== null && left > 0 && startsAt > new Date() && (
+          <Card className="mt-6">
+            <GuestSignUpForm eventId={activity.id} />
+          </Card>
+        )}
       </div>
     </Container>
   );
