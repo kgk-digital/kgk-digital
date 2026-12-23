@@ -11,6 +11,9 @@ they visit.
 | `language.e2e.ts` | Switch DE / FR / EN, the choice is kept one year |
 | `payment.e2e.ts` | A member reports a payment, the treasurer confirms it, the fee shows as paid |
 | `access.e2e.ts` | Who may see and change what: member, board member, auditor, treasurer (Row Level Security) |
+| `assembly.e2e.ts` | The chair plans an assembly, invites, records attendance with a proxy, gets the voters |
+| `accessibility.e2e.ts` | axe report of every page: public pages (DE, FR, EN), member area, board area |
+| `robots.e2e.ts` | `/robots.txt` keeps search engines out of the member and board areas; unknown files answer 404 |
 
 Files end in `.e2e.ts`, not `.spec.ts`: Vitest runs every `*.spec.ts`.
 
@@ -26,6 +29,24 @@ npm run test:e2e
 Playwright starts `npm run dev` itself, or uses the dev server already running
 on port 3000. Useful options: `npm run test:e2e -- --ui` (step by step),
 `npm run test:e2e -- --headed` (browser visible).
+
+`assembly.e2e.ts` plans the assembly 2 hours later on the same day (attendance
+opens on the day of the assembly): after 22:00 (Berlin) it is skipped.
+
+## Lighthouse
+
+`npm run lighthouse` checks the public pages on a mobile profile: performance,
+accessibility, best practices and SEO must each reach 90. Only against a
+production build (`next dev` is slow on purpose):
+
+```bash
+cp .env.development.local .env.production.local   # local Supabase for the build
+npm run build && npm start                         # in one terminal
+npm run lighthouse                                 # in another
+```
+
+Reports: `lighthouse-reports/*.html`. The CI runs the same check after the
+end-to-end tests.
 
 ## Signed-in journeys
 
