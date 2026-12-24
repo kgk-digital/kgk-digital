@@ -9,6 +9,10 @@ import { checkCard } from "@/lib/membership/card";
 
 type Params = Promise<{ locale: string; token: string }>;
 
+// The token is only known per request: no prerendered shell (the header reads
+// the path, which would block it otherwise).
+export const instant = false;
+
 // Never indexed: the address is the card.
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("CardCheck");
