@@ -119,7 +119,7 @@
       "cooperation": "Open to cooperation"
     },
     "board": {
-      "title": "The board 2026–2028",
+      "title": "The board 2026/27",
       "note": "Allocation of roles to be confirmed by the board."
     },
     "projects": {
@@ -224,6 +224,11 @@
     "events": {
       "title": "My next activities",
       "none": "You have not signed up for any activity."
+    },
+    "group": {
+      "title": "Members' group",
+      "text": "News and arrangements between members happen in our WhatsApp group. The link is for members only: please do not share it.",
+      "button": "Join the WhatsApp group (opens WhatsApp)"
     }
   },
   "TwoFactor": {

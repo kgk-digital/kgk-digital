@@ -3,7 +3,7 @@ import { Resend } from "resend";
 import type { EmailSender } from "./types";
 
 // Resend implementation (specs § 7: sending domain in the Ireland region).
-// `from` is EMAIL_FROM, e.g. "KGK e.V. <noreply@kgk-ev.com>": its domain must
+// `from` is EMAIL_FROM, e.g. "KGK e.V. <noreply@mail.kgk-ev.com>": its domain must
 // be verified at Resend (SPF, DKIM, DMARC), otherwise Resend refuses the e-mail.
 export function createResendSender(apiKey: string, from: string): EmailSender {
   const resend = new Resend(apiKey);

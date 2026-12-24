@@ -11,6 +11,7 @@ import { Link, redirect } from "@/i18n/navigation";
 import { getNextAssembly } from "@/lib/assemblies/next";
 import { getMemberEvents } from "@/lib/events/member";
 import { getMySituation } from "@/lib/membership/dashboard";
+import { getMemberGroupLink } from "@/lib/settings";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "./actions";
 import { MemberEventList } from "./aktivitaeten/MemberEventList";
@@ -33,11 +34,12 @@ async function MemberContent({ locale }: { locale: string }) {
   // Checked again here: a page must never rely on the proxy alone.
   if (!data?.claims) return redirect({ href: "/anmelden", locale });
 
-  const [situation, assembly, board, events] = await Promise.all([
+  const [situation, assembly, board, events, groupLink] = await Promise.all([
     getMySituation(),
     getNextAssembly(),
     supabase.rpc("is_board_member"),
     getMemberEvents(),
+    getMemberGroupLink(),
   ]);
   const myEvents = events.filter((event) => event.registered);
 
@@ -86,7 +88,7 @@ async function MemberContent({ locale }: { locale: string }) {
 
       {situation ? (
         <>
-          <MemberDashboard situation={situation} assembly={assembly} />
+          <MemberDashboard situation={situation} assembly={assembly} groupLink={groupLink} />
           <section>
             <h2 className="mb-3 text-xl">{t("events.title")}</h2>
             {myEvents.length > 0 ? <MemberEventList events={myEvents} /> : <p className="text-muted">{t("events.none")}</p>}
