@@ -79,3 +79,21 @@ export async function decidePayment(paymentId: string, decision: Decision): Prom
   if (error) fail("decide_payment", error);
   return data as Decision | "not_open";
 }
+
+export type PaymentRecipient = { email: string; firstName: string; fiscalYear: number; amount: number };
+
+// Who to tell about a decision (card #47): the member of the payment, with the
+// year and the amount. Null when the member has no e-mail address.
+export async function paymentRecipient(paymentId: string): Promise<PaymentRecipient | null> {
+  const { data, error } = await (await createClient())
+    .from("payments")
+    .select("fiscal_year, amount, members(first_name, email)")
+    .eq("id", paymentId)
+    .single();
+  if (error) fail("payment recipient", error);
+  const member = (Array.isArray(data.members) ? data.members[0] : data.members) as
+    | { first_name: string; email: string | null }
+    | null;
+  if (!member?.email) return null;
+  return { email: member.email, firstName: member.first_name, fiscalYear: data.fiscal_year, amount: Number(data.amount) };
+}

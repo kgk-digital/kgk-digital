@@ -21,6 +21,14 @@ const samples: { [T in keyof EmailData]: EmailData[T] } = {
     location: "Rathaus Kaiserslautern",
     heldAt: "2027-01-16T14:00:00Z",
   },
+  "fee-reminder": {
+    firstName: "Lea",
+    fiscalYear: 2026,
+    amount: 25,
+    dueDate: "2027-02-28",
+    siteUrl: "https://kgk-ev.com",
+  },
+  "payment-decided": { firstName: "Lea", confirmed: true, fiscalYear: 2026, amount: 30, siteUrl: "https://kgk-ev.com" },
   "contact-received": {
     kind: "mentoring",
     name: "Jean Ngono",
@@ -31,6 +39,23 @@ const samples: { [T in keyof EmailData]: EmailData[T] } = {
 };
 
 describe("renderEmail", () => {
+  it("writes the fee reminder in the three languages, amount and date in each", async () => {
+    const email = await renderEmail("fee-reminder", "fr", samples["fee-reminder"]);
+    expect(email.subject).toBe("Rappel : cotisation 2026/27");
+    expect(email.text).toMatch(/25,00\s€/); // no-break space before the euro sign
+    expect(email.text).toContain("28 février 2027");
+    expect(email.text).toContain("28. Februar 2027");
+    expect(email.text).toContain("February 28, 2027");
+    expect(email.html).toContain("https://kgk-ev.com/fr/mitglied/beitrag");
+    expect(email.html).toContain("https://kgk-ev.com/de/mitglied/beitrag");
+  });
+
+  it("tells the member when the treasurer could not find the payment", async () => {
+    const email = await renderEmail("payment-decided", "de", { ...samples["payment-decided"], confirmed: false });
+    expect(email.subject).toBe("Ihre Zahlung für 2026/27: bitte prüfen");
+    expect(email.text).toMatch(/30,00\s€/);
+  });
+
   // Every template in every language: a missing translation key throws here.
   for (const template of Object.keys(samples) as (keyof EmailData)[]) {
     for (const locale of emailLocales) {

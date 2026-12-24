@@ -503,7 +503,9 @@
       "language": "English",
       "subject": "Your {year} membership fee at KGK e.V.",
       "body": "Hello {name},\n\nyour membership fee for the fiscal year {year} is still open: {amount}.\nPayment reference: {reference}\n\nYou will find the ways to pay in the member area, on the page “My fee”. Please also report your payment there. Have you already paid? Then reporting it is enough.\n\nBest regards,\nKGK e.V."
-    }
+    },
+    "emailSent": "The member has been told by e-mail.",
+    "emailFailed": "The e-mail to the member could not be sent: please tell them yourself."
   },
   "BoardMandates": {
     "title": "Mandates and access",
@@ -737,6 +739,29 @@
       "where": "Where",
       "agenda": "Agenda",
       "proxy": "You cannot come? Then you can authorise another member in writing to vote for you (statutes § 6.1). Until one day before, you can ask the board in writing to add a point to the agenda."
+    },
+    "feeReminder": {
+      "subject": "Reminder: membership fee {year}",
+      "preview": "Due by {date}",
+      "greeting": "Hello {firstName},",
+      "text": "your membership fee for the fiscal year {year} is still open: {amount}, due by {date}.",
+      "vote": "With your fee paid, you can vote at the members' assembly (statute § 9).",
+      "button": "Pay the fee",
+      "alreadyPaid": "Already paid? Then please report the payment in the member area, so the treasurer can match it."
+    },
+    "paymentDecided": {
+      "greeting": "Hello {firstName},",
+      "button": "See my fee",
+      "confirmed": {
+        "subject": "Your membership fee {year} is confirmed",
+        "preview": "Thank you for your payment.",
+        "text": "the treasurer has received and confirmed your payment of {amount} for the fiscal year {year}. Thank you!"
+      },
+      "rejected": {
+        "subject": "Your payment for {year}: please check",
+        "preview": "The treasurer could not find the payment.",
+        "text": "the treasurer could not find your reported payment of {amount} for the fiscal year {year}. Please check the bank transfer or the PayPal payment and report it again, or write to the board."
+      }
     }
   },
   "PublicMessages": {

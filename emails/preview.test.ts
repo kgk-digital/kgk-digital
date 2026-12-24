@@ -24,6 +24,14 @@ const samples: { [T in keyof EmailData]: EmailData[T] } = {
     location: "Rathaus Kaiserslautern",
     heldAt: "2027-01-16T14:00:00Z",
   },
+  "fee-reminder": {
+    firstName: "Lea",
+    fiscalYear: 2026,
+    amount: 25,
+    dueDate: "2027-02-28",
+    siteUrl: "https://kgk-ev.com",
+  },
+  "payment-decided": { firstName: "Lea", confirmed: true, fiscalYear: 2026, amount: 30, siteUrl: "https://kgk-ev.com" },
   "contact-received": {
     kind: "contact",
     name: "Anna Mbarga",

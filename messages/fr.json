@@ -503,7 +503,9 @@
       "language": "Français",
       "subject": "Votre cotisation {year} à la KGK e.V.",
       "body": "Bonjour {name},\n\nvotre cotisation pour l'exercice {year} n'est pas encore réglée : {amount}.\nMotif du virement : {reference}\n\nLes moyens de paiement sont indiqués dans l'espace membre, page « Ma cotisation ». Merci d'y signaler aussi votre paiement. Vous avez déjà payé ? Il suffit alors de le signaler.\n\nBien cordialement,\nKGK e.V."
-    }
+    },
+    "emailSent": "Le membre a reçu un e-mail.",
+    "emailFailed": "L’e-mail au membre n’a pas pu être envoyé : veuillez l’informer vous-même."
   },
   "BoardMandates": {
     "title": "Mandats et accès",
@@ -737,6 +739,29 @@
       "where": "Où",
       "agenda": "Ordre du jour",
       "proxy": "Vous ne pouvez pas venir ? Vous pouvez donner une procuration écrite à un autre membre pour qu'il vote à votre place (statuts § 6.1). Jusqu'à la veille, vous pouvez demander par écrit au bureau un ajout à l'ordre du jour."
+    },
+    "feeReminder": {
+      "subject": "Rappel : cotisation {year}",
+      "preview": "À régler avant le {date}",
+      "greeting": "Bonjour {firstName},",
+      "text": "votre cotisation pour l'exercice {year} n'est pas encore réglée : {amount}, à payer avant le {date}.",
+      "vote": "Avec la cotisation payée, vous avez le droit de vote à l'assemblée des membres (statuts § 9).",
+      "button": "Payer la cotisation",
+      "alreadyPaid": "Déjà payé ? Déclarez alors le paiement dans votre espace membre, pour que la trésorerie puisse le retrouver."
+    },
+    "paymentDecided": {
+      "greeting": "Bonjour {firstName},",
+      "button": "Voir ma cotisation",
+      "confirmed": {
+        "subject": "Votre cotisation {year} est confirmée",
+        "preview": "Merci pour votre paiement.",
+        "text": "la trésorerie a bien reçu et confirmé votre paiement de {amount} pour l'exercice {year}. Merci beaucoup !"
+      },
+      "rejected": {
+        "subject": "Votre paiement pour {year} : à vérifier",
+        "preview": "La trésorerie n'a pas trouvé le paiement.",
+        "text": "la trésorerie n'a pas trouvé votre paiement déclaré de {amount} pour l'exercice {year}. Vérifiez le virement ou le paiement PayPal et déclarez-le à nouveau, ou écrivez au bureau."
+      }
     }
   },
   "PublicMessages": {
