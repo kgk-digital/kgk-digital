@@ -72,6 +72,14 @@ async function MemberContent({ locale }: { locale: string }) {
                   {t("eventsLink")}
                 </Link>
               </li>
+              {/* Card #130: expense claims, for admitted members. */}
+              {situation.status !== "pending" && situation.status !== "rejected" && (
+                <li>
+                  <Link href="/mitglied/erstattungen" className={buttonClasses()}>
+                    {t("reimbursementsLink")}
+                  </Link>
+                </li>
+              )}
             </>
           )}
           {board.data === true && (

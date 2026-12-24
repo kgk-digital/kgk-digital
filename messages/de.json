@@ -224,7 +224,8 @@
     "events": {
       "title": "Meine nächsten Aktivitäten",
       "none": "Sie sind für keine Aktivität angemeldet."
-    }
+    },
+    "reimbursementsLink": "Erstattungen"
   },
   "TwoFactor": {
     "title": "Zwei-Faktor-Anmeldung",
@@ -285,7 +286,8 @@
     },
     "eventsLink": "Aktivitäten verwalten",
     "applicationsLink": "Mitgliedsanträge",
-    "assembliesLink": "Versammlungen"
+    "assembliesLink": "Versammlungen",
+    "reimbursementsLink": "Erstattungen"
   },
   "JoinPage": {
     "eyebrow": "Mitglied werden",
@@ -1109,6 +1111,109 @@
         "no_attendance": "Bitte speichern Sie zuerst, wer anwesend war.",
         "forbidden": "Nur Vorsitz und Generalsekretariat können das ändern.",
         "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+      }
+    }
+  },
+  "MemberReimbursements": {
+    "title": "Erstattungen",
+    "back": "Mein Bereich",
+    "loading": "Wird geladen …",
+    "intro": "Sie haben etwas für den Verein bezahlt, zum Beispiel Getränke für eine Veranstaltung? Reichen Sie hier den Beleg ein. Der Kassenwart prüft ihn und überweist Ihnen den Betrag.",
+    "membersOnly": "Erstattungen können nur Mitglieder des Vereins beantragen.",
+    "form": {
+      "title": "Neuer Antrag",
+      "intro": "Bitte für jeden Beleg einen eigenen Antrag.",
+      "amount": "Betrag in Euro",
+      "amountHint": "Zum Beispiel 12,50",
+      "spentOn": "Bezahlt am",
+      "purpose": "Wofür?",
+      "purposeHint": "Zum Beispiel: Getränke für den Kulturabend. Höchstens 300 Zeichen.",
+      "event": "Zur Aktivität",
+      "noEvent": "Keine Aktivität",
+      "receipt": "Beleg",
+      "receiptHint": "Foto oder PDF der Quittung, höchstens 4 MB.",
+      "submit": "Antrag einreichen",
+      "sending": "Wird gesendet …",
+      "errors": {
+        "required": "Bitte ausfüllen.",
+        "amount": "Bitte einen Betrag zwischen 0,01 und 5.000 € angeben.",
+        "date": "Bitte ein gültiges Datum angeben.",
+        "future": "Das Datum liegt in der Zukunft.",
+        "tooOld": "Belege, die älter als ein Jahr sind, bitte direkt mit dem Kassenwart klären.",
+        "tooShort": "Bitte etwas genauer beschreiben.",
+        "tooLong": "Dieser Text ist zu lang.",
+        "choice": "Bitte aus der Liste wählen.",
+        "receiptMissing": "Bitte den Beleg anhängen.",
+        "receiptTooBig": "Die Datei ist größer als 4 MB.",
+        "receiptType": "Bitte ein Foto (JPEG, PNG) oder ein PDF anhängen."
+      },
+      "result": {
+        "filed": "Ihr Antrag ist eingereicht. Der Kassenwart prüft ihn.",
+        "invalid": "Bitte prüfen Sie die markierten Felder.",
+        "not_member": "Erstattungen können nur Mitglieder des Vereins beantragen.",
+        "upload_failed": "Der Beleg konnte nicht hochgeladen werden. Bitte versuchen Sie es noch einmal.",
+        "error": "Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal."
+      }
+    },
+    "list": {
+      "title": "Meine Anträge",
+      "none": "Sie haben noch keine Erstattung beantragt.",
+      "states": {
+        "submitted": "Eingereicht",
+        "approved": "Genehmigt",
+        "rejected": "Abgelehnt",
+        "paid": "Ausgezahlt"
+      },
+      "note": "Hinweis des Vorstands: {note}",
+      "receipt": "Beleg ansehen ({name})",
+      "withdraw": "Zurückziehen",
+      "withdrawResult": {
+        "not_withdrawn": "Der Antrag ist schon entschieden und kann nicht mehr zurückgezogen werden.",
+        "error": "Das hat leider nicht geklappt."
+      }
+    }
+  },
+  "BoardReimbursements": {
+    "title": "Erstattungen",
+    "back": "Vorstandsbereich",
+    "claim": "Erstattungsantrag",
+    "notFound": "Diesen Antrag gibt es nicht.",
+    "intro": "Anträge von Mitgliedern, die für den Verein Geld ausgelegt haben. Kassenwart und Vorsitz entscheiden und überweisen, der Kassenprüfer sieht alles. Die App selbst bewegt kein Geld.",
+    "totals": "Zu entscheiden: {toDecide} · Genehmigt, noch zu überweisen: {toPay}",
+    "none": "Noch keine Anträge.",
+    "noEvent": "Keine",
+    "receipt": "Beleg öffnen ({name})",
+    "states": {
+      "submitted": "Eingereicht",
+      "approved": "Genehmigt",
+      "rejected": "Abgelehnt",
+      "paid": "Ausgezahlt"
+    },
+    "columns": {
+      "member": "Mitglied",
+      "purpose": "Wofür",
+      "amount": "Betrag",
+      "spentOn": "Bezahlt am",
+      "state": "Stand",
+      "event": "Aktivität",
+      "filedOn": "Eingereicht am",
+      "decidedOn": "Entschieden am",
+      "note": "Hinweis",
+      "paidOn": "Ausgezahlt am"
+    },
+    "decision": {
+      "note": "Hinweis an das Mitglied",
+      "noteHint": "Bei einer Ablehnung bitte den Grund angeben. Das Mitglied sieht diesen Text.",
+      "approve": "Genehmigen",
+      "reject": "Ablehnen",
+      "payHint": "Überweisen Sie den Betrag (oder zahlen Sie ihn bar aus) und markieren Sie den Antrag danach als ausgezahlt.",
+      "paid": "Als ausgezahlt markieren",
+      "result": {
+        "invalid": "Bei einer Ablehnung bitte einen Grund angeben.",
+        "forbidden": "Nur Kassenwart und Vorsitz können entscheiden.",
+        "not_found": "Diesen Antrag gibt es nicht mehr.",
+        "wrong_state": "Der Antrag wurde inzwischen schon bearbeitet. Bitte laden Sie die Seite neu.",
+        "error": "Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal."
       }
     }
   }
