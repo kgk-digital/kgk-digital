@@ -61,7 +61,8 @@ async function Claim({ params }: { params: Params }) {
           {t("receipt", { name: claim.receiptName })}
         </a>
       </p>
-      {decides && (
+      {/* Nothing left to do once rejected or paid. */}
+      {decides && (claim.state === "submitted" || claim.state === "approved") && (
         <div className="mt-6 border-t border-line pt-5">
           <DecisionForm id={claim.id} state={claim.state} />
         </div>
