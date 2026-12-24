@@ -7,15 +7,15 @@ import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Field, inputClasses } from "@/components/ui/Field";
 import type { Entry } from "@/services/directory/entryForm";
-import { removeEntryAction, saveEntryAction, type EntryState } from "./actions";
+import { entryAction, type EntryState } from "./actions";
 
 const empty: Entry = { city: null, occupation: null, canHelpWith: null, showEmail: false, showPhone: false };
 
 // The member's own entry (card #128): nothing is listed without the tick.
 export function EntryForm({ entry, hasPhone }: { entry: Entry | null; hasPhone: boolean }) {
   const t = useTranslations("MemberDirectory.entry");
-  const [state, formAction, pending] = useActionState(saveEntryAction, { status: "idle", version: 0 } as EntryState);
-  const [removed, removeAction, removing] = useActionState(removeEntryAction, { status: "idle", version: 0 } as EntryState);
+  // One state for saving and deleting: only the answer to the last click shows.
+  const [state, formAction, pending] = useActionState(entryAction, { status: "idle", version: 0 } as EntryState);
 
   const current = entry ?? empty;
   const values = state.values ?? {
@@ -31,8 +31,8 @@ export function EntryForm({ entry, hasPhone }: { entry: Entry | null; hasPhone: 
   return (
     <div className="flex flex-col gap-5">
       {state.status === "saved" && <Alert tone="success">{t("saved")}</Alert>}
-      {removed.status === "removed" && !entry && <Alert tone="success">{t("removed")}</Alert>}
-      {(state.status === "error" || removed.status === "error") && <Alert tone="error">{t("error")}</Alert>}
+      {state.status === "removed" && <Alert tone="success">{t("removed")}</Alert>}
+      {state.status === "error" && <Alert tone="error">{t("error")}</Alert>}
 
       <form key={state.version} action={formAction} className="flex flex-col gap-4" noValidate>
         <fieldset disabled={pending} className="flex flex-col gap-4">
@@ -80,9 +80,10 @@ export function EntryForm({ entry, hasPhone }: { entry: Entry | null; hasPhone: 
       </form>
 
       {entry && (
-        <form action={removeAction} className="flex flex-col gap-2 border-t border-line pt-4">
+        <form action={formAction} className="flex flex-col gap-2 border-t border-line pt-4">
+          <input type="hidden" name="intent" value="remove" />
           <p className="text-[14px] text-muted">{t("leaveText")}</p>
-          <Button type="submit" variant="secondary" disabled={removing} className="self-start">
+          <Button type="submit" variant="secondary" disabled={pending} className="self-start">
             {t("leave")}
           </Button>
         </form>
