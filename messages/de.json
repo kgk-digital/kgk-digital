@@ -365,7 +365,8 @@
       "privacyRequired": "Ohne Einwilligung können wir Ihren Antrag nicht bearbeiten.",
       "botCheck": "Die Sicherheitsprüfung hat nicht geklappt. Bitte warten Sie, bis sie abgeschlossen ist, und senden Sie erneut.",
       "limited": "Von diesem Anschluss wurden gerade viele Formulare gesendet. Bitte versuchen Sie es in einer Stunde erneut.",
-      "submitFailed": "Der Antrag konnte gerade nicht gesendet werden. Ihre Angaben sind gespeichert: Bitte versuchen Sie es gleich noch einmal."
+      "submitFailed": "Der Antrag konnte gerade nicht gesendet werden. Ihre Angaben sind gespeichert: Bitte versuchen Sie es gleich noch einmal.",
+      "emailLanguageInvalid": "Bitte wählen Sie eine Sprache aus der Liste."
     }
   },
   "MemberFee": {
@@ -664,7 +665,15 @@
     "invalid": "Bitte prüfen Sie die markierten Felder.",
     "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal.",
     "fixedTitle": "E-Mail und Geburtsdatum",
-    "fixedText": "Mit der E-Mail-Adresse melden Sie sich an, und vom Geburtsdatum hängen Regeln der Satzung ab. Ist etwas falsch, schreiben Sie bitte dem Vorstand: Er korrigiert es."
+    "fixedText": "Mit der E-Mail-Adresse melden Sie sich an, und vom Geburtsdatum hängen Regeln der Satzung ab. Ist etwas falsch, schreiben Sie bitte dem Vorstand: Er korrigiert es.",
+    "emailLanguage": "Sprache der E-Mails",
+    "emailLanguageHint": "Einladungen, Beitragserinnerungen und Zahlungsbestätigungen kommen in dieser Sprache.",
+    "emailLanguages": {
+      "all": "Deutsch, Französisch und Englisch",
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    }
   },
   "Emails": {
     "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Vereinsregister VR 30581, Amtsgericht Kaiserslautern. Diese E-Mail wurde automatisch von der Website der KGK versendet.",

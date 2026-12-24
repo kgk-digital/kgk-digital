@@ -365,7 +365,8 @@
       "privacyRequired": "Without your consent we cannot process your application.",
       "botCheck": "The security check did not work. Please wait until it is finished, then send again.",
       "limited": "Many forms were just sent from this connection. Please try again in an hour.",
-      "submitFailed": "The application could not be sent right now. Your details are kept: please try again in a moment."
+      "submitFailed": "The application could not be sent right now. Your details are kept: please try again in a moment.",
+      "emailLanguageInvalid": "Please choose a language from the list."
     }
   },
   "MemberFee": {
@@ -664,7 +665,15 @@
     "invalid": "Please check the marked fields.",
     "error": "That did not work. Please try again later.",
     "fixedTitle": "Email and date of birth",
-    "fixedText": "You sign in with your email address, and rules of the statutes depend on your date of birth. If something is wrong, write to the board and they will correct it."
+    "fixedText": "You sign in with your email address, and rules of the statutes depend on your date of birth. If something is wrong, write to the board and they will correct it.",
+    "emailLanguage": "Language of the e-mails",
+    "emailLanguageHint": "Invitations, fee reminders and payment confirmations come in this language.",
+    "emailLanguages": {
+      "all": "German, French and English",
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    }
   },
   "Emails": {
     "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Register of associations VR 30581, Amtsgericht Kaiserslautern. This email was sent automatically by the KGK website.",

@@ -23,7 +23,7 @@ export async function getMyProfile(): Promise<MyProfile | null> {
 
   const { data, error } = await supabase
     .from("members")
-    .select("id, first_name, last_name, email, birth_date, wants_mentor, newsletter_opt_in, fee_categories(code)")
+    .select("id, first_name, last_name, email, birth_date, wants_mentor, newsletter_opt_in, preferred_locale, fee_categories(code)")
     .eq("auth_user_id", session.claims.sub)
     .maybeSingle();
   if (error) throw new Error(`profile select failed: ${error.code} ${error.message}`);
@@ -47,6 +47,7 @@ export async function getMyProfile(): Promise<MyProfile | null> {
     feeCategory: code(data.fee_categories),
     wantsMentor: data.wants_mentor,
     newsletterOptIn: data.newsletter_opt_in,
+    emailLanguage: data.preferred_locale ?? "",
   };
 }
 
@@ -73,6 +74,7 @@ export async function saveMyProfile(profile: Profile): Promise<boolean> {
       fee_category_id: category.id,
       wants_mentor: profile.wantsMentor,
       newsletter_opt_in: profile.newsletterOptIn,
+      preferred_locale: profile.emailLanguage || null,
     })
     // A board member can write other records: always name the own one.
     .eq("auth_user_id", session.claims.sub)
