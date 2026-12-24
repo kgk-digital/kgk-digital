@@ -16,6 +16,7 @@ export function FaqList({ entries }: { entries: BoardFaqEntry[] }) {
           <th scope="col">{t("columns.question")}</th>
           <th scope="col">{t("columns.topic")}</th>
           <th scope="col">{t("columns.position")}</th>
+          <th scope="col">{t("columns.translations")}</th>
           <th scope="col">{t("columns.status")}</th>
         </tr>
       </thead>
@@ -29,6 +30,19 @@ export function FaqList({ entries }: { entries: BoardFaqEntry[] }) {
             </td>
             <td>{tTopic(entry.topic)}</td>
             <td>{entry.position}</td>
+            <td>
+              {entry.missing.length === 0 ? (
+                <Badge tone="green">{t("translated")}</Badge>
+              ) : (
+                <span className="flex flex-wrap gap-1.5">
+                  {entry.missing.map((language) => (
+                    <Badge key={language} tone="yellow">
+                      {t("missing", { language: t(`languages.${language}`) })}
+                    </Badge>
+                  ))}
+                </span>
+              )}
+            </td>
             <td>
               <Badge tone={entry.published ? "green" : "yellow"}>{t(entry.published ? "published" : "hidden")}</Badge>
             </td>

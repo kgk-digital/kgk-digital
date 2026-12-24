@@ -2,13 +2,22 @@
 
 import { useId, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { inputClasses } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
 import { contains } from "@/lib/textSearch";
 import type { FaqTopic } from "@/services/faq/faqForm";
 
-export type FaqSectionView = { topic: FaqTopic; entries: { id: string; question: string; answer: string; lang?: string }[] };
+export type FaqSectionView = { topic: FaqTopic; entries: {
+    id: string;
+    question: string;
+    answer: string;
+    // "de" when the German text stands in for a missing translation.
+    questionLang?: string;
+    answerLang?: string;
+  }[];
+};
 
 // Questions grouped by topic, each one opens on click (card #126). The server
 // renders everything, so the page works without JavaScript; the search only
@@ -76,14 +85,18 @@ export function FaqBrowser({ sections }: { sections: FaqSectionView[] }) {
               <details
                 key={`${entry.id}-${searching}`}
                 open={searching || undefined}
-                lang={entry.lang}
                 className="group rounded-card border border-line bg-white shadow-card"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 font-semibold text-ink focus-visible:outline-2 focus-visible:outline-brand-600 [&::-webkit-details-marker]:hidden">
-                  <span>{entry.question}</span>
+                  <span className="flex flex-col items-start gap-1.5">
+                    <span lang={entry.questionLang}>{entry.question}</span>
+                    {(entry.questionLang || entry.answerLang) && <Badge>{t("onlyGerman")}</Badge>}
+                  </span>
                   <Icon name="chevron-down" className="size-5 flex-none text-muted transition-transform group-open:rotate-180" />
                 </summary>
-                <div className="border-t border-line px-5 py-4 text-[15px] whitespace-pre-line text-ink">{entry.answer}</div>
+                <div lang={entry.answerLang} className="border-t border-line px-5 py-4 text-[15px] whitespace-pre-line text-ink">
+                  {entry.answer}
+                </div>
               </details>
             ))}
           </div>

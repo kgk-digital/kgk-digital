@@ -26,14 +26,19 @@ export default async function FaqPage() {
         <FaqBrowser
           sections={sections.map((section) => ({
             topic: section.topic,
-            entries: section.entries.map((entry) => ({
-              id: entry.id,
-              question: entry.question[locale],
-              answer: entry.answer[locale],
-              // The German text stands in for a missing translation: screen
-              // readers must read it in German.
-              lang: locale !== "de" && entry.question[locale] === entry.question.de ? "de" : undefined,
-            })),
+            entries: section.entries.map((entry) => {
+              // Only German is required: it stands in for a missing translation,
+              // and the visitor is told so.
+              const question = entry.question[locale];
+              const answer = entry.answer[locale];
+              return {
+                id: entry.id,
+                question: question ?? entry.question.de,
+                answer: answer ?? entry.answer.de,
+                questionLang: question ? undefined : "de",
+                answerLang: answer ? undefined : "de",
+              };
+            }),
           }))}
         />
         <div className="rounded-panel border border-line bg-brand-50 p-6">

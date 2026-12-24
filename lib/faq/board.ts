@@ -20,13 +20,21 @@ export async function canEditFaq(): Promise<boolean> {
   return data === true;
 }
 
-export type BoardFaqEntry = { id: string; topic: FaqTopic; question: string; position: number; published: boolean };
+export type BoardFaqEntry = {
+  id: string;
+  topic: FaqTopic;
+  question: string;
+  position: number;
+  published: boolean;
+  // Languages where the question or the answer is still missing.
+  missing: ("fr" | "en")[];
+};
 
 // In the order of the page.
 export async function listBoardFaq(): Promise<BoardFaqEntry[]> {
   const { data, error } = await (await createClient())
     .from("faq_entries")
-    .select("id, question_de, position, published, faq_topics(code, position)")
+    .select("id, question_de, question_fr, question_en, answer_fr, answer_en, position, published, faq_topics(code, position)")
     .order("position");
   if (error) fail("faq select", error);
   const topicPosition = (relation: unknown) =>
@@ -39,6 +47,7 @@ export async function listBoardFaq(): Promise<BoardFaqEntry[]> {
       question: row.question_de,
       position: row.position,
       published: row.published,
+      missing: (["fr", "en"] as const).filter((language) => !row[`question_${language}`] || !row[`answer_${language}`]),
     }))
     .sort((a, b) => a.topicPosition - b.topicPosition || a.position - b.position)
     .map((entry) => ({
@@ -47,6 +56,7 @@ export async function listBoardFaq(): Promise<BoardFaqEntry[]> {
       question: entry.question,
       position: entry.position,
       published: entry.published,
+      missing: entry.missing,
     }));
 }
 

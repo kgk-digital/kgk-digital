@@ -1135,7 +1135,8 @@
     },
     "askTitle": "Votre question n’y est pas ?",
     "askText": "Écrivez au bureau, nous vous répondrons.",
-    "askButton": "Poser une question"
+    "askButton": "Poser une question",
+    "onlyGerman": "Uniquement en allemand"
   },
   "BoardFaq": {
     "title": "Questions fréquentes",
@@ -1152,6 +1153,7 @@
       "question": "Question",
       "topic": "Thème",
       "position": "Ordre",
+      "translations": "Traduction",
       "status": "Statut"
     },
     "fields": {
@@ -1195,6 +1197,8 @@
       "unconfirmed": "Veuillez confirmer la suppression.",
       "refused": "Vous n’avez pas le droit de supprimer cette question, ou elle n’existe plus.",
       "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
-    }
+    },
+    "translated": "Complète",
+    "missing": "{language} manquant"
   }
 }

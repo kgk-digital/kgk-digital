@@ -1135,7 +1135,8 @@
     },
     "askTitle": "Ihre Frage ist nicht dabei?",
     "askText": "Schreiben Sie dem Vorstand, wir antworten Ihnen.",
-    "askButton": "Frage stellen"
+    "askButton": "Frage stellen",
+    "onlyGerman": "Nur auf Deutsch"
   },
   "BoardFaq": {
     "title": "Häufige Fragen",
@@ -1152,6 +1153,7 @@
       "question": "Frage",
       "topic": "Thema",
       "position": "Reihenfolge",
+      "translations": "Übersetzung",
       "status": "Status"
     },
     "fields": {
@@ -1195,6 +1197,8 @@
       "unconfirmed": "Bitte bestätigen Sie das Löschen.",
       "refused": "Sie dürfen diese Frage nicht löschen, oder es gibt sie nicht mehr.",
       "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
-    }
+    },
+    "translated": "Vollständig",
+    "missing": "{language} fehlt"
   }
 }

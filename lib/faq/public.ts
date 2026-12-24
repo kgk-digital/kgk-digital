@@ -10,7 +10,8 @@ import type { FaqTopic } from "@/services/faq/faqForm";
 // Cleared when the board changes a question.
 export const FAQ_TAG = "faq";
 
-type Text = { de: string; fr: string; en: string };
+// French and English are null when the board has not translated them.
+type Text = { de: string; fr: string | null; en: string | null };
 export type FaqEntry = { id: string; question: Text; answer: Text };
 export type FaqSection = { topic: FaqTopic; entries: FaqEntry[] };
 
@@ -40,9 +41,8 @@ export async function getFaq(): Promise<FaqSection[]> {
       position: row.position,
       entry: {
         id: row.id,
-        // Only German is required: it stands in for a missing translation.
-        question: { de: row.question_de, fr: row.question_fr ?? row.question_de, en: row.question_en ?? row.question_de },
-        answer: { de: row.answer_de, fr: row.answer_fr ?? row.answer_de, en: row.answer_en ?? row.answer_de },
+        question: { de: row.question_de, fr: row.question_fr, en: row.question_en },
+        answer: { de: row.answer_de, fr: row.answer_fr, en: row.answer_en },
       },
     };
   });

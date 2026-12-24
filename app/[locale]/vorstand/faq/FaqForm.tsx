@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
-import { Field, inputClasses } from "@/components/ui/Field";
+import { Field, inputClasses, selectClasses } from "@/components/ui/Field";
 import { defaultPosition, faqTopics, type FaqTextField, type FaqValues } from "@/services/faq/faqForm";
 import { deleteFaqAction, saveFaqAction, type DeleteFaqState, type FaqState } from "./actions";
 
@@ -59,7 +59,7 @@ export function FaqForm({ id, entry = emptyEntry }: { id?: string; entry?: FaqVa
         <fieldset disabled={pending} className="flex flex-col gap-5">
           <div className="grid gap-5 sm:grid-cols-2">
             <Labelled id="topic" label={t("fields.topic")} error={error("topic")}>
-              <select {...common("topic")}>
+              <select {...common("topic")} className={selectClasses}>
                 {faqTopics.map((code) => <option key={code} value={code}>{tTopic(code)}</option>)}
               </select>
             </Labelled>
