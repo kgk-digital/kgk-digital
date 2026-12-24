@@ -224,7 +224,8 @@
     "events": {
       "title": "Meine nächsten Aktivitäten",
       "none": "Sie sind für keine Aktivität angemeldet."
-    }
+    },
+    "volunteeringLink": "Ehrenamt"
   },
   "TwoFactor": {
     "title": "Zwei-Faktor-Anmeldung",
@@ -285,7 +286,8 @@
     },
     "eventsLink": "Aktivitäten verwalten",
     "applicationsLink": "Mitgliedsanträge",
-    "assembliesLink": "Versammlungen"
+    "assembliesLink": "Versammlungen",
+    "volunteeringLink": "Ehrenamt"
   },
   "JoinPage": {
     "eyebrow": "Mitglied werden",
@@ -1110,6 +1112,123 @@
         "forbidden": "Nur Vorsitz und Generalsekretariat können das ändern.",
         "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
       }
+    }
+  },
+  "MemberVolunteering": {
+    "title": "Ehrenamt",
+    "back": "Mein Bereich",
+    "loading": "Wird geladen …",
+    "intro": "Der Verein lebt vom Einsatz seiner Mitglieder. Hier sehen Sie, wobei der Vorstand Hilfe braucht, und können sich eintragen. Der Vorstand trägt danach Ihre Stunden ein, die Sie unten sehen, zum Beispiel für eine Bescheinigung.",
+    "tasksTitle": "Aufgaben",
+    "none": "Zurzeit werden keine Helferinnen und Helfer gesucht.",
+    "cancelled": "Abgesagt",
+    "signedUp": "Sie helfen mit",
+    "forEvent": "Für: {event}",
+    "placesLeft": "{count, plural, one {Noch # Person gesucht} other {Noch # Personen gesucht}}",
+    "full": "Genug Helfer",
+    "signUp": "Ich helfe mit",
+    "signOff": "Doch nicht",
+    "signUpFor": "Bei „{title}“ mithelfen",
+    "signOffFrom": "Bei „{title}“ austragen",
+    "result": {
+      "signed_up": "Danke! Sie sind eingetragen.",
+      "signed_off": "Sie sind ausgetragen.",
+      "not_signed_off": "Austragen ist nicht mehr möglich, die Aufgabe hat begonnen.",
+      "not_member": "Nur Mitglieder können sich eintragen.",
+      "not_found": "Diese Aufgabe gibt es nicht mehr.",
+      "closed": "Für diese Aufgabe kann man sich nicht mehr eintragen.",
+      "full": "Es haben sich schon genug Personen eingetragen.",
+      "error": "Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    },
+    "hours": {
+      "title": "Meine Stunden",
+      "intro": "Vom Vorstand nach jeder Aufgabe eingetragen, je Geschäftsjahr.",
+      "none": "Noch keine Stunden eingetragen.",
+      "year": "Geschäftsjahr {year}:",
+      "total": "{hours} Stunden ({tasks, plural, one {# Aufgabe} other {# Aufgaben}})"
+    }
+  },
+  "BoardVolunteering": {
+    "title": "Ehrenamt",
+    "back": "Vorstandsbereich",
+    "new": "Neue Aufgabe",
+    "edit": "Aufgabe bearbeiten",
+    "intro": "Aufgaben, bei denen Mitglieder helfen können, auf Wunsch zu einer Aktivität. Nach der Aufgabe tragen Sie die Stunden der Helfer ein.",
+    "none": "Noch keine Aufgaben.",
+    "notFound": "Diese Aufgabe gibt es nicht.",
+    "saving": "Wird gespeichert …",
+    "save": "Speichern",
+    "noEvent": "Keine Aktivität",
+    "ofNeeded": "{taken} von {needed}",
+    "columns": {
+      "task": "Aufgabe",
+      "date": "Beginn",
+      "helpers": "Helfer",
+      "status": "Stand"
+    },
+    "statuses": {
+      "open": "Helfer gesucht",
+      "full": "Vollständig",
+      "past": "Vorbei",
+      "cancelled": "Abgesagt"
+    },
+    "fields": {
+      "title_de": "Titel (Deutsch)",
+      "title_fr": "Titel (Französisch)",
+      "title_en": "Titel (Englisch)",
+      "starts_at": "Beginn",
+      "ends_at": "Ende",
+      "location": "Ort",
+      "needed": "Gesuchte Personen",
+      "event_id": "Zur Aktivität",
+      "note": "Hinweis für die Helfer",
+      "cancelled": "Aufgabe abgesagt"
+    },
+    "hints": {
+      "title": "Zum Beispiel: Aufbau Kulturtag. Ohne Übersetzung sehen alle den deutschen Titel.",
+      "note": "Was mitbringen, wen ansprechen. Höchstens 500 Zeichen."
+    },
+    "errors": {
+      "required": "Bitte ausfüllen.",
+      "tooLong": "Dieser Text ist zu lang.",
+      "date": "Bitte ein gültiges Datum angeben.",
+      "endBeforeStart": "Das Ende muss nach dem Beginn liegen.",
+      "needed": "Bitte eine Zahl von 1 bis 500 angeben.",
+      "choice": "Bitte aus der Liste wählen."
+    },
+    "result": {
+      "saved": "Die Aufgabe ist gespeichert.",
+      "invalid": "Bitte prüfen Sie die markierten Felder.",
+      "forbidden": "Dafür fehlen Ihnen die Rechte.",
+      "error": "Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    },
+    "helpers": {
+      "title": "{count, plural, =0 {Helfer} one {# Helfer} other {# Helfer}}",
+      "none": "Noch niemand hat sich eingetragen.",
+      "name": "Name",
+      "email": "E-Mail",
+      "since": "Eingetragen am",
+      "hours": "Stunden",
+      "hoursHint": "Tragen Sie die Stunden ein, die jede Person geholfen hat. Vorgeschlagen ist die Dauer der Aufgabe.",
+      "hoursLater": "Die Stunden tragen Sie ein, sobald die Aufgabe begonnen hat.",
+      "hoursFor": "Stunden von {name}",
+      "record": "Eintragen",
+      "update": "Ändern",
+      "result": {
+        "saved": "Gespeichert.",
+        "invalid": "0 bis 24, in halben Stunden.",
+        "forbidden": "Dafür fehlen Ihnen die Rechte.",
+        "error": "Nicht gespeichert."
+      }
+    },
+    "delete": {
+      "title": "Aufgabe löschen",
+      "confirm": "Ich möchte diese Aufgabe endgültig löschen.",
+      "unconfirmed": "Bitte bestätigen Sie das Löschen.",
+      "button": "Aufgabe löschen",
+      "has_helpers": "Es haben sich schon Personen eingetragen. Sagen Sie die Aufgabe stattdessen ab.",
+      "refused": "Dafür fehlen Ihnen die Rechte.",
+      "error": "Das hat leider nicht geklappt."
     }
   }
 }
