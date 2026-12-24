@@ -224,7 +224,8 @@
     "events": {
       "title": "My next activities",
       "none": "You have not signed up for any activity."
-    }
+    },
+    "cardLink": "Member card"
   },
   "TwoFactor": {
     "title": "Two-factor sign-in",
@@ -1111,5 +1112,49 @@
         "error": "That did not work. Please try again later."
       }
     }
+  },
+  "MemberCard": {
+    "title": "Member card",
+    "back": "My area",
+    "intro": "Your card for the current fiscal year. The QR code shows whether the membership is valid.",
+    "loading": "Loading …",
+    "none": "Active members (fee paid for this fiscal year) and honorary members get a card.",
+    "toFee": "To My fee",
+    "name": "Name",
+    "validFor": "Valid for",
+    "fiscalYear": "Fiscal year {year}",
+    "number": "Member number",
+    "kind": "Membership",
+    "kinds": {
+      "active": "Ordinary member",
+      "honorary": "Honorary member"
+    },
+    "qrLabel": "QR code to check the card",
+    "scanHint": "To check it, scan the QR code: the page only shows whether the card is valid, and the first name.",
+    "print": "Print or save as PDF",
+    "printHint": "In the print window you can choose “Save as PDF” and keep the file on your phone.",
+    "renew": {
+      "title": "Card lost?",
+      "text": "Create a new card: the old QR code is invalid at once.",
+      "confirm": "Yes, create a new card",
+      "unconfirmed": "Please confirm.",
+      "button": "Create a new card",
+      "done": "New card created. The old one is invalid.",
+      "error": "That did not work. Please try again later."
+    }
+  },
+  "CardCheck": {
+    "title": "Member card check",
+    "loading": "Checking …",
+    "error": "The check is not possible right now. Please try again later.",
+    "valid": {
+      "title": "Valid membership {year}",
+      "text": "Card of {firstName}: member of KGK e.V. in the current fiscal year."
+    },
+    "invalid": {
+      "title": "No valid card",
+      "text": "This card is not valid for the current fiscal year, or it has been replaced by a new one."
+    },
+    "privacy": "This page only shows whether the card is valid, and the first name. It gives no other data about the person."
   }
 }

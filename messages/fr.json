@@ -224,7 +224,8 @@
     "events": {
       "title": "Mes prochaines activités",
       "none": "Vous n’êtes inscrit(e) à aucune activité."
-    }
+    },
+    "cardLink": "Carte de membre"
   },
   "TwoFactor": {
     "title": "Double authentification",
@@ -1111,5 +1112,49 @@
         "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
       }
     }
+  },
+  "MemberCard": {
+    "title": "Carte de membre",
+    "back": "Mon espace",
+    "intro": "Votre carte pour l’exercice en cours. Le QR code indique si l’adhésion est valable.",
+    "loading": "Chargement …",
+    "none": "Une carte est remise aux membres actifs (cotisation de cet exercice payée) et aux membres d’honneur.",
+    "toFee": "Vers Ma cotisation",
+    "name": "Nom",
+    "validFor": "Valable pour",
+    "fiscalYear": "Exercice {year}",
+    "number": "Numéro de membre",
+    "kind": "Adhésion",
+    "kinds": {
+      "active": "Membre ordinaire",
+      "honorary": "Membre d’honneur"
+    },
+    "qrLabel": "QR code pour vérifier la carte",
+    "scanHint": "Pour vérifier, scannez le QR code : la page indique seulement si la carte est valable, et le prénom.",
+    "print": "Imprimer ou enregistrer en PDF",
+    "printHint": "Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » pour garder le fichier sur votre téléphone.",
+    "renew": {
+      "title": "Carte perdue ?",
+      "text": "Créez une nouvelle carte : l’ancien QR code n’est alors plus valable.",
+      "confirm": "Oui, créer une nouvelle carte",
+      "unconfirmed": "Veuillez confirmer.",
+      "button": "Créer une nouvelle carte",
+      "done": "Nouvelle carte créée. L’ancienne n’est plus valable.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    }
+  },
+  "CardCheck": {
+    "title": "Vérification de la carte de membre",
+    "loading": "Vérification …",
+    "error": "La vérification n’est pas possible pour le moment. Veuillez réessayer plus tard.",
+    "valid": {
+      "title": "Adhésion valable {year}",
+      "text": "Carte de {firstName} : membre de la KGK e.V. pour l’exercice en cours."
+    },
+    "invalid": {
+      "title": "Carte non valable",
+      "text": "Cette carte n’est pas valable pour l’exercice en cours, ou elle a été remplacée par une nouvelle."
+    },
+    "privacy": "Cette page indique seulement si la carte est valable, et le prénom. Elle ne donne aucune autre donnée sur la personne."
   }
 }
