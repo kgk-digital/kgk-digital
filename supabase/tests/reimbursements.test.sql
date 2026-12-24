@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
-select plan(20);
+select plan(21);
 
 -- Anna and Ben: members. Nora: application pending. Tina: treasurer.
 -- Pia: auditor (Kassenprüfer).
@@ -90,6 +90,15 @@ select pg_temp.act_as('d', 'aal2');
 select is(public.decide_reimbursement('20000000-0000-0000-0000-000000000001', 'paid'), 'done', 'treasurer: marks as paid');
 select is((select state from public.reimbursements where id = '20000000-0000-0000-0000-000000000001'), 'paid',
   'the claim is paid');
+
+-- Four eyes: the treasurer does not decide on her own claim.
+reset role;
+insert into public.reimbursements (id, member_id, amount, spent_on, purpose, receipt_path, receipt_name)
+values ('20000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-00000000000d', 30, current_date,
+  'Porto', '10000000-0000-0000-0000-00000000000d/two.pdf', 'porto.pdf');
+set local role authenticated;
+select is(public.decide_reimbursement('20000000-0000-0000-0000-000000000002', 'approved'), 'own_claim',
+  'treasurer: cannot decide on her own claim');
 
 -- Auditor reads, does not decide.
 select pg_temp.act_as('e', 'aal2');

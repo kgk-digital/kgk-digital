@@ -4,7 +4,7 @@ import { z } from "zod";
 import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
-import { canDecideClaims, getClaim } from "@/lib/reimbursements/board";
+import { canDecideClaims, currentMemberId, getClaim } from "@/lib/reimbursements/board";
 import { stateTones } from "@/lib/reimbursements/states";
 import { BoardPage } from "../../BoardPage";
 import { requireClaimReader } from "../access";
@@ -29,7 +29,9 @@ async function Claim({ params }: { params: Params }) {
 
   const claim = z.uuid().safeParse(id).success ? await getClaim(id) : null;
   if (!claim) return <Alert tone="error">{t("notFound")}</Alert>;
-  const decides = await canDecideClaims();
+  const [decides, me] = await Promise.all([canDecideClaims(), currentMemberId()]);
+  // Four eyes: nobody decides on their own claim.
+  const own = claim.memberId === me;
   const day = (value: string) => format.dateTime(new Date(value), { dateStyle: "medium", timeZone: "Europe/Berlin" });
 
   const rows: [string, React.ReactNode][] = [
@@ -64,7 +66,7 @@ async function Claim({ params }: { params: Params }) {
       {/* Nothing left to do once rejected or paid. */}
       {decides && (claim.state === "submitted" || claim.state === "approved") && (
         <div className="mt-6 border-t border-line pt-5">
-          <DecisionForm id={claim.id} state={claim.state} />
+          {own ? <Alert tone="info">{t("ownClaim")}</Alert> : <DecisionForm id={claim.id} state={claim.state} />}
         </div>
       )}
     </Card>

@@ -92,7 +92,9 @@ grant delete on public.reimbursements to authenticated;
 -- 2. Decision
 -- ---------------------------------------------------------------------------
 -- submitted -> approved or rejected, approved -> paid. Answers: done,
--- forbidden, not_found, wrong_state.
+-- forbidden, own_claim, not_found, wrong_state.
+-- Four eyes: nobody decides on their own claim (the chair decides on the
+-- treasurer's, the treasurer on the chair's).
 create or replace function public.decide_reimbursement(p_id uuid, p_decision text, p_note text default null)
 returns text
 language plpgsql
@@ -101,6 +103,7 @@ set search_path = ''
 as $$
 declare
   v_state text;
+  v_member uuid;
 begin
   if not coalesce(public.can_decide_reimbursements(), false) then
     return 'forbidden';
@@ -109,9 +112,12 @@ begin
     return 'wrong_state';
   end if;
 
-  select state into v_state from public.reimbursements where id = p_id for update;
+  select state, member_id into v_state, v_member from public.reimbursements where id = p_id for update;
   if not found then
     return 'not_found';
+  end if;
+  if v_member = public.current_member_id() then
+    return 'own_claim';
   end if;
   if (p_decision in ('approved', 'rejected') and v_state <> 'submitted')
     or (p_decision = 'paid' and v_state <> 'approved') then

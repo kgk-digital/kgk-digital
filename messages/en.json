@@ -1213,8 +1213,10 @@
         "forbidden": "Only treasurer and chair can decide.",
         "not_found": "This claim no longer exists.",
         "wrong_state": "The claim has been handled in the meantime. Please reload the page.",
-        "error": "Sorry, that did not work. Please try again later."
+        "error": "Sorry, that did not work. Please try again later.",
+        "own_claim": "Another board member decides on your own claim."
       }
-    }
+    },
+    "ownClaim": "This is your own claim. Another board member (treasurer or chair) decides on it."
   }
 }

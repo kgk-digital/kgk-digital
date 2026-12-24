@@ -1213,8 +1213,10 @@
         "forbidden": "Seuls le trésorier et la présidence peuvent décider.",
         "not_found": "Cette demande n’existe plus.",
         "wrong_state": "La demande a déjà été traitée entre-temps. Veuillez recharger la page.",
-        "error": "Cela n’a malheureusement pas fonctionné. Veuillez réessayer plus tard."
+        "error": "Cela n’a malheureusement pas fonctionné. Veuillez réessayer plus tard.",
+        "own_claim": "Un autre membre du bureau décide de votre propre demande."
       }
-    }
+    },
+    "ownClaim": "C’est votre propre demande. Un autre membre du bureau (trésorier ou présidence) en décide."
   }
 }

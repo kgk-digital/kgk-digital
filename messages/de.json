@@ -1213,8 +1213,10 @@
         "forbidden": "Nur Kassenwart und Vorsitz können entscheiden.",
         "not_found": "Diesen Antrag gibt es nicht mehr.",
         "wrong_state": "Der Antrag wurde inzwischen schon bearbeitet. Bitte laden Sie die Seite neu.",
-        "error": "Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal."
+        "error": "Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal.",
+        "own_claim": "Über den eigenen Antrag entscheidet ein anderes Vorstandsmitglied."
       }
-    }
+    },
+    "ownClaim": "Das ist Ihr eigener Antrag. Darüber entscheidet ein anderes Vorstandsmitglied (Kassenwart oder Vorsitz)."
   }
 }

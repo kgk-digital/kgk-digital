@@ -19,6 +19,12 @@ export async function canReadClaims(): Promise<boolean> {
   return data === true;
 }
 
+export async function currentMemberId(): Promise<string | null> {
+  const { data, error } = await (await createClient()).rpc("current_member_id");
+  if (error) fail("current_member_id", error);
+  return (data as string | null) ?? null;
+}
+
 export async function canDecideClaims(): Promise<boolean> {
   const { data, error } = await (await createClient()).rpc("can_decide_reimbursements");
   if (error) fail("can_decide_reimbursements", error);
@@ -38,12 +44,13 @@ export type BoardClaim = {
   receiptPath: string;
   receiptName: string;
   createdAt: string;
+  memberId: string;
   decidedAt: string | null;
   paidAt: string | null;
 };
 
 const columns =
-  "id, amount, spent_on, purpose, state, decision_note, receipt_path, receipt_name, created_at, decided_at, paid_at, " +
+  "id, member_id, amount, spent_on, purpose, state, decision_note, receipt_path, receipt_name, created_at, decided_at, paid_at, " +
   "members(first_name, last_name, email), events(title_de)";
 
 function toClaim(row: Record<string, unknown>): BoardClaim {
@@ -61,6 +68,7 @@ function toClaim(row: Record<string, unknown>): BoardClaim {
     receiptPath: row.receipt_path as string,
     receiptName: row.receipt_name as string,
     createdAt: row.created_at as string,
+    memberId: row.member_id as string,
     decidedAt: row.decided_at as string | null,
     paidAt: row.paid_at as string | null,
   };
@@ -86,7 +94,7 @@ export async function getClaim(id: string): Promise<BoardClaim | null> {
 }
 
 export type Decision = "approved" | "rejected" | "paid";
-export type DecideResult = "done" | "forbidden" | "not_found" | "wrong_state";
+export type DecideResult = "done" | "forbidden" | "own_claim" | "not_found" | "wrong_state";
 
 export async function decideClaim(id: string, decision: Decision, note: string | null): Promise<DecideResult> {
   const { data, error } = await (await createClient()).rpc("decide_reimbursement", {
