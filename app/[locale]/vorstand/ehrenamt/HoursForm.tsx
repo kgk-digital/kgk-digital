@@ -29,7 +29,8 @@ export function HoursForm({ taskId, memberId, name, hours, suggested }: {
         name="hours"
         inputMode="decimal"
         defaultValue={String(hours ?? suggested).replace(".", ",")}
-        className={`${inputClasses} w-20`}
+        // A small field: the common classes would make it as wide as the column.
+        className={inputClasses.replace("w-full", "w-20")}
         aria-invalid={state.status === "invalid" ? true : undefined}
       />
       <Button type="submit" size="sm" variant={hours === null ? "primary" : "secondary"} disabled={pending}>
