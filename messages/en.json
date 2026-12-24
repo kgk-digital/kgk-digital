@@ -224,7 +224,8 @@
     "events": {
       "title": "My next activities",
       "none": "You have not signed up for any activity."
-    }
+    },
+    "directoryLink": "Member directory"
   },
   "TwoFactor": {
     "title": "Two-factor sign-in",
@@ -1110,6 +1111,45 @@
         "forbidden": "Only the chair and the secretary general can change this.",
         "error": "That did not work. Please try again later."
       }
+    }
+  },
+  "MemberDirectory": {
+    "title": "Member directory",
+    "back": "My area",
+    "loading": "Loading …",
+    "intro": "Members who want to help each other find one another here. Nobody is listed without their consent, and you decide what others see.",
+    "membersOnly": "The directory is for members of the association only.",
+    "entry": {
+      "title": "My entry",
+      "listed": "You are listed. Other members see your name and the details below.",
+      "notListed": "You are not listed. Other members see nothing about you.",
+      "city": "City",
+      "occupation": "Studies or job",
+      "occupationHint": "For example: mechanical engineering, TU Kaiserslautern",
+      "canHelpWith": "I can help with",
+      "canHelpWithHint": "For example: finding a flat, paperwork, maths. 300 characters at most.",
+      "showEmail": "Show my e-mail address",
+      "showPhone": "Show my phone number",
+      "consent": "I agree that the members of the association see my name and these details. I can delete my entry at any time.",
+      "join": "Add me to the directory",
+      "update": "Save my entry",
+      "saved": "Your entry is saved.",
+      "removed": "Your entry is deleted. You are no longer listed.",
+      "error": "Sorry, that did not work. Please try again later.",
+      "leaveText": "No longer want to be listed? Your entry is deleted at once.",
+      "leave": "Delete my entry",
+      "errors": {
+        "tooLong": "This text is too long.",
+        "consent": "Without your consent we cannot list you."
+      }
+    },
+    "list": {
+      "title": "Members",
+      "empty": "Nobody is listed yet.",
+      "search": "Search",
+      "searchPlaceholder": "Name, city, studies or help",
+      "count": "{count, plural, =0 {No results} one {# member} other {# members}}",
+      "canHelpWith": "Helps with:"
     }
   }
 }

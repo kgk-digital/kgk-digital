@@ -224,7 +224,8 @@
     "events": {
       "title": "Mes prochaines activités",
       "none": "Vous n’êtes inscrit(e) à aucune activité."
-    }
+    },
+    "directoryLink": "Annuaire des membres"
   },
   "TwoFactor": {
     "title": "Double authentification",
@@ -1110,6 +1111,45 @@
         "forbidden": "Seuls la présidence et le secrétariat général peuvent le modifier.",
         "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
       }
+    }
+  },
+  "MemberDirectory": {
+    "title": "Annuaire des membres",
+    "back": "Mon espace",
+    "loading": "Chargement …",
+    "intro": "Ici se retrouvent les membres qui souhaitent s’entraider. Personne n’y figure sans son accord, et vous décidez vous-même de ce que les autres voient.",
+    "membersOnly": "L’annuaire est réservé aux membres de l’association.",
+    "entry": {
+      "title": "Ma fiche",
+      "listed": "Vous figurez dans l’annuaire. Les autres membres voient votre nom et les informations ci-dessous.",
+      "notListed": "Vous ne figurez pas dans l’annuaire. Les autres membres ne voient rien de vous.",
+      "city": "Ville",
+      "occupation": "Études ou métier",
+      "occupationHint": "Par exemple : génie mécanique, TU Kaiserslautern",
+      "canHelpWith": "Je peux aider pour",
+      "canHelpWithHint": "Par exemple : recherche de logement, démarches administratives, mathématiques. 300 caractères au plus.",
+      "showEmail": "Afficher mon adresse e-mail",
+      "showPhone": "Afficher mon numéro de téléphone",
+      "consent": "J’accepte que les membres de l’association voient mon nom et ces informations. Je peux supprimer ma fiche à tout moment.",
+      "join": "Figurer dans l’annuaire",
+      "update": "Enregistrer ma fiche",
+      "saved": "Votre fiche est enregistrée.",
+      "removed": "Votre fiche est supprimée. Vous ne figurez plus dans l’annuaire.",
+      "error": "Cela n’a malheureusement pas fonctionné. Veuillez réessayer plus tard.",
+      "leaveText": "Vous ne souhaitez plus figurer dans l’annuaire ? Votre fiche est supprimée immédiatement.",
+      "leave": "Supprimer ma fiche",
+      "errors": {
+        "tooLong": "Ce texte est trop long.",
+        "consent": "Sans votre accord, nous ne pouvons pas vous inscrire."
+      }
+    },
+    "list": {
+      "title": "Membres",
+      "empty": "Personne ne figure encore dans l’annuaire.",
+      "search": "Rechercher",
+      "searchPlaceholder": "Nom, ville, études ou aide",
+      "count": "{count, plural, =0 {Aucun résultat} one {# membre} other {# membres}}",
+      "canHelpWith": "Aide pour :"
     }
   }
 }

@@ -89,6 +89,12 @@ export default async function PrivacyPage() {
           Neuigkeiten per E-Mail erhalten Sie nur, wenn Sie das ausdrücklich angekreuzt haben (Art. 6 Abs. 1 lit. a
           DSGVO). Sie können diese Einwilligung jederzeit in Ihrem Mitgliederbereich oder per E-Mail widerrufen.
         </p>
+        <p>
+          Im Mitgliederverzeichnis stehen Sie nur, wenn Sie selbst einen Eintrag anlegen (Art. 6 Abs. 1 lit. a DSGVO).
+          Sie wählen, was die anderen Mitglieder sehen: Name sowie freiwillig Wohnort, Studium oder Beruf, wobei Sie
+          helfen können, E-Mail-Adresse und Telefonnummer. Nur Mitglieder des Vereins sehen das Verzeichnis. Wenn Sie
+          den Eintrag löschen, ist er sofort entfernt.
+        </p>
       </LegalSection>
 
       <LegalSection title="6. Anmeldung zu Veranstaltungen">
