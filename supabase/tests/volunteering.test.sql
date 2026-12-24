@@ -47,7 +47,8 @@ $$, '42501', null, 'board without second factor: cannot publish');
 
 -- Members.
 select pg_temp.act_as('a', 'aal1');
-select is((select count(*) from public.volunteer_tasks), 2::bigint, 'member: sees the tasks');
+-- Only the tasks of this test: the demo data may hold others.
+select is((select count(*) from public.volunteer_tasks where id::text like '20000000-%'), 2::bigint, 'member: sees the tasks');
 select throws_ok($$
   insert into public.volunteer_tasks (title_de, starts_at, ends_at, needed)
   values ('x', now() + interval '1 day', now() + interval '1 day 1 hour', 1)
