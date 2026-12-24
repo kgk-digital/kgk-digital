@@ -41,6 +41,9 @@ the association needs the Pro plan or an open-source / non-profit offer.
       association. Two admins each, 2FA on.
 - [ ] All keys are in the password manager of the association; personal copies
       of the team are deleted.
+- [ ] The workflow Deploy is set up: environment `production` with
+      `DATABASE_URL` and `VERCEL_DEPLOY_HOOK` ([operations.md](operations.md),
+      section 1).
 - [ ] The encryption key of the backups is in the password manager
       ([backup.md](backup.md)): without it no backup can be opened.
 - [ ] The placeholders of card #104 are replaced with the real data.

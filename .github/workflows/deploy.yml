@@ -1,0 +1,98 @@
+name: Deploy
+
+# Production deployment (card #123): after the CI is green on main, apply the
+# new database migrations, then deploy the site. Database first: code that
+# needs a new column must never go live before the column exists.
+#
+# Runs from main only (workflow_run always uses the workflow file of the
+# default branch, so a pull request cannot change what runs here) and in the
+# GitHub environment "production", which holds the secrets and can ask a
+# person to approve each run. Setup: docs/operations.md, section 1.
+#
+# The log shows only the names of the migrations, never data or secrets.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  # Manual run (Actions -> Deploy -> Run workflow), for example after setting
+  # up the secrets.
+  workflow_dispatch:
+
+# One deployment at a time, never cancelled halfway through a migration.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Migrations, then site
+    # Only after a green CI run of a push to main (not of a pull request).
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    env:
+      HUSKY: 0
+    steps:
+      # The commit the CI checked, not a newer one pushed in the meantime.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+
+      - name: Is production set up?
+        id: setup
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::notice::No DATABASE_URL in the environment production yet: nothing deployed (docs/operations.md, section 1)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v7
+        if: steps.setup.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      # The Supabase CLI in the version of package.json, as in development.
+      - run: npm ci
+        if: steps.setup.outputs.ready == 'true'
+
+      # Lists the migrations that will run. The CLI refuses when the database
+      # has a migration this commit does not know: nothing is applied then.
+      - name: Migrations to apply
+        if: steps.setup.outputs.ready == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npx supabase db push --remote="$DATABASE_URL" --dry-run
+
+      - name: Apply the migrations
+        if: steps.setup.outputs.ready == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npx supabase db push --remote="$DATABASE_URL" --yes
+
+      # Vercel builds the site of main only when asked here (automatic
+      # deployments of main are turned off in vercel.json once this runs).
+      # Without the hook, Vercel keeps deploying main by itself.
+      - name: Deploy the site
+        if: steps.setup.outputs.ready == 'true'
+        env:
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK" ]; then
+            echo "::notice::No VERCEL_DEPLOY_HOOK: Vercel deploys main by itself."
+          else
+            curl --fail --silent --show-error --request POST "$VERCEL_DEPLOY_HOOK" > /dev/null
+            echo "Deployment of main requested at Vercel."
+          fi
