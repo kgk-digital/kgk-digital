@@ -154,3 +154,39 @@ update public.settings set value = jsonb_build_object(
   'iban', 'DE89 3704 0044 0532 0130 00',
   'bic', 'COBADEFFXXX')
 where key = 'payment.bank';
+
+-- ---------------------------------------------------------------------------
+-- Questions of the FAQ (card #126), to try the page. The board writes the real
+-- ones; these only repeat what the statutes and the site already say.
+-- ---------------------------------------------------------------------------
+insert into public.faq_entries (topic_id, position, published,
+  question_de, question_fr, question_en, answer_de, answer_fr, answer_en)
+select t.id, d.position, true, d.question_de, d.question_fr, d.question_en, d.answer_de, d.answer_fr, d.answer_en
+from (values
+  ('membership', 10,
+    'Wer kann Mitglied werden?', 'Qui peut devenir membre ?', 'Who can become a member?',
+    'Wer mindestens 17 Jahre alt ist und in Kaiserslautern wohnt oder dort studiert oder arbeitet. Unter 18 Jahren braucht es die Zustimmung der Eltern (Satzung § 3).',
+    'Toute personne d’au moins 17 ans qui habite, étudie ou travaille à Kaiserslautern. Avant 18 ans, l’accord des parents est nécessaire (statuts § 3).',
+    'Anyone aged 17 or older who lives, studies or works in Kaiserslautern. Under 18, a parent must agree (statutes § 3).'),
+  ('membership', 20,
+    'Wann bin ich Mitglied?', 'Quand suis-je membre ?', 'When am I a member?',
+    'Die Mitgliederversammlung entscheidet über Ihren Antrag. Danach bekommen Sie eine E-Mail mit dem Zugang zum Mitgliederbereich.',
+    'L’assemblée des membres décide de votre demande. Vous recevez ensuite un e-mail avec l’accès à l’espace membre.',
+    'The members'' assembly decides on your application. You then get an e-mail with access to the member area.'),
+  ('fees', 10,
+    'Wann zahle ich den Beitrag?', 'Quand dois-je payer la cotisation ?', 'When do I pay the fee?',
+    'Erst nach der Aufnahme: Beiträge werden nicht erstattet (Satzung § 5). Betrag und Zahlungswege stehen unter „Mein Beitrag“.',
+    'Seulement après l’admission : les cotisations ne sont pas remboursées (statuts § 5). Le montant et les moyens de paiement sont dans « Ma cotisation ».',
+    'Only after admission: fees are not refunded (statutes § 5). Amount and ways to pay are under “My fee”.'),
+  ('activities', 10,
+    'Kann ich ohne Mitgliedschaft an Aktivitäten teilnehmen?', 'Puis-je participer aux activités sans être membre ?', 'Can I join activities without being a member?',
+    'Ja, bei öffentlichen Aktivitäten: Melden Sie sich im Kalender mit Name und E-Mail an.',
+    'Oui, pour les activités publiques : inscrivez-vous dans le calendrier avec votre nom et votre e-mail.',
+    'Yes, for public activities: sign up in the calendar with your name and e-mail.'),
+  ('newcomers', 10,
+    'Ich komme neu nach Kaiserslautern. Wer hilft mir?', 'J’arrive à Kaiserslautern. Qui peut m’aider ?', 'I am new in Kaiserslautern. Who can help me?',
+    'Auf der Seite „Neu in KL“ finden Sie die ersten Schritte und können eine Patenschaft anfragen.',
+    'Sur la page « Nouveaux arrivants », vous trouvez les premières démarches et pouvez demander un parrainage.',
+    'On the page “New in town” you find the first steps and can ask for a mentor.')
+) as d (topic, position, question_de, question_fr, question_en, answer_de, answer_fr, answer_en)
+join public.faq_topics t on t.code = d.topic;

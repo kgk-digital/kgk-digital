@@ -92,7 +92,8 @@
     "writeToUs": "Écrivez-nous",
     "legalLabel": "Informations légales",
     "imprint": "Mentions légales",
-    "privacy": "Confidentialité"
+    "privacy": "Confidentialité",
+    "faq": "Questions fréquentes"
   },
   "Categories": {
     "sport": "Sport",
@@ -285,7 +286,8 @@
     },
     "eventsLink": "Gérer les activités",
     "applicationsLink": "Demandes d’adhésion",
-    "assembliesLink": "Assemblées"
+    "assembliesLink": "Assemblées",
+    "faqLink": "Gérer les questions fréquentes"
   },
   "JoinPage": {
     "eyebrow": "Adhérer",
@@ -814,7 +816,9 @@
     },
     "disclaimer": "Ces repères sont indicatifs. Vérifiez toujours règles et délais auprès des services officiels.",
     "mentoringTitle": "Demander un parrainage",
-    "mentoringText": "Un membre de la KGK vous accompagne pendant vos premières semaines."
+    "mentoringText": "Un membre de la KGK vous accompagne pendant vos premières semaines.",
+    "faqText": "D’autres questions ?",
+    "faqLink": "Voir les questions fréquentes"
   },
   "BoardEvents": {
     "title": "Gérer les activités",
@@ -1110,6 +1114,87 @@
         "forbidden": "Seuls la présidence et le secrétariat général peuvent le modifier.",
         "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
       }
+    }
+  },
+  "FaqPage": {
+    "eyebrow": "Questions et réponses",
+    "title": "Questions fréquentes",
+    "lead": "Réponses sur l’adhésion, la cotisation, les activités et l’arrivée à Kaiserslautern.",
+    "searchLabel": "Rechercher dans les questions",
+    "searchPlaceholder": "Question ou mot-clé …",
+    "results": "{count, plural, =0 {Aucun résultat} one {# question} other {# questions}} pour « {query} »",
+    "clear": "Effacer la recherche",
+    "noResults": "Aucune question ne correspond à votre recherche. N’hésitez pas à nous écrire.",
+    "empty": "Les questions les plus fréquentes arrivent bientôt ici.",
+    "topics": {
+      "membership": "Adhésion",
+      "fees": "Cotisation et paiement",
+      "activities": "Activités",
+      "newcomers": "Nouveaux à Kaiserslautern",
+      "other": "Autres"
+    },
+    "askTitle": "Votre question n’y est pas ?",
+    "askText": "Écrivez au bureau, nous vous répondrons.",
+    "askButton": "Poser une question"
+  },
+  "BoardFaq": {
+    "title": "Questions fréquentes",
+    "back": "Espace du bureau",
+    "intro": "Questions et réponses de la page publique « Questions fréquentes ». Seules les questions publiées sont visibles.",
+    "new": "Nouvelle question",
+    "viewPage": "Voir la page",
+    "edit": "Modifier la question",
+    "notFound": "Cette question n’existe plus.",
+    "none": "Pas encore de questions.",
+    "published": "Publiée",
+    "hidden": "Masquée",
+    "columns": {
+      "question": "Question",
+      "topic": "Thème",
+      "position": "Ordre",
+      "status": "Statut"
+    },
+    "fields": {
+      "topic": "Thème",
+      "position": "Ordre",
+      "published": "Afficher sur la page",
+      "question_de": "Question en allemand",
+      "question_fr": "Question en français",
+      "question_en": "Question en anglais",
+      "answer_de": "Réponse en allemand",
+      "answer_fr": "Réponse en français",
+      "answer_en": "Réponse en anglais"
+    },
+    "hints": {
+      "position": "Les plus petits nombres apparaissent en premier (0 à 9999).",
+      "languages": "S’il manque une traduction, les visiteurs voient le texte allemand."
+    },
+    "languages": {
+      "de": "Allemand",
+      "fr": "Français",
+      "en": "Anglais"
+    },
+    "errors": {
+      "required": "Veuillez remplir ce champ.",
+      "tooLong": "Ce texte est trop long.",
+      "position": "Veuillez saisir un nombre de 0 à 9999.",
+      "choice": "Veuillez choisir dans la liste."
+    },
+    "result": {
+      "saved": "Enregistré.",
+      "invalid": "Veuillez vérifier les champs signalés.",
+      "forbidden": "Vous n’avez pas le droit de modifier cette question, ou elle n’existe plus.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    },
+    "saving": "Enregistrement …",
+    "save": "Enregistrer",
+    "delete": {
+      "title": "Supprimer la question",
+      "confirm": "Oui, supprimer définitivement cette question",
+      "button": "Supprimer",
+      "unconfirmed": "Veuillez confirmer la suppression.",
+      "refused": "Vous n’avez pas le droit de supprimer cette question, ou elle n’existe plus.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
     }
   }
 }
