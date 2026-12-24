@@ -157,29 +157,31 @@ where key = 'payment.bank';
 
 -- ---------------------------------------------------------------------------
 -- Volunteering (card #129): two tasks to come, one past with recorded hours.
+-- The ids come from the database: the app accepts real UUIDs only.
 -- ---------------------------------------------------------------------------
-insert into public.volunteer_tasks (id, event_id, title_de, title_fr, title_en, note, location, starts_at, ends_at, needed)
-select v.id::uuid,
+insert into public.volunteer_tasks (event_id, title_de, title_fr, title_en, note, location, starts_at, ends_at, needed)
+select
   (select id from public.events where title_de = v.event_title),
   v.title_de, v.title_fr, v.title_en, v.note, v.location,
   ((current_date + v.day) + v.start_time) at time zone 'Europe/Berlin',
   ((current_date + v.day) + v.end_time) at time zone 'Europe/Berlin',
   v.needed
 from (values
-  ('90000000-0000-0000-0000-000000000001', 'Kulturabend mit Essen', 'Aufbau Kulturabend', 'Montage de la soirée culturelle',
+  ('Kulturabend mit Essen', 'Aufbau Kulturabend', 'Montage de la soirée culturelle',
     'Setting up the cultural evening', 'Tische und Stühle stellen. Bitte bequeme Kleidung.', 'Gemeindesaal Kaiserslautern',
     45, time '14:00', time '17:30', 4),
-  ('90000000-0000-0000-0000-000000000002', null, 'Begrüßung der Neuen am Semesterbeginn', 'Accueil des nouveaux à la rentrée',
+  (null, 'Begrüßung der Neuen am Semesterbeginn', 'Accueil des nouveaux à la rentrée',
     null, null, 'Mensa TU Kaiserslautern', 30, time '11:00', time '13:00', 2),
-  ('90000000-0000-0000-0000-000000000003', null, 'Infostand Sommerfest', 'Stand d’information fête d’été',
+  (null, 'Infostand Sommerfest', 'Stand d’information fête d’été',
     null, null, 'Stadtpark', -40, time '10:00', time '14:00', 3)
-) as v (id, event_title, title_de, title_fr, title_en, note, location, day, start_time, end_time, needed);
+) as v (event_title, title_de, title_fr, title_en, note, location, day, start_time, end_time, needed);
 
 insert into public.volunteer_signups (task_id, member_id, hours)
-select v.task_id::uuid, m.id, v.hours
+select t.id, m.id, v.hours
 from (values
-  ('90000000-0000-0000-0000-000000000001', 'sport@kgk.test', null::numeric),
-  ('90000000-0000-0000-0000-000000000003', 'lea@kgk.test', 4.0),
-  ('90000000-0000-0000-0000-000000000003', 'sport@kgk.test', 3.5)
-) as v (task_id, email, hours)
+  ('Aufbau Kulturabend', 'sport@kgk.test', null::numeric),
+  ('Infostand Sommerfest', 'lea@kgk.test', 4.0),
+  ('Infostand Sommerfest', 'sport@kgk.test', 3.5)
+) as v (task, email, hours)
+join public.volunteer_tasks t on t.title_de = v.task
 join public.members m on m.email = v.email;
