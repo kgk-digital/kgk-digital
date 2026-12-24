@@ -645,7 +645,11 @@
     "feeCategories": {
       "student": "Studierende / Azubis",
       "worker": "Berufstätige"
-    }
+    },
+    "actions": "Aktionen",
+    "erase": "Daten löschen",
+    "erasureHint": "Löschung auf Antrag (DSGVO Art. 17): über „Daten löschen“ in der Zeile des Mitglieds.",
+    "erasureLog": "Protokoll der Löschungen"
   },
   "MemberProfile": {
     "title": "Mein Profil",
@@ -737,6 +741,14 @@
       "where": "Wo",
       "agenda": "Tagesordnung",
       "proxy": "Sie können nicht kommen? Dann können Sie ein anderes Mitglied schriftlich bevollmächtigen, für Sie abzustimmen (Satzung § 6.1). Bis einen Tag vorher können Sie beim Vorstand schriftlich eine Ergänzung der Tagesordnung beantragen."
+    },
+    "memberErased": {
+      "subject": "Ihre Daten wurden gelöscht",
+      "preview": "Wir haben Ihre Anfrage auf Löschung erledigt.",
+      "greeting": "Guten Tag {firstName},",
+      "text": "Sie haben am {date} die Löschung Ihrer Daten beantragt (Art. 17 DSGVO). Wir haben Ihren Namen, Ihre Anschrift, Ihre Telefonnummer, Ihr Geburtsdatum und Ihre E-Mail-Adresse gelöscht und Ihr Konto auf unserer Website geschlossen. Damit sind Sie kein Mitglied mehr.",
+      "kept": "Ihre Beitragszahlungen bewahren wir ohne Ihren Namen auf, solange das Steuerrecht es verlangt (10 Jahre, § 147 AO).",
+      "last": "Dies ist die letzte E-Mail, die Sie von uns erhalten. Ihre Adresse steht danach nirgends mehr in unserem System."
     }
   },
   "PublicMessages": {
@@ -1110,6 +1122,49 @@
         "forbidden": "Nur Vorsitz und Generalsekretariat können das ändern.",
         "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
       }
+    }
+  },
+  "MemberErasure": {
+    "title": "Daten eines Mitglieds löschen",
+    "intro": "Auf Antrag der Person (DSGVO Art. 17). Nur der Vorsitzende und der Generalsekretär können das tun; jede Löschung wird protokolliert.",
+    "backToRegister": "Mitgliederregister",
+    "erasedTitle": "Was gelöscht wird",
+    "erased": "Name, E-Mail-Adresse, Telefonnummer, Anschrift und Geburtsdatum, das Konto auf der Website, gesendete und wartende E-Mails an diese Adresse und Nachrichten von dieser Adresse. Die Person ist danach kein Mitglied mehr und zählt nicht mehr für das Beschlussquorum.",
+    "keptTitle": "Was bleibt",
+    "kept": "Beitragszahlungen und Anwesenheiten ohne Namen, weil das Steuerrecht die Buchhaltung 10 Jahre verlangt (§ 147 AO).",
+    "final": "Das lässt sich nicht rückgängig machen. Antworten Sie der Person innerhalb eines Monats nach ihrem Antrag (Art. 12 Abs. 3 DSGVO): die Website schickt ihr nach der Löschung eine letzte E-Mail.",
+    "requestReceivedOn": "Antrag erhalten am",
+    "requestHint": "Ab diesem Tag läuft die Frist von einem Monat.",
+    "language": "Sprache der letzten E-Mail",
+    "languageHint": "In der Sprache, in der die Person geschrieben hat.",
+    "languages": {
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    },
+    "confirm": "Ja, die Daten von {name} endgültig löschen",
+    "unconfirmed": "Bitte bestätigen Sie die Löschung.",
+    "submit": "Daten löschen",
+    "erasing": "Wird gelöscht …",
+    "result": {
+      "erased": "Die Daten wurden gelöscht und im Protokoll vermerkt. Die Person hat eine letzte E-Mail bekommen.",
+      "unsent": "Die E-Mail konnte nicht gesendet werden: bitte schreiben Sie selbst an {email}. Diese Adresse wird nirgends mehr gespeichert.",
+      "accountLeft": "Das Konto auf der Website konnte nicht gelöscht werden: bitte melden Sie das dem technischen Team.",
+      "not_found": "Dieses Mitglied gibt es nicht.",
+      "already": "Die Daten dieses Mitglieds wurden schon gelöscht.",
+      "board_member": "Diese Person hat ein Amt im Vorstand. Beenden Sie zuerst das Amt unter „Ämter und Zugänge“.",
+      "bad_date": "Das Datum des Antrags darf nicht in der Zukunft liegen.",
+      "invalid": "Bitte prüfen Sie das Datum und die Sprache.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    },
+    "log": {
+      "title": "Protokoll der Löschungen",
+      "intro": "Wann, auf welchen Antrag und von wem gelöscht wurde. Wer gelöscht wurde, steht hier nicht.",
+      "none": "Noch keine Löschung.",
+      "requestReceivedOn": "Antrag erhalten",
+      "erasedAt": "Gelöscht am",
+      "erasedBy": "Gelöscht von",
+      "unknown": "Nicht mehr bekannt"
     }
   }
 }

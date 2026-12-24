@@ -6,6 +6,7 @@ import { Badge, type Tone } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 import { Field, inputClasses } from "@/components/ui/Field";
 import { Table } from "@/components/ui/Table";
+import { Link } from "@/i18n/navigation";
 import {
   countByStatus,
   filterRegister,
@@ -22,7 +23,8 @@ const tones: Record<MemberStatus, Tone> = {
 
 // Register with search and status filter (card #86). Filtered in the browser:
 // a name typed in the search never ends up in a URL or a server log.
-export function MemberTable({ members }: { members: RegisterEntry[] }) {
+// canErase: chair or secretary general, who erase a member on request (card #124).
+export function MemberTable({ members, canErase }: { members: RegisterEntry[]; canErase: boolean }) {
   const t = useTranslations("MemberRegister");
   const locale = useLocale();
   const [status, setStatus] = useState<StatusFilter>("all");
@@ -61,6 +63,14 @@ export function MemberTable({ members }: { members: RegisterEntry[] }) {
         </a>
       </div>
       <p className="text-[13.5px] text-muted">{t("exportHint")}</p>
+      {canErase && (
+        <p className="text-[13.5px] text-muted">
+          {t("erasureHint")}{" "}
+          <Link href="/vorstand/mitglieder/loeschungen" className="text-brand-600 underline">
+            {t("erasureLog")}
+          </Link>
+        </p>
+      )}
 
       <p aria-live="polite" className="font-medium">
         {t("count", { count: shown.length })}
@@ -75,6 +85,7 @@ export function MemberTable({ members }: { members: RegisterEntry[] }) {
               <th scope="col">{t("feeCategory")}</th>
               <th scope="col">{t("joined")}</th>
               <th scope="col">{t("email")}</th>
+              {canErase && <th scope="col">{t("actions")}</th>}
             </tr>
           </thead>
           <tbody>
@@ -95,6 +106,14 @@ export function MemberTable({ members }: { members: RegisterEntry[] }) {
                     {member.email}
                   </a>
                 </td>
+                {canErase && (
+                  <td>
+                    <Link href={`/vorstand/mitglieder/${member.id}/loeschen`} className="text-accent-red hover:underline">
+                      {t("erase")}
+                      <span className="sr-only">: {member.firstName} {member.lastName}</span>
+                    </Link>
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>

@@ -40,6 +40,9 @@ export type EmailData = {
     arrivalDate?: string; // YYYY-MM-DD (mentoring request), may be empty
     message: string;
   };
+  // Last e-mail to a member whose data was erased on request (card #124,
+  // GDPR Art. 12 (3) and 17). In the language the board chose.
+  "member-erased": { firstName: string; requestReceivedOn: string };
 };
 
 export type RenderedEmail = { subject: string; html: string; text: string };
@@ -59,7 +62,7 @@ export async function renderEmail<T extends EmailTemplate>(
   const { subject, preview, body } =
     template === "assembly-invitation"
       ? buildInvitation(data as EmailData["assembly-invitation"], locale, translator)
-      : build(template, data, t);
+      : build(template, data, t, locale);
   const element = (
     <EmailLayout lang={locale} preview={preview} footer={t("footer")}>
       {body}
@@ -116,6 +119,7 @@ function build(
   template: Exclude<EmailTemplate, "assembly-invitation">,
   data: EmailData[EmailTemplate],
   t: Translator,
+  locale: EmailLocale,
 ): Built {
   switch (template) {
     case "application-received": {
@@ -215,6 +219,26 @@ function build(
             <Paragraph>{t(`contactReceived.intro.${d.kind}`)}</Paragraph>
             <Fields rows={rows} />
             <Paragraph>{t("contactReceived.reply")}</Paragraph>
+          </>
+        ),
+      };
+    }
+
+    case "member-erased": {
+      const { firstName, requestReceivedOn } = data as EmailData["member-erased"];
+      const received = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
+        new Date(`${requestReceivedOn}T00:00:00Z`),
+      );
+      return {
+        subject: t("memberErased.subject"),
+        preview: t("memberErased.preview"),
+        body: (
+          <>
+            <Paragraph>{t("memberErased.greeting", { firstName })}</Paragraph>
+            <Paragraph>{t("memberErased.text", { date: received })}</Paragraph>
+            <Paragraph>{t("memberErased.kept")}</Paragraph>
+            <Paragraph>{t("memberErased.last")}</Paragraph>
+            <Paragraph>{t("signature")}</Paragraph>
           </>
         ),
       };

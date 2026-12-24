@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Container } from "@/components/ui/Container";
 import { Link, redirect } from "@/i18n/navigation";
+import { canEraseMembers } from "@/lib/membership/erasure";
 import { boardAccess, getRegister } from "@/lib/membership/register";
 import { MemberTable } from "./MemberTable";
 
@@ -22,7 +23,8 @@ async function Register({ locale }: { locale: string }) {
   const access = await boardAccess();
   if (access !== "ok") return redirect({ href: access, locale });
 
-  return <MemberTable members={await getRegister()} />;
+  const [members, canErase] = await Promise.all([getRegister(), canEraseMembers()]);
+  return <MemberTable members={members} canErase={canErase} />;
 }
 
 // Register of members for the board (card #86, PRD B3).

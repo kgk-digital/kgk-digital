@@ -41,6 +41,8 @@ export async function getRegister(): Promise<RegisterEntry[]> {
     supabase
       .from("members")
       .select("id, first_name, last_name, email, joined_fiscal_year, fee_categories(code)")
+      // Erased on request (card #124): no member any more.
+      .is("anonymised_at", null)
       .order("last_name")
       .order("first_name"),
     supabase.from("member_status").select("member_id, status"),
