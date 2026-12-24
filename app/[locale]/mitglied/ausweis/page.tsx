@@ -47,8 +47,9 @@ async function CardContent({ locale }: { locale: string }) {
   const url = cardCheckUrl(await siteUrl(), locale, card.token);
   return (
     <>
-      {/* The card: the only thing on the printed page. Size of a bank card x 1.6. */}
-      <div className="w-full max-w-[540px] overflow-hidden rounded-[18px] border border-line bg-white shadow-card print:shadow-none">
+      {/* The card: the only thing on the printed page. print-color-adjust keeps
+          the green band, which browsers leave out when printing by default. */}
+      <div className="w-full max-w-[540px] overflow-hidden rounded-[18px] border border-line bg-white shadow-card [-webkit-print-color-adjust:exact] [print-color-adjust:exact] print:shadow-none">
         <div className="flex items-center gap-3 bg-brand-900 px-5 py-3.5 text-white">
           <Image src={logo} alt="" width={40} height={40} className="rounded-full bg-white object-contain p-0.5" />
           <div className="min-w-0">
