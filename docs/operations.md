@@ -9,24 +9,53 @@ technical ones need access to GitHub, Vercel or Supabase (see
 
 1. Branch from `main`, one card = one branch = one pull request.
 2. The CI must be green and one other person approves.
-3. Merge into `main`: Vercel deploys the site to production by itself.
-4. **If the pull request adds a migration** (`supabase/migrations/`), apply it to
-   the production database right after the merge:
+3. Merge into `main`. The workflow **Deploy** (`.github/workflows/deploy.yml`)
+   waits for the CI of `main`, applies the new migrations to the production
+   database, then asks Vercel to deploy the site. Database first: code that needs
+   a new column never goes live before the column exists.
 
-   ```bash
-   npx supabase login                      # once, opens the browser
-   npx supabase link --project-ref <production project ref>
-   npx supabase db push --dry-run          # shows the migrations that will run
-   npx supabase db push
+A migration that is already in `main` is never renamed or changed; a correction
+is a new migration. Migrations must also work with the code that is still live
+for a minute: add a column first, remove the old one in a later pull request.
+
+The run is in GitHub → Actions → Deploy. When it fails, nothing after the failed
+step runs: the site stays on the previous version. Fix with a new pull request.
+
+### Setup (once, when the production project exists)
+
+1. **Database connection.** Supabase → production project → Connect → *Session
+   pooler* (GitHub's machines have no IPv6, the direct connection does not work
+   from there). Copy the URI and put the database password in it; characters
+   like `@`, `:` or `/` in the password must be percent-encoded.
+2. **GitHub environment.** Repository → Settings → Environments → New
+   environment `production`:
+   - *Deployment branches*: selected branches, `main` only.
+   - *Required reviewers*: two technical admins (optional, but then every
+     deployment waits for a click).
+   - *Environment secrets*: `DATABASE_URL` = the URI of step 1.
+3. **Vercel deploy hook.** Vercel → Project → Settings → Git → Deploy Hooks →
+   create one for the branch `main`; add it as the environment secret
+   `VERCEL_DEPLOY_HOOK`. Then turn off Vercel's own deployment of `main` in
+   `vercel.json`, in a pull request:
+
+   ```json
+   "git": { "deploymentEnabled": { "main": false } }
    ```
 
-   Check the dry run first: only the new files of the pull request must appear.
-   A migration that is already in `main` is never renamed or changed; a
-   correction is a new migration.
+   Previews of pull requests keep working.
+4. Run the workflow once by hand (Actions → Deploy → Run workflow) and check the
+   log: "Migrations to apply" lists every migration the first time.
 
-Order matters when code and database change together: a new column must exist
-before the code that reads it. When in doubt, push the migration first, then
-merge.
+Until `DATABASE_URL` exists, the workflow does nothing and says so in the log.
+
+### By hand (if GitHub is down)
+
+```bash
+npx supabase db push --remote="<session pooler URI>" --dry-run   # what will run
+npx supabase db push --remote="<session pooler URI>"
+```
+
+Then redeploy the site in Vercel (Deployments → Redeploy).
 
 ## 2. Environment variables
 
