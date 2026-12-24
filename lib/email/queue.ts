@@ -25,7 +25,14 @@ type QueueRow = {
   recipient_email: string;
   first_name: string;
   assembly_id: string | null;
-  payload: { memberId?: string; fiscalYear?: number; amount?: number; dueDate?: string };
+  payload: {
+    memberId?: string;
+    fiscalYear?: number;
+    amount?: number;
+    dueDate?: string;
+    // The member chose this language (card #125): the e-mail is only in it.
+    languageKnown?: boolean;
+  };
 };
 
 // What one line becomes: an e-mail to send, or nothing any more (the line goes).
@@ -108,6 +115,7 @@ async function preparers(
         template: "assembly-invitation",
         data: {
           firstName: row.first_name,
+          languageKnown: row.payload.languageKnown === true,
           title: { de: assembly.title_de, fr: assembly.title_fr, en: assembly.title_en },
           agenda: { de: assembly.agenda_de, fr: assembly.agenda_fr, en: assembly.agenda_en },
           location: assembly.location ?? "",
@@ -120,7 +128,14 @@ async function preparers(
       if (!memberId || !fiscalYear || !amount || !dueDate || settled.has(`${memberId}:${fiscalYear}`)) return null;
       return {
         template: "fee-reminder",
-        data: { firstName: row.first_name, fiscalYear, amount, dueDate, siteUrl: base },
+        data: {
+          firstName: row.first_name,
+          languageKnown: row.payload.languageKnown === true,
+          fiscalYear,
+          amount,
+          dueDate,
+          siteUrl: base,
+        },
       };
     }
     // Unknown kind: dropped, so it does not block the queue.

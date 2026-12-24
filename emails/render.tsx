@@ -22,19 +22,22 @@ export type EmailData = {
   "application-already-known": { signInUrl: string };
   // Decision of the assembly, to the applicant (card #85).
   "application-decided": { firstName: string; admitted: boolean; signInUrl: string };
-  // To every member (card #90). German always; French and English follow in
-  // the same e-mail when the board has written the agenda in these languages.
+  // To every member (card #90). In the member's language when it is known
+  // (card #125; German too when the agenda is missing in it). Otherwise German,
+  // then French and English when the board has written the agenda in them.
   "assembly-invitation": {
     firstName: string;
+    languageKnown?: boolean;
     title: { de: string; fr: string | null; en: string | null };
     agenda: { de: string; fr: string | null; en: string | null };
     location: string;
     heldAt: string; // timestamp
   };
-  // Before the due date, to members who have not paid (card #47). German,
-  // French and English in one e-mail: the language of a member is not known.
+  // Before the due date, to members who have not paid (card #47). In the
+  // member's language, or in German, French and English when it is not known.
   "fee-reminder": {
     firstName: string;
+    languageKnown?: boolean;
     fiscalYear: number;
     amount: number; // euros
     dueDate: string; // YYYY-MM-DD
@@ -43,6 +46,7 @@ export type EmailData = {
   // The treasurer confirmed or rejected a reported payment (card #47, #87).
   "payment-decided": {
     firstName: string;
+    languageKnown?: boolean;
     confirmed: boolean;
     fiscalYear: number;
     amount: number; // euros
@@ -92,14 +96,16 @@ export async function renderEmail<T extends EmailTemplate>(
 type Translator = (key: string, values?: Record<string, string>) => string;
 type Built = { subject: string; preview: string; body: ReactElement };
 
-// One e-mail in several languages: the language of each member is not known,
-// and everybody must be able to read the agenda (statute § 6.1 e).
+// Everybody must be able to read the agenda (statute § 6.1 e): one language
+// when the member chose it and the agenda exists in it, otherwise several.
 function buildInvitation(
-  { firstName, title, agenda, location, heldAt }: EmailData["assembly-invitation"],
+  { firstName, languageKnown, title, agenda, location, heldAt }: EmailData["assembly-invitation"],
   locale: EmailLocale,
   translator: (language: EmailLocale) => Translator,
 ): Built {
-  const languages = [...new Set([locale, ...emailLocales])].filter((language) => language === "de" || agenda[language]);
+  const wanted = languageKnown ? [locale, "de" as const] : [locale, ...emailLocales];
+  const available = [...new Set(wanted)].filter((language) => language === "de" || agenda[language]);
+  const languages = languageKnown && agenda[locale] ? [locale] : available;
   const when = (language: EmailLocale, dateStyle: "full" | "long", timeStyle?: "short") =>
     new Intl.DateTimeFormat(language, { dateStyle, timeStyle, timeZone: "Europe/Berlin" }).format(new Date(heldAt));
   const t = translator(locale);
@@ -140,15 +146,18 @@ const euros = (language: EmailLocale, amount: number) =>
 const day = (language: EmailLocale, date: string) =>
   new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "Europe/Berlin" }).format(new Date(`${date}T12:00:00Z`));
 
-// The same text in every language, the language of the e-mail first.
-function inEveryLanguage(
+// The member's language when it is known (card #125), otherwise the same text
+// in every language, the language of the e-mail first.
+function inLanguages(
   locale: EmailLocale,
+  languageKnown: boolean | undefined,
   translator: (language: EmailLocale) => Translator,
   section: (t: Translator, language: EmailLocale) => ReactElement,
 ): ReactElement {
+  const languages = languageKnown ? [locale] : [...new Set([locale, ...emailLocales])];
   return (
     <>
-      {[...new Set([locale, ...emailLocales])].map((language, index) => (
+      {languages.map((language, index) => (
         <Section key={language} lang={language}>
           {index > 0 && <Hr style={{ margin: "20px 0" }} />}
           {section(translator(language), language)}
@@ -159,7 +168,7 @@ function inEveryLanguage(
 }
 
 function buildFeeReminder(
-  { firstName, fiscalYear, amount, dueDate, siteUrl }: EmailData["fee-reminder"],
+  { firstName, languageKnown, fiscalYear, amount, dueDate, siteUrl }: EmailData["fee-reminder"],
   locale: EmailLocale,
   translator: (language: EmailLocale) => Translator,
 ): Built {
@@ -168,7 +177,7 @@ function buildFeeReminder(
   return {
     subject: t("feeReminder.subject", { year }),
     preview: t("feeReminder.preview", { date: day(locale, dueDate) }),
-    body: inEveryLanguage(locale, translator, (tr, language) => (
+    body: inLanguages(locale, languageKnown, translator, (tr, language) => (
       <>
         <Paragraph>{tr("feeReminder.greeting", { firstName })}</Paragraph>
         <Paragraph>
@@ -188,7 +197,7 @@ function buildFeeReminder(
 }
 
 function buildPaymentDecided(
-  { firstName, confirmed, fiscalYear, amount, siteUrl }: EmailData["payment-decided"],
+  { firstName, languageKnown, confirmed, fiscalYear, amount, siteUrl }: EmailData["payment-decided"],
   locale: EmailLocale,
   translator: (language: EmailLocale) => Translator,
 ): Built {
@@ -198,7 +207,7 @@ function buildPaymentDecided(
   return {
     subject: t(`paymentDecided.${decision}.subject`, { year }),
     preview: t(`paymentDecided.${decision}.preview`),
-    body: inEveryLanguage(locale, translator, (tr, language) => (
+    body: inLanguages(locale, languageKnown, translator, (tr, language) => (
       <>
         <Paragraph>{tr("paymentDecided.greeting", { firstName })}</Paragraph>
         <Paragraph>{tr(`paymentDecided.${decision}.text`, { year, amount: euros(language, amount) })}</Paragraph>

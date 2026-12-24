@@ -365,7 +365,8 @@
       "privacyRequired": "Sans votre accord, nous ne pouvons pas traiter votre demande.",
       "botCheck": "La vérification de sécurité n’a pas abouti. Veuillez attendre qu’elle se termine, puis envoyer à nouveau.",
       "limited": "Beaucoup de formulaires ont été envoyés depuis cette connexion. Veuillez réessayer dans une heure.",
-      "submitFailed": "La demande n'a pas pu être envoyée pour le moment. Vos informations sont conservées : réessayez dans un instant."
+      "submitFailed": "La demande n'a pas pu être envoyée pour le moment. Vos informations sont conservées : réessayez dans un instant.",
+      "emailLanguageInvalid": "Veuillez choisir une langue de la liste."
     }
   },
   "MemberFee": {
@@ -664,7 +665,15 @@
     "invalid": "Merci de vérifier les champs signalés.",
     "error": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
     "fixedTitle": "E-mail et date de naissance",
-    "fixedText": "L'adresse e-mail sert à vous connecter, et des règles des statuts dépendent de la date de naissance. En cas d'erreur, écrivez au bureau, qui la corrigera."
+    "fixedText": "L'adresse e-mail sert à vous connecter, et des règles des statuts dépendent de la date de naissance. En cas d'erreur, écrivez au bureau, qui la corrigera.",
+    "emailLanguage": "Langue des e-mails",
+    "emailLanguageHint": "Les convocations, rappels de cotisation et confirmations de paiement arrivent dans cette langue.",
+    "emailLanguages": {
+      "all": "Allemand, français et anglais",
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    }
   },
   "Emails": {
     "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Registre des associations VR 30581, Amtsgericht Kaiserslautern. Cet e-mail a été envoyé automatiquement par le site de la KGK.",

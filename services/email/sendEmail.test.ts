@@ -56,6 +56,28 @@ describe("renderEmail", () => {
     expect(email.text).toMatch(/30,00\s€/);
   });
 
+  it("writes only the member's language when it is known", async () => {
+    const reminder = await renderEmail("fee-reminder", "fr", { ...samples["fee-reminder"], languageKnown: true });
+    expect(reminder.text).toContain("28 février 2027");
+    expect(reminder.text).not.toContain("Februar");
+    expect(reminder.html).not.toContain("https://kgk-ev.com/de/mitglied/beitrag");
+
+    const decided = await renderEmail("payment-decided", "en", { ...samples["payment-decided"], languageKnown: true });
+    expect(decided.text).not.toContain("Guten Tag");
+    expect(decided.text).not.toContain("Bonjour");
+  });
+
+  it("invites in the member's language, with German when the agenda is missing in it", async () => {
+    const french = await renderEmail("assembly-invitation", "fr", { ...samples["assembly-invitation"], languageKnown: true });
+    expect(french.text).toContain("Accueil");
+    expect(french.text).not.toContain("Begrüßung");
+
+    // No English agenda: the German one follows, so the member can read it.
+    const english = await renderEmail("assembly-invitation", "en", { ...samples["assembly-invitation"], languageKnown: true });
+    expect(english.text).toContain("Begrüßung");
+    expect(english.text).not.toContain("Accueil");
+  });
+
   // Every template in every language: a missing translation key throws here.
   for (const template of Object.keys(samples) as (keyof EmailData)[]) {
     for (const locale of emailLocales) {
