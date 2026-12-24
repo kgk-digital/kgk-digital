@@ -1165,6 +1165,7 @@
       "erasedAt": "Erased on",
       "erasedBy": "Erased by",
       "unknown": "No longer known"
-    }
+    },
+    "toMandates": "To the mandates"
   }
 }

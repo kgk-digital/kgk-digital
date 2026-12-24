@@ -1,7 +1,10 @@
 "use server";
 
+import { hasLocale } from "next-intl";
 import { z } from "zod";
 import { emailLocales } from "@/adapters/email/types";
+import { redirect } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 import { eraseMember, getErasureCandidate, type ErasureResult } from "@/lib/membership/erasure";
 
 export type EraseState = {
@@ -33,10 +36,17 @@ export async function eraseMemberAction(_previous: EraseState, formData: FormDat
     const candidate = await getErasureCandidate(parsed.data.id);
     if (!candidate) return { status: "not_found" };
     if (candidate.anonymised) return { status: "already" };
+    if (candidate.boardMember) return { status: "board_member" };
     const result = await eraseMember(candidate, parsed.data.requestReceivedOn, parsed.data.language);
-    return { status: result.outcome, unsentTo: result.unsentTo, accountLeft: result.accountLeft };
+    // Something to do by hand: shown here, once.
+    if (result.outcome !== "erased" || result.unsentTo || result.accountLeft) {
+      return { status: result.outcome, unsentTo: result.unsentTo, accountLeft: result.accountLeft };
+    }
   } catch (error) {
     log("member not erased", error);
     return { status: "error" };
   }
+  // Done: back to the register, where the person is no longer shown.
+  const locale = String(formData.get("locale") ?? "");
+  return redirect({ href: "/vorstand/mitglieder?geloescht=1", locale: hasLocale(routing.locales, locale) ? locale : routing.defaultLocale });
 }

@@ -29,16 +29,26 @@ export type ErasureCandidate = {
   email: string;
   status: MemberStatus | null;
   anonymised: boolean;
+  // A current mandate: the database refuses the erasure until it ends.
+  boardMember: boolean;
 };
 
 export async function getErasureCandidate(id: string): Promise<ErasureCandidate | null> {
   const supabase = await createClient();
-  const [member, status] = await Promise.all([
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date());
+  const [member, status, mandates] = await Promise.all([
     supabase.from("members").select("id, first_name, last_name, email, anonymised_at").eq("id", id).maybeSingle(),
     supabase.from("member_status").select("status").eq("member_id", id).maybeSingle(),
+    supabase
+      .from("board_roles")
+      .select("id")
+      .eq("member_id", id)
+      .lte("starts_on", today)
+      .or(`ends_on.is.null,ends_on.gte.${today}`),
   ]);
   if (member.error) fail("member select", member.error);
   if (status.error) fail("status select", status.error);
+  if (mandates.error) fail("board_roles select", mandates.error);
   if (!member.data) return null;
   return {
     id: member.data.id,
@@ -47,6 +57,7 @@ export async function getErasureCandidate(id: string): Promise<ErasureCandidate 
     email: member.data.email,
     status: (status.data?.status as MemberStatus | null) ?? null,
     anonymised: member.data.anonymised_at !== null,
+    boardMember: mandates.data.length > 0,
   };
 }
 

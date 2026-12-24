@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { Alert } from "@/components/ui/Alert";
+import { buttonClasses } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { Link } from "@/i18n/navigation";
 import { getErasureCandidate } from "@/lib/membership/erasure";
 import { BoardPage } from "../../../BoardPage";
 import { requireEraser } from "../../access";
@@ -28,6 +30,19 @@ async function Erasure({ params }: { params: Params }) {
   if (member.anonymised) return <Alert tone="info">{t("result.already")}</Alert>;
 
   const name = `${member.firstName} ${member.lastName}`;
+  // Said at once, not only after the click: the database would refuse it.
+  if (member.boardMember) {
+    return (
+      <div className="flex max-w-3xl flex-col gap-4">
+        <Alert tone="error">
+          {name}: {t("result.board_member")}
+        </Alert>
+        <Link href="/vorstand/aemter" className={buttonClasses({ variant: "secondary", className: "self-start" })}>
+          {t("toMandates")}
+        </Link>
+      </div>
+    );
+  }
   // Today in Kaiserslautern: a request cannot come from the future.
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date());
 
@@ -45,7 +60,7 @@ async function Erasure({ params }: { params: Params }) {
         </Alert>
       </Card>
       <Card className="max-w-3xl">
-        <EraseForm id={member.id} name={name} today={today} />
+        <EraseForm id={member.id} name={name} today={today} locale={locale} />
       </Card>
     </>
   );
