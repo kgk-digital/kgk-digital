@@ -31,6 +31,23 @@ export type EmailData = {
     location: string;
     heldAt: string; // timestamp
   };
+  // Before the due date, to members who have not paid (card #47). German,
+  // French and English in one e-mail: the language of a member is not known.
+  "fee-reminder": {
+    firstName: string;
+    fiscalYear: number;
+    amount: number; // euros
+    dueDate: string; // YYYY-MM-DD
+    siteUrl: string; // https://... without language
+  };
+  // The treasurer confirmed or rejected a reported payment (card #47, #87).
+  "payment-decided": {
+    firstName: string;
+    confirmed: boolean;
+    fiscalYear: number;
+    amount: number; // euros
+    siteUrl: string;
+  };
   // Contact form or mentoring request, to the board. Reply-to = the sender.
   "contact-received": {
     kind: "contact" | "mentoring";
@@ -59,7 +76,11 @@ export async function renderEmail<T extends EmailTemplate>(
   const { subject, preview, body } =
     template === "assembly-invitation"
       ? buildInvitation(data as EmailData["assembly-invitation"], locale, translator)
-      : build(template, data, t);
+      : template === "fee-reminder"
+        ? buildFeeReminder(data as EmailData["fee-reminder"], locale, translator)
+        : template === "payment-decided"
+          ? buildPaymentDecided(data as EmailData["payment-decided"], locale, translator)
+          : build(template, data, t);
   const element = (
     <EmailLayout lang={locale} preview={preview} footer={t("footer")}>
       {body}
@@ -112,8 +133,88 @@ function buildInvitation(
   };
 }
 
+// "2026/27", as everywhere on the site.
+const fiscalYearLabel = (year: number) => `${year}/${String(year + 1).slice(-2)}`;
+const euros = (language: EmailLocale, amount: number) =>
+  new Intl.NumberFormat(language, { style: "currency", currency: "EUR" }).format(amount);
+const day = (language: EmailLocale, date: string) =>
+  new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "Europe/Berlin" }).format(new Date(`${date}T12:00:00Z`));
+
+// The same text in every language, the language of the e-mail first.
+function inEveryLanguage(
+  locale: EmailLocale,
+  translator: (language: EmailLocale) => Translator,
+  section: (t: Translator, language: EmailLocale) => ReactElement,
+): ReactElement {
+  return (
+    <>
+      {[...new Set([locale, ...emailLocales])].map((language, index) => (
+        <Section key={language} lang={language}>
+          {index > 0 && <Hr style={{ margin: "20px 0" }} />}
+          {section(translator(language), language)}
+        </Section>
+      ))}
+    </>
+  );
+}
+
+function buildFeeReminder(
+  { firstName, fiscalYear, amount, dueDate, siteUrl }: EmailData["fee-reminder"],
+  locale: EmailLocale,
+  translator: (language: EmailLocale) => Translator,
+): Built {
+  const t = translator(locale);
+  const year = fiscalYearLabel(fiscalYear);
+  return {
+    subject: t("feeReminder.subject", { year }),
+    preview: t("feeReminder.preview", { date: day(locale, dueDate) }),
+    body: inEveryLanguage(locale, translator, (tr, language) => (
+      <>
+        <Paragraph>{tr("feeReminder.greeting", { firstName })}</Paragraph>
+        <Paragraph>
+          {tr("feeReminder.text", { year, amount: euros(language, amount), date: day(language, dueDate) })}
+        </Paragraph>
+        <Paragraph>{tr("feeReminder.vote")}</Paragraph>
+        <Section style={{ margin: "20px 0" }}>
+          <Button href={`${siteUrl}/${language}/mitglied/beitrag`} style={buttonStyle}>
+            {tr("feeReminder.button")}
+          </Button>
+        </Section>
+        <Paragraph>{tr("feeReminder.alreadyPaid")}</Paragraph>
+        <Paragraph>{tr("signature")}</Paragraph>
+      </>
+    )),
+  };
+}
+
+function buildPaymentDecided(
+  { firstName, confirmed, fiscalYear, amount, siteUrl }: EmailData["payment-decided"],
+  locale: EmailLocale,
+  translator: (language: EmailLocale) => Translator,
+): Built {
+  const t = translator(locale);
+  const year = fiscalYearLabel(fiscalYear);
+  const decision = confirmed ? "confirmed" : "rejected";
+  return {
+    subject: t(`paymentDecided.${decision}.subject`, { year }),
+    preview: t(`paymentDecided.${decision}.preview`),
+    body: inEveryLanguage(locale, translator, (tr, language) => (
+      <>
+        <Paragraph>{tr("paymentDecided.greeting", { firstName })}</Paragraph>
+        <Paragraph>{tr(`paymentDecided.${decision}.text`, { year, amount: euros(language, amount) })}</Paragraph>
+        <Section style={{ margin: "20px 0" }}>
+          <Button href={`${siteUrl}/${language}/mitglied/beitrag`} style={buttonStyle}>
+            {tr("paymentDecided.button")}
+          </Button>
+        </Section>
+        <Paragraph>{tr("signature")}</Paragraph>
+      </>
+    )),
+  };
+}
+
 function build(
-  template: Exclude<EmailTemplate, "assembly-invitation">,
+  template: Exclude<EmailTemplate, "assembly-invitation" | "fee-reminder" | "payment-decided">,
   data: EmailData[EmailTemplate],
   t: Translator,
 ): Built {

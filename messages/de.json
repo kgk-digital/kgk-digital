@@ -503,7 +503,9 @@
       "language": "Deutsch",
       "subject": "Ihr Mitgliedsbeitrag {year} bei der KGK e.V.",
       "body": "Guten Tag {name},\n\nIhr Mitgliedsbeitrag für das Geschäftsjahr {year} ist noch offen: {amount}.\nVerwendungszweck: {reference}\n\nWie Sie zahlen können, steht im Mitgliederbereich unter „Mein Beitrag“. Bitte melden Sie dort auch Ihre Zahlung. Haben Sie schon gezahlt? Dann reicht die Meldung.\n\nViele Grüße\nKGK e.V."
-    }
+    },
+    "emailSent": "Das Mitglied hat eine E-Mail bekommen.",
+    "emailFailed": "Die E-Mail an das Mitglied konnte nicht verschickt werden: Bitte informieren Sie es selbst."
   },
   "BoardMandates": {
     "title": "Ämter und Zugänge",
@@ -737,6 +739,29 @@
       "where": "Wo",
       "agenda": "Tagesordnung",
       "proxy": "Sie können nicht kommen? Dann können Sie ein anderes Mitglied schriftlich bevollmächtigen, für Sie abzustimmen (Satzung § 6.1). Bis einen Tag vorher können Sie beim Vorstand schriftlich eine Ergänzung der Tagesordnung beantragen."
+    },
+    "feeReminder": {
+      "subject": "Erinnerung: Mitgliedsbeitrag {year}",
+      "preview": "Fällig bis {date}",
+      "greeting": "Guten Tag {firstName},",
+      "text": "Ihr Mitgliedsbeitrag für das Geschäftsjahr {year} ist noch offen: {amount}, fällig bis zum {date}.",
+      "vote": "Mit bezahltem Beitrag haben Sie Stimmrecht in der Mitgliederversammlung (Satzung § 9).",
+      "button": "Beitrag zahlen",
+      "alreadyPaid": "Schon bezahlt? Dann melden Sie die Zahlung bitte im Mitgliederbereich, damit die Kasse sie zuordnen kann."
+    },
+    "paymentDecided": {
+      "greeting": "Guten Tag {firstName},",
+      "button": "Zu meinem Beitrag",
+      "confirmed": {
+        "subject": "Ihr Mitgliedsbeitrag {year} ist bestätigt",
+        "preview": "Danke für Ihre Zahlung.",
+        "text": "die Kasse hat Ihre Zahlung von {amount} für das Geschäftsjahr {year} erhalten und bestätigt. Vielen Dank!"
+      },
+      "rejected": {
+        "subject": "Ihre Zahlung für {year}: bitte prüfen",
+        "preview": "Die Kasse konnte die Zahlung nicht finden.",
+        "text": "die Kasse konnte Ihre gemeldete Zahlung von {amount} für das Geschäftsjahr {year} nicht finden. Bitte prüfen Sie die Überweisung oder die PayPal-Zahlung und melden Sie sie erneut, oder schreiben Sie dem Vorstand."
+      }
     }
   },
   "PublicMessages": {
