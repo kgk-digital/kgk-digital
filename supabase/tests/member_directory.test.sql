@@ -42,10 +42,11 @@ $$, '42501', null, 'member: cannot list somebody else');
 
 -- Ben is not listed yet but, as a member, sees Anna.
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-00000000000b", "role": "authenticated", "aal": "aal1"}', true);
-select is((select array_agg(first_name) from public.member_directory()), array['Anna'],
+-- Only the people of this test: the demo data may list others.
+select is((select array_agg(first_name) from public.member_directory() where member_id::text like '10000000-%'), array['Anna'],
   'member: sees only those who agreed to be listed');
-select is((select email from public.member_directory()), null, 'e-mail hidden unless the person chose to show it');
-select is((select phone from public.member_directory()), null, 'phone hidden unless the person chose to show it');
+select is((select email from public.member_directory() where member_id::text like '10000000-%'), null, 'e-mail hidden unless the person chose to show it');
+select is((select phone from public.member_directory() where member_id::text like '10000000-%'), null, 'phone hidden unless the person chose to show it');
 select is((select count(*) from public.member_directory_entries), 0::bigint,
   'member: cannot read the entries of others from the table');
 select is_empty($$ update public.member_directory_entries set city = 'x'
@@ -62,7 +63,7 @@ select is((select count(*) from public.member_directory()), 0::bigint, 'applican
 insert into public.member_directory_entries (member_id) values ('10000000-0000-0000-0000-00000000000c');
 
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-00000000000a", "role": "authenticated", "aal": "aal1"}', true);
-select results_eq($$ select first_name, email, phone from public.member_directory() $$,
+select results_eq($$ select first_name, email, phone from public.member_directory() where member_id::text like '10000000-%' $$,
   $$ values ('Anna'::text, null::text, null::text), ('Ben', 'ben@test.local', '0631 Ben') $$,
   'shows what each person chose; applicants are not listed');
 
