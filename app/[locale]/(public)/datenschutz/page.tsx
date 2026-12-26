@@ -91,13 +91,19 @@ export default async function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="6. Anmeldung zu Veranstaltungen">
+      <LegalSection title="6. Anmeldung zu Veranstaltungen und Ehrenamt">
         <p>
           Gäste ohne Mitgliedskonto geben für die Anmeldung Name und E-Mail-Adresse an. Wir nutzen sie nur für die
           Organisation der Veranstaltung und für die Bestätigung per E-Mail. 30 Tage nach der Veranstaltung löschen wir
           sie automatisch, zusammen mit dem Eintrag über die versandte Bestätigung. Sie können Ihre Einwilligung jederzeit
           widerrufen (Kontaktformular oder E-Mail): Der Vorstand löscht Ihre Anmeldung dann sofort.
           Rechtsgrundlage: Art. 6 Abs. 1 lit. a und b DSGVO.
+        </p>
+        <p>
+          Für ehrenamtliche Aufgaben tragen sich Mitglieder selbst ein. Der Vorstand sieht Name und E-Mail-Adresse der
+          Helfer und trägt danach die geholfenen Stunden ein; das Mitglied sieht seine Stunden je Geschäftsjahr, zum
+          Beispiel für eine Bescheinigung. Andere Mitglieder sehen nur, wie viele Personen noch gesucht werden.
+          Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Die Einträge werden mit der Mitgliedschaft gelöscht.
         </p>
       </LegalSection>
 

@@ -248,7 +248,8 @@
     "events": {
       "title": "My next activities",
       "none": "You have not signed up for any activity."
-    }
+    },
+    "volunteeringLink": "Volunteering"
   },
   "TwoFactor": {
     "title": "Two-factor sign-in",
@@ -309,7 +310,8 @@
     },
     "eventsLink": "Manage activities",
     "applicationsLink": "Membership applications",
-    "assembliesLink": "Assemblies"
+    "assembliesLink": "Assemblies",
+    "volunteeringLink": "Volunteering"
   },
   "JoinPage": {
     "eyebrow": "Join",
@@ -1149,6 +1151,123 @@
         "forbidden": "Only the chair and the secretary general can change this.",
         "error": "That did not work. Please try again later."
       }
+    }
+  },
+  "MemberVolunteering": {
+    "title": "Volunteering",
+    "back": "My area",
+    "loading": "Loading …",
+    "intro": "The association lives from its members’ commitment. Here you see where the board needs help and can sign up. Afterwards the board records your hours, which you see below, for example for a certificate.",
+    "tasksTitle": "Tasks",
+    "none": "No helpers are needed at the moment.",
+    "cancelled": "Cancelled",
+    "signedUp": "You are helping",
+    "forEvent": "For: {event}",
+    "placesLeft": "{count, plural, one {# more person needed} other {# more people needed}}",
+    "full": "Enough helpers",
+    "signUp": "I’ll help",
+    "signOff": "Sign off",
+    "signUpFor": "Help with “{title}”",
+    "signOffFrom": "Sign off from “{title}”",
+    "result": {
+      "signed_up": "Thank you! You are signed up.",
+      "signed_off": "You are signed off.",
+      "not_signed_off": "You can no longer sign off, the task has started.",
+      "not_member": "Only members can sign up.",
+      "not_found": "This task no longer exists.",
+      "closed": "Sign-up for this task is closed.",
+      "full": "Enough people have already signed up.",
+      "error": "Sorry, that did not work. Please try again later."
+    },
+    "hours": {
+      "title": "My hours",
+      "intro": "Recorded by the board after each task, per fiscal year.",
+      "none": "No hours recorded yet.",
+      "year": "Fiscal year {year}:",
+      "total": "{hours} hours ({tasks, plural, one {# task} other {# tasks}})"
+    }
+  },
+  "BoardVolunteering": {
+    "title": "Volunteering",
+    "back": "Board area",
+    "new": "New task",
+    "edit": "Edit task",
+    "intro": "Tasks members can help with, linked to an activity if you like. After the task you record the helpers’ hours.",
+    "none": "No tasks yet.",
+    "notFound": "This task does not exist.",
+    "saving": "Saving …",
+    "save": "Save",
+    "noEvent": "No activity",
+    "ofNeeded": "{taken} of {needed}",
+    "columns": {
+      "task": "Task",
+      "date": "Start",
+      "helpers": "Helpers",
+      "status": "State"
+    },
+    "statuses": {
+      "open": "Helpers needed",
+      "full": "Complete",
+      "past": "Over",
+      "cancelled": "Cancelled"
+    },
+    "fields": {
+      "title_de": "Title (German)",
+      "title_fr": "Title (French)",
+      "title_en": "Title (English)",
+      "starts_at": "Start",
+      "ends_at": "End",
+      "location": "Place",
+      "needed": "People needed",
+      "event_id": "For the activity",
+      "note": "Note for the helpers",
+      "cancelled": "Task cancelled"
+    },
+    "hints": {
+      "title": "For example: setting up the Cultural Day. Without a translation everyone sees the German title.",
+      "note": "What to bring, whom to ask. 500 characters at most."
+    },
+    "errors": {
+      "required": "Please fill in.",
+      "tooLong": "This text is too long.",
+      "date": "Please give a valid date.",
+      "endBeforeStart": "The end must be after the start.",
+      "needed": "Please give a number from 1 to 500.",
+      "choice": "Please choose from the list."
+    },
+    "result": {
+      "saved": "The task is saved.",
+      "invalid": "Please check the marked fields.",
+      "forbidden": "You do not have the rights for this.",
+      "error": "Sorry, that did not work. Please try again later."
+    },
+    "helpers": {
+      "title": "{count, plural, =0 {Helpers} one {# helper} other {# helpers}}",
+      "none": "Nobody has signed up yet.",
+      "name": "Name",
+      "email": "E-mail",
+      "since": "Signed up on",
+      "hours": "Hours",
+      "hoursHint": "Record the hours each person helped. The length of the task is suggested.",
+      "hoursLater": "You record the hours once the task has started.",
+      "hoursFor": "Hours of {name}",
+      "record": "Record",
+      "update": "Change",
+      "result": {
+        "saved": "Saved.",
+        "invalid": "0 to 24, in half hours.",
+        "forbidden": "You do not have the rights for this.",
+        "error": "Not saved."
+      }
+    },
+    "delete": {
+      "title": "Delete task",
+      "confirm": "I want to delete this task for good.",
+      "unconfirmed": "Please confirm the deletion.",
+      "button": "Delete task",
+      "has_helpers": "People have already signed up. Cancel the task instead.",
+      "refused": "You do not have the rights for this.",
+      "error": "Sorry, that did not work."
     }
   }
 }

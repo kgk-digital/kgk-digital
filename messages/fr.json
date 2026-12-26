@@ -248,7 +248,8 @@
     "events": {
       "title": "Mes prochaines activités",
       "none": "Vous n’êtes inscrit(e) à aucune activité."
-    }
+    },
+    "volunteeringLink": "Bénévolat"
   },
   "TwoFactor": {
     "title": "Double authentification",
@@ -309,7 +310,8 @@
     },
     "eventsLink": "Gérer les activités",
     "applicationsLink": "Demandes d’adhésion",
-    "assembliesLink": "Assemblées"
+    "assembliesLink": "Assemblées",
+    "volunteeringLink": "Bénévolat"
   },
   "JoinPage": {
     "eyebrow": "Adhérer",
@@ -1149,6 +1151,123 @@
         "forbidden": "Seuls la présidence et le secrétariat général peuvent le modifier.",
         "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
       }
+    }
+  },
+  "MemberVolunteering": {
+    "title": "Bénévolat",
+    "back": "Mon espace",
+    "loading": "Chargement …",
+    "intro": "L’association vit de l’engagement de ses membres. Vous voyez ici pour quoi le bureau a besoin d’aide et pouvez vous inscrire. Le bureau enregistre ensuite vos heures, que vous voyez plus bas, par exemple pour une attestation.",
+    "tasksTitle": "Missions",
+    "none": "Aucune aide n’est recherchée pour le moment.",
+    "cancelled": "Annulée",
+    "signedUp": "Vous participez",
+    "forEvent": "Pour : {event}",
+    "placesLeft": "{count, plural, one {Encore # personne recherchée} other {Encore # personnes recherchées}}",
+    "full": "Assez de bénévoles",
+    "signUp": "Je participe",
+    "signOff": "Me désinscrire",
+    "signUpFor": "Participer à « {title} »",
+    "signOffFrom": "Se désinscrire de « {title} »",
+    "result": {
+      "signed_up": "Merci ! Vous êtes inscrit·e.",
+      "signed_off": "Vous êtes désinscrit·e.",
+      "not_signed_off": "La désinscription n’est plus possible, la mission a commencé.",
+      "not_member": "Seuls les membres peuvent s’inscrire.",
+      "not_found": "Cette mission n’existe plus.",
+      "closed": "Les inscriptions à cette mission sont closes.",
+      "full": "Assez de personnes se sont déjà inscrites.",
+      "error": "Cela n’a malheureusement pas fonctionné. Veuillez réessayer plus tard."
+    },
+    "hours": {
+      "title": "Mes heures",
+      "intro": "Enregistrées par le bureau après chaque mission, par exercice.",
+      "none": "Aucune heure enregistrée pour l’instant.",
+      "year": "Exercice {year} :",
+      "total": "{hours} heures ({tasks, plural, one {# mission} other {# missions}})"
+    }
+  },
+  "BoardVolunteering": {
+    "title": "Bénévolat",
+    "back": "Espace du bureau",
+    "new": "Nouvelle mission",
+    "edit": "Modifier la mission",
+    "intro": "Missions pour lesquelles les membres peuvent aider, liées si besoin à une activité. Après la mission, vous enregistrez les heures des bénévoles.",
+    "none": "Aucune mission pour l’instant.",
+    "notFound": "Cette mission n’existe pas.",
+    "saving": "Enregistrement …",
+    "save": "Enregistrer",
+    "noEvent": "Aucune activité",
+    "ofNeeded": "{taken} sur {needed}",
+    "columns": {
+      "task": "Mission",
+      "date": "Début",
+      "helpers": "Bénévoles",
+      "status": "État"
+    },
+    "statuses": {
+      "open": "Bénévoles recherchés",
+      "full": "Complet",
+      "past": "Terminée",
+      "cancelled": "Annulée"
+    },
+    "fields": {
+      "title_de": "Titre (allemand)",
+      "title_fr": "Titre (français)",
+      "title_en": "Titre (anglais)",
+      "starts_at": "Début",
+      "ends_at": "Fin",
+      "location": "Lieu",
+      "needed": "Personnes recherchées",
+      "event_id": "Pour l’activité",
+      "note": "Remarque pour les bénévoles",
+      "cancelled": "Mission annulée"
+    },
+    "hints": {
+      "title": "Par exemple : montage de la journée culturelle. Sans traduction, tout le monde voit le titre allemand.",
+      "note": "Quoi apporter, à qui s’adresser. 500 caractères au plus."
+    },
+    "errors": {
+      "required": "Veuillez remplir ce champ.",
+      "tooLong": "Ce texte est trop long.",
+      "date": "Veuillez indiquer une date valide.",
+      "endBeforeStart": "La fin doit être après le début.",
+      "needed": "Veuillez indiquer un nombre de 1 à 500.",
+      "choice": "Veuillez choisir dans la liste."
+    },
+    "result": {
+      "saved": "La mission est enregistrée.",
+      "invalid": "Veuillez vérifier les champs signalés.",
+      "forbidden": "Vous n’avez pas les droits pour cela.",
+      "error": "Cela n’a malheureusement pas fonctionné. Veuillez réessayer plus tard."
+    },
+    "helpers": {
+      "title": "{count, plural, =0 {Bénévoles} one {# bénévole} other {# bénévoles}}",
+      "none": "Personne ne s’est encore inscrit.",
+      "name": "Nom",
+      "email": "E-mail",
+      "since": "Inscrit·e le",
+      "hours": "Heures",
+      "hoursHint": "Enregistrez le nombre d’heures d’aide de chaque personne. La durée de la mission est proposée.",
+      "hoursLater": "Vous enregistrez les heures dès que la mission a commencé.",
+      "hoursFor": "Heures de {name}",
+      "record": "Enregistrer",
+      "update": "Modifier",
+      "result": {
+        "saved": "Enregistré.",
+        "invalid": "De 0 à 24, par demi-heures.",
+        "forbidden": "Vous n’avez pas les droits pour cela.",
+        "error": "Non enregistré."
+      }
+    },
+    "delete": {
+      "title": "Supprimer la mission",
+      "confirm": "Je veux supprimer définitivement cette mission.",
+      "unconfirmed": "Veuillez confirmer la suppression.",
+      "button": "Supprimer la mission",
+      "has_helpers": "Des personnes se sont déjà inscrites. Annulez plutôt la mission.",
+      "refused": "Vous n’avez pas les droits pour cela.",
+      "error": "Cela n’a malheureusement pas fonctionné."
     }
   }
 }
