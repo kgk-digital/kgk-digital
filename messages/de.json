@@ -224,7 +224,8 @@
     "events": {
       "title": "Meine nächsten Aktivitäten",
       "none": "Sie sind für keine Aktivität angemeldet."
-    }
+    },
+    "directoryLink": "Mitgliederverzeichnis"
   },
   "TwoFactor": {
     "title": "Zwei-Faktor-Anmeldung",
@@ -1110,6 +1111,45 @@
         "forbidden": "Nur Vorsitz und Generalsekretariat können das ändern.",
         "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
       }
+    }
+  },
+  "MemberDirectory": {
+    "title": "Mitgliederverzeichnis",
+    "back": "Mein Bereich",
+    "loading": "Wird geladen …",
+    "intro": "Hier finden sich Mitglieder, die sich gegenseitig helfen möchten. Niemand steht ohne eigene Zustimmung im Verzeichnis, und Sie entscheiden selbst, was die anderen sehen.",
+    "membersOnly": "Das Verzeichnis ist nur für Mitglieder des Vereins.",
+    "entry": {
+      "title": "Mein Eintrag",
+      "listed": "Sie stehen im Verzeichnis. Andere Mitglieder sehen Ihren Namen und die Angaben unten.",
+      "notListed": "Sie stehen nicht im Verzeichnis. Andere Mitglieder sehen nichts von Ihnen.",
+      "city": "Wohnort",
+      "occupation": "Studium oder Beruf",
+      "occupationHint": "Zum Beispiel: Maschinenbau, TU Kaiserslautern",
+      "canHelpWith": "Dabei kann ich helfen",
+      "canHelpWithHint": "Zum Beispiel: Wohnungssuche, Behördengänge, Mathematik. Höchstens 300 Zeichen.",
+      "showEmail": "Meine E-Mail-Adresse anzeigen",
+      "showPhone": "Meine Telefonnummer anzeigen",
+      "consent": "Ich bin einverstanden, dass die Mitglieder des Vereins meinen Namen und diese Angaben sehen. Ich kann den Eintrag jederzeit löschen.",
+      "join": "In das Verzeichnis aufnehmen",
+      "update": "Eintrag speichern",
+      "saved": "Ihr Eintrag ist gespeichert.",
+      "removed": "Ihr Eintrag ist gelöscht. Sie stehen nicht mehr im Verzeichnis.",
+      "error": "Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal.",
+      "leaveText": "Sie möchten nicht mehr im Verzeichnis stehen? Ihr Eintrag wird sofort gelöscht.",
+      "leave": "Eintrag löschen",
+      "errors": {
+        "tooLong": "Dieser Text ist zu lang.",
+        "consent": "Ohne Ihre Zustimmung können wir Sie nicht aufnehmen."
+      }
+    },
+    "list": {
+      "title": "Mitglieder",
+      "empty": "Noch niemand steht im Verzeichnis.",
+      "search": "Suchen",
+      "searchPlaceholder": "Name, Ort, Studium oder Hilfe",
+      "count": "{count, plural, =0 {Keine Treffer} one {# Mitglied} other {# Mitglieder}}",
+      "canHelpWith": "Hilft bei:"
     }
   }
 }
