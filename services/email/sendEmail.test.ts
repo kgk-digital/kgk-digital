@@ -27,7 +27,8 @@ const samples: { [T in keyof EmailData]: EmailData[T] } = {
     email: "jean@example.de",
     arrivalDate: "",
     message: "Hilfe bei der Wohnungssuche",
-  },  "member-erased": { firstName: "Paul", requestReceivedOn: "2026-12-20" },
+  },
+  "member-erased": { firstName: "Paul", requestReceivedOn: "2026-12-20" },
 };
 
 describe("renderEmail", () => {
