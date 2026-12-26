@@ -248,7 +248,8 @@
     "events": {
       "title": "My next activities",
       "none": "You have not signed up for any activity."
-    }
+    },
+    "reimbursementsLink": "Reimbursements"
   },
   "TwoFactor": {
     "title": "Two-factor sign-in",
@@ -309,7 +310,8 @@
     },
     "eventsLink": "Manage activities",
     "applicationsLink": "Membership applications",
-    "assembliesLink": "Assemblies"
+    "assembliesLink": "Assemblies",
+    "reimbursementsLink": "Reimbursements"
   },
   "JoinPage": {
     "eyebrow": "Join",
@@ -1150,5 +1152,110 @@
         "error": "That did not work. Please try again later."
       }
     }
+  },
+  "MemberReimbursements": {
+    "title": "Reimbursements",
+    "back": "My area",
+    "loading": "Loading …",
+    "intro": "Did you pay for something for the association, such as drinks for an event? Send the receipt here. The treasurer checks it and pays you back.",
+    "membersOnly": "Only members of the association can claim a reimbursement.",
+    "form": {
+      "title": "New claim",
+      "intro": "Please file one claim per receipt.",
+      "amount": "Amount in euros",
+      "amountHint": "For example 12.50",
+      "spentOn": "Paid on",
+      "purpose": "What for?",
+      "purposeHint": "For example: drinks for the cultural evening. 300 characters at most.",
+      "event": "For the activity",
+      "noEvent": "No activity",
+      "receipt": "Receipt",
+      "receiptHint": "Photo or PDF of the receipt, 4 MB at most.",
+      "submit": "Send the claim",
+      "sending": "Sending …",
+      "errors": {
+        "required": "Please fill in.",
+        "amount": "Please give an amount between 0.01 and 5,000 €.",
+        "date": "Please give a valid date.",
+        "future": "The date is in the future.",
+        "tooOld": "For receipts older than a year, please talk to the treasurer directly.",
+        "tooShort": "Please describe it a little more.",
+        "tooLong": "This text is too long.",
+        "choice": "Please choose from the list.",
+        "receiptMissing": "Please attach the receipt.",
+        "receiptTooBig": "The file is larger than 4 MB.",
+        "receiptType": "Please attach a photo (JPEG, PNG) or a PDF."
+      },
+      "result": {
+        "filed": "Your claim is sent. The treasurer will check it.",
+        "invalid": "Please check the marked fields.",
+        "not_member": "Only members of the association can claim a reimbursement.",
+        "upload_failed": "The receipt could not be uploaded. Please try again.",
+        "error": "Sorry, that did not work. Please try again later."
+      }
+    },
+    "list": {
+      "title": "My claims",
+      "none": "You have not claimed any reimbursement yet.",
+      "states": {
+        "submitted": "Submitted",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "paid": "Paid"
+      },
+      "note": "Note from the board: {note}",
+      "receipt": "View the receipt ({name})",
+      "withdraw": "Withdraw",
+      "withdrawResult": {
+        "not_withdrawn": "The claim has already been decided and can no longer be withdrawn.",
+        "error": "Sorry, that did not work."
+      }
+    }
+  },
+  "BoardReimbursements": {
+    "title": "Reimbursements",
+    "back": "Board area",
+    "claim": "Expense claim",
+    "notFound": "This claim does not exist.",
+    "intro": "Claims of members who paid for the association. Treasurer and chair decide and pay, the auditor sees everything. The app itself never moves money.",
+    "totals": "To decide: {toDecide} · Approved, still to pay: {toPay}",
+    "none": "No claims yet.",
+    "noEvent": "None",
+    "receipt": "Open the receipt ({name})",
+    "states": {
+      "submitted": "Submitted",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "paid": "Paid"
+    },
+    "columns": {
+      "member": "Member",
+      "purpose": "What for",
+      "amount": "Amount",
+      "spentOn": "Paid on",
+      "state": "State",
+      "event": "Activity",
+      "filedOn": "Filed on",
+      "decidedOn": "Decided on",
+      "note": "Note",
+      "paidOn": "Paid back on"
+    },
+    "decision": {
+      "note": "Note to the member",
+      "noteHint": "When you reject, please give the reason. The member sees this text.",
+      "approve": "Approve",
+      "reject": "Reject",
+      "payHint": "Transfer the amount (or pay it in cash), then mark the claim as paid.",
+      "paid": "Mark as paid",
+      "result": {
+        "invalid": "When you reject, please give a reason.",
+        "forbidden": "Only treasurer and chair can decide.",
+        "not_found": "This claim no longer exists.",
+        "wrong_state": "The claim has been handled in the meantime. Please reload the page.",
+        "error": "Sorry, that did not work. Please try again later.",
+        "own_claim": "Another board member decides on your own claim."
+      }
+    },
+    "ownClaim": "This is your own claim. Another board member (treasurer or chair) decides on it."
   }
 }

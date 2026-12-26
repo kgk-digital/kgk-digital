@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Receipts of expense claims (card #130): up to 4 MB, sent through a
+    // Server Action. The default is 1 MB.
+    serverActions: { bodySizeLimit: "5mb" },
+  },
   // Security headers on every response (card #97, lib/securityHeaders.ts).
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders(headerMode(process.env)) }];

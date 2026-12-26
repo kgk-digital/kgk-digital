@@ -248,7 +248,8 @@
     "events": {
       "title": "Mes prochaines activités",
       "none": "Vous n’êtes inscrit(e) à aucune activité."
-    }
+    },
+    "reimbursementsLink": "Remboursements"
   },
   "TwoFactor": {
     "title": "Double authentification",
@@ -309,7 +310,8 @@
     },
     "eventsLink": "Gérer les activités",
     "applicationsLink": "Demandes d’adhésion",
-    "assembliesLink": "Assemblées"
+    "assembliesLink": "Assemblées",
+    "reimbursementsLink": "Remboursements"
   },
   "JoinPage": {
     "eyebrow": "Adhérer",
@@ -1150,5 +1152,110 @@
         "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
       }
     }
+  },
+  "MemberReimbursements": {
+    "title": "Remboursements",
+    "back": "Mon espace",
+    "loading": "Chargement …",
+    "intro": "Vous avez payé quelque chose pour l’association, par exemple des boissons pour une activité ? Envoyez ici le justificatif. Le trésorier le vérifie et vous rembourse.",
+    "membersOnly": "Seuls les membres de l’association peuvent demander un remboursement.",
+    "form": {
+      "title": "Nouvelle demande",
+      "intro": "Une demande par justificatif, s’il vous plaît.",
+      "amount": "Montant en euros",
+      "amountHint": "Par exemple 12,50",
+      "spentOn": "Payé le",
+      "purpose": "Pour quoi ?",
+      "purposeHint": "Par exemple : boissons pour la soirée culturelle. 300 caractères au plus.",
+      "event": "Pour l’activité",
+      "noEvent": "Aucune activité",
+      "receipt": "Justificatif",
+      "receiptHint": "Photo ou PDF du reçu, 4 Mo au plus.",
+      "submit": "Envoyer la demande",
+      "sending": "Envoi …",
+      "errors": {
+        "required": "Veuillez remplir ce champ.",
+        "amount": "Veuillez indiquer un montant entre 0,01 et 5 000 €.",
+        "date": "Veuillez indiquer une date valide.",
+        "future": "La date est dans le futur.",
+        "tooOld": "Pour un justificatif de plus d’un an, voyez directement avec le trésorier.",
+        "tooShort": "Veuillez préciser un peu.",
+        "tooLong": "Ce texte est trop long.",
+        "choice": "Veuillez choisir dans la liste.",
+        "receiptMissing": "Veuillez joindre le justificatif.",
+        "receiptTooBig": "Le fichier dépasse 4 Mo.",
+        "receiptType": "Veuillez joindre une photo (JPEG, PNG) ou un PDF."
+      },
+      "result": {
+        "filed": "Votre demande est envoyée. Le trésorier va la vérifier.",
+        "invalid": "Veuillez vérifier les champs signalés.",
+        "not_member": "Seuls les membres de l’association peuvent demander un remboursement.",
+        "upload_failed": "Le justificatif n’a pas pu être envoyé. Veuillez réessayer.",
+        "error": "Cela n’a malheureusement pas fonctionné. Veuillez réessayer plus tard."
+      }
+    },
+    "list": {
+      "title": "Mes demandes",
+      "none": "Vous n’avez encore demandé aucun remboursement.",
+      "states": {
+        "submitted": "Envoyée",
+        "approved": "Approuvée",
+        "rejected": "Refusée",
+        "paid": "Remboursée"
+      },
+      "note": "Remarque du bureau : {note}",
+      "receipt": "Voir le justificatif ({name})",
+      "withdraw": "Retirer",
+      "withdrawResult": {
+        "not_withdrawn": "La demande est déjà traitée et ne peut plus être retirée.",
+        "error": "Cela n’a malheureusement pas fonctionné."
+      }
+    }
+  },
+  "BoardReimbursements": {
+    "title": "Remboursements",
+    "back": "Espace du bureau",
+    "claim": "Demande de remboursement",
+    "notFound": "Cette demande n’existe pas.",
+    "intro": "Demandes de membres qui ont avancé de l’argent pour l’association. Le trésorier et la présidence décident et remboursent, le contrôleur aux comptes voit tout. L’application ne déplace jamais d’argent.",
+    "totals": "À décider : {toDecide} · Approuvé, à rembourser : {toPay}",
+    "none": "Aucune demande pour l’instant.",
+    "noEvent": "Aucune",
+    "receipt": "Ouvrir le justificatif ({name})",
+    "states": {
+      "submitted": "Envoyée",
+      "approved": "Approuvée",
+      "rejected": "Refusée",
+      "paid": "Remboursée"
+    },
+    "columns": {
+      "member": "Membre",
+      "purpose": "Pour quoi",
+      "amount": "Montant",
+      "spentOn": "Payé le",
+      "state": "État",
+      "event": "Activité",
+      "filedOn": "Envoyée le",
+      "decidedOn": "Décidée le",
+      "note": "Remarque",
+      "paidOn": "Remboursée le"
+    },
+    "decision": {
+      "note": "Remarque pour le membre",
+      "noteHint": "En cas de refus, indiquez la raison. Le membre voit ce texte.",
+      "approve": "Approuver",
+      "reject": "Refuser",
+      "payHint": "Virez le montant (ou payez-le en espèces), puis marquez la demande comme remboursée.",
+      "paid": "Marquer comme remboursée",
+      "result": {
+        "invalid": "En cas de refus, veuillez indiquer une raison.",
+        "forbidden": "Seuls le trésorier et la présidence peuvent décider.",
+        "not_found": "Cette demande n’existe plus.",
+        "wrong_state": "La demande a déjà été traitée entre-temps. Veuillez recharger la page.",
+        "error": "Cela n’a malheureusement pas fonctionné. Veuillez réessayer plus tard.",
+        "own_claim": "Un autre membre du bureau décide de votre propre demande."
+      }
+    },
+    "ownClaim": "C’est votre propre demande. Un autre membre du bureau (trésorier ou présidence) en décide."
   }
 }

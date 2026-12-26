@@ -86,6 +86,12 @@ export default async function PrivacyPage() {
           Buchungsbelege zu Beiträgen bewahren wir nach den steuerlichen Vorschriften auf (bis zu 10 Jahre, § 147 AO).
         </p>
         <p>
+          Wer für den Verein Geld ausgelegt hat, kann im Mitgliederbereich eine Erstattung beantragen. Wir speichern
+          Betrag, Datum, Zweck und den Beleg (Foto oder PDF) in einem nicht öffentlichen Speicher in der EU. Sehen können
+          ihn nur das Mitglied selbst, Kassenwart, Vorsitz und Kassenprüfer. Rechtsgrundlage: Art. 6 Abs. 1 lit. b und c
+          DSGVO. Belege bewahren wir nach den steuerlichen Vorschriften bis zu 10 Jahre auf (§ 147 AO).
+        </p>
+        <p>
           Neuigkeiten per E-Mail erhalten Sie nur, wenn Sie das ausdrücklich angekreuzt haben (Art. 6 Abs. 1 lit. a
           DSGVO). Sie können diese Einwilligung jederzeit in Ihrem Mitgliederbereich oder per E-Mail widerrufen.
         </p>
