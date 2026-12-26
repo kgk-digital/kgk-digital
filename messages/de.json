@@ -248,7 +248,8 @@
     "events": {
       "title": "Meine nächsten Aktivitäten",
       "none": "Sie sind für keine Aktivität angemeldet."
-    }
+    },
+    "cardLink": "Mitgliedsausweis"
   },
   "TwoFactor": {
     "title": "Zwei-Faktor-Anmeldung",
@@ -1150,5 +1151,49 @@
         "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
       }
     }
+  },
+  "MemberCard": {
+    "title": "Mitgliedsausweis",
+    "back": "Mein Bereich",
+    "intro": "Ihr Ausweis für das laufende Geschäftsjahr. Der QR-Code zeigt, ob die Mitgliedschaft gültig ist.",
+    "loading": "Wird geladen …",
+    "none": "Einen Ausweis bekommen aktive Mitglieder (Beitrag für dieses Geschäftsjahr bezahlt) und Ehrenmitglieder.",
+    "toFee": "Zu Mein Beitrag",
+    "name": "Name",
+    "validFor": "Gültig für",
+    "fiscalYear": "Geschäftsjahr {year}",
+    "number": "Mitgliedsnummer",
+    "kind": "Mitgliedschaft",
+    "kinds": {
+      "active": "Ordentliches Mitglied",
+      "honorary": "Ehrenmitglied"
+    },
+    "qrLabel": "QR-Code zur Prüfung des Ausweises",
+    "scanHint": "Zum Prüfen den QR-Code scannen: die Seite zeigt nur, ob der Ausweis gültig ist, und den Vornamen.",
+    "print": "Drucken oder als PDF speichern",
+    "printHint": "Im Druckfenster können Sie „Als PDF speichern“ wählen und die Datei auf dem Handy behalten.",
+    "renew": {
+      "title": "Ausweis verloren?",
+      "text": "Erstellen Sie einen neuen Ausweis: der alte QR-Code ist dann sofort ungültig.",
+      "confirm": "Ja, einen neuen Ausweis erstellen",
+      "unconfirmed": "Bitte bestätigen Sie.",
+      "button": "Neuen Ausweis erstellen",
+      "done": "Neuer Ausweis erstellt. Der alte ist ungültig.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    }
+  },
+  "CardCheck": {
+    "title": "Prüfung des Mitgliedsausweises",
+    "loading": "Wird geprüft …",
+    "error": "Die Prüfung ist gerade nicht möglich. Bitte versuchen Sie es später noch einmal.",
+    "valid": {
+      "title": "Gültige Mitgliedschaft {year}",
+      "text": "Ausweis von {firstName}: Mitglied der KGK e.V. im laufenden Geschäftsjahr."
+    },
+    "invalid": {
+      "title": "Kein gültiger Ausweis",
+      "text": "Dieser Ausweis gilt nicht für das laufende Geschäftsjahr, oder er wurde durch einen neuen ersetzt."
+    },
+    "privacy": "Diese Seite zeigt nur, ob der Ausweis gültig ist, und den Vornamen. Weitere Daten der Person gibt sie nicht preis."
   }
 }

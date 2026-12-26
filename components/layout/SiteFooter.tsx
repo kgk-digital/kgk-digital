@@ -35,7 +35,7 @@ export function SiteFooter() {
   const linkClass = "text-white no-underline hover:underline";
 
   return (
-    <footer className="bg-brand-900 text-sm text-white/80">
+    <footer className="bg-brand-900 text-sm text-white/80 print:hidden">
       <div className="mx-auto w-full max-w-[1200px] px-4 pt-14 pb-7 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>

@@ -12,7 +12,7 @@ export function SiteHeader() {
   const t = useTranslations("Header");
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur-md print:hidden">
       <div className="relative mx-auto flex min-h-[72px] w-full max-w-[1280px] items-center gap-3.5 px-4 sm:px-6">
         {/* min-w-0: on a phone the name may shrink (tagline on 2 lines) so the menu button stays visible. */}
         <Link href="/" className="flex min-w-0 items-center gap-3 no-underline xl:flex-none">
