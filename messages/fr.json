@@ -92,7 +92,8 @@
     "writeToUs": "Écrivez-nous",
     "legalLabel": "Informations légales",
     "imprint": "Mentions légales",
-    "privacy": "Confidentialité"
+    "privacy": "Confidentialité",
+    "donate": "Faire un don"
   },
   "Categories": {
     "sport": "Sport",
@@ -556,12 +557,14 @@
     "groups": {
       "fees": "Cotisations",
       "paypal": "PayPal",
-      "bank": "Coordonnées bancaires"
+      "bank": "Coordonnées bancaires",
+      "donations": "Page de dons"
     },
     "texts": {
       "fees": "Cotisations annuelles en euros. Leur montant est voté par l’assemblée générale.",
       "paypal": "Sans adresse, le paiement par PayPal est désactivé.",
-      "bank": "Les membres font leur virement sur ce compte. Vérifiez l’IBAN avant d’enregistrer."
+      "bank": "Les membres font leur virement sur ce compte. Vérifiez l’IBAN avant d’enregistrer.",
+      "donations": "Ce que montre la page publique « Faire un don ». Sans case cochée, l’adresse PayPal et le compte bancaire restent visibles des seuls membres."
     },
     "fields": {
       "student": "Étudiants et apprentis (€)",
@@ -572,7 +575,9 @@
       "holder": "Titulaire du compte",
       "bank": "Banque",
       "iban": "IBAN",
-      "bic": "BIC (facultatif)"
+      "bic": "BIC (facultatif)",
+      "showPaypal": "Afficher l’adresse PayPal sur la page de dons",
+      "showBank": "Afficher le compte bancaire sur la page de dons"
     },
     "hints": {
       "dueDate": "Après ce jour, l’exercice en cours compte comme impayé. Deux exercices impayés de suite mettent fin à l’adhésion (statuts § 4). Laisser vide s’il n’y a pas de date fixe.",
@@ -608,7 +613,8 @@
         "fee_due_date": "Date limite de paiement",
         "payment_paypal_me_url": "Adresse PayPal.Me",
         "payment_bank": "Coordonnées bancaires",
-        "payment_reference_template": "Motif du virement"
+        "payment_reference_template": "Motif du virement",
+        "payment_donations": "Page de dons"
       }
     }
   },
@@ -1111,5 +1117,28 @@
         "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
       }
     }
+  },
+  "DonationsPage": {
+    "eyebrow": "Soutenir",
+    "title": "Faire un don",
+    "lead": "La KGK e.V. vit des cotisations, du bénévolat et des dons. Chaque don aide à faire vivre le Cameroun à Kaiserslautern.",
+    "useTitle": "À quoi sert votre don",
+    "uses": {
+      "events": "Soirées culturelles, sport et rencontres pour tous",
+      "newcomers": "Accompagnement des nouveaux arrivants à Kaiserslautern",
+      "youth": "Projets pour les jeunes et bénévolat"
+    },
+    "paypalTitle": "Donner avec PayPal",
+    "paypalText": "PayPal s’ouvre dans un nouvel onglet. Vous y choisissez vous-même le montant.",
+    "paypalButton": "Donner avec PayPal",
+    "bankTitle": "Donner par virement",
+    "bankText": "Indiquez « Spende » (don) comme objet du virement.",
+    "holder": "Titulaire du compte",
+    "bank": "Banque",
+    "reference": "Objet du virement",
+    "referenceValue": "Spende",
+    "noWays": "Nous acceptons volontiers les dons. <contact>Écrivez-nous</contact>, nous vous répondrons avec les informations.",
+    "noReceipt": "La KGK e.V. ne peut pas délivrer d’attestations de dons (Zuwendungsbestätigungen) pour le moment.",
+    "statute": "Les dons servent uniquement aux buts de l’association et ne sont pas remboursés (statuts § 8)."
   }
 }

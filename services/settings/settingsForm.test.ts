@@ -64,4 +64,15 @@ describe("parseSettings", () => {
   it("empties the bank details when every field is empty", () => {
     expect(parseSettings("bank", {})).toEqual({ ok: true, values: { "payment.bank": null } });
   });
+
+  it("reads the switches of the donation page, off unless ticked", () => {
+    expect(parseSettings("donations", { showPaypal: "on" })).toEqual({
+      ok: true,
+      values: { "payment.donations": { paypal: true, bank: false } },
+    });
+    expect(parseSettings("donations", {})).toEqual({
+      ok: true,
+      values: { "payment.donations": { paypal: false, bank: false } },
+    });
+  });
 });

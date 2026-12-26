@@ -22,6 +22,8 @@ const schema = z.object({
     .object({ holder: z.string(), bank: z.string(), iban: z.string(), bic: z.string().nullable() })
     .nullable(),
   "payment.reference_template": z.string(),
+  // Card #132: what the public donation page shows. Missing before the migration.
+  "payment.donations": z.object({ paypal: z.boolean(), bank: z.boolean() }).default({ paypal: false, bank: false }),
 });
 
 export type Settings = z.infer<typeof schema>;

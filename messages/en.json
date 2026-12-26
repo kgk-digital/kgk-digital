@@ -92,7 +92,8 @@
     "writeToUs": "Write to us",
     "legalLabel": "Legal information",
     "imprint": "Legal notice",
-    "privacy": "Privacy policy"
+    "privacy": "Privacy policy",
+    "donate": "Donate"
   },
   "Categories": {
     "sport": "Sport",
@@ -556,12 +557,14 @@
     "groups": {
       "fees": "Fees",
       "paypal": "PayPal",
-      "bank": "Bank details"
+      "bank": "Bank details",
+      "donations": "Donation page"
     },
     "texts": {
       "fees": "Annual fees in euros. The general assembly decides the amount.",
       "paypal": "Without an address, payment by PayPal is switched off.",
-      "bank": "Members transfer their fee to this account. Please check the IBAN before you save."
+      "bank": "Members transfer their fee to this account. Please check the IBAN before you save.",
+      "donations": "What the public page “Donate” shows. Without a tick, the PayPal address and the bank details stay visible to members only."
     },
     "fields": {
       "student": "Students and apprentices (€)",
@@ -572,7 +575,9 @@
       "holder": "Account holder",
       "bank": "Bank",
       "iban": "IBAN",
-      "bic": "BIC (optional)"
+      "bic": "BIC (optional)",
+      "showPaypal": "Show the PayPal address on the donation page",
+      "showBank": "Show the bank details on the donation page"
     },
     "hints": {
       "dueDate": "After this day the current fiscal year counts as unpaid. Two unpaid years in a row end the membership (statutes § 4). Leave empty when there is no fixed date.",
@@ -608,7 +613,8 @@
         "fee_due_date": "Due date",
         "payment_paypal_me_url": "PayPal.Me address",
         "payment_bank": "Bank details",
-        "payment_reference_template": "Payment reference"
+        "payment_reference_template": "Payment reference",
+        "payment_donations": "Donation page"
       }
     }
   },
@@ -1111,5 +1117,28 @@
         "error": "That did not work. Please try again later."
       }
     }
+  },
+  "DonationsPage": {
+    "eyebrow": "Support us",
+    "title": "Donate",
+    "lead": "KGK e.V. lives from fees, volunteering and donations. Every donation helps to bring Cameroon to life in Kaiserslautern.",
+    "useTitle": "What your donation helps with",
+    "uses": {
+      "events": "Cultural evenings, sport and meeting people",
+      "newcomers": "Support for newcomers in Kaiserslautern",
+      "youth": "Projects for young people and volunteering"
+    },
+    "paypalTitle": "Donate with PayPal",
+    "paypalText": "PayPal opens in a new tab. You choose the amount there.",
+    "paypalButton": "Donate with PayPal",
+    "bankTitle": "Donate by bank transfer",
+    "bankText": "Please give “Spende” (donation) as the reference.",
+    "holder": "Account holder",
+    "bank": "Bank",
+    "reference": "Reference",
+    "referenceValue": "Spende",
+    "noWays": "We gladly accept donations. Please <contact>write to us</contact> and we will reply with the details.",
+    "noReceipt": "KGK e.V. cannot issue donation receipts (Zuwendungsbestätigungen) at the moment.",
+    "statute": "Donations are used only for the purposes of the association and are not refunded (statutes § 8)."
   }
 }

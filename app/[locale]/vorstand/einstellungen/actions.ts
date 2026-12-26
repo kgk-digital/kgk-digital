@@ -12,9 +12,9 @@ export type SettingsState = {
   version: number; // changes with every answer: the form starts again from `values`
 };
 
-const groupSchema = z.enum(["fees", "paypal", "bank"]);
+const groupSchema = z.enum(["fees", "paypal", "bank", "donations"]);
 
-// Saves one of the three settings forms (card #92). The database checks the
+// Saves one of the settings forms (card #92). The database checks the
 // role and the second factor, and writes the history.
 export async function saveSettingsGroup(previous: SettingsState, formData: FormData): Promise<SettingsState> {
   const version = previous.version + 1;
