@@ -92,7 +92,8 @@
     "writeToUs": "Write to us",
     "legalLabel": "Legal information",
     "imprint": "Legal notice",
-    "privacy": "Privacy policy"
+    "privacy": "Privacy policy",
+    "faq": "FAQ"
   },
   "Categories": {
     "sport": "Sport",
@@ -309,7 +310,8 @@
     },
     "eventsLink": "Manage activities",
     "applicationsLink": "Membership applications",
-    "assembliesLink": "Assemblies"
+    "assembliesLink": "Assemblies",
+    "faqLink": "Manage FAQ"
   },
   "JoinPage": {
     "eyebrow": "Join",
@@ -849,7 +851,9 @@
     },
     "disclaimer": "These tips are for guidance only. Always check rules and deadlines with the official offices.",
     "mentoringTitle": "Request a mentor",
-    "mentoringText": "A KGK member supports you during your first weeks."
+    "mentoringText": "A KGK member supports you during your first weeks.",
+    "faqText": "More questions?",
+    "faqLink": "See the frequently asked questions"
   },
   "BoardEvents": {
     "title": "Manage activities",
@@ -1150,5 +1154,90 @@
         "error": "That did not work. Please try again later."
       }
     }
+  },
+  "FaqPage": {
+    "eyebrow": "Questions and answers",
+    "title": "Frequently asked questions",
+    "lead": "Answers about membership, fees, activities and settling in Kaiserslautern.",
+    "searchLabel": "Search the questions",
+    "searchPlaceholder": "Question or keyword …",
+    "results": "{count, plural, =0 {No results} one {# question} other {# questions}} for “{query}”",
+    "clear": "Clear search",
+    "noResults": "No question matches your search. Feel free to write to us.",
+    "empty": "The most frequent questions will appear here soon.",
+    "topics": {
+      "membership": "Membership",
+      "fees": "Fees and payment",
+      "activities": "Activities",
+      "newcomers": "New in Kaiserslautern",
+      "other": "Other"
+    },
+    "askTitle": "Your question is not here?",
+    "askText": "Write to the board, we will answer you.",
+    "askButton": "Ask a question",
+    "onlyGerman": "Only in German"
+  },
+  "BoardFaq": {
+    "title": "Frequently asked questions",
+    "back": "Board area",
+    "intro": "Questions and answers of the public page “Frequently asked questions”. Only published questions are visible.",
+    "new": "New question",
+    "viewPage": "View the page",
+    "edit": "Edit question",
+    "notFound": "This question no longer exists.",
+    "none": "No questions yet.",
+    "published": "Published",
+    "hidden": "Hidden",
+    "columns": {
+      "question": "Question",
+      "topic": "Topic",
+      "position": "Order",
+      "translations": "Translation",
+      "status": "Status"
+    },
+    "fields": {
+      "topic": "Topic",
+      "position": "Order",
+      "published": "Show on the page",
+      "question_de": "Question in German",
+      "question_fr": "Question in French",
+      "question_en": "Question in English",
+      "answer_de": "Answer in German",
+      "answer_fr": "Answer in French",
+      "answer_en": "Answer in English"
+    },
+    "hints": {
+      "position": "Smaller numbers come first (0 to 9999).",
+      "languages": "If a translation is missing, visitors see the German text."
+    },
+    "languages": {
+      "de": "German",
+      "fr": "French",
+      "en": "English"
+    },
+    "errors": {
+      "required": "Please fill in.",
+      "tooLong": "This text is too long.",
+      "position": "Please enter a number from 0 to 9999.",
+      "choice": "Please choose from the list."
+    },
+    "result": {
+      "saved": "Saved.",
+      "invalid": "Please check the marked fields.",
+      "forbidden": "You may not change this question, or it no longer exists.",
+      "error": "That did not work. Please try again later."
+    },
+    "saving": "Saving …",
+    "save": "Save",
+    "delete": {
+      "title": "Delete question",
+      "confirm": "Yes, delete this question for good",
+      "button": "Delete",
+      "unconfirmed": "Please confirm the deletion.",
+      "refused": "You may not delete this question, or it no longer exists.",
+      "error": "That did not work. Please try again later."
+    },
+    "translated": "Complete",
+    "missing": "{language} missing"
   }
 }

@@ -92,7 +92,8 @@
     "writeToUs": "Schreiben Sie uns",
     "legalLabel": "Rechtliches",
     "imprint": "Impressum",
-    "privacy": "Datenschutz"
+    "privacy": "Datenschutz",
+    "faq": "Häufige Fragen"
   },
   "Categories": {
     "sport": "Sport",
@@ -309,7 +310,8 @@
     },
     "eventsLink": "Aktivitäten verwalten",
     "applicationsLink": "Mitgliedsanträge",
-    "assembliesLink": "Versammlungen"
+    "assembliesLink": "Versammlungen",
+    "faqLink": "Häufige Fragen verwalten"
   },
   "JoinPage": {
     "eyebrow": "Mitglied werden",
@@ -849,7 +851,9 @@
     },
     "disclaimer": "Diese Hinweise dienen der Orientierung. Regeln und Fristen bitte immer bei den offiziellen Stellen prüfen.",
     "mentoringTitle": "Patenschaft anfragen",
-    "mentoringText": "Ein KGK-Mitglied begleitet Sie in den ersten Wochen."
+    "mentoringText": "Ein KGK-Mitglied begleitet Sie in den ersten Wochen.",
+    "faqText": "Noch Fragen?",
+    "faqLink": "Zu den häufigen Fragen"
   },
   "BoardEvents": {
     "title": "Aktivitäten verwalten",
@@ -1150,5 +1154,90 @@
         "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
       }
     }
+  },
+  "FaqPage": {
+    "eyebrow": "Fragen und Antworten",
+    "title": "Häufige Fragen",
+    "lead": "Antworten zu Mitgliedschaft, Beitrag, Aktivitäten und dem Ankommen in Kaiserslautern.",
+    "searchLabel": "Fragen durchsuchen",
+    "searchPlaceholder": "Frage oder Stichwort …",
+    "results": "{count, plural, =0 {Keine Treffer} one {# Frage} other {# Fragen}} für „{query}“",
+    "clear": "Suche löschen",
+    "noResults": "Keine Frage passt zu Ihrer Suche. Schreiben Sie uns gern.",
+    "empty": "Hier stehen bald die häufigsten Fragen.",
+    "topics": {
+      "membership": "Mitgliedschaft",
+      "fees": "Beitrag und Zahlung",
+      "activities": "Aktivitäten",
+      "newcomers": "Neu in Kaiserslautern",
+      "other": "Sonstiges"
+    },
+    "askTitle": "Ihre Frage ist nicht dabei?",
+    "askText": "Schreiben Sie dem Vorstand, wir antworten Ihnen.",
+    "askButton": "Frage stellen",
+    "onlyGerman": "Nur auf Deutsch"
+  },
+  "BoardFaq": {
+    "title": "Häufige Fragen",
+    "back": "Vorstandsbereich",
+    "intro": "Fragen und Antworten der öffentlichen Seite „Häufige Fragen“. Nur veröffentlichte Fragen sind sichtbar.",
+    "new": "Neue Frage",
+    "viewPage": "Seite ansehen",
+    "edit": "Frage bearbeiten",
+    "notFound": "Diese Frage gibt es nicht mehr.",
+    "none": "Noch keine Fragen.",
+    "published": "Veröffentlicht",
+    "hidden": "Verborgen",
+    "columns": {
+      "question": "Frage",
+      "topic": "Thema",
+      "position": "Reihenfolge",
+      "translations": "Übersetzung",
+      "status": "Status"
+    },
+    "fields": {
+      "topic": "Thema",
+      "position": "Reihenfolge",
+      "published": "Auf der Seite zeigen",
+      "question_de": "Frage auf Deutsch",
+      "question_fr": "Frage auf Französisch",
+      "question_en": "Frage auf Englisch",
+      "answer_de": "Antwort auf Deutsch",
+      "answer_fr": "Antwort auf Französisch",
+      "answer_en": "Antwort auf Englisch"
+    },
+    "hints": {
+      "position": "Kleinere Zahlen stehen weiter oben (0 bis 9999).",
+      "languages": "Fehlt eine Übersetzung, sehen Besucher den deutschen Text."
+    },
+    "languages": {
+      "de": "Deutsch",
+      "fr": "Französisch",
+      "en": "Englisch"
+    },
+    "errors": {
+      "required": "Bitte ausfüllen.",
+      "tooLong": "Dieser Text ist zu lang.",
+      "position": "Bitte eine Zahl von 0 bis 9999.",
+      "choice": "Bitte wählen Sie aus der Liste."
+    },
+    "result": {
+      "saved": "Gespeichert.",
+      "invalid": "Bitte prüfen Sie die markierten Felder.",
+      "forbidden": "Sie dürfen diese Frage nicht ändern, oder es gibt sie nicht mehr.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    },
+    "saving": "Wird gespeichert …",
+    "save": "Speichern",
+    "delete": {
+      "title": "Frage löschen",
+      "confirm": "Ja, diese Frage endgültig löschen",
+      "button": "Löschen",
+      "unconfirmed": "Bitte bestätigen Sie das Löschen.",
+      "refused": "Sie dürfen diese Frage nicht löschen, oder es gibt sie nicht mehr.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    },
+    "translated": "Vollständig",
+    "missing": "{language} fehlt"
   }
 }
