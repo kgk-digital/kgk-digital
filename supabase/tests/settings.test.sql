@@ -40,7 +40,7 @@ select throws_ok($$select public.save_settings('{"fee.worker": {"amount": 1, "cu
 
 set local role authenticated;
 select pg_temp.act_as('a', 'aal2');
-select is((select count(*)::int from public.settings where key like 'payment.%'), 3, 'member reads how to pay');
+select is((select count(*)::int from public.settings where key like 'payment.%'), 4, 'member reads how to pay and the switch of the donation page');
 select is((select count(*)::int from public.settings where key not like 'payment.%' and key not like 'fee.%'), 0, 'member reads no other setting');
 select throws_ok($$select public.save_settings('{"fee.worker": {"amount": 1, "currency": "EUR"}}')$$, '42501', null, 'member changes nothing');
 

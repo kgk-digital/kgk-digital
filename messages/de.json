@@ -92,7 +92,8 @@
     "writeToUs": "Schreiben Sie uns",
     "legalLabel": "Rechtliches",
     "imprint": "Impressum",
-    "privacy": "Datenschutz"
+    "privacy": "Datenschutz",
+    "donate": "Spenden"
   },
   "Categories": {
     "sport": "Sport",
@@ -556,12 +557,14 @@
     "groups": {
       "fees": "Beiträge",
       "paypal": "PayPal",
-      "bank": "Bankverbindung"
+      "bank": "Bankverbindung",
+      "donations": "Spendenseite"
     },
     "texts": {
       "fees": "Jahresbeiträge in Euro. Die Höhe beschließt die Mitgliederversammlung.",
       "paypal": "Ohne Adresse ist die Zahlung per PayPal ausgeschaltet.",
-      "bank": "Auf dieses Konto überweisen die Mitglieder. Bitte prüfen Sie die IBAN vor dem Speichern."
+      "bank": "Auf dieses Konto überweisen die Mitglieder. Bitte prüfen Sie die IBAN vor dem Speichern.",
+      "donations": "Was die öffentliche Seite „Spenden“ zeigt. Ohne Haken sind PayPal-Adresse und Bankverbindung nur für Mitglieder sichtbar."
     },
     "fields": {
       "student": "Studierende und Auszubildende (€)",
@@ -572,7 +575,9 @@
       "holder": "Kontoinhaber",
       "bank": "Bank",
       "iban": "IBAN",
-      "bic": "BIC (freiwillig)"
+      "bic": "BIC (freiwillig)",
+      "showPaypal": "PayPal-Adresse auf der Spendenseite zeigen",
+      "showBank": "Bankverbindung auf der Spendenseite zeigen"
     },
     "hints": {
       "dueDate": "Nach diesem Tag zählt das laufende Geschäftsjahr als unbezahlt. Zwei unbezahlte Jahre in Folge beenden die Mitgliedschaft (Satzung § 4). Leer lassen, wenn es keinen festen Termin gibt.",
@@ -608,7 +613,8 @@
         "fee_due_date": "Zahlbar bis",
         "payment_paypal_me_url": "PayPal.Me-Adresse",
         "payment_bank": "Bankverbindung",
-        "payment_reference_template": "Verwendungszweck"
+        "payment_reference_template": "Verwendungszweck",
+        "payment_donations": "Spendenseite"
       }
     }
   },
@@ -1111,5 +1117,28 @@
         "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
       }
     }
+  },
+  "DonationsPage": {
+    "eyebrow": "Unterstützen",
+    "title": "Spenden",
+    "lead": "Die KGK e.V. lebt von Beiträgen, Ehrenamt und Spenden. Jede Spende hilft, Kamerun in Kaiserslautern erlebbar zu machen.",
+    "useTitle": "Wofür Ihre Spende hilft",
+    "uses": {
+      "events": "Kulturabende, Sport und Begegnungen für alle",
+      "newcomers": "Begleitung von Neuankömmlingen in Kaiserslautern",
+      "youth": "Projekte für junge Menschen und Ehrenamt"
+    },
+    "paypalTitle": "Mit PayPal spenden",
+    "paypalText": "PayPal öffnet sich in einem neuen Tab. Den Betrag wählen Sie dort selbst.",
+    "paypalButton": "Mit PayPal spenden",
+    "bankTitle": "Per Überweisung spenden",
+    "bankText": "Bitte geben Sie als Verwendungszweck „Spende“ an.",
+    "holder": "Kontoinhaber",
+    "bank": "Bank",
+    "reference": "Verwendungszweck",
+    "referenceValue": "Spende",
+    "noWays": "Spenden nehmen wir gern entgegen. Bitte <contact>schreiben Sie uns</contact>, wir melden uns mit den Angaben.",
+    "noReceipt": "Die KGK e.V. kann zurzeit keine Zuwendungsbestätigungen (Spendenquittungen) ausstellen.",
+    "statute": "Spenden werden ausschließlich für die Zwecke des Vereins verwendet und nicht zurückerstattet (Satzung § 8)."
   }
 }

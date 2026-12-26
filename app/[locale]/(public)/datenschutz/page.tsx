@@ -106,6 +106,11 @@ export default async function PrivacyPage() {
           Angaben, die zur Zuordnung der Zahlung nötig sind (Name, Betrag, Datum). Rechtsgrundlage: Art. 6 Abs. 1 lit.
           b und c DSGVO.
         </p>
+        <p>
+          Für Spenden über die Seite „Spenden“ gilt dasselbe: Die Website selbst speichert dabei keine Daten, wir sehen
+          die Spende nur auf dem Vereinskonto oder bei PayPal. Rechtsgrundlage: Art. 6 Abs. 1 lit. c DSGVO
+          (Buchführungspflicht).
+        </p>
       </LegalSection>
 
       <LegalSection title="8. Schutz der Formulare vor Spam">
