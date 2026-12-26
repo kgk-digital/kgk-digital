@@ -517,7 +517,6 @@
     "unpaidEmpty": "All fees are paid or reported.",
     "unpaidYears": "{count} fiscal years unpaid in a row",
     "reminder": "Write a reminder",
-    "reminderFor": "Write a reminder to {name}",
     "reminderLanguage": "Language of the message",
     "copy": "Copy text",
     "copied": "Copied",
