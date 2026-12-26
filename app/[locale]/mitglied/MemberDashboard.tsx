@@ -19,7 +19,15 @@ const statusTones: Record<MemberStatus | "later", Tone> = {
 };
 
 // Status, voting right, attendance and next assembly of one member (card #79).
-export function MemberDashboard({ situation, assembly }: { situation: MemberSituation; assembly: NextAssembly | null }) {
+export function MemberDashboard({
+  situation,
+  assembly,
+  groupLink,
+}: {
+  situation: MemberSituation;
+  assembly: NextAssembly | null;
+  groupLink: string | null; // WhatsApp group of the members, when the board has set it
+}) {
   const t = useTranslations("MemberArea");
   const tStatus = useTranslations("MemberRegister.statuses");
   const format = useFormatter();
@@ -82,6 +90,21 @@ export function MemberDashboard({ situation, assembly }: { situation: MemberSitu
               <p className="mt-3 text-muted">{t("assembly.none")}</p>
             )}
           </Card>
+
+          {groupLink && (
+            <Card>
+              <h2 className="text-xl">{t("group.title")}</h2>
+              <p className="mt-3 text-muted">{t("group.text")}</p>
+              <a
+                href={groupLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClasses({ variant: "secondary", className: "mt-4" })}
+              >
+                {t("group.button")}
+              </a>
+            </Card>
+          )}
         </>
       )}
     </div>

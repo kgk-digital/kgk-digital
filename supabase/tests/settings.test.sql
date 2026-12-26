@@ -4,7 +4,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(21);
+select plan(23);
 
 -- Anna: member. Tina: treasurer. Pat: chair.
 insert into auth.users (id, email, aud, role) values
@@ -36,12 +36,16 @@ select throws_ok($$update public.settings set value = '{"amount": "30"}' where k
 set local role anon;
 select set_config('request.jwt.claims', '{"role": "anon"}', true);
 select is((select count(*)::int from public.settings), 3, 'visitor reads the fees and their due date only');
+select is((select count(*)::int from public.settings where key in ('member.whatsapp_url', 'site.admission_email')), 0,
+  'visitor reads neither the WhatsApp link nor the board mailboxes');
 select throws_ok($$select public.save_settings('{"fee.worker": {"amount": 1, "currency": "EUR"}}')$$, '42501', null, 'visitor changes nothing');
 
 set local role authenticated;
 select pg_temp.act_as('a', 'aal2');
 select is((select count(*)::int from public.settings where key like 'payment.%'), 3, 'member reads how to pay');
-select is((select count(*)::int from public.settings where key not like 'payment.%' and key not like 'fee.%'), 0, 'member reads no other setting');
+select is((select count(*)::int from public.settings where key = 'member.whatsapp_url'), 1, 'member reads the link of the WhatsApp group (card #104)');
+select is((select count(*)::int from public.settings
+  where key not like 'payment.%' and key not like 'fee.%' and key <> 'member.whatsapp_url'), 0, 'member reads no other setting');
 select throws_ok($$select public.save_settings('{"fee.worker": {"amount": 1, "currency": "EUR"}}')$$, '42501', null, 'member changes nothing');
 
 select pg_temp.act_as('b', 'aal1');

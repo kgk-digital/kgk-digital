@@ -93,3 +93,18 @@ export async function getSettingsHistory(limit: number): Promise<SettingsChange[
     return { id: row.id, key: setting?.key ?? "", at: row.changed_at, by: names.get(row.changed_by) ?? null };
   });
 }
+
+// Invitation to the WhatsApp group of the members (client decision of
+// 24.12.2026: member area only). Read with the member's session, so Row Level
+// Security gives it to signed-in members only. Null when not set or not a
+// WhatsApp invitation link.
+export async function getMemberGroupLink(): Promise<string | null> {
+  const { data, error } = await (await createClient())
+    .from("settings")
+    .select("value")
+    .eq("key", "member.whatsapp_url")
+    .maybeSingle();
+  if (error) throw new Error(`member.whatsapp_url: ${error.code} ${error.message}`);
+  const value = data?.value;
+  return typeof value === "string" && /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+$/.test(value) ? value : null;
+}
