@@ -164,8 +164,32 @@
     "placesLeft": "{left, plural, one {Noch # Platz frei} other {Noch # Plätze frei}} (von {capacity})",
     "full": "Ausgebucht",
     "noLimit": "Ohne Anmeldung, einfach vorbeikommen.",
-    "signUpSoon": "Die Online-Anmeldung folgt in Kürze.",
     "memberSignUp": "Als Mitglied anmelden"
+  },
+  "GuestSignUp": {
+    "title": "Als Gast anmelden",
+    "intro": "Ohne Konto: Name und E-Mail-Adresse genügen. Sie bekommen eine Bestätigung per E-Mail.",
+    "required": "Felder mit * sind Pflichtfelder.",
+    "name": "Vor- und Nachname",
+    "email": "E-Mail",
+    "consent": "Ich bin einverstanden, dass die KGK meinen Namen und meine E-Mail-Adresse für die Organisation dieser Veranstaltung speichert (DSGVO). *",
+    "submit": "Anmelden",
+    "sending": "Wird gesendet …",
+    "done": "Danke! Sie sind angemeldet. Die Bestätigung kommt per E-Mail.",
+    "another": "Weitere Person anmelden",
+    "full": "Leider ist die Veranstaltung inzwischen ausgebucht.",
+    "closed": "Für diese Veranstaltung ist keine Anmeldung mehr möglich.",
+    "botCheck": "Die Sicherheitsprüfung hat nicht geklappt. Bitte warten Sie, bis sie abgeschlossen ist, und senden Sie erneut.",
+    "limited": "Von diesem Anschluss wurden gerade viele Anmeldungen gesendet. Bitte versuchen Sie es in einer Stunde erneut.",
+    "failed": "Die Anmeldung konnte nicht gesendet werden. Bitte versuchen Sie es in einem Moment erneut.",
+    "errors": {
+      "eventUnknown": "Diese Veranstaltung gibt es nicht (mehr).",
+      "nameRequired": "Bitte geben Sie Ihren Namen an.",
+      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+      "consentRequired": "Ohne Ihre Einwilligung können wir die Anmeldung nicht speichern.",
+      "tooLong": "Dieser Text ist zu lang.",
+      "nameLink": "Bitte geben Sie nur Ihren Namen an, ohne Internetadresse."
+    }
   },
   "SignIn": {
     "title": "Anmelden",
@@ -737,6 +761,17 @@
       "where": "Wo",
       "agenda": "Tagesordnung",
       "proxy": "Sie können nicht kommen? Dann können Sie ein anderes Mitglied schriftlich bevollmächtigen, für Sie abzustimmen (Satzung § 6.1). Bis einen Tag vorher können Sie beim Vorstand schriftlich eine Ergänzung der Tagesordnung beantragen."
+    },
+    "eventRegistration": {
+      "subject": "Ihre Anmeldung: {title}",
+      "preview": "Ihre Anmeldung ist bestätigt. Wir freuen uns auf Sie!",
+      "greeting": "Guten Tag {name},",
+      "text": "danke für Ihre Anmeldung! Sie sind für „{title}“ angemeldet.",
+      "when": "Wann",
+      "where": "Wo",
+      "button": "Zur Veranstaltung",
+      "cancel": "Sie können doch nicht kommen? Dann sagen Sie uns bitte über das Kontaktformular Bescheid, damit wir den Platz weitergeben können: {contactUrl}",
+      "privacy": "Ihren Namen und Ihre E-Mail-Adresse nutzen wir nur für die Organisation dieser Veranstaltung."
     }
   },
   "PublicMessages": {
@@ -886,7 +921,11 @@
       "name": "Name",
       "email": "E-Mail",
       "since": "Angemeldet am",
-      "guest": "{name} (Gast)"
+      "guest": "{name} (Gast)",
+      "actions": "Aktionen",
+      "remove": "Entfernen",
+      "askRemove": "Anmeldung von {name} löschen? Name und E-Mail-Adresse werden gelöscht, der Platz wird frei. Das lässt sich nicht rückgängig machen.",
+      "removeFailed": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
     },
     "delete": {
       "title": "Aktivität löschen",

@@ -107,6 +107,18 @@ export async function getParticipants(eventId: string): Promise<Participant[]> {
   });
 }
 
+// Removes a guest who withdraws (GDPR Art. 7 and 17): name and e-mail are
+// deleted and the place is free (remove_guest_registration, card #72). The
+// database checks the board role and the second factor.
+export async function removeGuest(registrationId: string): Promise<"removed" | "refused"> {
+  const { data, error } = await (await createClient()).rpc("remove_guest_registration", {
+    p_registration_id: registrationId,
+  });
+  if (error?.code === "42501") return "refused";
+  if (error) fail("remove_guest_registration", error);
+  return data === true ? "removed" : "refused";
+}
+
 async function idOf(table: "event_categories" | "event_statuses", value: string): Promise<string> {
   const { data, error } = await (await createClient()).from(table).select("id").eq("code", value).single();
   if (error) fail(`${table} lookup`, error);

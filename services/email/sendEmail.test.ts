@@ -28,6 +28,14 @@ const samples: { [T in keyof EmailData]: EmailData[T] } = {
     arrivalDate: "",
     message: "Hilfe bei der Wohnungssuche",
   },
+  "event-registration": {
+    name: "Eva Mbarga",
+    title: "Fußballturnier",
+    startsAt: "2027-01-16T13:00:00Z",
+    place: "Sportplatz Uni-Ost",
+    eventUrl: "https://kgk-ev.com/de/aktivitaeten/40000000-0000-4000-8000-000000000001",
+    contactUrl: "https://kgk-ev.com/de/kontakt",
+  },
 };
 
 describe("renderEmail", () => {
@@ -95,6 +103,23 @@ describe("renderEmail", () => {
     const email = await renderEmail("contact-received", "de", samples["contact-received"]);
     expect(email.subject).toBe("Patenschaftsanfrage von Jean Ngono");
     expect(email.text).toContain("nicht angegeben");
+  });
+});
+
+describe("event-registration", () => {
+  it("gives the time in Kaiserslautern and the link to the contact form", async () => {
+    const email = await renderEmail("event-registration", "de", samples["event-registration"]);
+    expect(email.subject).toBe("Ihre Anmeldung: Fußballturnier");
+    expect(email.text).toContain("14:00");
+    expect(email.text).toContain("https://kgk-ev.com/de/kontakt");
+  });
+
+  it("escapes the name typed by the guest", async () => {
+    const email = await renderEmail("event-registration", "de", {
+      ...samples["event-registration"],
+      name: "<script>alert(1)</script>",
+    });
+    expect(email.html).not.toContain("<script>");
   });
 });
 

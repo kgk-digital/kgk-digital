@@ -32,6 +32,12 @@ describe("guardPublicForm", () => {
     expect(d.allow).toHaveBeenCalledWith("membership", "hash:203.0.113.7", 3);
   });
 
+  it("leaves a family room to sign up for an event one by one", async () => {
+    const d = deps();
+    expect(await guardPublicForm("event", "token", "203.0.113.7", d)).toBe("ok");
+    expect(d.allow).toHaveBeenCalledWith("event", "hash:203.0.113.7", 10);
+  });
+
   it("skips what is not configured or not known", async () => {
     const d = deps({ turnstileSecret: null });
     expect(await guardPublicForm("message", "", null, d)).toBe("ok");
