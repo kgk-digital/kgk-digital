@@ -21,6 +21,8 @@ export default async function DonationsPage() {
   const details = await getDonationDetails();
   const paypal = details?.paypalMeUrl ?? null;
   const bank = details?.bank ?? null;
+  // Stored with or without spaces: shown in groups of four, copied without.
+  const iban = bank?.iban.replace(/\s+/g, "").toUpperCase() ?? "";
 
   return (
     <>
@@ -52,7 +54,7 @@ export default async function DonationsPage() {
             <dl>
               <CopyValue label={t("holder")} value={bank.holder} />
               <CopyValue label={t("bank")} value={bank.bank} />
-              <CopyValue label="IBAN" value={bank.iban.replace(/(.{4})/g, "$1 ").trim()} copyText={bank.iban} />
+              <CopyValue label="IBAN" value={iban.replace(/(.{4})/g, "$1 ").trim()} copyText={iban} />
               {bank.bic && <CopyValue label="BIC" value={bank.bic} />}
               <CopyValue label={t("reference")} value={t("referenceValue")} />
             </dl>

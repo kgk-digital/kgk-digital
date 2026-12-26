@@ -72,7 +72,7 @@ async function SettingsContent({ locale }: { locale: string }) {
       fields: [
         { name: "holder", value: bank?.holder ?? "" },
         { name: "bank", value: bank?.bank ?? "" },
-        { name: "iban", value: bank?.iban.replace(/(.{4})/g, "$1 ").trim() ?? "" },
+        { name: "iban", value: bank?.iban.replace(/\s+/g, "").replace(/(.{4})/g, "$1 ").trim() ?? "" },
         { name: "bic", value: bank?.bic ?? "" },
       ],
     },
