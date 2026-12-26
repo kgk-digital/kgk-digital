@@ -28,9 +28,17 @@ const samples: { [T in keyof EmailData]: EmailData[T] } = {
     arrivalDate: "",
     message: "Hilfe bei der Wohnungssuche",
   },
+  "member-erased": { firstName: "Paul", requestReceivedOn: "2026-12-20" },
 };
 
 describe("renderEmail", () => {
+  it("confirms the erasure with the date of the request", async () => {
+    const email = await renderEmail("member-erased", "fr", samples["member-erased"]);
+    expect(email.subject).toBe("Vos données ont été effacées");
+    expect(email.text).toContain("20 décembre 2026");
+    expect(email.text).toContain("§ 147 AO");
+  });
+
   // Every template in every language: a missing translation key throws here.
   for (const template of Object.keys(samples) as (keyof EmailData)[]) {
     for (const locale of emailLocales) {

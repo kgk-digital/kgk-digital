@@ -31,6 +31,7 @@ const samples: { [T in keyof EmailData]: EmailData[T] } = {
     topic: "Veranstaltungen",
     message: "Hallo,\nwann ist der nächste Kulturabend?",
   },
+  "member-erased": { firstName: "Paul", requestReceivedOn: "2026-12-20" },
 };
 
 describe.runIf(dir)("e-mail previews", () => {

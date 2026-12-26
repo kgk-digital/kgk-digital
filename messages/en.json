@@ -645,7 +645,11 @@
     "feeCategories": {
       "student": "Students / apprentices",
       "worker": "Employed"
-    }
+    },
+    "actions": "Actions",
+    "erase": "Erase data",
+    "erasureHint": "Erasure on request (GDPR Art. 17): with “Erase data” on the member’s row.",
+    "erasureLog": "Log of erasures"
   },
   "MemberProfile": {
     "title": "My profile",
@@ -737,6 +741,14 @@
       "where": "Where",
       "agenda": "Agenda",
       "proxy": "You cannot come? Then you can authorise another member in writing to vote for you (statutes § 6.1). Until one day before, you can ask the board in writing to add a point to the agenda."
+    },
+    "memberErased": {
+      "subject": "Your data has been erased",
+      "preview": "We have dealt with your erasure request.",
+      "greeting": "Hello {firstName},",
+      "text": "On {date} you asked us to erase your data (Art. 17 GDPR). We have erased your name, address, phone number, date of birth and e-mail address, and closed your account on our website. You are therefore no longer a member.",
+      "kept": "We keep your fee payments without your name for as long as tax law requires (10 years, § 147 AO).",
+      "last": "This is the last e-mail you receive from us. Afterwards, your address is nowhere in our system any more."
     }
   },
   "PublicMessages": {
@@ -1111,5 +1123,49 @@
         "error": "That did not work. Please try again later."
       }
     }
+  },
+  "MemberErasure": {
+    "title": "Erase a member’s data",
+    "intro": "At the person’s request (GDPR Art. 17). Only the chair and the secretary general can do it; every erasure is logged.",
+    "backToRegister": "Member register",
+    "erasedTitle": "What is erased",
+    "erased": "Name, e-mail address, phone number, postal address and date of birth, the account on the website, e-mails sent or waiting for this address and messages from this address. Afterwards the person is no longer a member and does not count for the quorum.",
+    "keptTitle": "What stays",
+    "kept": "Fee payments and attendance, without the name, because tax law requires the accounts for 10 years (§ 147 AO).",
+    "final": "This cannot be undone. Answer the person within one month of the request (Art. 12 (3) GDPR): the website sends them a last e-mail after the erasure.",
+    "requestReceivedOn": "Request received on",
+    "requestHint": "The one-month period starts on this day.",
+    "language": "Language of the last e-mail",
+    "languageHint": "In the language the person wrote in.",
+    "languages": {
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    },
+    "confirm": "Yes, erase the data of {name} for good",
+    "unconfirmed": "Please confirm the erasure.",
+    "submit": "Erase data",
+    "erasing": "Erasing …",
+    "result": {
+      "erased": "The data has been erased and the erasure is logged. The person has received a last e-mail.",
+      "unsent": "The e-mail could not be sent: please write to {email} yourself. This address is no longer stored anywhere.",
+      "accountLeft": "The account on the website could not be deleted: please tell the technical team.",
+      "not_found": "This member does not exist.",
+      "already": "This member’s data has already been erased.",
+      "board_member": "This person holds a board mandate. End the mandate first under “Mandates and access”.",
+      "bad_date": "The date of the request cannot be in the future.",
+      "invalid": "Please check the date and the language.",
+      "error": "That did not work. Please try again later."
+    },
+    "log": {
+      "title": "Log of erasures",
+      "intro": "When, on which request and by whom an erasure was made. Who was erased is not listed.",
+      "none": "No erasure yet.",
+      "requestReceivedOn": "Request received",
+      "erasedAt": "Erased on",
+      "erasedBy": "Erased by",
+      "unknown": "No longer known"
+    },
+    "toMandates": "To the mandates"
   }
 }

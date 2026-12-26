@@ -645,7 +645,11 @@
     "feeCategories": {
       "student": "Étudiants / apprentis",
       "worker": "Actifs"
-    }
+    },
+    "actions": "Actions",
+    "erase": "Effacer les données",
+    "erasureHint": "Effacement sur demande (RGPD art. 17) : par « Effacer les données » sur la ligne du membre.",
+    "erasureLog": "Journal des effacements"
   },
   "MemberProfile": {
     "title": "Mon profil",
@@ -737,6 +741,14 @@
       "where": "Où",
       "agenda": "Ordre du jour",
       "proxy": "Vous ne pouvez pas venir ? Vous pouvez donner une procuration écrite à un autre membre pour qu'il vote à votre place (statuts § 6.1). Jusqu'à la veille, vous pouvez demander par écrit au bureau un ajout à l'ordre du jour."
+    },
+    "memberErased": {
+      "subject": "Vos données ont été effacées",
+      "preview": "Nous avons traité votre demande d’effacement.",
+      "greeting": "Bonjour {firstName},",
+      "text": "Le {date}, vous avez demandé l’effacement de vos données (art. 17 RGPD). Nous avons effacé votre nom, votre adresse, votre numéro de téléphone, votre date de naissance et votre adresse e-mail, et fermé votre compte sur notre site. Vous n’êtes donc plus membre.",
+      "kept": "Nous gardons vos paiements de cotisation sans votre nom, aussi longtemps que le droit fiscal l’exige (10 ans, § 147 AO).",
+      "last": "Ceci est le dernier e-mail que vous recevez de notre part. Votre adresse ne figure ensuite plus nulle part dans notre système."
     }
   },
   "PublicMessages": {
@@ -1111,5 +1123,49 @@
         "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
       }
     }
+  },
+  "MemberErasure": {
+    "title": "Effacer les données d’un membre",
+    "intro": "À la demande de la personne (RGPD art. 17). Seuls le président et le secrétaire général peuvent le faire ; chaque effacement est consigné.",
+    "backToRegister": "Registre des membres",
+    "erasedTitle": "Ce qui est effacé",
+    "erased": "Nom, adresse e-mail, téléphone, adresse postale et date de naissance, le compte sur le site, les e-mails envoyés ou en attente vers cette adresse et les messages venant de cette adresse. La personne n’est ensuite plus membre et ne compte plus pour le quorum.",
+    "keptTitle": "Ce qui reste",
+    "kept": "Les paiements de cotisation et les présences, sans nom, car le droit fiscal exige la comptabilité pendant 10 ans (§ 147 AO).",
+    "final": "Cela ne peut pas être annulé. Répondez à la personne dans le mois qui suit sa demande (art. 12, al. 3 RGPD) : le site lui envoie un dernier e-mail après l’effacement.",
+    "requestReceivedOn": "Demande reçue le",
+    "requestHint": "Le délai d’un mois court à partir de ce jour.",
+    "language": "Langue du dernier e-mail",
+    "languageHint": "Dans la langue dans laquelle la personne a écrit.",
+    "languages": {
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    },
+    "confirm": "Oui, effacer définitivement les données de {name}",
+    "unconfirmed": "Veuillez confirmer l’effacement.",
+    "submit": "Effacer les données",
+    "erasing": "Effacement …",
+    "result": {
+      "erased": "Les données ont été effacées et l’effacement est consigné. La personne a reçu un dernier e-mail.",
+      "unsent": "L’e-mail n’a pas pu être envoyé : veuillez écrire vous-même à {email}. Cette adresse n’est plus enregistrée nulle part.",
+      "accountLeft": "Le compte sur le site n’a pas pu être supprimé : veuillez le signaler à l’équipe technique.",
+      "not_found": "Ce membre n’existe pas.",
+      "already": "Les données de ce membre ont déjà été effacées.",
+      "board_member": "Cette personne a un mandat au bureau. Terminez d’abord le mandat dans « Mandats et accès ».",
+      "bad_date": "La date de la demande ne peut pas être dans le futur.",
+      "invalid": "Veuillez vérifier la date et la langue.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    },
+    "log": {
+      "title": "Journal des effacements",
+      "intro": "Quand, sur quelle demande et par qui un effacement a été fait. Qui a été effacé n’y figure pas.",
+      "none": "Aucun effacement pour l’instant.",
+      "requestReceivedOn": "Demande reçue",
+      "erasedAt": "Effacé le",
+      "erasedBy": "Effacé par",
+      "unknown": "Plus connu"
+    },
+    "toMandates": "Vers les mandats"
   }
 }
