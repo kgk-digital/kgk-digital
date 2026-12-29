@@ -74,6 +74,38 @@ async function MemberContent({ locale }: { locale: string }) {
                   {t("eventsLink")}
                 </Link>
               </li>
+              {/* Card #127: only active and honorary members get a card. */}
+              {(situation.status === "active" || situation.status === "honorary") && (
+                <li>
+                  <Link href="/mitglied/ausweis" className={buttonClasses()}>
+                    {t("cardLink")}
+                  </Link>
+                </li>
+              )}
+              {/* Card #128: the directory is for members only. */}
+              {(situation.status === "active" || situation.status === "dormant" || situation.status === "honorary") && (
+                <li>
+                  <Link href="/mitglied/verzeichnis" className={buttonClasses()}>
+                    {t("directoryLink")}
+                  </Link>
+                </li>
+              )}
+              {/* Card #129: volunteering, for admitted members (like the activities). */}
+              {situation.status !== "pending" && situation.status !== "rejected" && (
+                <li>
+                  <Link href="/mitglied/ehrenamt" className={buttonClasses()}>
+                    {t("volunteeringLink")}
+                  </Link>
+                </li>
+              )}
+              {/* Card #130: expense claims, for admitted members. */}
+              {situation.status !== "pending" && situation.status !== "rejected" && (
+                <li>
+                  <Link href="/mitglied/erstattungen" className={buttonClasses()}>
+                    {t("reimbursementsLink")}
+                  </Link>
+                </li>
+              )}
             </>
           )}
           {board.data === true && (

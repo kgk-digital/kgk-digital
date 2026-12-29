@@ -22,6 +22,8 @@ on:
         required: false
       RESEND_API_KEY:
         required: false
+      SUPABASE_SECRET_KEY:
+        required: false
 
 permissions:
   contents: read
@@ -70,6 +72,9 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
+          # The receipts of expense claims, from the Storage API.
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: bash scripts/backup/dump.sh "$RUNNER_TEMP/kgk-backup.tar.gz.gpg"
       - uses: actions/upload-artifact@v7
         if: inputs.task == 'backup'

@@ -6,6 +6,7 @@ here=$(dirname "$0")
 export DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres
 export BACKUP_ENCRYPTION_KEY=only-for-this-test-0123456789-0123456789
 export SHOW_ERRORS=1 # made-up data only
+export BACKUP_FILES=0 # only the database runs here, without the Storage API
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
