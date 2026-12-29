@@ -40,7 +40,7 @@ export async function submitApplication(input: unknown, turnstileToken: string, 
   return submitMembershipApplication(input, {
     rules: { ...rules, fiscalYearStartMonth },
     today: todayInBerlin(),
-    store: supabaseApplicationStore,
+    store: supabaseApplicationStore(locale),
     mailer: createApplicationMailer(locale, origin),
     // Only the error, never the application (personal data stays out of the logs).
     logError,

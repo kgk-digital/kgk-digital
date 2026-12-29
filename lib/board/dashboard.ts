@@ -38,7 +38,7 @@ export async function getBoardDashboard({ canDecidePayments }: { canDecidePaymen
   const fiscalYear = currentFiscalYear();
   const [rights, members, paid, openPayments, assembly, rules, settings] = await Promise.all([
     supabase.rpc("voting_rights", { for_fiscal_year: fiscalYear }),
-    supabase.from("members").select("id, fee_categories(code)"),
+    supabase.from("members").select("id, fee_categories(code)").is("anonymised_at", null),
     supabase.from("memberships").select("member_id, amount_due").eq("fiscal_year", fiscalYear).eq("paid", true),
     canDecidePayments ? countOpenPayments() : null,
     getNextAssembly(),
