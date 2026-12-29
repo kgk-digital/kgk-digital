@@ -78,6 +78,46 @@ jobs:
       # Files in supabase/tests, run with pgTAP; any failed test fails the job.
       - run: npx supabase test db
 
+  e2e:
+    name: End-to-end tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      HUSKY: 0
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Same reason as in the migrations job: keep port 54322 free.
+      - run: sudo sysctl -w net.ipv4.ip_local_port_range="55000 65000"
+      # Local Supabase with the demo seed. The services the journeys do not
+      # use are left out to start faster.
+      - run: npx supabase start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,storage-api
+      # Writes the local URL and keys to .env.development.local (never printed).
+      - run: npm run db:env
+      - run: npx playwright install --with-deps chromium
+      # Starts `next dev` itself (playwright.config.ts) and runs tests/e2e.
+      - run: npm run test:e2e
+      # Lighthouse needs a production build (card #95): same local Supabase.
+      - run: cp .env.development.local .env.production.local
+      - run: npm run build
+      - name: Lighthouse (mobile, at least 90 in every category)
+        run: |
+          npm start -- -p 3100 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3100/de > /dev/null && break; sleep 2; done
+          npm run lighthouse -- http://localhost:3100
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-and-lighthouse-reports
+          path: |
+            playwright-report/
+            lighthouse-reports/
+          retention-days: 7
+
   backup:
     name: Backup and restore
     runs-on: ubuntu-latest

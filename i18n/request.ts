@@ -14,6 +14,11 @@ export default getRequestConfig(async ({locale}) => {
     }
   }
 
+  // Also when the locale is passed in (getTranslations({locale})): a request
+  // such as /robots.txt or /foo.json lands in [locale] with that "locale", and
+  // must answer 404, not try to load messages/robots.txt.json (500).
+  if (!hasLocale(routing.locales, locale)) notFound();
+
   return {
     locale,
     // Dates and times are shown in the association's time zone, whatever the

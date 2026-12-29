@@ -125,6 +125,9 @@ Every pull request into `main` runs (`.github/workflows/ci.yml`):
 | End-to-end tests | Playwright journeys against a local Supabase, then Lighthouse on a production build |
 | Backup and restore | backup and restore of a test database |
 
+After the CI is green on `main`, `.github/workflows/deploy.yml` deploys:
+migrations first, then the site.
+
 `main` is protected: no direct push, a pull request needs one approval.
 
 ## Environments
@@ -135,5 +138,6 @@ Every pull request into `main` runs (`.github/workflows/ci.yml`):
 | Preview | test project `kgk-digital-test` (Frankfurt) | Vercel preview per pull request |
 | Production | production project (EU) | Vercel, domain of the association |
 
-Vercel deploys `main` to production by itself. The migrations of the database
-are applied by hand after the merge; see [operations.md](operations.md).
+After a merge into `main`, the workflow **Deploy** applies the migrations to
+the production database, then asks Vercel to deploy the site; see
+[operations.md](operations.md).

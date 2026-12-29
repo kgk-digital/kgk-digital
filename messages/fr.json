@@ -92,7 +92,8 @@
     "writeToUs": "Écrivez-nous",
     "legalLabel": "Informations légales",
     "imprint": "Mentions légales",
-    "privacy": "Confidentialité"
+    "privacy": "Confidentialité",
+    "faq": "Questions fréquentes"
   },
   "Categories": {
     "sport": "Sport",
@@ -119,8 +120,7 @@
       "cooperation": "Ouverte aux coopérations"
     },
     "board": {
-      "title": "Le bureau 2026–2028",
-      "note": "Répartition des missions à confirmer par le bureau."
+      "title": "Le bureau 2026-2027"
     },
     "projects": {
       "title": "Nos projets 2026–2028"
@@ -249,7 +249,12 @@
       "title": "Mes prochaines activités",
       "none": "Vous n’êtes inscrit(e) à aucune activité."
     },
-    "volunteeringLink": "Bénévolat"
+    "volunteeringLink": "Bénévolat",
+    "group": {
+      "title": "Groupe des membres",
+      "text": "Les nouvelles et l’organisation entre membres se font dans notre groupe WhatsApp. Le lien est réservé aux membres : merci de ne pas le partager.",
+      "button": "Rejoindre le groupe WhatsApp (ouvre WhatsApp)"
+    }
   },
   "TwoFactor": {
     "title": "Double authentification",
@@ -311,7 +316,8 @@
     "eventsLink": "Gérer les activités",
     "applicationsLink": "Demandes d’adhésion",
     "assembliesLink": "Assemblées",
-    "volunteeringLink": "Bénévolat"
+    "volunteeringLink": "Bénévolat",
+    "faqLink": "Gérer les questions fréquentes"
   },
   "JoinPage": {
     "eyebrow": "Adhérer",
@@ -391,7 +397,8 @@
       "privacyRequired": "Sans votre accord, nous ne pouvons pas traiter votre demande.",
       "botCheck": "La vérification de sécurité n’a pas abouti. Veuillez attendre qu’elle se termine, puis envoyer à nouveau.",
       "limited": "Beaucoup de formulaires ont été envoyés depuis cette connexion. Veuillez réessayer dans une heure.",
-      "submitFailed": "La demande n'a pas pu être envoyée pour le moment. Vos informations sont conservées : réessayez dans un instant."
+      "submitFailed": "La demande n'a pas pu être envoyée pour le moment. Vos informations sont conservées : réessayez dans un instant.",
+      "emailLanguageInvalid": "Veuillez choisir une langue de la liste."
     }
   },
   "MemberFee": {
@@ -520,7 +527,6 @@
     "unpaidEmpty": "Toutes les cotisations sont payées ou déclarées.",
     "unpaidYears": "{count} exercices impayés de suite",
     "reminder": "Écrire une relance",
-    "reminderFor": "Écrire une relance à {name}",
     "reminderLanguage": "Langue du message",
     "copy": "Copier le texte",
     "copied": "Copié",
@@ -529,7 +535,9 @@
       "language": "Français",
       "subject": "Votre cotisation {year} à la KGK e.V.",
       "body": "Bonjour {name},\n\nvotre cotisation pour l'exercice {year} n'est pas encore réglée : {amount}.\nMotif du virement : {reference}\n\nLes moyens de paiement sont indiqués dans l'espace membre, page « Ma cotisation ». Merci d'y signaler aussi votre paiement. Vous avez déjà payé ? Il suffit alors de le signaler.\n\nBien cordialement,\nKGK e.V."
-    }
+    },
+    "emailSent": "Le membre a reçu un e-mail.",
+    "emailFailed": "L’e-mail au membre n’a pas pu être envoyé : veuillez l’informer vous-même."
   },
   "BoardMandates": {
     "title": "Mandats et accès",
@@ -671,7 +679,11 @@
     "feeCategories": {
       "student": "Étudiants / apprentis",
       "worker": "Actifs"
-    }
+    },
+    "actions": "Actions",
+    "erase": "Effacer les données",
+    "erasureHint": "Effacement sur demande (RGPD art. 17) : par « Effacer les données » sur la ligne du membre.",
+    "erasureLog": "Journal des effacements"
   },
   "MemberProfile": {
     "title": "Mon profil",
@@ -688,7 +700,15 @@
     "invalid": "Merci de vérifier les champs signalés.",
     "error": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
     "fixedTitle": "E-mail et date de naissance",
-    "fixedText": "L'adresse e-mail sert à vous connecter, et des règles des statuts dépendent de la date de naissance. En cas d'erreur, écrivez au bureau, qui la corrigera."
+    "fixedText": "L'adresse e-mail sert à vous connecter, et des règles des statuts dépendent de la date de naissance. En cas d'erreur, écrivez au bureau, qui la corrigera.",
+    "emailLanguage": "Langue des e-mails",
+    "emailLanguageHint": "Les convocations, rappels de cotisation et confirmations de paiement arrivent dans cette langue.",
+    "emailLanguages": {
+      "all": "Allemand, français et anglais",
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    }
   },
   "Emails": {
     "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Registre des associations VR 30581, Amtsgericht Kaiserslautern. Cet e-mail a été envoyé automatiquement par le site de la KGK.",
@@ -774,6 +794,37 @@
       "button": "Voir l'activité",
       "cancel": "Vous ne pouvez finalement pas venir ? Merci de nous prévenir par le formulaire de contact, pour que nous puissions donner la place à quelqu'un d'autre : {contactUrl}",
       "privacy": "Nous utilisons votre nom et votre adresse e-mail uniquement pour organiser cette activité."
+    },
+    "memberErased": {
+      "subject": "Vos données ont été effacées",
+      "preview": "Nous avons traité votre demande d’effacement.",
+      "greeting": "Bonjour {firstName},",
+      "text": "Le {date}, vous avez demandé l’effacement de vos données (art. 17 RGPD). Nous avons effacé votre nom, votre adresse, votre numéro de téléphone, votre date de naissance et votre adresse e-mail, et fermé votre compte sur notre site. Vous n’êtes donc plus membre.",
+      "kept": "Nous gardons vos paiements de cotisation sans votre nom, aussi longtemps que le droit fiscal l’exige (10 ans, § 147 AO).",
+      "last": "Ceci est le dernier e-mail que vous recevez de notre part. Votre adresse ne figure ensuite plus nulle part dans notre système."
+    },
+    "feeReminder": {
+      "subject": "Rappel : cotisation {year}",
+      "preview": "À régler avant le {date}",
+      "greeting": "Bonjour {firstName},",
+      "text": "votre cotisation pour l'exercice {year} n'est pas encore réglée : {amount}, à payer avant le {date}.",
+      "vote": "Avec la cotisation payée, vous avez le droit de vote à l'assemblée des membres (statuts § 9).",
+      "button": "Payer la cotisation",
+      "alreadyPaid": "Déjà payé ? Déclarez alors le paiement dans votre espace membre, pour que la trésorerie puisse le retrouver."
+    },
+    "paymentDecided": {
+      "greeting": "Bonjour {firstName},",
+      "button": "Voir ma cotisation",
+      "confirmed": {
+        "subject": "Votre cotisation {year} est confirmée",
+        "preview": "Merci pour votre paiement.",
+        "text": "la trésorerie a bien reçu et confirmé votre paiement de {amount} pour l'exercice {year}. Merci beaucoup !"
+      },
+      "rejected": {
+        "subject": "Votre paiement pour {year} : à vérifier",
+        "preview": "La trésorerie n'a pas trouvé le paiement.",
+        "text": "la trésorerie n'a pas trouvé votre paiement déclaré de {amount} pour l'exercice {year}. Vérifiez le virement ou le paiement PayPal et déclarez-le à nouveau, ou écrivez au bureau."
+      }
     }
   },
   "PublicMessages": {
@@ -851,7 +902,9 @@
     },
     "disclaimer": "Ces repères sont indicatifs. Vérifiez toujours règles et délais auprès des services officiels.",
     "mentoringTitle": "Demander un parrainage",
-    "mentoringText": "Un membre de la KGK vous accompagne pendant vos premières semaines."
+    "mentoringText": "Un membre de la KGK vous accompagne pendant vos premières semaines.",
+    "faqText": "D’autres questions ?",
+    "faqLink": "Voir les questions fréquentes"
   },
   "BoardEvents": {
     "title": "Gérer les activités",
@@ -1269,5 +1322,134 @@
       "refused": "Vous n’avez pas les droits pour cela.",
       "error": "Cela n’a malheureusement pas fonctionné."
     }
+  },
+  "MemberErasure": {
+    "title": "Effacer les données d’un membre",
+    "intro": "À la demande de la personne (RGPD art. 17). Seuls le président et le secrétaire général peuvent le faire ; chaque effacement est consigné.",
+    "backToRegister": "Registre des membres",
+    "erasedTitle": "Ce qui est effacé",
+    "erased": "Nom, adresse e-mail, téléphone, adresse postale et date de naissance, le compte sur le site, les e-mails envoyés ou en attente vers cette adresse, les messages venant de cette adresse et les inscriptions comme invité aux événements. La personne n’est ensuite plus membre et ne compte plus pour le quorum.",
+    "keptTitle": "Ce qui reste",
+    "kept": "Les paiements de cotisation et les présences, sans nom, car le droit fiscal exige la comptabilité pendant 10 ans (§ 147 AO).",
+    "final": "Cela ne peut pas être annulé. Répondez à la personne dans le mois qui suit sa demande (art. 12, al. 3 RGPD) : le site lui envoie un dernier e-mail après l’effacement.",
+    "requestReceivedOn": "Demande reçue le",
+    "requestHint": "Le délai d’un mois court à partir de ce jour.",
+    "language": "Langue du dernier e-mail",
+    "languageHint": "Dans la langue dans laquelle la personne a écrit.",
+    "languages": {
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    },
+    "confirm": "Oui, effacer définitivement les données de {name}",
+    "unconfirmed": "Veuillez confirmer l’effacement.",
+    "submit": "Effacer les données",
+    "erasing": "Effacement …",
+    "result": {
+      "erased": "Les données ont été effacées et l’effacement est consigné. La personne a reçu un dernier e-mail.",
+      "unsent": "L’e-mail n’a pas pu être envoyé : veuillez écrire vous-même à {email}. Cette adresse n’est plus enregistrée nulle part.",
+      "accountLeft": "Le compte sur le site n’a pas pu être supprimé : veuillez le signaler à l’équipe technique.",
+      "not_found": "Ce membre n’existe pas.",
+      "already": "Les données de ce membre ont déjà été effacées.",
+      "board_member": "Cette personne a un mandat au bureau. Terminez d’abord le mandat dans « Mandats et accès ».",
+      "bad_date": "La date de la demande ne peut pas être dans le futur.",
+      "invalid": "Veuillez vérifier la date et la langue.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    },
+    "log": {
+      "title": "Journal des effacements",
+      "intro": "Quand, sur quelle demande et par qui un effacement a été fait. Qui a été effacé n’y figure pas.",
+      "none": "Aucun effacement pour l’instant.",
+      "requestReceivedOn": "Demande reçue",
+      "erasedAt": "Effacé le",
+      "erasedBy": "Effacé par",
+      "unknown": "Plus connu"
+    },
+    "toMandates": "Vers les mandats"
+  },
+  "FaqPage": {
+    "eyebrow": "Questions et réponses",
+    "title": "Questions fréquentes",
+    "lead": "Réponses sur l’adhésion, la cotisation, les activités et l’arrivée à Kaiserslautern.",
+    "searchLabel": "Rechercher dans les questions",
+    "searchPlaceholder": "Question ou mot-clé …",
+    "results": "{count, plural, =0 {Aucun résultat} one {# question} other {# questions}} pour « {query} »",
+    "clear": "Effacer la recherche",
+    "noResults": "Aucune question ne correspond à votre recherche. N’hésitez pas à nous écrire.",
+    "empty": "Les questions les plus fréquentes arrivent bientôt ici.",
+    "topics": {
+      "membership": "Adhésion",
+      "fees": "Cotisation et paiement",
+      "activities": "Activités",
+      "newcomers": "Nouveaux à Kaiserslautern",
+      "other": "Autres"
+    },
+    "askTitle": "Votre question n’y est pas ?",
+    "askText": "Écrivez au bureau, nous vous répondrons.",
+    "askButton": "Poser une question",
+    "onlyGerman": "Uniquement en allemand"
+  },
+  "BoardFaq": {
+    "title": "Questions fréquentes",
+    "back": "Espace du bureau",
+    "intro": "Questions et réponses de la page publique « Questions fréquentes ». Seules les questions publiées sont visibles.",
+    "new": "Nouvelle question",
+    "viewPage": "Voir la page",
+    "edit": "Modifier la question",
+    "notFound": "Cette question n’existe plus.",
+    "none": "Pas encore de questions.",
+    "published": "Publiée",
+    "hidden": "Masquée",
+    "columns": {
+      "question": "Question",
+      "topic": "Thème",
+      "position": "Ordre",
+      "translations": "Traduction",
+      "status": "Statut"
+    },
+    "fields": {
+      "topic": "Thème",
+      "position": "Ordre",
+      "published": "Afficher sur la page",
+      "question_de": "Question en allemand",
+      "question_fr": "Question en français",
+      "question_en": "Question en anglais",
+      "answer_de": "Réponse en allemand",
+      "answer_fr": "Réponse en français",
+      "answer_en": "Réponse en anglais"
+    },
+    "hints": {
+      "position": "Les plus petits nombres apparaissent en premier (0 à 9999).",
+      "languages": "S’il manque une traduction, les visiteurs voient le texte allemand."
+    },
+    "languages": {
+      "de": "Allemand",
+      "fr": "Français",
+      "en": "Anglais"
+    },
+    "errors": {
+      "required": "Veuillez remplir ce champ.",
+      "tooLong": "Ce texte est trop long.",
+      "position": "Veuillez saisir un nombre de 0 à 9999.",
+      "choice": "Veuillez choisir dans la liste."
+    },
+    "result": {
+      "saved": "Enregistré.",
+      "invalid": "Veuillez vérifier les champs signalés.",
+      "forbidden": "Vous n’avez pas le droit de modifier cette question, ou elle n’existe plus.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    },
+    "saving": "Enregistrement …",
+    "save": "Enregistrer",
+    "delete": {
+      "title": "Supprimer la question",
+      "confirm": "Oui, supprimer définitivement cette question",
+      "button": "Supprimer",
+      "unconfirmed": "Veuillez confirmer la suppression.",
+      "refused": "Vous n’avez pas le droit de supprimer cette question, ou elle n’existe plus.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    },
+    "translated": "Complète",
+    "missing": "{language} manquant"
   }
 }
