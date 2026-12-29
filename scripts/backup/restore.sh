@@ -2,6 +2,8 @@
 # Restores an encrypted backup into an EMPTY Supabase database (card #94),
 # then compares the number of rows of every table with the original.
 # Usage: DATABASE_URL=... BACKUP_ENCRYPTION_KEY=... bash scripts/backup/restore.sh <file.tar.gz.gpg>
+# With SUPABASE_URL and SUPABASE_SECRET_KEY of the new project, the receipts
+# go back into Storage too. Without them, only their number is checked.
 source "$(dirname "$0")/lib.sh"
 
 in=${1:?Usage: restore.sh <backup file>}
@@ -41,4 +43,18 @@ fi
 
 count_rows "$DATABASE_URL" >"$work/counts.txt"
 diff "$work/backup/counts.txt" "$work/counts.txt" >/dev/null || fail "the restored tables do not have the same number of rows"
+# The receipts: as many files in the backup as the database lists (same list
+# of buckets as storage.mjs).
+files=0
+[ -f "$work/backup/storage/receipts.json" ] && files=$(node -e \
+  'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).length)' "$work/backup/storage/receipts.json")
+listed=$(psql "$DATABASE_URL" --no-psqlrc --tuples-only --no-align --set ON_ERROR_STOP=1 --command \
+  "select count(*) from storage.objects where bucket_id = 'receipts'")
+[ "$files" = "$listed" ] || fail "the backup has $files receipts, the database lists $listed"
+if [ "$files" -gt 0 ] && [ -n "${SUPABASE_URL:-}" ] && [ -n "${SUPABASE_SECRET_KEY:-}" ]; then
+  node "$(dirname "$0")/storage.mjs" upload "$work/backup/storage" || fail "the database is restored, but not the receipts: run again on a new project"
+elif [ "$files" -gt 0 ]; then
+  echo "$files receipts in the backup, not uploaded (no SUPABASE_URL and SUPABASE_SECRET_KEY)"
+fi
+
 echo "Restored the backup of $(cat "$work/backup/created-at.txt"): $(wc -l <"$work/counts.txt") tables, same number of rows"
