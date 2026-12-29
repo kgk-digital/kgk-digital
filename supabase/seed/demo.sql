@@ -192,6 +192,17 @@ from (values
 join public.faq_topics t on t.code = d.topic;
 
 -- ---------------------------------------------------------------------------
+-- Directory of the members (card #128): two members agreed to be listed.
+-- ---------------------------------------------------------------------------
+insert into public.member_directory_entries (member_id, city, occupation, can_help_with, show_email, show_phone)
+select m.id, d.city, d.occupation, d.can_help_with, d.show_email, d.show_phone
+from (values
+  ('vorsitz@kgk.test', 'Kaiserslautern', 'Bauingenieurin', 'Bewerbungen, Behördengänge', true, true),
+  ('ehren@kgk.test', 'Mannheim', 'Ärztin im Ruhestand', 'Fragen zur Gesundheit, Wohnungssuche', true, false)
+) as d (email, city, occupation, can_help_with, show_email, show_phone)
+join public.members m on m.email = d.email;
+
+-- ---------------------------------------------------------------------------
 -- Volunteering (card #129): two tasks to come, one past with recorded hours.
 -- The ids come from the database: the app accepts real UUIDs only.
 -- ---------------------------------------------------------------------------
