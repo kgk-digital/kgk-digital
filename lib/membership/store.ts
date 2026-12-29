@@ -1,11 +1,13 @@
 import "server-only";
+import type { EmailLocale } from "@/adapters/email/types";
 import type { ApplicationStore } from "@/domain/membership/submit";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 // Saves membership applications in Supabase (card #77) through the function
 // submit_membership_application (migration 20261219131000). Visitors have no
 // right on the members table, so the server calls it with the secret key.
-export const supabaseApplicationStore: ApplicationStore = {
+// `locale`: language of the form, kept for the member's e-mails (card #125).
+export const supabaseApplicationStore = (locale: EmailLocale): ApplicationStore => ({
   async save(application) {
     const { data, error } = await createAdminClient().rpc("submit_membership_application", {
       p_first_name: application.firstName,
@@ -19,6 +21,7 @@ export const supabaseApplicationStore: ApplicationStore = {
       p_guardian_consent: application.guardianConsent,
       p_wants_mentor: application.wantsMentor,
       p_newsletter_opt_in: application.newsletterOptIn,
+      p_locale: locale,
     });
 
     // Only the code and message of Postgres: never the application itself.
@@ -27,4 +30,4 @@ export const supabaseApplicationStore: ApplicationStore = {
     if (data === "email_taken") return "emailTaken";
     throw new Error(`submit_membership_application: unexpected answer ${String(data)}`);
   },
-};
+});

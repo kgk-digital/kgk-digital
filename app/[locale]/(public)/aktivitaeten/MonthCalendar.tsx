@@ -194,7 +194,9 @@ export async function MonthCalendar({
                       ? "rounded-full bg-accent-red px-[7px] py-px text-white"
                       : day.inMonth
                         ? ""
-                        : "text-[#b3bcb6]"
+                        : // Lighter than the days of the month, but 4.6:1 on the
+                          // grey background: still readable (WCAG 1.4.3, card #95).
+                          "text-[#6b7570]"
                   }`}
                 >
                   {Number(day.date.slice(8))}

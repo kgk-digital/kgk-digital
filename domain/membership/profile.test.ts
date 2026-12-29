@@ -13,7 +13,7 @@ const lea = { firstName: "Lea", lastName: "Mbarga", phone: "", address: "Musters
 describe("profile", () => {
   it("accepts a valid profile and trims the texts", () => {
     const input = profileInput(form({ ...lea, firstName: "  Lea ", newsletterOptIn: "on" }));
-    expect(profileSchema.parse(input)).toEqual({ ...lea, wantsMentor: false, newsletterOptIn: true });
+    expect(profileSchema.parse(input)).toEqual({ ...lea, wantsMentor: false, newsletterOptIn: true, emailLanguage: "" });
   });
 
   it("uses the error codes of the membership form", () => {
@@ -33,7 +33,14 @@ describe("profile", () => {
     const input = profileInput(form({ ...lea, email: "x@example.de", birthDate: "2000-01-01", isHonorary: "on" }));
     const keys = Object.keys(profileSchema.parse({ ...input, email: "x@example.de", isHonorary: true }));
     expect(keys.sort()).toEqual(
-      ["address", "feeCategory", "firstName", "lastName", "newsletterOptIn", "phone", "wantsMentor"],
+      ["address", "emailLanguage", "feeCategory", "firstName", "lastName", "newsletterOptIn", "phone", "wantsMentor"],
     );
+  });
+
+  it("keeps the language of the e-mails, or none for all three", () => {
+    expect(profileSchema.parse(profileInput(form({ ...lea, emailLanguage: "fr" }))).emailLanguage).toBe("fr");
+    expect(profileSchema.parse(profileInput(form(lea))).emailLanguage).toBe("");
+    const result = profileSchema.safeParse(profileInput(form({ ...lea, emailLanguage: "es" })));
+    expect(fieldErrors(result.error!)).toEqual({ emailLanguage: "emailLanguageInvalid" });
   });
 });

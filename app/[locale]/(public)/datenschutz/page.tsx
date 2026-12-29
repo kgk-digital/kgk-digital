@@ -76,7 +76,9 @@ export default async function PrivacyPage() {
           Für den Mitgliedsantrag erheben wir Vorname, Nachname, E-Mail-Adresse, Geburtsdatum, Anschrift, freiwillig
           die Telefonnummer, die Beitragsgruppe sowie Ihre Angaben zu den Aufnahmebedingungen (Satzung § 3). Diese
           Daten benötigen wir für die Entscheidung über die Aufnahme und für die Mitgliederverwaltung: Beiträge,
-          Einladungen zu Versammlungen und Stimmrecht.
+          Einladungen zu Versammlungen und Stimmrecht. Außerdem speichern wir die Sprache, in der Sie den Antrag
+          gestellt haben, damit unsere E-Mails Sie in dieser Sprache erreichen. Sie können sie unter „Mein Profil“
+          ändern.
         </p>
         <p>Mitglied werden können bei uns nur volljährige Personen (ab 18 Jahren).</p>
         <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Mitgliedschaft im Verein nach der Satzung).</p>
@@ -177,6 +179,12 @@ export default async function PrivacyPage() {
           Wenden Sie sich dafür an {contact}. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde
           beschweren, zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit
           Rheinland-Pfalz.
+        </p>
+        <p>
+          Bei einer Löschung entfernen der Vorsitzende oder der Generalsekretär Ihren Namen, Ihre Kontaktdaten, Ihr
+          Geburtsdatum und Ihr Konto auf der Website; Sie sind danach kein Mitglied mehr. Beitragszahlungen bewahren wir
+          ohne Ihren Namen auf, solange das Steuerrecht es verlangt (10 Jahre, § 147 AO). Wir antworten Ihnen innerhalb
+          eines Monats (Art. 12 Abs. 3 DSGVO).
         </p>
       </LegalSection>
 

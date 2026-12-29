@@ -93,6 +93,7 @@
     "legalLabel": "Rechtliches",
     "imprint": "Impressum",
     "privacy": "Datenschutz",
+    "faq": "Häufige Fragen",
     "donate": "Spenden"
   },
   "Categories": {
@@ -120,8 +121,7 @@
       "cooperation": "Offen für Kooperationen"
     },
     "board": {
-      "title": "Der Vorstand 2026–2028",
-      "note": "Aufgabenverteilung vom Vorstand zu bestätigen."
+      "title": "Der Vorstand 2026/27"
     },
     "projects": {
       "title": "Unsere Projekte 2026–2028"
@@ -166,31 +166,6 @@
     "full": "Ausgebucht",
     "noLimit": "Ohne Anmeldung, einfach vorbeikommen.",
     "memberSignUp": "Als Mitglied anmelden"
-  },
-  "GuestSignUp": {
-    "title": "Als Gast anmelden",
-    "intro": "Ohne Konto: Name und E-Mail-Adresse genügen. Sie bekommen eine Bestätigung per E-Mail.",
-    "required": "Felder mit * sind Pflichtfelder.",
-    "name": "Vor- und Nachname",
-    "email": "E-Mail",
-    "consent": "Ich bin einverstanden, dass die KGK meinen Namen und meine E-Mail-Adresse für die Organisation dieser Veranstaltung speichert (DSGVO). *",
-    "submit": "Anmelden",
-    "sending": "Wird gesendet …",
-    "done": "Danke! Sie sind angemeldet. Die Bestätigung kommt per E-Mail.",
-    "another": "Weitere Person anmelden",
-    "full": "Leider ist die Veranstaltung inzwischen ausgebucht.",
-    "closed": "Für diese Veranstaltung ist keine Anmeldung mehr möglich.",
-    "botCheck": "Die Sicherheitsprüfung hat nicht geklappt. Bitte warten Sie, bis sie abgeschlossen ist, und senden Sie erneut.",
-    "limited": "Von diesem Anschluss wurden gerade viele Anmeldungen gesendet. Bitte versuchen Sie es in einer Stunde erneut.",
-    "failed": "Die Anmeldung konnte nicht gesendet werden. Bitte versuchen Sie es in einem Moment erneut.",
-    "errors": {
-      "eventUnknown": "Diese Veranstaltung gibt es nicht (mehr).",
-      "nameRequired": "Bitte geben Sie Ihren Namen an.",
-      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
-      "consentRequired": "Ohne Ihre Einwilligung können wir die Anmeldung nicht speichern.",
-      "tooLong": "Dieser Text ist zu lang.",
-      "nameLink": "Bitte geben Sie nur Ihren Namen an, ohne Internetadresse."
-    }
   },
   "SignIn": {
     "title": "Anmelden",
@@ -249,6 +224,11 @@
     "events": {
       "title": "Meine nächsten Aktivitäten",
       "none": "Sie sind für keine Aktivität angemeldet."
+    },
+    "group": {
+      "title": "Gruppe der Mitglieder",
+      "text": "Neuigkeiten und Absprachen der Mitglieder in unserer WhatsApp-Gruppe. Der Link ist nur für Mitglieder: bitte nicht weitergeben.",
+      "button": "WhatsApp-Gruppe beitreten (öffnet WhatsApp)"
     }
   },
   "TwoFactor": {
@@ -310,7 +290,8 @@
     },
     "eventsLink": "Aktivitäten verwalten",
     "applicationsLink": "Mitgliedsanträge",
-    "assembliesLink": "Versammlungen"
+    "assembliesLink": "Versammlungen",
+    "faqLink": "Häufige Fragen verwalten"
   },
   "JoinPage": {
     "eyebrow": "Mitglied werden",
@@ -390,7 +371,8 @@
       "privacyRequired": "Ohne Einwilligung können wir Ihren Antrag nicht bearbeiten.",
       "botCheck": "Die Sicherheitsprüfung hat nicht geklappt. Bitte warten Sie, bis sie abgeschlossen ist, und senden Sie erneut.",
       "limited": "Von diesem Anschluss wurden gerade viele Formulare gesendet. Bitte versuchen Sie es in einer Stunde erneut.",
-      "submitFailed": "Der Antrag konnte gerade nicht gesendet werden. Ihre Angaben sind gespeichert: Bitte versuchen Sie es gleich noch einmal."
+      "submitFailed": "Der Antrag konnte gerade nicht gesendet werden. Ihre Angaben sind gespeichert: Bitte versuchen Sie es gleich noch einmal.",
+      "emailLanguageInvalid": "Bitte wählen Sie eine Sprache aus der Liste."
     }
   },
   "MemberFee": {
@@ -519,7 +501,6 @@
     "unpaidEmpty": "Alle Beiträge sind bezahlt oder gemeldet.",
     "unpaidYears": "{count} Geschäftsjahre in Folge offen",
     "reminder": "Erinnerung schreiben",
-    "reminderFor": "Erinnerung an {name} schreiben",
     "reminderLanguage": "Sprache der Nachricht",
     "copy": "Text kopieren",
     "copied": "Kopiert",
@@ -528,7 +509,9 @@
       "language": "Deutsch",
       "subject": "Ihr Mitgliedsbeitrag {year} bei der KGK e.V.",
       "body": "Guten Tag {name},\n\nIhr Mitgliedsbeitrag für das Geschäftsjahr {year} ist noch offen: {amount}.\nVerwendungszweck: {reference}\n\nWie Sie zahlen können, steht im Mitgliederbereich unter „Mein Beitrag“. Bitte melden Sie dort auch Ihre Zahlung. Haben Sie schon gezahlt? Dann reicht die Meldung.\n\nViele Grüße\nKGK e.V."
-    }
+    },
+    "emailSent": "Das Mitglied hat eine E-Mail bekommen.",
+    "emailFailed": "Die E-Mail an das Mitglied konnte nicht verschickt werden: Bitte informieren Sie es selbst."
   },
   "BoardMandates": {
     "title": "Ämter und Zugänge",
@@ -675,7 +658,11 @@
     "feeCategories": {
       "student": "Studierende / Azubis",
       "worker": "Berufstätige"
-    }
+    },
+    "actions": "Aktionen",
+    "erase": "Daten löschen",
+    "erasureHint": "Löschung auf Antrag (DSGVO Art. 17): über „Daten löschen“ in der Zeile des Mitglieds.",
+    "erasureLog": "Protokoll der Löschungen"
   },
   "MemberProfile": {
     "title": "Mein Profil",
@@ -692,7 +679,15 @@
     "invalid": "Bitte prüfen Sie die markierten Felder.",
     "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal.",
     "fixedTitle": "E-Mail und Geburtsdatum",
-    "fixedText": "Mit der E-Mail-Adresse melden Sie sich an, und vom Geburtsdatum hängen Regeln der Satzung ab. Ist etwas falsch, schreiben Sie bitte dem Vorstand: Er korrigiert es."
+    "fixedText": "Mit der E-Mail-Adresse melden Sie sich an, und vom Geburtsdatum hängen Regeln der Satzung ab. Ist etwas falsch, schreiben Sie bitte dem Vorstand: Er korrigiert es.",
+    "emailLanguage": "Sprache der E-Mails",
+    "emailLanguageHint": "Einladungen, Beitragserinnerungen und Zahlungsbestätigungen kommen in dieser Sprache.",
+    "emailLanguages": {
+      "all": "Deutsch, Französisch und Englisch",
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    }
   },
   "Emails": {
     "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Vereinsregister VR 30581, Amtsgericht Kaiserslautern. Diese E-Mail wurde automatisch von der Website der KGK versendet.",
@@ -768,6 +763,14 @@
       "agenda": "Tagesordnung",
       "proxy": "Sie können nicht kommen? Dann können Sie ein anderes Mitglied schriftlich bevollmächtigen, für Sie abzustimmen (Satzung § 6.1). Bis einen Tag vorher können Sie beim Vorstand schriftlich eine Ergänzung der Tagesordnung beantragen."
     },
+    "memberErased": {
+      "subject": "Ihre Daten wurden gelöscht",
+      "preview": "Wir haben Ihre Anfrage auf Löschung erledigt.",
+      "greeting": "Guten Tag {firstName},",
+      "text": "Sie haben am {date} die Löschung Ihrer Daten beantragt (Art. 17 DSGVO). Wir haben Ihren Namen, Ihre Anschrift, Ihre Telefonnummer, Ihr Geburtsdatum und Ihre E-Mail-Adresse gelöscht und Ihr Konto auf unserer Website geschlossen. Damit sind Sie kein Mitglied mehr.",
+      "kept": "Ihre Beitragszahlungen bewahren wir ohne Ihren Namen auf, solange das Steuerrecht es verlangt (10 Jahre, § 147 AO).",
+      "last": "Dies ist die letzte E-Mail, die Sie von uns erhalten. Ihre Adresse steht danach nirgends mehr in unserem System."
+    },
     "eventRegistration": {
       "subject": "Ihre Anmeldung: {title}",
       "preview": "Ihre Anmeldung ist bestätigt. Wir freuen uns auf Sie!",
@@ -778,6 +781,29 @@
       "button": "Zur Veranstaltung",
       "cancel": "Sie können doch nicht kommen? Dann sagen Sie uns bitte über das Kontaktformular Bescheid, damit wir den Platz weitergeben können: {contactUrl}",
       "privacy": "Ihren Namen und Ihre E-Mail-Adresse nutzen wir nur für die Organisation dieser Veranstaltung."
+    },
+    "feeReminder": {
+      "subject": "Erinnerung: Mitgliedsbeitrag {year}",
+      "preview": "Fällig bis {date}",
+      "greeting": "Guten Tag {firstName},",
+      "text": "Ihr Mitgliedsbeitrag für das Geschäftsjahr {year} ist noch offen: {amount}, fällig bis zum {date}.",
+      "vote": "Mit bezahltem Beitrag haben Sie Stimmrecht in der Mitgliederversammlung (Satzung § 9).",
+      "button": "Beitrag zahlen",
+      "alreadyPaid": "Schon bezahlt? Dann melden Sie die Zahlung bitte im Mitgliederbereich, damit die Kasse sie zuordnen kann."
+    },
+    "paymentDecided": {
+      "greeting": "Guten Tag {firstName},",
+      "button": "Zu meinem Beitrag",
+      "confirmed": {
+        "subject": "Ihr Mitgliedsbeitrag {year} ist bestätigt",
+        "preview": "Danke für Ihre Zahlung.",
+        "text": "die Kasse hat Ihre Zahlung von {amount} für das Geschäftsjahr {year} erhalten und bestätigt. Vielen Dank!"
+      },
+      "rejected": {
+        "subject": "Ihre Zahlung für {year}: bitte prüfen",
+        "preview": "Die Kasse konnte die Zahlung nicht finden.",
+        "text": "die Kasse konnte Ihre gemeldete Zahlung von {amount} für das Geschäftsjahr {year} nicht finden. Bitte prüfen Sie die Überweisung oder die PayPal-Zahlung und melden Sie sie erneut, oder schreiben Sie dem Vorstand."
+      }
     }
   },
   "PublicMessages": {
@@ -855,7 +881,9 @@
     },
     "disclaimer": "Diese Hinweise dienen der Orientierung. Regeln und Fristen bitte immer bei den offiziellen Stellen prüfen.",
     "mentoringTitle": "Patenschaft anfragen",
-    "mentoringText": "Ein KGK-Mitglied begleitet Sie in den ersten Wochen."
+    "mentoringText": "Ein KGK-Mitglied begleitet Sie in den ersten Wochen.",
+    "faqText": "Noch Fragen?",
+    "faqLink": "Zu den häufigen Fragen"
   },
   "BoardEvents": {
     "title": "Aktivitäten verwalten",
@@ -1156,6 +1184,160 @@
         "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
       }
     }
+  },
+  "MemberErasure": {
+    "title": "Daten eines Mitglieds löschen",
+    "intro": "Auf Antrag der Person (DSGVO Art. 17). Nur der Vorsitzende und der Generalsekretär können das tun; jede Löschung wird protokolliert.",
+    "backToRegister": "Mitgliederregister",
+    "erasedTitle": "Was gelöscht wird",
+    "erased": "Name, E-Mail-Adresse, Telefonnummer, Anschrift und Geburtsdatum, das Konto auf der Website, gesendete und wartende E-Mails an diese Adresse, Nachrichten von dieser Adresse und Anmeldungen als Gast zu Veranstaltungen. Die Person ist danach kein Mitglied mehr und zählt nicht mehr für das Beschlussquorum.",
+    "keptTitle": "Was bleibt",
+    "kept": "Beitragszahlungen und Anwesenheiten ohne Namen, weil das Steuerrecht die Buchhaltung 10 Jahre verlangt (§ 147 AO).",
+    "final": "Das lässt sich nicht rückgängig machen. Antworten Sie der Person innerhalb eines Monats nach ihrem Antrag (Art. 12 Abs. 3 DSGVO): die Website schickt ihr nach der Löschung eine letzte E-Mail.",
+    "requestReceivedOn": "Antrag erhalten am",
+    "requestHint": "Ab diesem Tag läuft die Frist von einem Monat.",
+    "language": "Sprache der letzten E-Mail",
+    "languageHint": "In der Sprache, in der die Person geschrieben hat.",
+    "languages": {
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    },
+    "confirm": "Ja, die Daten von {name} endgültig löschen",
+    "unconfirmed": "Bitte bestätigen Sie die Löschung.",
+    "submit": "Daten löschen",
+    "erasing": "Wird gelöscht …",
+    "result": {
+      "erased": "Die Daten wurden gelöscht und im Protokoll vermerkt. Die Person hat eine letzte E-Mail bekommen.",
+      "unsent": "Die E-Mail konnte nicht gesendet werden: bitte schreiben Sie selbst an {email}. Diese Adresse wird nirgends mehr gespeichert.",
+      "accountLeft": "Das Konto auf der Website konnte nicht gelöscht werden: bitte melden Sie das dem technischen Team.",
+      "not_found": "Dieses Mitglied gibt es nicht.",
+      "already": "Die Daten dieses Mitglieds wurden schon gelöscht.",
+      "board_member": "Diese Person hat ein Amt im Vorstand. Beenden Sie zuerst das Amt unter „Ämter und Zugänge“.",
+      "bad_date": "Das Datum des Antrags darf nicht in der Zukunft liegen.",
+      "invalid": "Bitte prüfen Sie das Datum und die Sprache.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    },
+    "log": {
+      "title": "Protokoll der Löschungen",
+      "intro": "Wann, auf welchen Antrag und von wem gelöscht wurde. Wer gelöscht wurde, steht hier nicht.",
+      "none": "Noch keine Löschung.",
+      "requestReceivedOn": "Antrag erhalten",
+      "erasedAt": "Gelöscht am",
+      "erasedBy": "Gelöscht von",
+      "unknown": "Nicht mehr bekannt"
+    },
+    "toMandates": "Zu den Ämtern"
+  },
+  "GuestSignUp": {
+    "title": "Als Gast anmelden",
+    "intro": "Ohne Konto: Name und E-Mail-Adresse genügen. Sie bekommen eine Bestätigung per E-Mail.",
+    "required": "Felder mit * sind Pflichtfelder.",
+    "name": "Vor- und Nachname",
+    "email": "E-Mail",
+    "consent": "Ich bin einverstanden, dass die KGK meinen Namen und meine E-Mail-Adresse für die Organisation dieser Veranstaltung speichert (DSGVO). *",
+    "submit": "Anmelden",
+    "sending": "Wird gesendet …",
+    "done": "Danke! Sie sind angemeldet. Die Bestätigung kommt per E-Mail.",
+    "another": "Weitere Person anmelden",
+    "full": "Leider ist die Veranstaltung inzwischen ausgebucht.",
+    "closed": "Für diese Veranstaltung ist keine Anmeldung mehr möglich.",
+    "botCheck": "Die Sicherheitsprüfung hat nicht geklappt. Bitte warten Sie, bis sie abgeschlossen ist, und senden Sie erneut.",
+    "limited": "Von diesem Anschluss wurden gerade viele Anmeldungen gesendet. Bitte versuchen Sie es in einer Stunde erneut.",
+    "failed": "Die Anmeldung konnte nicht gesendet werden. Bitte versuchen Sie es in einem Moment erneut.",
+    "errors": {
+      "eventUnknown": "Diese Veranstaltung gibt es nicht (mehr).",
+      "nameRequired": "Bitte geben Sie Ihren Namen an.",
+      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+      "consentRequired": "Ohne Ihre Einwilligung können wir die Anmeldung nicht speichern.",
+      "tooLong": "Dieser Text ist zu lang.",
+      "nameLink": "Bitte geben Sie nur Ihren Namen an, ohne Internetadresse."
+    }
+  },
+  "FaqPage": {
+    "eyebrow": "Fragen und Antworten",
+    "title": "Häufige Fragen",
+    "lead": "Antworten zu Mitgliedschaft, Beitrag, Aktivitäten und dem Ankommen in Kaiserslautern.",
+    "searchLabel": "Fragen durchsuchen",
+    "searchPlaceholder": "Frage oder Stichwort …",
+    "results": "{count, plural, =0 {Keine Treffer} one {# Frage} other {# Fragen}} für „{query}“",
+    "clear": "Suche löschen",
+    "noResults": "Keine Frage passt zu Ihrer Suche. Schreiben Sie uns gern.",
+    "empty": "Hier stehen bald die häufigsten Fragen.",
+    "topics": {
+      "membership": "Mitgliedschaft",
+      "fees": "Beitrag und Zahlung",
+      "activities": "Aktivitäten",
+      "newcomers": "Neu in Kaiserslautern",
+      "other": "Sonstiges"
+    },
+    "askTitle": "Ihre Frage ist nicht dabei?",
+    "askText": "Schreiben Sie dem Vorstand, wir antworten Ihnen.",
+    "askButton": "Frage stellen",
+    "onlyGerman": "Nur auf Deutsch"
+  },
+  "BoardFaq": {
+    "title": "Häufige Fragen",
+    "back": "Vorstandsbereich",
+    "intro": "Fragen und Antworten der öffentlichen Seite „Häufige Fragen“. Nur veröffentlichte Fragen sind sichtbar.",
+    "new": "Neue Frage",
+    "viewPage": "Seite ansehen",
+    "edit": "Frage bearbeiten",
+    "notFound": "Diese Frage gibt es nicht mehr.",
+    "none": "Noch keine Fragen.",
+    "published": "Veröffentlicht",
+    "hidden": "Verborgen",
+    "columns": {
+      "question": "Frage",
+      "topic": "Thema",
+      "position": "Reihenfolge",
+      "translations": "Übersetzung",
+      "status": "Status"
+    },
+    "fields": {
+      "topic": "Thema",
+      "position": "Reihenfolge",
+      "published": "Auf der Seite zeigen",
+      "question_de": "Frage auf Deutsch",
+      "question_fr": "Frage auf Französisch",
+      "question_en": "Frage auf Englisch",
+      "answer_de": "Antwort auf Deutsch",
+      "answer_fr": "Antwort auf Französisch",
+      "answer_en": "Antwort auf Englisch"
+    },
+    "hints": {
+      "position": "Kleinere Zahlen stehen weiter oben (0 bis 9999).",
+      "languages": "Fehlt eine Übersetzung, sehen Besucher den deutschen Text."
+    },
+    "languages": {
+      "de": "Deutsch",
+      "fr": "Französisch",
+      "en": "Englisch"
+    },
+    "errors": {
+      "required": "Bitte ausfüllen.",
+      "tooLong": "Dieser Text ist zu lang.",
+      "position": "Bitte eine Zahl von 0 bis 9999.",
+      "choice": "Bitte wählen Sie aus der Liste."
+    },
+    "result": {
+      "saved": "Gespeichert.",
+      "invalid": "Bitte prüfen Sie die markierten Felder.",
+      "forbidden": "Sie dürfen diese Frage nicht ändern, oder es gibt sie nicht mehr.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    },
+    "saving": "Wird gespeichert …",
+    "save": "Speichern",
+    "delete": {
+      "title": "Frage löschen",
+      "confirm": "Ja, diese Frage endgültig löschen",
+      "button": "Löschen",
+      "unconfirmed": "Bitte bestätigen Sie das Löschen.",
+      "refused": "Sie dürfen diese Frage nicht löschen, oder es gibt sie nicht mehr.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    },
+    "translated": "Vollständig",
+    "missing": "{language} fehlt"
   },
   "DonationsPage": {
     "eyebrow": "Unterstützen",
