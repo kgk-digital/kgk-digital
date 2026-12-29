@@ -76,7 +76,9 @@ export default async function PrivacyPage() {
           Für den Mitgliedsantrag erheben wir Vorname, Nachname, E-Mail-Adresse, Geburtsdatum, Anschrift, freiwillig
           die Telefonnummer, die Beitragsgruppe sowie Ihre Angaben zu den Aufnahmebedingungen (Satzung § 3). Diese
           Daten benötigen wir für die Entscheidung über die Aufnahme und für die Mitgliederverwaltung: Beiträge,
-          Einladungen zu Versammlungen und Stimmrecht.
+          Einladungen zu Versammlungen und Stimmrecht. Außerdem speichern wir die Sprache, in der Sie den Antrag
+          gestellt haben, damit unsere E-Mails Sie in dieser Sprache erreichen. Sie können sie unter „Mein Profil“
+          ändern.
         </p>
         <p>Mitglied werden können bei uns nur volljährige Personen (ab 18 Jahren).</p>
         <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Mitgliedschaft im Verein nach der Satzung).</p>

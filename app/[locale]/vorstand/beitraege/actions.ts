@@ -42,8 +42,9 @@ export async function decideFeePayment(_previous: DecideState, formData: FormDat
   }
 }
 
-// The member learns the decision by e-mail (card #47), in German, French and
-// English. The decision is saved already: a problem here is only reported.
+// The member learns the decision by e-mail (card #47), in their language when
+// it is known (card #125), otherwise in German, French and English.
+// The decision is saved already: a problem here is only reported.
 async function tellMember(paymentId: string, confirmed: boolean): Promise<boolean> {
   try {
     const recipient = await paymentRecipient(paymentId);
@@ -52,9 +53,10 @@ async function tellMember(paymentId: string, confirmed: boolean): Promise<boolea
       {
         template: "payment-decided",
         to: recipient.email,
-        locale: "de",
+        locale: recipient.locale ?? "de",
         data: {
           firstName: recipient.firstName,
+          languageKnown: recipient.locale !== null,
           confirmed,
           fiscalYear: recipient.fiscalYear,
           amount: recipient.amount,
