@@ -166,31 +166,6 @@
     "noLimit": "No sign-up needed, just come along.",
     "memberSignUp": "Sign up as a member"
   },
-  "GuestSignUp": {
-    "title": "Sign up as a guest",
-    "intro": "No account needed: your name and email address are enough. You will get a confirmation by email.",
-    "required": "Fields marked * are required.",
-    "name": "First and last name",
-    "email": "Email",
-    "consent": "I agree that KGK stores my name and email address to organise this event (GDPR). *",
-    "submit": "Sign up",
-    "sending": "Sending …",
-    "done": "Thank you! You are signed up. The confirmation is on its way by email.",
-    "another": "Sign up another person",
-    "full": "Sorry, the event is now full.",
-    "closed": "Signing up for this event is no longer possible.",
-    "botCheck": "The security check did not work. Please wait until it has finished and send again.",
-    "limited": "Many sign-ups have just been sent from this connection. Please try again in an hour.",
-    "failed": "The sign-up could not be sent. Please try again in a moment.",
-    "errors": {
-      "eventUnknown": "This event does not exist (any more).",
-      "nameRequired": "Please enter your name.",
-      "emailInvalid": "Please enter a valid email address.",
-      "consentRequired": "Without your consent we cannot save the sign-up.",
-      "tooLong": "This text is too long.",
-      "nameLink": "Please enter only your name, without a web address."
-    }
-  },
   "SignIn": {
     "title": "Sign in",
     "intro": "For members: enter your email address. We send you a sign-in link, no password needed.",
@@ -249,12 +224,12 @@
       "title": "My next activities",
       "none": "You have not signed up for any activity."
     },
-    "cardLink": "Member card",
     "group": {
       "title": "Members' group",
       "text": "News and arrangements between members happen in our WhatsApp group. The link is for members only: please do not share it.",
       "button": "Join the WhatsApp group (opens WhatsApp)"
-    }
+    },
+    "cardLink": "Member card"
   },
   "TwoFactor": {
     "title": "Two-factor sign-in",
@@ -783,6 +758,14 @@
       "agenda": "Agenda",
       "proxy": "You cannot come? Then you can authorise another member in writing to vote for you (statutes § 6.1). Until one day before, you can ask the board in writing to add a point to the agenda."
     },
+    "memberErased": {
+      "subject": "Your data has been erased",
+      "preview": "We have dealt with your erasure request.",
+      "greeting": "Hello {firstName},",
+      "text": "On {date} you asked us to erase your data (Art. 17 GDPR). We have erased your name, address, phone number, date of birth and e-mail address, and closed your account on our website. You are therefore no longer a member.",
+      "kept": "We keep your fee payments without your name for as long as tax law requires (10 years, § 147 AO).",
+      "last": "This is the last e-mail you receive from us. Afterwards, your address is nowhere in our system any more."
+    },
     "eventRegistration": {
       "subject": "Your registration: {title}",
       "preview": "Your registration is confirmed. We look forward to seeing you!",
@@ -793,14 +776,6 @@
       "button": "View the event",
       "cancel": "Can't come after all? Please let us know through the contact form, so we can give your place to someone else: {contactUrl}",
       "privacy": "We only use your name and email address to organise this event."
-    },
-    "memberErased": {
-      "subject": "Your data has been erased",
-      "preview": "We have dealt with your erasure request.",
-      "greeting": "Hello {firstName},",
-      "text": "On {date} you asked us to erase your data (Art. 17 GDPR). We have erased your name, address, phone number, date of birth and e-mail address, and closed your account on our website. You are therefore no longer a member.",
-      "kept": "We keep your fee payments without your name for as long as tax law requires (10 years, § 147 AO).",
-      "last": "This is the last e-mail you receive from us. Afterwards, your address is nowhere in our system any more."
     },
     "feeReminder": {
       "subject": "Reminder: membership fee {year}",
@@ -1205,50 +1180,6 @@
       }
     }
   },
-  "MemberCard": {
-    "title": "Member card",
-    "back": "My area",
-    "intro": "Your card for the current fiscal year. The QR code shows whether the membership is valid.",
-    "loading": "Loading …",
-    "none": "Active members (fee paid for this fiscal year) and honorary members get a card.",
-    "toFee": "To My fee",
-    "name": "Name",
-    "validFor": "Valid for",
-    "fiscalYear": "Fiscal year {year}",
-    "number": "Member number",
-    "kind": "Membership",
-    "kinds": {
-      "active": "Ordinary member",
-      "honorary": "Honorary member"
-    },
-    "qrLabel": "QR code to check the card",
-    "scanHint": "To check it, scan the QR code: the page only shows whether the card is valid, and the first name.",
-    "print": "Print or save as PDF",
-    "printHint": "In the print window you can choose “Save as PDF” and keep the file on your phone.",
-    "renew": {
-      "title": "Card lost?",
-      "text": "Create a new card: the old QR code is invalid at once.",
-      "confirm": "Yes, create a new card",
-      "unconfirmed": "Please confirm.",
-      "button": "Create a new card",
-      "done": "New card created. The old one is invalid.",
-      "error": "That did not work. Please try again later."
-    }
-  },
-  "CardCheck": {
-    "title": "Member card check",
-    "loading": "Checking …",
-    "error": "The check is not possible right now. Please try again later.",
-    "valid": {
-      "title": "Valid membership {year}",
-      "text": "Card of {firstName}: member of KGK e.V. in the current fiscal year."
-    },
-    "invalid": {
-      "title": "No valid card",
-      "text": "This card is not valid for the current fiscal year, or it has been replaced by a new one."
-    },
-    "privacy": "This page only shows whether the card is valid, and the first name. It gives no other data about the person."
-  },
   "MemberErasure": {
     "title": "Erase a member’s data",
     "intro": "At the person’s request (GDPR Art. 17). Only the chair and the secretary general can do it; every erasure is logged.",
@@ -1292,6 +1223,31 @@
       "unknown": "No longer known"
     },
     "toMandates": "To the mandates"
+  },
+  "GuestSignUp": {
+    "title": "Sign up as a guest",
+    "intro": "No account needed: your name and email address are enough. You will get a confirmation by email.",
+    "required": "Fields marked * are required.",
+    "name": "First and last name",
+    "email": "Email",
+    "consent": "I agree that KGK stores my name and email address to organise this event (GDPR). *",
+    "submit": "Sign up",
+    "sending": "Sending …",
+    "done": "Thank you! You are signed up. The confirmation is on its way by email.",
+    "another": "Sign up another person",
+    "full": "Sorry, the event is now full.",
+    "closed": "Signing up for this event is no longer possible.",
+    "botCheck": "The security check did not work. Please wait until it has finished and send again.",
+    "limited": "Many sign-ups have just been sent from this connection. Please try again in an hour.",
+    "failed": "The sign-up could not be sent. Please try again in a moment.",
+    "errors": {
+      "eventUnknown": "This event does not exist (any more).",
+      "nameRequired": "Please enter your name.",
+      "emailInvalid": "Please enter a valid email address.",
+      "consentRequired": "Without your consent we cannot save the sign-up.",
+      "tooLong": "This text is too long.",
+      "nameLink": "Please enter only your name, without a web address."
+    }
   },
   "FaqPage": {
     "eyebrow": "Questions and answers",
@@ -1377,5 +1333,49 @@
     },
     "translated": "Complete",
     "missing": "{language} missing"
+  },
+  "MemberCard": {
+    "title": "Member card",
+    "back": "My area",
+    "intro": "Your card for the current fiscal year. The QR code shows whether the membership is valid.",
+    "loading": "Loading …",
+    "none": "Active members (fee paid for this fiscal year) and honorary members get a card.",
+    "toFee": "To My fee",
+    "name": "Name",
+    "validFor": "Valid for",
+    "fiscalYear": "Fiscal year {year}",
+    "number": "Member number",
+    "kind": "Membership",
+    "kinds": {
+      "active": "Ordinary member",
+      "honorary": "Honorary member"
+    },
+    "qrLabel": "QR code to check the card",
+    "scanHint": "To check it, scan the QR code: the page only shows whether the card is valid, and the first name.",
+    "print": "Print or save as PDF",
+    "printHint": "In the print window you can choose “Save as PDF” and keep the file on your phone.",
+    "renew": {
+      "title": "Card lost?",
+      "text": "Create a new card: the old QR code is invalid at once.",
+      "confirm": "Yes, create a new card",
+      "unconfirmed": "Please confirm.",
+      "button": "Create a new card",
+      "done": "New card created. The old one is invalid.",
+      "error": "That did not work. Please try again later."
+    }
+  },
+  "CardCheck": {
+    "title": "Member card check",
+    "loading": "Checking …",
+    "error": "The check is not possible right now. Please try again later.",
+    "valid": {
+      "title": "Valid membership {year}",
+      "text": "Card of {firstName}: member of KGK e.V. in the current fiscal year."
+    },
+    "invalid": {
+      "title": "No valid card",
+      "text": "This card is not valid for the current fiscal year, or it has been replaced by a new one."
+    },
+    "privacy": "This page only shows whether the card is valid, and the first name. It gives no other data about the person."
   }
 }

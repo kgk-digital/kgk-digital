@@ -166,31 +166,6 @@
     "noLimit": "Sans inscription, venez simplement.",
     "memberSignUp": "S’inscrire en tant que membre"
   },
-  "GuestSignUp": {
-    "title": "S'inscrire comme invité",
-    "intro": "Sans compte : votre nom et votre adresse e-mail suffisent. Vous recevrez une confirmation par e-mail.",
-    "required": "Les champs marqués * sont obligatoires.",
-    "name": "Prénom et nom",
-    "email": "E-mail",
-    "consent": "J'accepte que la KGK enregistre mon nom et mon adresse e-mail pour organiser cette activité (DSGVO). *",
-    "submit": "S'inscrire",
-    "sending": "Envoi…",
-    "done": "Merci ! Vous êtes inscrit. La confirmation arrive par e-mail.",
-    "another": "Inscrire une autre personne",
-    "full": "Désolé, l'activité est maintenant complète.",
-    "closed": "L'inscription à cette activité n'est plus possible.",
-    "botCheck": "La vérification de sécurité n'a pas abouti. Veuillez attendre qu'elle soit terminée, puis envoyer à nouveau.",
-    "limited": "Beaucoup d'inscriptions viennent d'être envoyées depuis cette connexion. Veuillez réessayer dans une heure.",
-    "failed": "L'inscription n'a pas pu être envoyée. Veuillez réessayer dans un instant.",
-    "errors": {
-      "eventUnknown": "Cette activité n'existe pas (ou plus).",
-      "nameRequired": "Veuillez indiquer votre nom.",
-      "emailInvalid": "Veuillez indiquer une adresse e-mail valide.",
-      "consentRequired": "Sans votre accord, nous ne pouvons pas enregistrer l'inscription.",
-      "tooLong": "Ce texte est trop long.",
-      "nameLink": "Indiquez seulement votre nom, sans adresse internet."
-    }
-  },
   "SignIn": {
     "title": "Se connecter",
     "intro": "Pour les membres : saisissez votre adresse e-mail. Nous vous envoyons un lien de connexion, sans mot de passe.",
@@ -249,12 +224,12 @@
       "title": "Mes prochaines activités",
       "none": "Vous n’êtes inscrit(e) à aucune activité."
     },
-    "cardLink": "Carte de membre",
     "group": {
       "title": "Groupe des membres",
       "text": "Les nouvelles et l’organisation entre membres se font dans notre groupe WhatsApp. Le lien est réservé aux membres : merci de ne pas le partager.",
       "button": "Rejoindre le groupe WhatsApp (ouvre WhatsApp)"
-    }
+    },
+    "cardLink": "Carte de membre"
   },
   "TwoFactor": {
     "title": "Double authentification",
@@ -783,6 +758,14 @@
       "agenda": "Ordre du jour",
       "proxy": "Vous ne pouvez pas venir ? Vous pouvez donner une procuration écrite à un autre membre pour qu'il vote à votre place (statuts § 6.1). Jusqu'à la veille, vous pouvez demander par écrit au bureau un ajout à l'ordre du jour."
     },
+    "memberErased": {
+      "subject": "Vos données ont été effacées",
+      "preview": "Nous avons traité votre demande d’effacement.",
+      "greeting": "Bonjour {firstName},",
+      "text": "Le {date}, vous avez demandé l’effacement de vos données (art. 17 RGPD). Nous avons effacé votre nom, votre adresse, votre numéro de téléphone, votre date de naissance et votre adresse e-mail, et fermé votre compte sur notre site. Vous n’êtes donc plus membre.",
+      "kept": "Nous gardons vos paiements de cotisation sans votre nom, aussi longtemps que le droit fiscal l’exige (10 ans, § 147 AO).",
+      "last": "Ceci est le dernier e-mail que vous recevez de notre part. Votre adresse ne figure ensuite plus nulle part dans notre système."
+    },
     "eventRegistration": {
       "subject": "Votre inscription : {title}",
       "preview": "Votre inscription est confirmée. Au plaisir de vous voir !",
@@ -793,14 +776,6 @@
       "button": "Voir l'activité",
       "cancel": "Vous ne pouvez finalement pas venir ? Merci de nous prévenir par le formulaire de contact, pour que nous puissions donner la place à quelqu'un d'autre : {contactUrl}",
       "privacy": "Nous utilisons votre nom et votre adresse e-mail uniquement pour organiser cette activité."
-    },
-    "memberErased": {
-      "subject": "Vos données ont été effacées",
-      "preview": "Nous avons traité votre demande d’effacement.",
-      "greeting": "Bonjour {firstName},",
-      "text": "Le {date}, vous avez demandé l’effacement de vos données (art. 17 RGPD). Nous avons effacé votre nom, votre adresse, votre numéro de téléphone, votre date de naissance et votre adresse e-mail, et fermé votre compte sur notre site. Vous n’êtes donc plus membre.",
-      "kept": "Nous gardons vos paiements de cotisation sans votre nom, aussi longtemps que le droit fiscal l’exige (10 ans, § 147 AO).",
-      "last": "Ceci est le dernier e-mail que vous recevez de notre part. Votre adresse ne figure ensuite plus nulle part dans notre système."
     },
     "feeReminder": {
       "subject": "Rappel : cotisation {year}",
@@ -1205,50 +1180,6 @@
       }
     }
   },
-  "MemberCard": {
-    "title": "Carte de membre",
-    "back": "Mon espace",
-    "intro": "Votre carte pour l’exercice en cours. Le QR code indique si l’adhésion est valable.",
-    "loading": "Chargement …",
-    "none": "Une carte est remise aux membres actifs (cotisation de cet exercice payée) et aux membres d’honneur.",
-    "toFee": "Vers Ma cotisation",
-    "name": "Nom",
-    "validFor": "Valable pour",
-    "fiscalYear": "Exercice {year}",
-    "number": "Numéro de membre",
-    "kind": "Adhésion",
-    "kinds": {
-      "active": "Membre ordinaire",
-      "honorary": "Membre d’honneur"
-    },
-    "qrLabel": "QR code pour vérifier la carte",
-    "scanHint": "Pour vérifier, scannez le QR code : la page indique seulement si la carte est valable, et le prénom.",
-    "print": "Imprimer ou enregistrer en PDF",
-    "printHint": "Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » pour garder le fichier sur votre téléphone.",
-    "renew": {
-      "title": "Carte perdue ?",
-      "text": "Créez une nouvelle carte : l’ancien QR code n’est alors plus valable.",
-      "confirm": "Oui, créer une nouvelle carte",
-      "unconfirmed": "Veuillez confirmer.",
-      "button": "Créer une nouvelle carte",
-      "done": "Nouvelle carte créée. L’ancienne n’est plus valable.",
-      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
-    }
-  },
-  "CardCheck": {
-    "title": "Vérification de la carte de membre",
-    "loading": "Vérification …",
-    "error": "La vérification n’est pas possible pour le moment. Veuillez réessayer plus tard.",
-    "valid": {
-      "title": "Adhésion valable {year}",
-      "text": "Carte de {firstName} : membre de la KGK e.V. pour l’exercice en cours."
-    },
-    "invalid": {
-      "title": "Carte non valable",
-      "text": "Cette carte n’est pas valable pour l’exercice en cours, ou elle a été remplacée par une nouvelle."
-    },
-    "privacy": "Cette page indique seulement si la carte est valable, et le prénom. Elle ne donne aucune autre donnée sur la personne."
-  },
   "MemberErasure": {
     "title": "Effacer les données d’un membre",
     "intro": "À la demande de la personne (RGPD art. 17). Seuls le président et le secrétaire général peuvent le faire ; chaque effacement est consigné.",
@@ -1292,6 +1223,31 @@
       "unknown": "Plus connu"
     },
     "toMandates": "Vers les mandats"
+  },
+  "GuestSignUp": {
+    "title": "S'inscrire comme invité",
+    "intro": "Sans compte : votre nom et votre adresse e-mail suffisent. Vous recevrez une confirmation par e-mail.",
+    "required": "Les champs marqués * sont obligatoires.",
+    "name": "Prénom et nom",
+    "email": "E-mail",
+    "consent": "J'accepte que la KGK enregistre mon nom et mon adresse e-mail pour organiser cette activité (DSGVO). *",
+    "submit": "S'inscrire",
+    "sending": "Envoi…",
+    "done": "Merci ! Vous êtes inscrit. La confirmation arrive par e-mail.",
+    "another": "Inscrire une autre personne",
+    "full": "Désolé, l'activité est maintenant complète.",
+    "closed": "L'inscription à cette activité n'est plus possible.",
+    "botCheck": "La vérification de sécurité n'a pas abouti. Veuillez attendre qu'elle soit terminée, puis envoyer à nouveau.",
+    "limited": "Beaucoup d'inscriptions viennent d'être envoyées depuis cette connexion. Veuillez réessayer dans une heure.",
+    "failed": "L'inscription n'a pas pu être envoyée. Veuillez réessayer dans un instant.",
+    "errors": {
+      "eventUnknown": "Cette activité n'existe pas (ou plus).",
+      "nameRequired": "Veuillez indiquer votre nom.",
+      "emailInvalid": "Veuillez indiquer une adresse e-mail valide.",
+      "consentRequired": "Sans votre accord, nous ne pouvons pas enregistrer l'inscription.",
+      "tooLong": "Ce texte est trop long.",
+      "nameLink": "Indiquez seulement votre nom, sans adresse internet."
+    }
   },
   "FaqPage": {
     "eyebrow": "Questions et réponses",
@@ -1377,5 +1333,49 @@
     },
     "translated": "Complète",
     "missing": "{language} manquant"
+  },
+  "MemberCard": {
+    "title": "Carte de membre",
+    "back": "Mon espace",
+    "intro": "Votre carte pour l’exercice en cours. Le QR code indique si l’adhésion est valable.",
+    "loading": "Chargement …",
+    "none": "Une carte est remise aux membres actifs (cotisation de cet exercice payée) et aux membres d’honneur.",
+    "toFee": "Vers Ma cotisation",
+    "name": "Nom",
+    "validFor": "Valable pour",
+    "fiscalYear": "Exercice {year}",
+    "number": "Numéro de membre",
+    "kind": "Adhésion",
+    "kinds": {
+      "active": "Membre ordinaire",
+      "honorary": "Membre d’honneur"
+    },
+    "qrLabel": "QR code pour vérifier la carte",
+    "scanHint": "Pour vérifier, scannez le QR code : la page indique seulement si la carte est valable, et le prénom.",
+    "print": "Imprimer ou enregistrer en PDF",
+    "printHint": "Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » pour garder le fichier sur votre téléphone.",
+    "renew": {
+      "title": "Carte perdue ?",
+      "text": "Créez une nouvelle carte : l’ancien QR code n’est alors plus valable.",
+      "confirm": "Oui, créer une nouvelle carte",
+      "unconfirmed": "Veuillez confirmer.",
+      "button": "Créer une nouvelle carte",
+      "done": "Nouvelle carte créée. L’ancienne n’est plus valable.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    }
+  },
+  "CardCheck": {
+    "title": "Vérification de la carte de membre",
+    "loading": "Vérification …",
+    "error": "La vérification n’est pas possible pour le moment. Veuillez réessayer plus tard.",
+    "valid": {
+      "title": "Adhésion valable {year}",
+      "text": "Carte de {firstName} : membre de la KGK e.V. pour l’exercice en cours."
+    },
+    "invalid": {
+      "title": "Carte non valable",
+      "text": "Cette carte n’est pas valable pour l’exercice en cours, ou elle a été remplacée par une nouvelle."
+    },
+    "privacy": "Cette page indique seulement si la carte est valable, et le prénom. Elle ne donne aucune autre donnée sur la personne."
   }
 }
