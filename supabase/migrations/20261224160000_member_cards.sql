@@ -110,3 +110,29 @@ end;
 $$;
 revoke execute on function public.check_member_card(text) from public;
 grant execute on function public.check_member_card(text) to anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Erasure of a member
+-- ---------------------------------------------------------------------------
+-- Erasure on request (card #124): the card goes with the member data. It is
+-- invalid anyway once the person is no member, but the token would stay.
+-- A trigger on the marker of anonymise_member(), so each feature cleans its
+-- own data and the function itself stays as it is.
+create or replace function public.erase_member_card()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  delete from public.member_cards where member_id = new.id;
+  return null;
+end;
+$$;
+revoke execute on function public.erase_member_card() from public, anon, authenticated;
+
+create trigger members_erase_card
+  after update of anonymised_at on public.members
+  for each row
+  when (old.anonymised_at is null and new.anonymised_at is not null)
+  execute function public.erase_member_card();
