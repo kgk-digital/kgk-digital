@@ -13,6 +13,8 @@ technical ones need access to GitHub, Vercel or Supabase (see
    waits for the CI of `main`, applies the new migrations to the production
    database, then asks Vercel to deploy the site. Database first: code that needs
    a new column never goes live before the column exists.
+   If another pull request was merged while the workflow ran, it skips the site:
+   the run of that merge applies its migrations and deploys both.
 
 A migration that is already in `main` is never renamed or changed; a correction
 is a new migration. Migrations must also work with the code that is still live

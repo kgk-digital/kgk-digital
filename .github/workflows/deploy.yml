@@ -82,11 +82,29 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: npx supabase db push --remote="$DATABASE_URL" --yes
 
+      # The deploy hook always builds the newest commit of main. If main moved
+      # while this job ran, that commit may need migrations not applied here:
+      # skip, the run of its own CI deploys it after its migrations.
+      - name: Is main still this commit?
+        id: current
+        if: steps.setup.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKED: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          main=$(gh api "repos/${{ github.repository }}/commits/main" --jq .sha)
+          if [ "$main" = "$CHECKED" ]; then
+            echo "same=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::main moved to ${main:0:7} during this run: site not deployed, the next run deploys it."
+            echo "same=false" >> "$GITHUB_OUTPUT"
+          fi
+
       # Vercel builds the site of main only when asked here (automatic
       # deployments of main are turned off in vercel.json once this runs).
       # Without the hook, Vercel keeps deploying main by itself.
       - name: Deploy the site
-        if: steps.setup.outputs.ready == 'true'
+        if: steps.setup.outputs.ready == 'true' && steps.current.outputs.same == 'true'
         env:
           VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
