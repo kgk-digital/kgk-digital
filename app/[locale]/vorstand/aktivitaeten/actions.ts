@@ -5,7 +5,7 @@ import { hasLocale } from "next-intl";
 import { z } from "zod";
 import { redirect } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { canManageEvents, deleteEvent, saveEvent } from "@/lib/events/board";
+import { canManageEvents, deleteEvent, removeGuest, saveEvent } from "@/lib/events/board";
 import { EVENTS_TAG } from "@/lib/events/public";
 import { eventTextFields, parseEvent, type EventErrors, type EventValues } from "@/services/events/eventForm";
 
@@ -72,4 +72,24 @@ export async function deleteEventAction(_previous: DeleteState, formData: FormDa
   }
   updateTag(EVENTS_TAG);
   return redirect({ href: "/vorstand/aktivitaeten", locale: formLocale(formData) });
+}
+
+export type RemoveGuestState = { status: "idle" | "removed" | "refused" | "error" };
+
+// The board removes a guest's registration (card #72): the guest withdrew the
+// consent or cannot come. The place becomes free on the public page at once.
+export async function removeGuestAction(_previous: RemoveGuestState, formData: FormData): Promise<RemoveGuestState> {
+  const id = z.uuid().safeParse(formData.get("registrationId"));
+  if (!id.success) return { status: "error" };
+
+  try {
+    const result = await removeGuest(id.data);
+    if (result !== "removed") return { status: "refused" };
+  } catch (error) {
+    log("guest not removed", error);
+    return { status: "error" };
+  }
+  updateTag(EVENTS_TAG);
+  refresh();
+  return { status: "removed" };
 }
