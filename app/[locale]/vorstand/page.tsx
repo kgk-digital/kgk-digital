@@ -53,6 +53,7 @@ async function BoardDashboard({ locale }: { locale: string }) {
     { href: "/vorstand/beitraege", label: t("feesLink"), show: managesFees },
     { href: "/vorstand/einstellungen", label: t("settingsLink"), show: managesFees },
     { href: "/vorstand/aktivitaeten", label: t("eventsLink"), show: managesEvents },
+    { href: "/vorstand/ehrenamt", label: t("volunteeringLink"), show: managesEvents },
     { href: "/vorstand/aemter", label: t("mandatesLink"), show: managesAccess },
     { href: "/vorstand/faq", label: t("faqLink"), show: editsFaq },
   ].filter((tool) => tool.show);

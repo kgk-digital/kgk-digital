@@ -90,6 +90,14 @@ async function MemberContent({ locale }: { locale: string }) {
                   </Link>
                 </li>
               )}
+              {/* Card #129: volunteering, for admitted members (like the activities). */}
+              {situation.status !== "pending" && situation.status !== "rejected" && (
+                <li>
+                  <Link href="/mitglied/ehrenamt" className={buttonClasses()}>
+                    {t("volunteeringLink")}
+                  </Link>
+                </li>
+              )}
             </>
           )}
           {board.data === true && (
