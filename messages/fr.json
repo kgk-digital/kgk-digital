@@ -92,7 +92,8 @@
     "writeToUs": "Écrivez-nous",
     "legalLabel": "Informations légales",
     "imprint": "Mentions légales",
-    "privacy": "Confidentialité"
+    "privacy": "Confidentialité",
+    "faq": "Questions fréquentes"
   },
   "Categories": {
     "sport": "Sport",
@@ -119,8 +120,7 @@
       "cooperation": "Ouverte aux coopérations"
     },
     "board": {
-      "title": "Le bureau 2026–2028",
-      "note": "Répartition des missions à confirmer par le bureau."
+      "title": "Le bureau 2026-2027"
     },
     "projects": {
       "title": "Nos projets 2026–2028"
@@ -248,6 +248,11 @@
     "events": {
       "title": "Mes prochaines activités",
       "none": "Vous n’êtes inscrit(e) à aucune activité."
+    },
+    "group": {
+      "title": "Groupe des membres",
+      "text": "Les nouvelles et l’organisation entre membres se font dans notre groupe WhatsApp. Le lien est réservé aux membres : merci de ne pas le partager.",
+      "button": "Rejoindre le groupe WhatsApp (ouvre WhatsApp)"
     }
   },
   "TwoFactor": {
@@ -309,7 +314,8 @@
     },
     "eventsLink": "Gérer les activités",
     "applicationsLink": "Demandes d’adhésion",
-    "assembliesLink": "Assemblées"
+    "assembliesLink": "Assemblées",
+    "faqLink": "Gérer les questions fréquentes"
   },
   "JoinPage": {
     "eyebrow": "Adhérer",
@@ -389,7 +395,8 @@
       "privacyRequired": "Sans votre accord, nous ne pouvons pas traiter votre demande.",
       "botCheck": "La vérification de sécurité n’a pas abouti. Veuillez attendre qu’elle se termine, puis envoyer à nouveau.",
       "limited": "Beaucoup de formulaires ont été envoyés depuis cette connexion. Veuillez réessayer dans une heure.",
-      "submitFailed": "La demande n'a pas pu être envoyée pour le moment. Vos informations sont conservées : réessayez dans un instant."
+      "submitFailed": "La demande n'a pas pu être envoyée pour le moment. Vos informations sont conservées : réessayez dans un instant.",
+      "emailLanguageInvalid": "Veuillez choisir une langue de la liste."
     }
   },
   "MemberFee": {
@@ -526,7 +533,9 @@
       "language": "Français",
       "subject": "Votre cotisation {year} à la KGK e.V.",
       "body": "Bonjour {name},\n\nvotre cotisation pour l'exercice {year} n'est pas encore réglée : {amount}.\nMotif du virement : {reference}\n\nLes moyens de paiement sont indiqués dans l'espace membre, page « Ma cotisation ». Merci d'y signaler aussi votre paiement. Vous avez déjà payé ? Il suffit alors de le signaler.\n\nBien cordialement,\nKGK e.V."
-    }
+    },
+    "emailSent": "Le membre a reçu un e-mail.",
+    "emailFailed": "L’e-mail au membre n’a pas pu être envoyé : veuillez l’informer vous-même."
   },
   "BoardMandates": {
     "title": "Mandats et accès",
@@ -685,7 +694,15 @@
     "invalid": "Merci de vérifier les champs signalés.",
     "error": "Cela n'a pas fonctionné. Merci de réessayer plus tard.",
     "fixedTitle": "E-mail et date de naissance",
-    "fixedText": "L'adresse e-mail sert à vous connecter, et des règles des statuts dépendent de la date de naissance. En cas d'erreur, écrivez au bureau, qui la corrigera."
+    "fixedText": "L'adresse e-mail sert à vous connecter, et des règles des statuts dépendent de la date de naissance. En cas d'erreur, écrivez au bureau, qui la corrigera.",
+    "emailLanguage": "Langue des e-mails",
+    "emailLanguageHint": "Les convocations, rappels de cotisation et confirmations de paiement arrivent dans cette langue.",
+    "emailLanguages": {
+      "all": "Allemand, français et anglais",
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    }
   },
   "Emails": {
     "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Registre des associations VR 30581, Amtsgericht Kaiserslautern. Cet e-mail a été envoyé automatiquement par le site de la KGK.",
@@ -771,6 +788,29 @@
       "button": "Voir l'activité",
       "cancel": "Vous ne pouvez finalement pas venir ? Merci de nous prévenir par le formulaire de contact, pour que nous puissions donner la place à quelqu'un d'autre : {contactUrl}",
       "privacy": "Nous utilisons votre nom et votre adresse e-mail uniquement pour organiser cette activité."
+    },
+    "feeReminder": {
+      "subject": "Rappel : cotisation {year}",
+      "preview": "À régler avant le {date}",
+      "greeting": "Bonjour {firstName},",
+      "text": "votre cotisation pour l'exercice {year} n'est pas encore réglée : {amount}, à payer avant le {date}.",
+      "vote": "Avec la cotisation payée, vous avez le droit de vote à l'assemblée des membres (statuts § 9).",
+      "button": "Payer la cotisation",
+      "alreadyPaid": "Déjà payé ? Déclarez alors le paiement dans votre espace membre, pour que la trésorerie puisse le retrouver."
+    },
+    "paymentDecided": {
+      "greeting": "Bonjour {firstName},",
+      "button": "Voir ma cotisation",
+      "confirmed": {
+        "subject": "Votre cotisation {year} est confirmée",
+        "preview": "Merci pour votre paiement.",
+        "text": "la trésorerie a bien reçu et confirmé votre paiement de {amount} pour l'exercice {year}. Merci beaucoup !"
+      },
+      "rejected": {
+        "subject": "Votre paiement pour {year} : à vérifier",
+        "preview": "La trésorerie n'a pas trouvé le paiement.",
+        "text": "la trésorerie n'a pas trouvé votre paiement déclaré de {amount} pour l'exercice {year}. Vérifiez le virement ou le paiement PayPal et déclarez-le à nouveau, ou écrivez au bureau."
+      }
     }
   },
   "PublicMessages": {
@@ -848,7 +888,9 @@
     },
     "disclaimer": "Ces repères sont indicatifs. Vérifiez toujours règles et délais auprès des services officiels.",
     "mentoringTitle": "Demander un parrainage",
-    "mentoringText": "Un membre de la KGK vous accompagne pendant vos premières semaines."
+    "mentoringText": "Un membre de la KGK vous accompagne pendant vos premières semaines.",
+    "faqText": "D’autres questions ?",
+    "faqLink": "Voir les questions fréquentes"
   },
   "BoardEvents": {
     "title": "Gérer les activités",
@@ -1149,5 +1191,90 @@
         "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
       }
     }
+  },
+  "FaqPage": {
+    "eyebrow": "Questions et réponses",
+    "title": "Questions fréquentes",
+    "lead": "Réponses sur l’adhésion, la cotisation, les activités et l’arrivée à Kaiserslautern.",
+    "searchLabel": "Rechercher dans les questions",
+    "searchPlaceholder": "Question ou mot-clé …",
+    "results": "{count, plural, =0 {Aucun résultat} one {# question} other {# questions}} pour « {query} »",
+    "clear": "Effacer la recherche",
+    "noResults": "Aucune question ne correspond à votre recherche. N’hésitez pas à nous écrire.",
+    "empty": "Les questions les plus fréquentes arrivent bientôt ici.",
+    "topics": {
+      "membership": "Adhésion",
+      "fees": "Cotisation et paiement",
+      "activities": "Activités",
+      "newcomers": "Nouveaux à Kaiserslautern",
+      "other": "Autres"
+    },
+    "askTitle": "Votre question n’y est pas ?",
+    "askText": "Écrivez au bureau, nous vous répondrons.",
+    "askButton": "Poser une question",
+    "onlyGerman": "Uniquement en allemand"
+  },
+  "BoardFaq": {
+    "title": "Questions fréquentes",
+    "back": "Espace du bureau",
+    "intro": "Questions et réponses de la page publique « Questions fréquentes ». Seules les questions publiées sont visibles.",
+    "new": "Nouvelle question",
+    "viewPage": "Voir la page",
+    "edit": "Modifier la question",
+    "notFound": "Cette question n’existe plus.",
+    "none": "Pas encore de questions.",
+    "published": "Publiée",
+    "hidden": "Masquée",
+    "columns": {
+      "question": "Question",
+      "topic": "Thème",
+      "position": "Ordre",
+      "translations": "Traduction",
+      "status": "Statut"
+    },
+    "fields": {
+      "topic": "Thème",
+      "position": "Ordre",
+      "published": "Afficher sur la page",
+      "question_de": "Question en allemand",
+      "question_fr": "Question en français",
+      "question_en": "Question en anglais",
+      "answer_de": "Réponse en allemand",
+      "answer_fr": "Réponse en français",
+      "answer_en": "Réponse en anglais"
+    },
+    "hints": {
+      "position": "Les plus petits nombres apparaissent en premier (0 à 9999).",
+      "languages": "S’il manque une traduction, les visiteurs voient le texte allemand."
+    },
+    "languages": {
+      "de": "Allemand",
+      "fr": "Français",
+      "en": "Anglais"
+    },
+    "errors": {
+      "required": "Veuillez remplir ce champ.",
+      "tooLong": "Ce texte est trop long.",
+      "position": "Veuillez saisir un nombre de 0 à 9999.",
+      "choice": "Veuillez choisir dans la liste."
+    },
+    "result": {
+      "saved": "Enregistré.",
+      "invalid": "Veuillez vérifier les champs signalés.",
+      "forbidden": "Vous n’avez pas le droit de modifier cette question, ou elle n’existe plus.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    },
+    "saving": "Enregistrement …",
+    "save": "Enregistrer",
+    "delete": {
+      "title": "Supprimer la question",
+      "confirm": "Oui, supprimer définitivement cette question",
+      "button": "Supprimer",
+      "unconfirmed": "Veuillez confirmer la suppression.",
+      "refused": "Vous n’avez pas le droit de supprimer cette question, ou elle n’existe plus.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    },
+    "translated": "Complète",
+    "missing": "{language} manquant"
   }
 }

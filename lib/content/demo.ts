@@ -29,9 +29,9 @@ export const demoNews: NewsItem[] = [
     slug: "neuer-vorstand-2026",
     publishedOn: "2026-10-24",
     title: {
-      de: "Neuer Vorstand für 2026–2028",
-      fr: "Un nouveau bureau pour 2026–2028",
-      en: "New board for 2026–2028",
+      de: "Neuer Vorstand für 2026/27",
+      fr: "Un nouveau bureau pour 2026-2027",
+      en: "New board for 2026/27",
     },
     text: {
       de: "Die Jahreshauptversammlung vom 24. Oktober 2026 hat einen neuen Vorstand gewählt. Vier Schwerpunkte: zusammenbringen, modernisieren, sichtbar werden, aufbauen.",
@@ -58,7 +58,7 @@ export const demoNews: NewsItem[] = [
 // Annual fees confirmed with the client (December 2026).
 export const demoFees: MembershipFees = { student: 25, worker: 30 };
 
-// Board elected on 24.10.2026 (current board, confirmed with the client).
+// Board elected on 24.10.2026 for one year (confirmed by the client on 24.12.2026).
 export const demoBoard: BoardMember[] = [
   {
     name: "Armand Sigahnou",
@@ -85,19 +85,11 @@ export const demoBoard: BoardMember[] = [
     role: { de: "Schatzmeisterin", fr: "Trésorière", en: "Treasurer" },
   },
   {
-    name: "Divan Kouemeni",
+    name: "Jordan Divan Kouemeni",
     role: {
       de: "Sport & Kultur",
       fr: "Sports & Culture",
       en: "Sport & culture",
-    },
-  },
-  {
-    name: "Steeve Kamla",
-    role: {
-      de: "Berater (beratend)",
-      fr: "Conseiller (consultatif)",
-      en: "Adviser (consultative)",
     },
   },
 ];
@@ -145,14 +137,14 @@ export const demoProjects: Project[] = [
   },
 ];
 
-// Register entry from the statute and the footer; address and e-mail are still
-// missing (to be given by the board). Representatives: statute § 6.4.
+// Register entry from the statute and the footer; address, e-mail and
+// representatives (§ 26 BGB, each alone) given by the client on 24.12.2026.
 export const demoLegal: LegalInfo = {
   name: "Kamerunische Gemeinschaft in Kaiserslautern e.V.",
   registerCourt: "Amtsgericht Kaiserslautern",
   registerNumber: "VR 30581",
-  address: null,
-  email: null,
+  address: ["c/o Armand Sigahnou", "Triftstr. 82", "67663 Kaiserslautern"],
+  email: "contact@kgk-ev.com",
   representatives: [
     { name: "Armand Sigahnou", role: "Vorsitzender" },
     { name: "Raoul Fouefack", role: "Generalsekretär" },

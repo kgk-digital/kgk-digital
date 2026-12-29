@@ -93,7 +93,6 @@ export default async function AboutPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-2.5 text-[13.5px] text-muted">{t("board.note")}</p>
 
         <h2 className={sectionTitle}>{t("projects.title")}</h2>
         <ol className="mt-4 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">

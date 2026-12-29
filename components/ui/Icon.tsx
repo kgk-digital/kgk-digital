@@ -59,6 +59,7 @@ const paths = {
     </>
   ),
   home: <path d="M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5" />,
+  "chevron-down": <path d="M6 9l6 6 6-6" />,
   bank: <path d="M3 9l9-5 9 5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18" />,
   file: (
     <>

@@ -7,6 +7,7 @@ import { Alert } from "@/components/ui/Alert";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { Link } from "@/i18n/navigation";
 import type { ActivityCategory } from "@/lib/content";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -58,6 +59,12 @@ export default async function NewcomersPage() {
           <Alert tone="info" className="mt-4">
             {t("disclaimer")}
           </Alert>
+          <p className="mt-4 text-[14.5px]">
+            {t("faqText")}{" "}
+            <Link href="/faq" className="font-semibold text-brand-600 underline">
+              {t("faqLink")}
+            </Link>
+          </p>
         </section>
 
         <Card className="self-start" aria-labelledby="mentoring-title">
