@@ -1143,7 +1143,7 @@
     "intro": "Auf Antrag der Person (DSGVO Art. 17). Nur der Vorsitzende und der Generalsekretär können das tun; jede Löschung wird protokolliert.",
     "backToRegister": "Mitgliederregister",
     "erasedTitle": "Was gelöscht wird",
-    "erased": "Name, E-Mail-Adresse, Telefonnummer, Anschrift und Geburtsdatum, das Konto auf der Website, gesendete und wartende E-Mails an diese Adresse und Nachrichten von dieser Adresse. Die Person ist danach kein Mitglied mehr und zählt nicht mehr für das Beschlussquorum.",
+    "erased": "Name, E-Mail-Adresse, Telefonnummer, Anschrift und Geburtsdatum, das Konto auf der Website, gesendete und wartende E-Mails an diese Adresse, Nachrichten von dieser Adresse und Anmeldungen als Gast zu Veranstaltungen. Die Person ist danach kein Mitglied mehr und zählt nicht mehr für das Beschlussquorum.",
     "keptTitle": "Was bleibt",
     "kept": "Beitragszahlungen und Anwesenheiten ohne Namen, weil das Steuerrecht die Buchhaltung 10 Jahre verlangt (§ 147 AO).",
     "final": "Das lässt sich nicht rückgängig machen. Antworten Sie der Person innerhalb eines Monats nach ihrem Antrag (Art. 12 Abs. 3 DSGVO): die Website schickt ihr nach der Löschung eine letzte E-Mail.",

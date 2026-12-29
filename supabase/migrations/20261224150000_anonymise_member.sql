@@ -40,7 +40,43 @@ as $$
 $$;
 
 -- ---------------------------------------------------------------------------
--- 2. Log of the erasures
+-- 2. Login accounts that can be deleted
+-- ---------------------------------------------------------------------------
+-- The server deletes the login account after the erasure. These columns of the
+-- first migrations pointed to it without "on delete", so the account of
+-- anybody who ever confirmed a payment or created a row could not be deleted,
+-- and the real address stayed in auth.users. Like every later table: the row
+-- stays, the account is forgotten.
+alter table public.admission_statuses
+  drop constraint admission_statuses_created_by_fkey,
+  add constraint admission_statuses_created_by_fkey foreign key (created_by) references auth.users (id) on delete set null;
+alter table public.fee_categories
+  drop constraint fee_categories_created_by_fkey,
+  add constraint fee_categories_created_by_fkey foreign key (created_by) references auth.users (id) on delete set null;
+alter table public.payment_methods
+  drop constraint payment_methods_created_by_fkey,
+  add constraint payment_methods_created_by_fkey foreign key (created_by) references auth.users (id) on delete set null;
+alter table public.payment_states
+  drop constraint payment_states_created_by_fkey,
+  add constraint payment_states_created_by_fkey foreign key (created_by) references auth.users (id) on delete set null;
+alter table public.members
+  drop constraint members_created_by_fkey,
+  add constraint members_created_by_fkey foreign key (created_by) references auth.users (id) on delete set null;
+alter table public.memberships
+  drop constraint memberships_created_by_fkey,
+  add constraint memberships_created_by_fkey foreign key (created_by) references auth.users (id) on delete set null;
+alter table public.payments
+  drop constraint payments_created_by_fkey,
+  add constraint payments_created_by_fkey foreign key (created_by) references auth.users (id) on delete set null,
+  drop constraint payments_confirmed_by_fkey,
+  add constraint payments_confirmed_by_fkey foreign key (confirmed_by) references auth.users (id) on delete set null,
+  -- A decision keeps its date when the account of the treasurer is deleted;
+  -- an account without a date is still impossible.
+  drop constraint payments_check,
+  add constraint payments_confirmed_check check (confirmed_by is null or confirmed_at is not null);
+
+-- ---------------------------------------------------------------------------
+-- 3. Log of the erasures
 -- ---------------------------------------------------------------------------
 -- Who did it and when, without any data of the person (that is the point).
 create table public.member_erasures (
@@ -61,7 +97,7 @@ create policy member_erasures_select on public.member_erasures
 revoke insert, update, delete, truncate on public.member_erasures from anon, authenticated;
 
 -- ---------------------------------------------------------------------------
--- 3. The erasure
+-- 4. The erasure
 -- ---------------------------------------------------------------------------
 -- Answer: {"outcome": ..., "authUserId": ...}. authUserId is the login account
 -- the server must delete next (Supabase Auth, with the secret key).
@@ -119,10 +155,12 @@ begin
       after = case when after is null then null else jsonb_build_object('anonymised', true) end
   where table_name = 'members' and row_id = p_member_id;
 
-  -- Other places with the address: e-mails sent and waiting, messages written.
+  -- Other places with the address: e-mails sent and waiting, messages written,
+  -- sign-ups for events as a guest (before joining, card #72).
   delete from public.email_log where lower(recipient_email) = lower(v_member.email);
   delete from public.email_queue where lower(recipient_email) = lower(v_member.email);
   delete from public.messages where lower(sender_email) = lower(v_member.email);
+  delete from public.registrations where member_id is null and lower(guest_email) = lower(v_member.email);
 
   insert into public.member_erasures (member_id, request_received_on, erased_by_member_id)
   values (p_member_id, p_request_received_on, public.current_member_id());

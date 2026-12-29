@@ -3,24 +3,27 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
-select plan(20);
+select plan(26);
 
 -- Sara: secretary general. Tom: treasurer. Lea: member who asks for erasure.
--- Ben: member with a mandate.
+-- Ben: member with a mandate. Max: former treasurer, mandate ended.
 insert into auth.users (id, email, aud, role)
 select ('00000000-0000-0000-0000-00000000000' || v.n)::uuid, v.n || '@test.local', 'authenticated', 'authenticated'
-from (values ('1'), ('2'), ('a'), ('b')) as v(n);
+from (values ('1'), ('2'), ('a'), ('b'), ('c')) as v(n);
 insert into public.members (id, auth_user_id, first_name, last_name, email, phone, birth_date, address,
   fee_category_id, joined_fiscal_year, admission_status_id, newsletter_opt_in, consent_at)
 select ('10000000-0000-0000-0000-00000000000' || v.n)::uuid, ('00000000-0000-0000-0000-00000000000' || v.n)::uuid,
   v.name, 'Test', lower(v.name) || '@test.local', '+49 1', '1995-05-05', 'Musterstraße 1, Kaiserslautern',
   (select id from public.fee_categories where code = 'student'), public.current_fiscal_year(),
   (select id from public.admission_statuses where code = 'admitted'), true, now()
-from (values ('1', 'Sara'), ('2', 'Tom'), ('a', 'Lea'), ('b', 'Ben')) as v(n, name);
+from (values ('1', 'Sara'), ('2', 'Tom'), ('a', 'Lea'), ('b', 'Ben'), ('c', 'Max')) as v(n, name);
 insert into public.board_roles (member_id, role_id, starts_on)
 select ('10000000-0000-0000-0000-00000000000' || v.n)::uuid, t.id, '2026-01-01'
 from (values ('1', 'secretary'), ('2', 'treasurer'), ('b', 'sport')) as v(n, role)
 join public.board_role_types t on t.code = v.role;
+insert into public.board_roles (member_id, role_id, starts_on, ends_on)
+values ('10000000-0000-0000-0000-00000000000c', (select id from public.board_role_types where code = 'treasurer'),
+  '2024-01-01', '2025-12-31');
 
 -- Lea paid, got an e-mail and wrote a message.
 insert into public.memberships (member_id, fiscal_year, amount_due, paid, paid_at)
@@ -33,6 +36,24 @@ insert into public.email_log (template, locale, recipient_email, status_id)
 values ('application-received', 'de', 'LEA@test.local', (select id from public.email_statuses where code = 'sent'));
 insert into public.messages (kind, sender_name, sender_email, body, locale)
 values ('contact', 'Lea Test', 'lea@test.local', 'Hallo', 'de');
+-- Before joining, Lea signed up for an event as a guest.
+insert into public.events (id, category_id, title_de, starts_at, is_public, status_id)
+values ('20000000-0000-0000-0000-0000000000a1', (select id from public.event_categories where code = 'sport'), 'Test',
+  now() + interval '7 days', true, (select id from public.event_statuses where code = 'published'));
+insert into public.registrations (event_id, guest_name, guest_email, status_id, consent_at)
+values ('20000000-0000-0000-0000-0000000000a1', 'Lea Test', 'Lea@Test.local',
+  (select id from public.registration_statuses where code = 'confirmed'), now());
+
+-- Max, when he was treasurer, confirmed Ben's payment and recorded his fee.
+insert into public.memberships (member_id, fiscal_year, amount_due, paid, paid_at, created_by)
+values ('10000000-0000-0000-0000-00000000000b', public.current_fiscal_year() - 1, 25, true, now(),
+  '00000000-0000-0000-0000-00000000000c');
+insert into public.payments (member_id, fiscal_year, method_id, amount, paid_on, state_id, confirmed_by, confirmed_at,
+  created_by)
+values ('10000000-0000-0000-0000-00000000000b', public.current_fiscal_year() - 1,
+  (select id from public.payment_methods where code = 'paypal'), 25, current_date - 400,
+  (select id from public.payment_states where code = 'confirmed'), '00000000-0000-0000-0000-00000000000c', now(),
+  '00000000-0000-0000-0000-00000000000c');
 
 create function pg_temp.act_as(n text, aal text) returns void language plpgsql as $$
 begin
@@ -84,6 +105,8 @@ select is((select count(*)::integer from public.email_log where lower(recipient_
   'e-mail log without the address');
 select is((select count(*)::integer from public.messages where sender_email = 'lea@test.local'), 0,
   'messages of the address deleted');
+select is((select count(*)::integer from public.registrations where event_id = '20000000-0000-0000-0000-0000000000a1'), 0,
+  'guest sign-ups with the address deleted');
 
 -- What stays: the payments for the accounts, without the name.
 select is((select count(*)::integer from public.payments where member_id = '10000000-0000-0000-0000-00000000000a'), 1,
@@ -100,6 +123,24 @@ select is((select erased_by_member_id from public.member_erasures where member_i
 set local role authenticated;
 select pg_temp.act_as('2', 'aal2');
 select is((select count(*)::integer from public.member_erasures), 0, 'treasurer does not read the log');
+
+-- A former treasurer: after the erasure the server deletes the login account,
+-- although he confirmed payments and created rows.
+select pg_temp.act_as('1', 'aal2');
+select is(public.anonymise_member('10000000-0000-0000-0000-00000000000c', current_date) ->> 'outcome', 'erased',
+  'a former treasurer can be erased');
+reset role;
+select lives_ok($$ delete from auth.users where id = '00000000-0000-0000-0000-00000000000c' $$,
+  'his login account can be deleted');
+select is((select (confirmed_by is null and confirmed_at is not null) from public.payments
+  where member_id = '10000000-0000-0000-0000-00000000000b' and fiscal_year = public.current_fiscal_year() - 1), true,
+  'the payment he confirmed stays confirmed, with its date');
+select is((select count(*)::integer from public.memberships
+  where member_id = '10000000-0000-0000-0000-00000000000b' and fiscal_year = public.current_fiscal_year() - 1
+    and created_by is null), 1, 'the fee he recorded stays');
+select throws_ok($$ update public.payments set confirmed_by = '00000000-0000-0000-0000-000000000002'
+  where member_id = '10000000-0000-0000-0000-00000000000a' $$, '23514', null,
+  'still no confirming account without a date');
 
 select * from finish();
 rollback;

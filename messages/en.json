@@ -1143,7 +1143,7 @@
     "intro": "At the person’s request (GDPR Art. 17). Only the chair and the secretary general can do it; every erasure is logged.",
     "backToRegister": "Member register",
     "erasedTitle": "What is erased",
-    "erased": "Name, e-mail address, phone number, postal address and date of birth, the account on the website, e-mails sent or waiting for this address and messages from this address. Afterwards the person is no longer a member and does not count for the quorum.",
+    "erased": "Name, e-mail address, phone number, postal address and date of birth, the account on the website, e-mails sent or waiting for this address, messages from this address and sign-ups as a guest for events. Afterwards the person is no longer a member and does not count for the quorum.",
     "keptTitle": "What stays",
     "kept": "Fee payments and attendance, without the name, because tax law requires the accounts for 10 years (§ 147 AO).",
     "final": "This cannot be undone. Answer the person within one month of the request (Art. 12 (3) GDPR): the website sends them a last e-mail after the erasure.",
