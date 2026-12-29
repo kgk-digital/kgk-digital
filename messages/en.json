@@ -92,7 +92,8 @@
     "writeToUs": "Write to us",
     "legalLabel": "Legal information",
     "imprint": "Legal notice",
-    "privacy": "Privacy policy"
+    "privacy": "Privacy policy",
+    "faq": "FAQ"
   },
   "Categories": {
     "sport": "Sport",
@@ -119,8 +120,7 @@
       "cooperation": "Open to cooperation"
     },
     "board": {
-      "title": "The board 2026–2028",
-      "note": "Allocation of roles to be confirmed by the board."
+      "title": "The board 2026/27"
     },
     "projects": {
       "title": "Our projects 2026–2028"
@@ -249,7 +249,12 @@
       "title": "My next activities",
       "none": "You have not signed up for any activity."
     },
-    "directoryLink": "Member directory"
+    "directoryLink": "Member directory",
+    "group": {
+      "title": "Members' group",
+      "text": "News and arrangements between members happen in our WhatsApp group. The link is for members only: please do not share it.",
+      "button": "Join the WhatsApp group (opens WhatsApp)"
+    }
   },
   "TwoFactor": {
     "title": "Two-factor sign-in",
@@ -310,7 +315,8 @@
     },
     "eventsLink": "Manage activities",
     "applicationsLink": "Membership applications",
-    "assembliesLink": "Assemblies"
+    "assembliesLink": "Assemblies",
+    "faqLink": "Manage FAQ"
   },
   "JoinPage": {
     "eyebrow": "Join",
@@ -390,7 +396,8 @@
       "privacyRequired": "Without your consent we cannot process your application.",
       "botCheck": "The security check did not work. Please wait until it is finished, then send again.",
       "limited": "Many forms were just sent from this connection. Please try again in an hour.",
-      "submitFailed": "The application could not be sent right now. Your details are kept: please try again in a moment."
+      "submitFailed": "The application could not be sent right now. Your details are kept: please try again in a moment.",
+      "emailLanguageInvalid": "Please choose a language from the list."
     }
   },
   "MemberFee": {
@@ -519,7 +526,6 @@
     "unpaidEmpty": "All fees are paid or reported.",
     "unpaidYears": "{count} fiscal years unpaid in a row",
     "reminder": "Write a reminder",
-    "reminderFor": "Write a reminder to {name}",
     "reminderLanguage": "Language of the message",
     "copy": "Copy text",
     "copied": "Copied",
@@ -528,7 +534,9 @@
       "language": "English",
       "subject": "Your {year} membership fee at KGK e.V.",
       "body": "Hello {name},\n\nyour membership fee for the fiscal year {year} is still open: {amount}.\nPayment reference: {reference}\n\nYou will find the ways to pay in the member area, on the page “My fee”. Please also report your payment there. Have you already paid? Then reporting it is enough.\n\nBest regards,\nKGK e.V."
-    }
+    },
+    "emailSent": "The member has been told by e-mail.",
+    "emailFailed": "The e-mail to the member could not be sent: please tell them yourself."
   },
   "BoardMandates": {
     "title": "Mandates and access",
@@ -670,7 +678,11 @@
     "feeCategories": {
       "student": "Students / apprentices",
       "worker": "Employed"
-    }
+    },
+    "actions": "Actions",
+    "erase": "Erase data",
+    "erasureHint": "Erasure on request (GDPR Art. 17): with “Erase data” on the member’s row.",
+    "erasureLog": "Log of erasures"
   },
   "MemberProfile": {
     "title": "My profile",
@@ -687,7 +699,15 @@
     "invalid": "Please check the marked fields.",
     "error": "That did not work. Please try again later.",
     "fixedTitle": "Email and date of birth",
-    "fixedText": "You sign in with your email address, and rules of the statutes depend on your date of birth. If something is wrong, write to the board and they will correct it."
+    "fixedText": "You sign in with your email address, and rules of the statutes depend on your date of birth. If something is wrong, write to the board and they will correct it.",
+    "emailLanguage": "Language of the e-mails",
+    "emailLanguageHint": "Invitations, fee reminders and payment confirmations come in this language.",
+    "emailLanguages": {
+      "all": "German, French and English",
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    }
   },
   "Emails": {
     "footer": "Kamerunische Gemeinschaft in Kaiserslautern e.V. · Register of associations VR 30581, Amtsgericht Kaiserslautern. This email was sent automatically by the KGK website.",
@@ -773,6 +793,37 @@
       "button": "View the event",
       "cancel": "Can't come after all? Please let us know through the contact form, so we can give your place to someone else: {contactUrl}",
       "privacy": "We only use your name and email address to organise this event."
+    },
+    "memberErased": {
+      "subject": "Your data has been erased",
+      "preview": "We have dealt with your erasure request.",
+      "greeting": "Hello {firstName},",
+      "text": "On {date} you asked us to erase your data (Art. 17 GDPR). We have erased your name, address, phone number, date of birth and e-mail address, and closed your account on our website. You are therefore no longer a member.",
+      "kept": "We keep your fee payments without your name for as long as tax law requires (10 years, § 147 AO).",
+      "last": "This is the last e-mail you receive from us. Afterwards, your address is nowhere in our system any more."
+    },
+    "feeReminder": {
+      "subject": "Reminder: membership fee {year}",
+      "preview": "Due by {date}",
+      "greeting": "Hello {firstName},",
+      "text": "your membership fee for the fiscal year {year} is still open: {amount}, due by {date}.",
+      "vote": "With your fee paid, you can vote at the members' assembly (statute § 9).",
+      "button": "Pay the fee",
+      "alreadyPaid": "Already paid? Then please report the payment in the member area, so the treasurer can match it."
+    },
+    "paymentDecided": {
+      "greeting": "Hello {firstName},",
+      "button": "See my fee",
+      "confirmed": {
+        "subject": "Your membership fee {year} is confirmed",
+        "preview": "Thank you for your payment.",
+        "text": "the treasurer has received and confirmed your payment of {amount} for the fiscal year {year}. Thank you!"
+      },
+      "rejected": {
+        "subject": "Your payment for {year}: please check",
+        "preview": "The treasurer could not find the payment.",
+        "text": "the treasurer could not find your reported payment of {amount} for the fiscal year {year}. Please check the bank transfer or the PayPal payment and report it again, or write to the board."
+      }
     }
   },
   "PublicMessages": {
@@ -850,7 +901,9 @@
     },
     "disclaimer": "These tips are for guidance only. Always check rules and deadlines with the official offices.",
     "mentoringTitle": "Request a mentor",
-    "mentoringText": "A KGK member supports you during your first weeks."
+    "mentoringText": "A KGK member supports you during your first weeks.",
+    "faqText": "More questions?",
+    "faqLink": "See the frequently asked questions"
   },
   "BoardEvents": {
     "title": "Manage activities",
@@ -1190,5 +1243,134 @@
       "count": "{count, plural, =0 {No results} one {# member} other {# members}}",
       "canHelpWith": "Helps with:"
     }
+  },
+  "MemberErasure": {
+    "title": "Erase a member’s data",
+    "intro": "At the person’s request (GDPR Art. 17). Only the chair and the secretary general can do it; every erasure is logged.",
+    "backToRegister": "Member register",
+    "erasedTitle": "What is erased",
+    "erased": "Name, e-mail address, phone number, postal address and date of birth, the account on the website, e-mails sent or waiting for this address, messages from this address and sign-ups as a guest for events. Afterwards the person is no longer a member and does not count for the quorum.",
+    "keptTitle": "What stays",
+    "kept": "Fee payments and attendance, without the name, because tax law requires the accounts for 10 years (§ 147 AO).",
+    "final": "This cannot be undone. Answer the person within one month of the request (Art. 12 (3) GDPR): the website sends them a last e-mail after the erasure.",
+    "requestReceivedOn": "Request received on",
+    "requestHint": "The one-month period starts on this day.",
+    "language": "Language of the last e-mail",
+    "languageHint": "In the language the person wrote in.",
+    "languages": {
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    },
+    "confirm": "Yes, erase the data of {name} for good",
+    "unconfirmed": "Please confirm the erasure.",
+    "submit": "Erase data",
+    "erasing": "Erasing …",
+    "result": {
+      "erased": "The data has been erased and the erasure is logged. The person has received a last e-mail.",
+      "unsent": "The e-mail could not be sent: please write to {email} yourself. This address is no longer stored anywhere.",
+      "accountLeft": "The account on the website could not be deleted: please tell the technical team.",
+      "not_found": "This member does not exist.",
+      "already": "This member’s data has already been erased.",
+      "board_member": "This person holds a board mandate. End the mandate first under “Mandates and access”.",
+      "bad_date": "The date of the request cannot be in the future.",
+      "invalid": "Please check the date and the language.",
+      "error": "That did not work. Please try again later."
+    },
+    "log": {
+      "title": "Log of erasures",
+      "intro": "When, on which request and by whom an erasure was made. Who was erased is not listed.",
+      "none": "No erasure yet.",
+      "requestReceivedOn": "Request received",
+      "erasedAt": "Erased on",
+      "erasedBy": "Erased by",
+      "unknown": "No longer known"
+    },
+    "toMandates": "To the mandates"
+  },
+  "FaqPage": {
+    "eyebrow": "Questions and answers",
+    "title": "Frequently asked questions",
+    "lead": "Answers about membership, fees, activities and settling in Kaiserslautern.",
+    "searchLabel": "Search the questions",
+    "searchPlaceholder": "Question or keyword …",
+    "results": "{count, plural, =0 {No results} one {# question} other {# questions}} for “{query}”",
+    "clear": "Clear search",
+    "noResults": "No question matches your search. Feel free to write to us.",
+    "empty": "The most frequent questions will appear here soon.",
+    "topics": {
+      "membership": "Membership",
+      "fees": "Fees and payment",
+      "activities": "Activities",
+      "newcomers": "New in Kaiserslautern",
+      "other": "Other"
+    },
+    "askTitle": "Your question is not here?",
+    "askText": "Write to the board, we will answer you.",
+    "askButton": "Ask a question",
+    "onlyGerman": "Only in German"
+  },
+  "BoardFaq": {
+    "title": "Frequently asked questions",
+    "back": "Board area",
+    "intro": "Questions and answers of the public page “Frequently asked questions”. Only published questions are visible.",
+    "new": "New question",
+    "viewPage": "View the page",
+    "edit": "Edit question",
+    "notFound": "This question no longer exists.",
+    "none": "No questions yet.",
+    "published": "Published",
+    "hidden": "Hidden",
+    "columns": {
+      "question": "Question",
+      "topic": "Topic",
+      "position": "Order",
+      "translations": "Translation",
+      "status": "Status"
+    },
+    "fields": {
+      "topic": "Topic",
+      "position": "Order",
+      "published": "Show on the page",
+      "question_de": "Question in German",
+      "question_fr": "Question in French",
+      "question_en": "Question in English",
+      "answer_de": "Answer in German",
+      "answer_fr": "Answer in French",
+      "answer_en": "Answer in English"
+    },
+    "hints": {
+      "position": "Smaller numbers come first (0 to 9999).",
+      "languages": "If a translation is missing, visitors see the German text."
+    },
+    "languages": {
+      "de": "German",
+      "fr": "French",
+      "en": "English"
+    },
+    "errors": {
+      "required": "Please fill in.",
+      "tooLong": "This text is too long.",
+      "position": "Please enter a number from 0 to 9999.",
+      "choice": "Please choose from the list."
+    },
+    "result": {
+      "saved": "Saved.",
+      "invalid": "Please check the marked fields.",
+      "forbidden": "You may not change this question, or it no longer exists.",
+      "error": "That did not work. Please try again later."
+    },
+    "saving": "Saving …",
+    "save": "Save",
+    "delete": {
+      "title": "Delete question",
+      "confirm": "Yes, delete this question for good",
+      "button": "Delete",
+      "unconfirmed": "Please confirm the deletion.",
+      "refused": "You may not delete this question, or it no longer exists.",
+      "error": "That did not work. Please try again later."
+    },
+    "translated": "Complete",
+    "missing": "{language} missing"
   }
 }

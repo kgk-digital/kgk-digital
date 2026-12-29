@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
-import { Field } from "@/components/ui/Field";
+import { Field, inputClasses } from "@/components/ui/Field";
 import type { ProfileInput } from "@/domain/membership/profile";
 import { saveProfile, type ProfileState } from "./actions";
 
@@ -67,6 +67,34 @@ export function ProfileForm({ profile, fees }: { profile: ProfileInput; fees: { 
 
         <Checkbox id="wantsMentor" name="wantsMentor" label={tJoin("conditions.wantsMentor")} defaultChecked={values.wantsMentor} />
         <Checkbox id="newsletterOptIn" name="newsletterOptIn" label={tJoin("conditions.newsletter")} defaultChecked={values.newsletterOptIn} />
+
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="emailLanguage" className="text-[13.5px] font-medium text-muted">
+            {t("emailLanguage")}
+          </label>
+          <select
+            id="emailLanguage"
+            name="emailLanguage"
+            className={inputClasses}
+            defaultValue={values.emailLanguage}
+            aria-describedby={error("emailLanguage") ? "emailLanguage-hint emailLanguage-error" : "emailLanguage-hint"}
+          >
+            {(["", "de", "fr", "en"] as const).map((language) => (
+              // Each language in its own name, as in the language switcher.
+              <option key={language} value={language} lang={language || undefined}>
+                {t(`emailLanguages.${language || "all"}`)}
+              </option>
+            ))}
+          </select>
+          <p id="emailLanguage-hint" className="text-[13.5px] text-muted">
+            {t("emailLanguageHint")}
+          </p>
+          {error("emailLanguage") && (
+            <p id="emailLanguage-error" className="text-sm text-accent-red">
+              {error("emailLanguage")}
+            </p>
+          )}
+        </div>
 
         <Button type="submit" disabled={pending} className="self-start">
           {pending ? t("saving") : t("save")}
