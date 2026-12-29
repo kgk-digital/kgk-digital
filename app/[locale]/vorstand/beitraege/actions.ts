@@ -2,9 +2,17 @@
 
 import { refresh } from "next/cache";
 import { z } from "zod";
-import { canManageFees, decidePayment } from "@/lib/fees/boardStore";
+import { emailLog, getEmailSender } from "@/adapters/email";
+import { canManageFees, decidePayment, paymentRecipient } from "@/lib/fees/boardStore";
+import { siteUrl } from "@/lib/siteUrl";
+import { sendEmail } from "@/services/email/sendEmail";
 
-export type DecideState = { status: "idle" | "confirmed" | "rejected" | "not_open" | "error" };
+export type DecideState = {
+  status: "idle" | "confirmed" | "rejected" | "not_open" | "error";
+  emailFailed?: boolean;
+};
+
+const log = (what: string, error: unknown) => console.error(what, error instanceof Error ? error.message : error);
 
 const input = z.object({
   paymentId: z.uuid(),
@@ -20,14 +28,44 @@ export async function decideFeePayment(_previous: DecideState, formData: FormDat
   try {
     if (!(await canManageFees())) return { status: "error" };
     const result = await decidePayment(parsed.data.paymentId, parsed.data.decision);
-    // TODO(#67): tell the member by e-mail (payment-confirmed, or not received)
-    // once the e-mail service (PR #29) is merged. Until then they see it on
-    // their page "Mein Beitrag" (#82).
+    if (result === "not_open") {
+      refresh();
+      return { status: result };
+    }
+    const emailFailed = !(await tellMember(parsed.data.paymentId, result === "confirmed"));
     refresh();
-    return { status: result };
+    return { status: result, emailFailed };
   } catch (error) {
     // Only the message: it never contains the member's data.
     console.error("payment decision failed", error instanceof Error ? error.message : error);
     return { status: "error" };
+  }
+}
+
+// The member learns the decision by e-mail (card #47), in German, French and
+// English. The decision is saved already: a problem here is only reported.
+async function tellMember(paymentId: string, confirmed: boolean): Promise<boolean> {
+  try {
+    const recipient = await paymentRecipient(paymentId);
+    if (!recipient) return true;
+    const answer = await sendEmail(
+      {
+        template: "payment-decided",
+        to: recipient.email,
+        locale: "de",
+        data: {
+          firstName: recipient.firstName,
+          confirmed,
+          fiscalYear: recipient.fiscalYear,
+          amount: recipient.amount,
+          siteUrl: await siteUrl(),
+        },
+      },
+      { sender: getEmailSender(), log: emailLog, logError: log },
+    );
+    return answer === "sent";
+  } catch (error) {
+    log("payment-decided not sent", error);
+    return false;
   }
 }
