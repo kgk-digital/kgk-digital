@@ -21,9 +21,9 @@ export function createApplicationMailer(locale: EmailLocale, origin: string): Ap
         deps,
       );
       // To the board, in German: only who applied, the rest is in the register.
-      const board = await getBoardEmail();
+      const board = await getBoardEmail("admission");
       if (!board) {
-        console.info("[email] site.contact_email is not set: board not told of a new application");
+        console.info("[email] site.admission_email and site.contact_email are not set: board not told of a new application");
         return;
       }
       await sendEmail(

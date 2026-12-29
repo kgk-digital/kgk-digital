@@ -38,8 +38,13 @@ export function OpenPayments({ payments }: { payments: OpenPaymentRow[] }) {
   return (
     <div className="flex flex-col gap-4">
       {state.status !== "idle" && (
-        <Alert tone={state.status === "error" ? "error" : state.status === "confirmed" ? "success" : "info"}>
+        <Alert
+          tone={
+            state.status === "error" ? "error" : state.emailFailed ? "warning" : state.status === "confirmed" ? "success" : "info"
+          }
+        >
           {t(`result.${state.status}`)}
+          {state.emailFailed !== undefined && ` ${t(state.emailFailed ? "emailFailed" : "emailSent")}`}
         </Alert>
       )}
 

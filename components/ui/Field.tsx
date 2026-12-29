@@ -14,6 +14,9 @@ export const inputClasses =
   "focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 " +
   "aria-invalid:border-accent-red disabled:cursor-not-allowed disabled:bg-brand-50";
 
+// A native select is lower than a text field: same height as Field (46 px).
+export const selectClasses = `${inputClasses} h-11.5`;
+
 export function Field({ id, label, hint, error, className = "", ...props }: FieldProps) {
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
