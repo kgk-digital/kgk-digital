@@ -11,7 +11,8 @@ export type EmailTemplate =
   | "application-already-known"
   | "application-decided"
   | "assembly-invitation"
-  | "contact-received";
+  | "contact-received"
+  | "event-registration";
 
 export type EmailMessage = {
   to: string;
