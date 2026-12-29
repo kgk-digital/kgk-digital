@@ -80,3 +80,29 @@ end;
 $$;
 revoke execute on function public.member_directory() from public, anon;
 grant execute on function public.member_directory() to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Erasure of a member
+-- ---------------------------------------------------------------------------
+-- Erasure on request (card #124): the entry holds free text about the person
+-- and is kept only with consent, so it goes with the member data.
+-- A trigger on the marker of anonymise_member(), so each feature cleans its
+-- own data and the function itself stays as it is.
+create or replace function public.erase_directory_entry()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  delete from public.member_directory_entries where member_id = new.id;
+  return null;
+end;
+$$;
+revoke execute on function public.erase_directory_entry() from public, anon, authenticated;
+
+create trigger members_erase_directory_entry
+  after update of anonymised_at on public.members
+  for each row
+  when (old.anonymised_at is null and new.anonymised_at is not null)
+  execute function public.erase_directory_entry();
