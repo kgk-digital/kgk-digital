@@ -13,6 +13,8 @@ export type EmailTemplate =
   | "assembly-invitation"
   | "contact-received"
   | "event-registration"
+  | "fee-reminder"
+  | "payment-decided"
   | "member-erased";
 
 export type EmailMessage = {

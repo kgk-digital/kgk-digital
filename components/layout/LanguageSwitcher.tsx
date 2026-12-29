@@ -28,9 +28,10 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
             locale={locale}
             // Not needed in advance: only one language is visited at a time.
             prefetch={false}
-            // Screen readers say "Deutsch", "Français", "English" with the right accent.
+            // Screen readers say "FR, Français" with the right accent. No
+            // aria-label: the visible "FR" must stay part of the accessible
+            // name, for people who use voice control (WCAG 2.5.3).
             lang={locale}
-            aria-label={languageName(locale)}
             aria-current={isCurrent ? "true" : undefined}
             className={`rounded-[7px] px-2 py-1 text-xs font-semibold no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-600 ${
               isCurrent
@@ -39,6 +40,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
             }`}
           >
             {locale.toUpperCase()}
+            <span className="sr-only">, {languageName(locale)}</span>
           </Link>
         );
       })}

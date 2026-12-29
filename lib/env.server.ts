@@ -9,7 +9,7 @@ const serverSchema = z
     // E-mails (card #67). Optional: without a key (local development, previews)
     // e-mails are not sent, only counted in the logs.
     RESEND_API_KEY: z.string().startsWith("re_").optional(),
-    // Sender, e.g. "KGK e.V. <noreply@kgk-ev.com>". Its domain must be verified at Resend.
+    // Sender, e.g. "KGK e.V. <noreply@mail.kgk-ev.com>". Its domain must be verified at Resend.
     EMAIL_FROM: z.string().min(3).optional(),
     // Cloudflare Turnstile against bots on the public forms (card #119).
     // Optional: without it (local development, previews) there is no check.
