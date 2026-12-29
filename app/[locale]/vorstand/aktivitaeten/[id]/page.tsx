@@ -8,6 +8,7 @@ import { getEventValues, getParticipants } from "@/lib/events/board";
 import { BoardPage } from "../../BoardPage";
 import { requireEventManager } from "../access";
 import { DeleteEvent, EventForm } from "../EventForm";
+import { RemoveGuest } from "./RemoveGuest";
 
 type Params = Promise<{ locale: string; id: string }>;
 
@@ -48,6 +49,7 @@ async function EditEvent({ params }: { params: Params }) {
                 <th scope="col">{t("participants.name")}</th>
                 <th scope="col">{t("participants.email")}</th>
                 <th scope="col">{t("participants.since")}</th>
+                <th scope="col"><span className="sr-only">{t("participants.actions")}</span></th>
               </tr>
             </thead>
             <tbody>
@@ -56,6 +58,8 @@ async function EditEvent({ params }: { params: Params }) {
                   <td>{person.isGuest ? t("participants.guest", { name: person.name }) : person.name}</td>
                   <td>{person.email}</td>
                   <td>{format.dateTime(new Date(person.registeredAt), { dateStyle: "medium", timeZone: "Europe/Berlin" })}</td>
+                  {/* Members sign off themselves in their area. */}
+                  <td>{person.isGuest && <RemoveGuest registrationId={person.id} name={person.name} />}</td>
                 </tr>
               ))}
             </tbody>
