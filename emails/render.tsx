@@ -43,6 +43,15 @@ export type EmailData = {
   // Last e-mail to a member whose data was erased on request (card #124,
   // GDPR Art. 12 (3) and 17). In the language the board chose.
   "member-erased": { firstName: string; requestReceivedOn: string };
+  // Guest sign-up for a public event (card #72), in the language of the form.
+  "event-registration": {
+    name: string;
+    title: string; // in the language of the e-mail
+    startsAt: string; // timestamp
+    place: string;
+    eventUrl: string;
+    contactUrl: string;
+  };
 };
 
 export type RenderedEmail = { subject: string; html: string; text: string };
@@ -238,6 +247,39 @@ function build(
             <Paragraph>{t("memberErased.text", { date: received })}</Paragraph>
             <Paragraph>{t("memberErased.kept")}</Paragraph>
             <Paragraph>{t("memberErased.last")}</Paragraph>
+            <Paragraph>{t("signature")}</Paragraph>
+          </>
+        ),
+      };
+    }
+    case "event-registration": {
+      const d = data as EmailData["event-registration"];
+      // Always the time in Kaiserslautern, whatever the reader's time zone.
+      const when = new Intl.DateTimeFormat(locale, {
+        dateStyle: "full",
+        timeStyle: "short",
+        timeZone: "Europe/Berlin",
+      }).format(new Date(d.startsAt));
+      return {
+        subject: t("eventRegistration.subject", { title: d.title }),
+        preview: t("eventRegistration.preview"),
+        body: (
+          <>
+            <Paragraph>{t("eventRegistration.greeting", { name: d.name })}</Paragraph>
+            <Paragraph>{t("eventRegistration.text", { title: d.title })}</Paragraph>
+            <Fields
+              rows={[
+                [t("eventRegistration.when"), when],
+                [t("eventRegistration.where"), d.place],
+              ]}
+            />
+            <Section style={{ margin: "20px 0" }}>
+              <Button href={d.eventUrl} style={buttonStyle}>
+                {t("eventRegistration.button")}
+              </Button>
+            </Section>
+            <Paragraph>{t("eventRegistration.cancel", { contactUrl: d.contactUrl })}</Paragraph>
+            <Paragraph>{t("eventRegistration.privacy")}</Paragraph>
             <Paragraph>{t("signature")}</Paragraph>
           </>
         ),

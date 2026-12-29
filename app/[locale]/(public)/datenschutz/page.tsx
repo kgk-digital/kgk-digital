@@ -94,7 +94,9 @@ export default async function PrivacyPage() {
       <LegalSection title="6. Anmeldung zu Veranstaltungen">
         <p>
           Gäste ohne Mitgliedskonto geben für die Anmeldung Name und E-Mail-Adresse an. Wir nutzen sie nur für die
-          Organisation der Veranstaltung und löschen sie danach, sofern keine Aufbewahrungspflicht besteht.
+          Organisation der Veranstaltung und für die Bestätigung per E-Mail. 30 Tage nach der Veranstaltung löschen wir
+          sie automatisch, zusammen mit dem Eintrag über die versandte Bestätigung. Sie können Ihre Einwilligung jederzeit
+          widerrufen (Kontaktformular oder E-Mail): Der Vorstand löscht Ihre Anmeldung dann sofort.
           Rechtsgrundlage: Art. 6 Abs. 1 lit. a und b DSGVO.
         </p>
       </LegalSection>

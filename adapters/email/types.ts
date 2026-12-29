@@ -12,6 +12,7 @@ export type EmailTemplate =
   | "application-decided"
   | "assembly-invitation"
   | "contact-received"
+  | "event-registration"
   | "member-erased";
 
 export type EmailMessage = {
