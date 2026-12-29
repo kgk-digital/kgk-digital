@@ -116,9 +116,24 @@ changes the statute, a developer adds a **new row** with the new value and its
 - **Request to delete data (GDPR Art. 17):**
   - Guest of an activity: "Entfernen" next to the guest on the activity page
     (name, e-mail and the log of the confirmation e-mail are deleted).
-  - Member: not possible in the site yet, members are never deleted through the
-    API. A developer anonymises the row in the database after a decision of the
-    board (chair or secretary general), and notes it.
+  - Member: the chair or the secretary general opens the member register, then
+    **Daten löschen** in the row of the member. Enter the day the request
+    arrived, choose the language of the last e-mail and confirm. The person must
+    have an answer within one month (Art. 12 (3)). **It cannot be undone.**
+    - Deleted: name, address, phone, birth date, e-mail address, login account,
+      e-mails and messages of this address, member card, directory entry,
+      sign-ups for volunteer tasks to come.
+    - Kept without the name: payments, attendance, hours of past volunteer
+      tasks. Expense claims stay with their receipts, and a receipt can show a
+      name (§ 147 AO, 10 years).
+    - Somebody with a board role: end the role in **Ämter und Zugänge** first.
+    - If the page says that the last e-mail was not sent, write to the address
+      it shows: it is not stored anywhere any more. If it says that the login
+      account is left, a developer deletes it in Supabase → Authentication.
+    - Every erasure is in **Protokoll der Löschungen** (when and by whom, not
+      whose data).
+    - Backups still contain the data for up to 12 weeks. After a restore, repeat
+      the erasures made since that backup: [backup.md](backup.md).
 - Rules for the board on personal data: [datenschutz-vorstand.md](datenschutz-vorstand.md).
 
 ## 5. E-mails
