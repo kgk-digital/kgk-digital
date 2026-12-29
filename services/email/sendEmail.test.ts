@@ -36,6 +36,7 @@ const samples: { [T in keyof EmailData]: EmailData[T] } = {
     arrivalDate: "",
     message: "Hilfe bei der Wohnungssuche",
   },
+  "member-erased": { firstName: "Paul", requestReceivedOn: "2026-12-20" },
   "event-registration": {
     name: "Eva Mbarga",
     title: "Fußballturnier",
@@ -47,6 +48,12 @@ const samples: { [T in keyof EmailData]: EmailData[T] } = {
 };
 
 describe("renderEmail", () => {
+  it("confirms the erasure with the date of the request", async () => {
+    const email = await renderEmail("member-erased", "fr", samples["member-erased"]);
+    expect(email.subject).toBe("Vos données ont été effacées");
+    expect(email.text).toContain("20 décembre 2026");
+    expect(email.text).toContain("§ 147 AO");
+  });
   it("writes the fee reminder in the three languages, amount and date in each", async () => {
     const email = await renderEmail("fee-reminder", "fr", samples["fee-reminder"]);
     expect(email.subject).toBe("Rappel : cotisation 2026/27");

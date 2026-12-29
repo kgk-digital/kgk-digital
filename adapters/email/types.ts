@@ -14,7 +14,8 @@ export type EmailTemplate =
   | "contact-received"
   | "event-registration"
   | "fee-reminder"
-  | "payment-decided";
+  | "payment-decided"
+  | "member-erased";
 
 export type EmailMessage = {
   to: string;

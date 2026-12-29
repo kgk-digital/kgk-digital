@@ -61,6 +61,9 @@ export type EmailData = {
     arrivalDate?: string; // YYYY-MM-DD (mentoring request), may be empty
     message: string;
   };
+  // Last e-mail to a member whose data was erased on request (card #124,
+  // GDPR Art. 12 (3) and 17). In the language the board chose.
+  "member-erased": { firstName: string; requestReceivedOn: string };
   // Guest sign-up for a public event (card #72), in the language of the form.
   "event-registration": {
     name: string;
@@ -340,6 +343,25 @@ function build(
       };
     }
 
+    case "member-erased": {
+      const { firstName, requestReceivedOn } = data as EmailData["member-erased"];
+      const received = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
+        new Date(`${requestReceivedOn}T00:00:00Z`),
+      );
+      return {
+        subject: t("memberErased.subject"),
+        preview: t("memberErased.preview"),
+        body: (
+          <>
+            <Paragraph>{t("memberErased.greeting", { firstName })}</Paragraph>
+            <Paragraph>{t("memberErased.text", { date: received })}</Paragraph>
+            <Paragraph>{t("memberErased.kept")}</Paragraph>
+            <Paragraph>{t("memberErased.last")}</Paragraph>
+            <Paragraph>{t("signature")}</Paragraph>
+          </>
+        ),
+      };
+    }
     case "event-registration": {
       const d = data as EmailData["event-registration"];
       // Always the time in Kaiserslautern, whatever the reader's time zone.
