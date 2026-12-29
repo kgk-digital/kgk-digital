@@ -80,6 +80,11 @@ export default async function PrivacyPage() {
           gestellt haben, damit unsere E-Mails Sie in dieser Sprache erreichen. Sie können sie unter „Mein Profil“
           ändern.
         </p>
+        <p>
+          Für den Mitgliedsausweis erzeugen wir eine zufällige Kennung. Wer den QR-Code des Ausweises scannt, sieht nur,
+          ob die Mitgliedschaft im laufenden Geschäftsjahr gültig ist, und Ihren Vornamen. Einen neuen Ausweis können Sie
+          jederzeit selbst erstellen; der alte wird damit ungültig.
+        </p>
         <p>Mitglied werden können bei uns nur volljährige Personen (ab 18 Jahren).</p>
         <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Mitgliedschaft im Verein nach der Satzung).</p>
         <p>
@@ -97,15 +102,27 @@ export default async function PrivacyPage() {
           Neuigkeiten per E-Mail erhalten Sie nur, wenn Sie das ausdrücklich angekreuzt haben (Art. 6 Abs. 1 lit. a
           DSGVO). Sie können diese Einwilligung jederzeit in Ihrem Mitgliederbereich oder per E-Mail widerrufen.
         </p>
+        <p>
+          Im Mitgliederverzeichnis stehen Sie nur, wenn Sie selbst einen Eintrag anlegen (Art. 6 Abs. 1 lit. a DSGVO).
+          Sie wählen, was die anderen Mitglieder sehen: Name sowie freiwillig Wohnort, Studium oder Beruf, wobei Sie
+          helfen können, E-Mail-Adresse und Telefonnummer. Nur Mitglieder des Vereins sehen das Verzeichnis. Wenn Sie
+          den Eintrag löschen, ist er sofort entfernt.
+        </p>
       </LegalSection>
 
-      <LegalSection title="6. Anmeldung zu Veranstaltungen">
+      <LegalSection title="6. Anmeldung zu Veranstaltungen und Ehrenamt">
         <p>
           Gäste ohne Mitgliedskonto geben für die Anmeldung Name und E-Mail-Adresse an. Wir nutzen sie nur für die
           Organisation der Veranstaltung und für die Bestätigung per E-Mail. 30 Tage nach der Veranstaltung löschen wir
           sie automatisch, zusammen mit dem Eintrag über die versandte Bestätigung. Sie können Ihre Einwilligung jederzeit
           widerrufen (Kontaktformular oder E-Mail): Der Vorstand löscht Ihre Anmeldung dann sofort.
           Rechtsgrundlage: Art. 6 Abs. 1 lit. a und b DSGVO.
+        </p>
+        <p>
+          Für ehrenamtliche Aufgaben tragen sich Mitglieder selbst ein. Der Vorstand sieht Name und E-Mail-Adresse der
+          Helfer und trägt danach die geholfenen Stunden ein; das Mitglied sieht seine Stunden je Geschäftsjahr, zum
+          Beispiel für eine Bescheinigung. Andere Mitglieder sehen nur, wie viele Personen noch gesucht werden.
+          Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Die Einträge werden mit der Mitgliedschaft gelöscht.
         </p>
       </LegalSection>
 

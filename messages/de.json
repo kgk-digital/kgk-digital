@@ -229,6 +229,9 @@
       "text": "Neuigkeiten und Absprachen der Mitglieder in unserer WhatsApp-Gruppe. Der Link ist nur für Mitglieder: bitte nicht weitergeben.",
       "button": "WhatsApp-Gruppe beitreten (öffnet WhatsApp)"
     },
+    "cardLink": "Mitgliedsausweis",
+    "directoryLink": "Mitgliederverzeichnis",
+    "volunteeringLink": "Ehrenamt",
     "reimbursementsLink": "Erstattungen"
   },
   "TwoFactor": {
@@ -292,6 +295,7 @@
     "applicationsLink": "Mitgliedsanträge",
     "assembliesLink": "Versammlungen",
     "faqLink": "Häufige Fragen verwalten",
+    "volunteeringLink": "Ehrenamt",
     "reimbursementsLink": "Erstattungen"
   },
   "JoinPage": {
@@ -1334,6 +1338,206 @@
     },
     "translated": "Vollständig",
     "missing": "{language} fehlt"
+  },
+  "MemberCard": {
+    "title": "Mitgliedsausweis",
+    "back": "Mein Bereich",
+    "intro": "Ihr Ausweis für das laufende Geschäftsjahr. Der QR-Code zeigt, ob die Mitgliedschaft gültig ist.",
+    "loading": "Wird geladen …",
+    "none": "Einen Ausweis bekommen aktive Mitglieder (Beitrag für dieses Geschäftsjahr bezahlt) und Ehrenmitglieder.",
+    "toFee": "Zu Mein Beitrag",
+    "name": "Name",
+    "validFor": "Gültig für",
+    "fiscalYear": "Geschäftsjahr {year}",
+    "number": "Mitgliedsnummer",
+    "kind": "Mitgliedschaft",
+    "kinds": {
+      "active": "Ordentliches Mitglied",
+      "honorary": "Ehrenmitglied"
+    },
+    "qrLabel": "QR-Code zur Prüfung des Ausweises",
+    "scanHint": "Zum Prüfen den QR-Code scannen: die Seite zeigt nur, ob der Ausweis gültig ist, und den Vornamen.",
+    "print": "Drucken oder als PDF speichern",
+    "printHint": "Im Druckfenster können Sie „Als PDF speichern“ wählen und die Datei auf dem Handy behalten.",
+    "renew": {
+      "title": "Ausweis verloren?",
+      "text": "Erstellen Sie einen neuen Ausweis: der alte QR-Code ist dann sofort ungültig.",
+      "confirm": "Ja, einen neuen Ausweis erstellen",
+      "unconfirmed": "Bitte bestätigen Sie.",
+      "button": "Neuen Ausweis erstellen",
+      "done": "Neuer Ausweis erstellt. Der alte ist ungültig.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    }
+  },
+  "CardCheck": {
+    "title": "Prüfung des Mitgliedsausweises",
+    "loading": "Wird geprüft …",
+    "error": "Die Prüfung ist gerade nicht möglich. Bitte versuchen Sie es später noch einmal.",
+    "valid": {
+      "title": "Gültige Mitgliedschaft {year}",
+      "text": "Ausweis von {firstName}: Mitglied der KGK e.V. im laufenden Geschäftsjahr."
+    },
+    "invalid": {
+      "title": "Kein gültiger Ausweis",
+      "text": "Dieser Ausweis gilt nicht für das laufende Geschäftsjahr, oder er wurde durch einen neuen ersetzt."
+    },
+    "privacy": "Diese Seite zeigt nur, ob der Ausweis gültig ist, und den Vornamen. Weitere Daten der Person gibt sie nicht preis."
+  },
+  "MemberDirectory": {
+    "title": "Mitgliederverzeichnis",
+    "back": "Mein Bereich",
+    "loading": "Wird geladen …",
+    "intro": "Hier finden sich Mitglieder, die sich gegenseitig helfen möchten. Niemand steht ohne eigene Zustimmung im Verzeichnis, und Sie entscheiden selbst, was die anderen sehen.",
+    "membersOnly": "Das Verzeichnis ist nur für Mitglieder des Vereins.",
+    "entry": {
+      "title": "Mein Eintrag",
+      "listed": "Sie stehen im Verzeichnis. Andere Mitglieder sehen Ihren Namen und die Angaben unten.",
+      "notListed": "Sie stehen nicht im Verzeichnis. Andere Mitglieder sehen nichts von Ihnen.",
+      "city": "Wohnort",
+      "occupation": "Studium oder Beruf",
+      "occupationHint": "Zum Beispiel: Maschinenbau, TU Kaiserslautern",
+      "canHelpWith": "Dabei kann ich helfen",
+      "canHelpWithHint": "Zum Beispiel: Wohnungssuche, Behördengänge, Mathematik. Höchstens 300 Zeichen.",
+      "showEmail": "Meine E-Mail-Adresse anzeigen",
+      "showPhone": "Meine Telefonnummer anzeigen",
+      "consent": "Ich bin einverstanden, dass die Mitglieder des Vereins meinen Namen und diese Angaben sehen. Ich kann den Eintrag jederzeit löschen.",
+      "join": "In das Verzeichnis aufnehmen",
+      "update": "Eintrag speichern",
+      "saved": "Ihr Eintrag ist gespeichert.",
+      "removed": "Ihr Eintrag ist gelöscht. Sie stehen nicht mehr im Verzeichnis.",
+      "error": "Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal.",
+      "leaveText": "Sie möchten nicht mehr im Verzeichnis stehen? Ihr Eintrag wird sofort gelöscht.",
+      "leave": "Eintrag löschen",
+      "errors": {
+        "tooLong": "Dieser Text ist zu lang.",
+        "consent": "Ohne Ihre Zustimmung können wir Sie nicht aufnehmen."
+      }
+    },
+    "list": {
+      "title": "Mitglieder",
+      "empty": "Noch niemand steht im Verzeichnis.",
+      "search": "Suchen",
+      "searchPlaceholder": "Name, Ort, Studium oder Hilfe",
+      "count": "{count, plural, =0 {Keine Treffer} one {# Mitglied} other {# Mitglieder}}",
+      "canHelpWith": "Hilft bei:"
+    }
+  },
+  "MemberVolunteering": {
+    "title": "Ehrenamt",
+    "back": "Mein Bereich",
+    "loading": "Wird geladen …",
+    "intro": "Der Verein lebt vom Einsatz seiner Mitglieder. Hier sehen Sie, wobei der Vorstand Hilfe braucht, und können sich eintragen. Der Vorstand trägt danach Ihre Stunden ein, die Sie unten sehen, zum Beispiel für eine Bescheinigung.",
+    "tasksTitle": "Aufgaben",
+    "none": "Zurzeit werden keine Helferinnen und Helfer gesucht.",
+    "cancelled": "Abgesagt",
+    "signedUp": "Sie helfen mit",
+    "forEvent": "Für: {event}",
+    "placesLeft": "{count, plural, one {Noch # Person gesucht} other {Noch # Personen gesucht}}",
+    "full": "Genug Helfer",
+    "signUp": "Ich helfe mit",
+    "signOff": "Doch nicht",
+    "signUpFor": "Bei „{title}“ mithelfen",
+    "signOffFrom": "Bei „{title}“ austragen",
+    "result": {
+      "signed_up": "Danke! Sie sind eingetragen.",
+      "signed_off": "Sie sind ausgetragen.",
+      "not_signed_off": "Austragen ist nicht mehr möglich, die Aufgabe hat begonnen.",
+      "not_member": "Nur Mitglieder können sich eintragen.",
+      "not_found": "Diese Aufgabe gibt es nicht mehr.",
+      "closed": "Für diese Aufgabe kann man sich nicht mehr eintragen.",
+      "full": "Es haben sich schon genug Personen eingetragen.",
+      "error": "Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    },
+    "hours": {
+      "title": "Meine Stunden",
+      "intro": "Vom Vorstand nach jeder Aufgabe eingetragen, je Geschäftsjahr.",
+      "none": "Noch keine Stunden eingetragen.",
+      "year": "Geschäftsjahr {year}:",
+      "total": "{hours} Stunden ({tasks, plural, one {# Aufgabe} other {# Aufgaben}})"
+    }
+  },
+  "BoardVolunteering": {
+    "title": "Ehrenamt",
+    "back": "Vorstandsbereich",
+    "new": "Neue Aufgabe",
+    "edit": "Aufgabe bearbeiten",
+    "intro": "Aufgaben, bei denen Mitglieder helfen können, auf Wunsch zu einer Aktivität. Nach der Aufgabe tragen Sie die Stunden der Helfer ein.",
+    "none": "Noch keine Aufgaben.",
+    "notFound": "Diese Aufgabe gibt es nicht.",
+    "saving": "Wird gespeichert …",
+    "save": "Speichern",
+    "noEvent": "Keine Aktivität",
+    "ofNeeded": "{taken} von {needed}",
+    "columns": {
+      "task": "Aufgabe",
+      "date": "Beginn",
+      "helpers": "Helfer",
+      "status": "Stand"
+    },
+    "statuses": {
+      "open": "Helfer gesucht",
+      "full": "Vollständig",
+      "past": "Vorbei",
+      "cancelled": "Abgesagt"
+    },
+    "fields": {
+      "title_de": "Titel (Deutsch)",
+      "title_fr": "Titel (Französisch)",
+      "title_en": "Titel (Englisch)",
+      "starts_at": "Beginn",
+      "ends_at": "Ende",
+      "location": "Ort",
+      "needed": "Gesuchte Personen",
+      "event_id": "Zur Aktivität",
+      "note": "Hinweis für die Helfer",
+      "cancelled": "Aufgabe abgesagt"
+    },
+    "hints": {
+      "title": "Zum Beispiel: Aufbau Kulturtag. Ohne Übersetzung sehen alle den deutschen Titel.",
+      "note": "Was mitbringen, wen ansprechen. Höchstens 500 Zeichen."
+    },
+    "errors": {
+      "required": "Bitte ausfüllen.",
+      "tooLong": "Dieser Text ist zu lang.",
+      "date": "Bitte ein gültiges Datum angeben.",
+      "endBeforeStart": "Das Ende muss nach dem Beginn liegen.",
+      "needed": "Bitte eine Zahl von 1 bis 500 angeben.",
+      "choice": "Bitte aus der Liste wählen."
+    },
+    "result": {
+      "saved": "Die Aufgabe ist gespeichert.",
+      "invalid": "Bitte prüfen Sie die markierten Felder.",
+      "forbidden": "Dafür fehlen Ihnen die Rechte.",
+      "error": "Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal."
+    },
+    "helpers": {
+      "title": "{count, plural, =0 {Helfer} one {# Helfer} other {# Helfer}}",
+      "none": "Noch niemand hat sich eingetragen.",
+      "name": "Name",
+      "email": "E-Mail",
+      "since": "Eingetragen am",
+      "hours": "Stunden",
+      "hoursHint": "Tragen Sie die Stunden ein, die jede Person geholfen hat. Vorgeschlagen ist die Dauer der Aufgabe.",
+      "hoursLater": "Die Stunden tragen Sie ein, sobald die Aufgabe begonnen hat.",
+      "hoursFor": "Stunden von {name}",
+      "record": "Eintragen",
+      "update": "Ändern",
+      "result": {
+        "saved": "Gespeichert.",
+        "invalid": "0 bis 24, in halben Stunden.",
+        "forbidden": "Dafür fehlen Ihnen die Rechte.",
+        "error": "Nicht gespeichert."
+      }
+    },
+    "delete": {
+      "title": "Aufgabe löschen",
+      "confirm": "Ich möchte diese Aufgabe endgültig löschen.",
+      "unconfirmed": "Bitte bestätigen Sie das Löschen.",
+      "button": "Aufgabe löschen",
+      "has_helpers": "Es haben sich schon Personen eingetragen. Sagen Sie die Aufgabe stattdessen ab.",
+      "refused": "Dafür fehlen Ihnen die Rechte.",
+      "error": "Das hat leider nicht geklappt."
+    }
   },
   "MemberReimbursements": {
     "title": "Erstattungen",

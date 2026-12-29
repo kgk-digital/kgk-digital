@@ -229,6 +229,9 @@
       "text": "Les nouvelles et l’organisation entre membres se font dans notre groupe WhatsApp. Le lien est réservé aux membres : merci de ne pas le partager.",
       "button": "Rejoindre le groupe WhatsApp (ouvre WhatsApp)"
     },
+    "cardLink": "Carte de membre",
+    "directoryLink": "Annuaire des membres",
+    "volunteeringLink": "Bénévolat",
     "reimbursementsLink": "Remboursements"
   },
   "TwoFactor": {
@@ -292,6 +295,7 @@
     "applicationsLink": "Demandes d’adhésion",
     "assembliesLink": "Assemblées",
     "faqLink": "Gérer les questions fréquentes",
+    "volunteeringLink": "Bénévolat",
     "reimbursementsLink": "Remboursements"
   },
   "JoinPage": {
@@ -1334,6 +1338,206 @@
     },
     "translated": "Complète",
     "missing": "{language} manquant"
+  },
+  "MemberCard": {
+    "title": "Carte de membre",
+    "back": "Mon espace",
+    "intro": "Votre carte pour l’exercice en cours. Le QR code indique si l’adhésion est valable.",
+    "loading": "Chargement …",
+    "none": "Une carte est remise aux membres actifs (cotisation de cet exercice payée) et aux membres d’honneur.",
+    "toFee": "Vers Ma cotisation",
+    "name": "Nom",
+    "validFor": "Valable pour",
+    "fiscalYear": "Exercice {year}",
+    "number": "Numéro de membre",
+    "kind": "Adhésion",
+    "kinds": {
+      "active": "Membre ordinaire",
+      "honorary": "Membre d’honneur"
+    },
+    "qrLabel": "QR code pour vérifier la carte",
+    "scanHint": "Pour vérifier, scannez le QR code : la page indique seulement si la carte est valable, et le prénom.",
+    "print": "Imprimer ou enregistrer en PDF",
+    "printHint": "Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » pour garder le fichier sur votre téléphone.",
+    "renew": {
+      "title": "Carte perdue ?",
+      "text": "Créez une nouvelle carte : l’ancien QR code n’est alors plus valable.",
+      "confirm": "Oui, créer une nouvelle carte",
+      "unconfirmed": "Veuillez confirmer.",
+      "button": "Créer une nouvelle carte",
+      "done": "Nouvelle carte créée. L’ancienne n’est plus valable.",
+      "error": "Cela n’a pas fonctionné. Veuillez réessayer plus tard."
+    }
+  },
+  "CardCheck": {
+    "title": "Vérification de la carte de membre",
+    "loading": "Vérification …",
+    "error": "La vérification n’est pas possible pour le moment. Veuillez réessayer plus tard.",
+    "valid": {
+      "title": "Adhésion valable {year}",
+      "text": "Carte de {firstName} : membre de la KGK e.V. pour l’exercice en cours."
+    },
+    "invalid": {
+      "title": "Carte non valable",
+      "text": "Cette carte n’est pas valable pour l’exercice en cours, ou elle a été remplacée par une nouvelle."
+    },
+    "privacy": "Cette page indique seulement si la carte est valable, et le prénom. Elle ne donne aucune autre donnée sur la personne."
+  },
+  "MemberDirectory": {
+    "title": "Annuaire des membres",
+    "back": "Mon espace",
+    "loading": "Chargement …",
+    "intro": "Ici se retrouvent les membres qui souhaitent s’entraider. Personne n’y figure sans son accord, et vous décidez vous-même de ce que les autres voient.",
+    "membersOnly": "L’annuaire est réservé aux membres de l’association.",
+    "entry": {
+      "title": "Ma fiche",
+      "listed": "Vous figurez dans l’annuaire. Les autres membres voient votre nom et les informations ci-dessous.",
+      "notListed": "Vous ne figurez pas dans l’annuaire. Les autres membres ne voient rien de vous.",
+      "city": "Ville",
+      "occupation": "Études ou métier",
+      "occupationHint": "Par exemple : génie mécanique, TU Kaiserslautern",
+      "canHelpWith": "Je peux aider pour",
+      "canHelpWithHint": "Par exemple : recherche de logement, démarches administratives, mathématiques. 300 caractères au plus.",
+      "showEmail": "Afficher mon adresse e-mail",
+      "showPhone": "Afficher mon numéro de téléphone",
+      "consent": "J’accepte que les membres de l’association voient mon nom et ces informations. Je peux supprimer ma fiche à tout moment.",
+      "join": "Figurer dans l’annuaire",
+      "update": "Enregistrer ma fiche",
+      "saved": "Votre fiche est enregistrée.",
+      "removed": "Votre fiche est supprimée. Vous ne figurez plus dans l’annuaire.",
+      "error": "Cela n’a malheureusement pas fonctionné. Veuillez réessayer plus tard.",
+      "leaveText": "Vous ne souhaitez plus figurer dans l’annuaire ? Votre fiche est supprimée immédiatement.",
+      "leave": "Supprimer ma fiche",
+      "errors": {
+        "tooLong": "Ce texte est trop long.",
+        "consent": "Sans votre accord, nous ne pouvons pas vous inscrire."
+      }
+    },
+    "list": {
+      "title": "Membres",
+      "empty": "Personne ne figure encore dans l’annuaire.",
+      "search": "Rechercher",
+      "searchPlaceholder": "Nom, ville, études ou aide",
+      "count": "{count, plural, =0 {Aucun résultat} one {# membre} other {# membres}}",
+      "canHelpWith": "Aide pour :"
+    }
+  },
+  "MemberVolunteering": {
+    "title": "Bénévolat",
+    "back": "Mon espace",
+    "loading": "Chargement …",
+    "intro": "L’association vit de l’engagement de ses membres. Vous voyez ici pour quoi le bureau a besoin d’aide et pouvez vous inscrire. Le bureau enregistre ensuite vos heures, que vous voyez plus bas, par exemple pour une attestation.",
+    "tasksTitle": "Missions",
+    "none": "Aucune aide n’est recherchée pour le moment.",
+    "cancelled": "Annulée",
+    "signedUp": "Vous participez",
+    "forEvent": "Pour : {event}",
+    "placesLeft": "{count, plural, one {Encore # personne recherchée} other {Encore # personnes recherchées}}",
+    "full": "Assez de bénévoles",
+    "signUp": "Je participe",
+    "signOff": "Me désinscrire",
+    "signUpFor": "Participer à « {title} »",
+    "signOffFrom": "Se désinscrire de « {title} »",
+    "result": {
+      "signed_up": "Merci ! Vous êtes inscrit·e.",
+      "signed_off": "Vous êtes désinscrit·e.",
+      "not_signed_off": "La désinscription n’est plus possible, la mission a commencé.",
+      "not_member": "Seuls les membres peuvent s’inscrire.",
+      "not_found": "Cette mission n’existe plus.",
+      "closed": "Les inscriptions à cette mission sont closes.",
+      "full": "Assez de personnes se sont déjà inscrites.",
+      "error": "Cela n’a malheureusement pas fonctionné. Veuillez réessayer plus tard."
+    },
+    "hours": {
+      "title": "Mes heures",
+      "intro": "Enregistrées par le bureau après chaque mission, par exercice.",
+      "none": "Aucune heure enregistrée pour l’instant.",
+      "year": "Exercice {year} :",
+      "total": "{hours} heures ({tasks, plural, one {# mission} other {# missions}})"
+    }
+  },
+  "BoardVolunteering": {
+    "title": "Bénévolat",
+    "back": "Espace du bureau",
+    "new": "Nouvelle mission",
+    "edit": "Modifier la mission",
+    "intro": "Missions pour lesquelles les membres peuvent aider, liées si besoin à une activité. Après la mission, vous enregistrez les heures des bénévoles.",
+    "none": "Aucune mission pour l’instant.",
+    "notFound": "Cette mission n’existe pas.",
+    "saving": "Enregistrement …",
+    "save": "Enregistrer",
+    "noEvent": "Aucune activité",
+    "ofNeeded": "{taken} sur {needed}",
+    "columns": {
+      "task": "Mission",
+      "date": "Début",
+      "helpers": "Bénévoles",
+      "status": "État"
+    },
+    "statuses": {
+      "open": "Bénévoles recherchés",
+      "full": "Complet",
+      "past": "Terminée",
+      "cancelled": "Annulée"
+    },
+    "fields": {
+      "title_de": "Titre (allemand)",
+      "title_fr": "Titre (français)",
+      "title_en": "Titre (anglais)",
+      "starts_at": "Début",
+      "ends_at": "Fin",
+      "location": "Lieu",
+      "needed": "Personnes recherchées",
+      "event_id": "Pour l’activité",
+      "note": "Remarque pour les bénévoles",
+      "cancelled": "Mission annulée"
+    },
+    "hints": {
+      "title": "Par exemple : montage de la journée culturelle. Sans traduction, tout le monde voit le titre allemand.",
+      "note": "Quoi apporter, à qui s’adresser. 500 caractères au plus."
+    },
+    "errors": {
+      "required": "Veuillez remplir ce champ.",
+      "tooLong": "Ce texte est trop long.",
+      "date": "Veuillez indiquer une date valide.",
+      "endBeforeStart": "La fin doit être après le début.",
+      "needed": "Veuillez indiquer un nombre de 1 à 500.",
+      "choice": "Veuillez choisir dans la liste."
+    },
+    "result": {
+      "saved": "La mission est enregistrée.",
+      "invalid": "Veuillez vérifier les champs signalés.",
+      "forbidden": "Vous n’avez pas les droits pour cela.",
+      "error": "Cela n’a malheureusement pas fonctionné. Veuillez réessayer plus tard."
+    },
+    "helpers": {
+      "title": "{count, plural, =0 {Bénévoles} one {# bénévole} other {# bénévoles}}",
+      "none": "Personne ne s’est encore inscrit.",
+      "name": "Nom",
+      "email": "E-mail",
+      "since": "Inscrit·e le",
+      "hours": "Heures",
+      "hoursHint": "Enregistrez le nombre d’heures d’aide de chaque personne. La durée de la mission est proposée.",
+      "hoursLater": "Vous enregistrez les heures dès que la mission a commencé.",
+      "hoursFor": "Heures de {name}",
+      "record": "Enregistrer",
+      "update": "Modifier",
+      "result": {
+        "saved": "Enregistré.",
+        "invalid": "De 0 à 24, par demi-heures.",
+        "forbidden": "Vous n’avez pas les droits pour cela.",
+        "error": "Non enregistré."
+      }
+    },
+    "delete": {
+      "title": "Supprimer la mission",
+      "confirm": "Je veux supprimer définitivement cette mission.",
+      "unconfirmed": "Veuillez confirmer la suppression.",
+      "button": "Supprimer la mission",
+      "has_helpers": "Des personnes se sont déjà inscrites. Annulez plutôt la mission.",
+      "refused": "Vous n’avez pas les droits pour cela.",
+      "error": "Cela n’a malheureusement pas fonctionné."
+    }
   },
   "MemberReimbursements": {
     "title": "Remboursements",
