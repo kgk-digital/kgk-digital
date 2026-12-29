@@ -28,11 +28,25 @@ where key = 'fee.due_date' and value = 'null'::jsonb;
 insert into public.settings (key, value) values ('member.whatsapp_url', 'null')
 on conflict (key) do nothing;
 
--- Same policy as in card #92, with the group link: signed-in members only.
-drop policy settings_select_members on public.settings;
-create policy settings_select_members on public.settings
-  for select to authenticated
-  using (
-    key in ('payment.paypal_me_url', 'payment.bank', 'payment.reference_template', 'member.whatsapp_url')
-    and (select public.current_member_id()) is not null
+-- Members only: active, dormant or honorary in the current fiscal year, as for
+-- the member directory. A pending applicant can sign in and an excluded person
+-- keeps a record, so a row in members is not enough.
+create or replace function public.is_current_member()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.member_statuses(public.current_fiscal_year()) ms
+    where ms.member_id = public.current_member_id() and ms.status in ('active', 'dormant', 'honorary')
   );
+$$;
+
+revoke execute on function public.is_current_member() from public, anon;
+grant execute on function public.is_current_member() to authenticated;
+
+create policy settings_select_whatsapp on public.settings
+  for select to authenticated
+  using (key = 'member.whatsapp_url' and (select public.is_current_member()));
