@@ -774,7 +774,7 @@
       "preview": "Wir haben Ihre Anfrage auf Löschung erledigt.",
       "greeting": "Guten Tag {firstName},",
       "text": "Sie haben am {date} die Löschung Ihrer Daten beantragt (Art. 17 DSGVO). Wir haben Ihren Namen, Ihre Anschrift, Ihre Telefonnummer, Ihr Geburtsdatum und Ihre E-Mail-Adresse gelöscht und Ihr Konto auf unserer Website geschlossen. Damit sind Sie kein Mitglied mehr.",
-      "kept": "Ihre Beitragszahlungen bewahren wir ohne Ihren Namen auf, solange das Steuerrecht es verlangt (10 Jahre, § 147 AO).",
+      "kept": "Ihre Beitragszahlungen bewahren wir ohne Ihren Namen auf, solange das Steuerrecht es verlangt (10 Jahre, § 147 AO). Falls Sie Auslagen eingereicht haben, gilt das auch für diese Anträge mit ihren Belegen; auf einem Beleg kann Ihr Name stehen.",
       "last": "Dies ist die letzte E-Mail, die Sie von uns erhalten. Ihre Adresse steht danach nirgends mehr in unserem System."
     },
     "eventRegistration": {
@@ -1196,9 +1196,9 @@
     "intro": "Auf Antrag der Person (DSGVO Art. 17). Nur der Vorsitzende und der Generalsekretär können das tun; jede Löschung wird protokolliert.",
     "backToRegister": "Mitgliederregister",
     "erasedTitle": "Was gelöscht wird",
-    "erased": "Name, E-Mail-Adresse, Telefonnummer, Anschrift und Geburtsdatum, das Konto auf der Website, gesendete und wartende E-Mails an diese Adresse, Nachrichten von dieser Adresse und Anmeldungen als Gast zu Veranstaltungen. Die Person ist danach kein Mitglied mehr und zählt nicht mehr für das Beschlussquorum.",
+    "erased": "Name, E-Mail-Adresse, Telefonnummer, Anschrift und Geburtsdatum, das Konto auf der Website, gesendete und wartende E-Mails an diese Adresse, Nachrichten von dieser Adresse, Anmeldungen als Gast zu Veranstaltungen, der Mitgliedsausweis, der Eintrag im Mitgliederverzeichnis und die Anmeldungen zu kommenden Helferaufgaben. Die Person ist danach kein Mitglied mehr und zählt nicht mehr für das Beschlussquorum.",
     "keptTitle": "Was bleibt",
-    "kept": "Beitragszahlungen und Anwesenheiten ohne Namen, weil das Steuerrecht die Buchhaltung 10 Jahre verlangt (§ 147 AO).",
+    "kept": "Beitragszahlungen, Anwesenheiten und geleistete Helferstunden, ohne Namen. Auch Anträge auf Erstattung bleiben mit ihren Belegen; auf einem Beleg kann ein Name stehen. Das Steuerrecht verlangt die Buchhaltung 10 Jahre (§ 147 AO).",
     "final": "Das lässt sich nicht rückgängig machen. Antworten Sie der Person innerhalb eines Monats nach ihrem Antrag (Art. 12 Abs. 3 DSGVO): die Website schickt ihr nach der Löschung eine letzte E-Mail.",
     "requestReceivedOn": "Antrag erhalten am",
     "requestHint": "Ab diesem Tag läuft die Frist von einem Monat.",
