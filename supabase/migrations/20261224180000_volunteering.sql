@@ -172,3 +172,32 @@ revoke execute on function public.volunteer_task_counts() from public, anon;
 grant execute on function public.volunteer_sign_up(uuid) to authenticated;
 grant execute on function public.volunteer_sign_off(uuid) to authenticated;
 grant execute on function public.volunteer_task_counts() to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Erasure of a member
+-- ---------------------------------------------------------------------------
+-- Erasure on request (card #124): sign-ups for tasks to come are deleted, so
+-- the place is free again. Hours of past tasks stay; the member record is
+-- anonymous by then.
+-- A trigger on the marker of anonymise_member(), so each feature cleans its
+-- own data and the function itself stays as it is.
+create or replace function public.erase_future_volunteer_signups()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  delete from public.volunteer_signups s
+  using public.volunteer_tasks t
+  where t.id = s.task_id and s.member_id = new.id and t.starts_at > now();
+  return null;
+end;
+$$;
+revoke execute on function public.erase_future_volunteer_signups() from public, anon, authenticated;
+
+create trigger members_erase_future_signups
+  after update of anonymised_at on public.members
+  for each row
+  when (old.anonymised_at is null and new.anonymised_at is not null)
+  execute function public.erase_future_volunteer_signups();
