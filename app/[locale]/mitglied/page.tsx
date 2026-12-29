@@ -82,6 +82,14 @@ async function MemberContent({ locale }: { locale: string }) {
                   </Link>
                 </li>
               )}
+              {/* Card #128: the directory is for members only. */}
+              {(situation.status === "active" || situation.status === "dormant" || situation.status === "honorary") && (
+                <li>
+                  <Link href="/mitglied/verzeichnis" className={buttonClasses()}>
+                    {t("directoryLink")}
+                  </Link>
+                </li>
+              )}
             </>
           )}
           {board.data === true && (

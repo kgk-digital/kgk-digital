@@ -229,7 +229,8 @@
       "text": "News and arrangements between members happen in our WhatsApp group. The link is for members only: please do not share it.",
       "button": "Join the WhatsApp group (opens WhatsApp)"
     },
-    "cardLink": "Member card"
+    "cardLink": "Member card",
+    "directoryLink": "Member directory"
   },
   "TwoFactor": {
     "title": "Two-factor sign-in",
@@ -1377,5 +1378,44 @@
       "text": "This card is not valid for the current fiscal year, or it has been replaced by a new one."
     },
     "privacy": "This page only shows whether the card is valid, and the first name. It gives no other data about the person."
+  },
+  "MemberDirectory": {
+    "title": "Member directory",
+    "back": "My area",
+    "loading": "Loading …",
+    "intro": "Members who want to help each other find one another here. Nobody is listed without their consent, and you decide what others see.",
+    "membersOnly": "The directory is for members of the association only.",
+    "entry": {
+      "title": "My entry",
+      "listed": "You are listed. Other members see your name and the details below.",
+      "notListed": "You are not listed. Other members see nothing about you.",
+      "city": "City",
+      "occupation": "Studies or job",
+      "occupationHint": "For example: mechanical engineering, TU Kaiserslautern",
+      "canHelpWith": "I can help with",
+      "canHelpWithHint": "For example: finding a flat, paperwork, maths. 300 characters at most.",
+      "showEmail": "Show my e-mail address",
+      "showPhone": "Show my phone number",
+      "consent": "I agree that the members of the association see my name and these details. I can delete my entry at any time.",
+      "join": "Add me to the directory",
+      "update": "Save my entry",
+      "saved": "Your entry is saved.",
+      "removed": "Your entry is deleted. You are no longer listed.",
+      "error": "Sorry, that did not work. Please try again later.",
+      "leaveText": "No longer want to be listed? Your entry is deleted at once.",
+      "leave": "Delete my entry",
+      "errors": {
+        "tooLong": "This text is too long.",
+        "consent": "Without your consent we cannot list you."
+      }
+    },
+    "list": {
+      "title": "Members",
+      "empty": "Nobody is listed yet.",
+      "search": "Search",
+      "searchPlaceholder": "Name, city, studies or help",
+      "count": "{count, plural, =0 {No results} one {# member} other {# members}}",
+      "canHelpWith": "Helps with:"
+    }
   }
 }
