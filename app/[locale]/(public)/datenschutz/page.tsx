@@ -80,6 +80,11 @@ export default async function PrivacyPage() {
           gestellt haben, damit unsere E-Mails Sie in dieser Sprache erreichen. Sie können sie unter „Mein Profil“
           ändern.
         </p>
+        <p>
+          Für den Mitgliedsausweis erzeugen wir eine zufällige Kennung. Wer den QR-Code des Ausweises scannt, sieht nur,
+          ob die Mitgliedschaft im laufenden Geschäftsjahr gültig ist, und Ihren Vornamen. Einen neuen Ausweis können Sie
+          jederzeit selbst erstellen; der alte wird damit ungültig.
+        </p>
         <p>Mitglied werden können bei uns nur volljährige Personen (ab 18 Jahren).</p>
         <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Mitgliedschaft im Verein nach der Satzung).</p>
         <p>

@@ -74,6 +74,14 @@ async function MemberContent({ locale }: { locale: string }) {
                   {t("eventsLink")}
                 </Link>
               </li>
+              {/* Card #127: only active and honorary members get a card. */}
+              {(situation.status === "active" || situation.status === "honorary") && (
+                <li>
+                  <Link href="/mitglied/ausweis" className={buttonClasses()}>
+                    {t("cardLink")}
+                  </Link>
+                </li>
+              )}
               {/* Card #128: the directory is for members only. */}
               {(situation.status === "active" || situation.status === "dormant" || situation.status === "honorary") && (
                 <li>
