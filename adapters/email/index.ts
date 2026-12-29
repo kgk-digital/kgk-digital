@@ -39,14 +39,17 @@ export const emailLog: EmailLog = {
   },
 };
 
-// Mailbox of the board: the setting site.contact_email (card #119), or null
-// while it is not set.
-export async function getBoardEmail(): Promise<string | null> {
-  const { data, error } = await createAdminClient()
-    .from("settings")
-    .select("value")
-    .eq("key", "site.contact_email")
-    .maybeSingle();
-  if (error) throw new Error(`site.contact_email: ${error.message}`);
-  return typeof data?.value === "string" && data.value.includes("@") ? data.value : null;
+// Mailbox of the board (card #119): site.contact_email for contact messages,
+// site.admission_email for applications. Null while it is not set.
+export async function getBoardEmail(kind: "contact" | "admission" = "contact"): Promise<string | null> {
+  // Applications go to site.admission_email (client decision of 24.12.2026),
+  // and to the contact address when that one is empty.
+  const keys = kind === "admission" ? ["site.admission_email", "site.contact_email"] : ["site.contact_email"];
+  const { data, error } = await createAdminClient().from("settings").select("key, value").in("key", keys);
+  if (error) throw new Error(`${keys.join(", ")}: ${error.message}`);
+  for (const key of keys) {
+    const value = data.find((row) => row.key === key)?.value;
+    if (typeof value === "string" && value.includes("@")) return value;
+  }
+  return null;
 }

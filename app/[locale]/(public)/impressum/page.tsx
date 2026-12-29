@@ -66,7 +66,12 @@ export default async function ImprintPage() {
         <p>
           {legal.representatives[0]?.name ?? <Missing what="verantwortliche Person" />}
           <br />
-          {legal.address ? legal.address.join(", ") : <Missing what="Anschrift" />}
+          {/* The "c/o" line names the person already written above. */}
+          {legal.address ? (
+            legal.address.filter((line) => !line.startsWith("c/o ")).join(", ")
+          ) : (
+            <Missing what="Anschrift" />
+          )}
         </p>
       </LegalSection>
 
