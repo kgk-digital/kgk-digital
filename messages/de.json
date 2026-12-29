@@ -166,31 +166,6 @@
     "noLimit": "Ohne Anmeldung, einfach vorbeikommen.",
     "memberSignUp": "Als Mitglied anmelden"
   },
-  "GuestSignUp": {
-    "title": "Als Gast anmelden",
-    "intro": "Ohne Konto: Name und E-Mail-Adresse genügen. Sie bekommen eine Bestätigung per E-Mail.",
-    "required": "Felder mit * sind Pflichtfelder.",
-    "name": "Vor- und Nachname",
-    "email": "E-Mail",
-    "consent": "Ich bin einverstanden, dass die KGK meinen Namen und meine E-Mail-Adresse für die Organisation dieser Veranstaltung speichert (DSGVO). *",
-    "submit": "Anmelden",
-    "sending": "Wird gesendet …",
-    "done": "Danke! Sie sind angemeldet. Die Bestätigung kommt per E-Mail.",
-    "another": "Weitere Person anmelden",
-    "full": "Leider ist die Veranstaltung inzwischen ausgebucht.",
-    "closed": "Für diese Veranstaltung ist keine Anmeldung mehr möglich.",
-    "botCheck": "Die Sicherheitsprüfung hat nicht geklappt. Bitte warten Sie, bis sie abgeschlossen ist, und senden Sie erneut.",
-    "limited": "Von diesem Anschluss wurden gerade viele Anmeldungen gesendet. Bitte versuchen Sie es in einer Stunde erneut.",
-    "failed": "Die Anmeldung konnte nicht gesendet werden. Bitte versuchen Sie es in einem Moment erneut.",
-    "errors": {
-      "eventUnknown": "Diese Veranstaltung gibt es nicht (mehr).",
-      "nameRequired": "Bitte geben Sie Ihren Namen an.",
-      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
-      "consentRequired": "Ohne Ihre Einwilligung können wir die Anmeldung nicht speichern.",
-      "tooLong": "Dieser Text ist zu lang.",
-      "nameLink": "Bitte geben Sie nur Ihren Namen an, ohne Internetadresse."
-    }
-  },
   "SignIn": {
     "title": "Anmelden",
     "intro": "Für Mitglieder: Geben Sie Ihre E-Mail-Adresse ein. Wir schicken Ihnen einen Anmeldelink, kein Passwort nötig.",
@@ -249,12 +224,12 @@
       "title": "Meine nächsten Aktivitäten",
       "none": "Sie sind für keine Aktivität angemeldet."
     },
-    "directoryLink": "Mitgliederverzeichnis",
     "group": {
       "title": "Gruppe der Mitglieder",
       "text": "Neuigkeiten und Absprachen der Mitglieder in unserer WhatsApp-Gruppe. Der Link ist nur für Mitglieder: bitte nicht weitergeben.",
       "button": "WhatsApp-Gruppe beitreten (öffnet WhatsApp)"
-    }
+    },
+    "directoryLink": "Mitgliederverzeichnis"
   },
   "TwoFactor": {
     "title": "Zwei-Faktor-Anmeldung",
@@ -783,6 +758,14 @@
       "agenda": "Tagesordnung",
       "proxy": "Sie können nicht kommen? Dann können Sie ein anderes Mitglied schriftlich bevollmächtigen, für Sie abzustimmen (Satzung § 6.1). Bis einen Tag vorher können Sie beim Vorstand schriftlich eine Ergänzung der Tagesordnung beantragen."
     },
+    "memberErased": {
+      "subject": "Ihre Daten wurden gelöscht",
+      "preview": "Wir haben Ihre Anfrage auf Löschung erledigt.",
+      "greeting": "Guten Tag {firstName},",
+      "text": "Sie haben am {date} die Löschung Ihrer Daten beantragt (Art. 17 DSGVO). Wir haben Ihren Namen, Ihre Anschrift, Ihre Telefonnummer, Ihr Geburtsdatum und Ihre E-Mail-Adresse gelöscht und Ihr Konto auf unserer Website geschlossen. Damit sind Sie kein Mitglied mehr.",
+      "kept": "Ihre Beitragszahlungen bewahren wir ohne Ihren Namen auf, solange das Steuerrecht es verlangt (10 Jahre, § 147 AO).",
+      "last": "Dies ist die letzte E-Mail, die Sie von uns erhalten. Ihre Adresse steht danach nirgends mehr in unserem System."
+    },
     "eventRegistration": {
       "subject": "Ihre Anmeldung: {title}",
       "preview": "Ihre Anmeldung ist bestätigt. Wir freuen uns auf Sie!",
@@ -793,14 +776,6 @@
       "button": "Zur Veranstaltung",
       "cancel": "Sie können doch nicht kommen? Dann sagen Sie uns bitte über das Kontaktformular Bescheid, damit wir den Platz weitergeben können: {contactUrl}",
       "privacy": "Ihren Namen und Ihre E-Mail-Adresse nutzen wir nur für die Organisation dieser Veranstaltung."
-    },
-    "memberErased": {
-      "subject": "Ihre Daten wurden gelöscht",
-      "preview": "Wir haben Ihre Anfrage auf Löschung erledigt.",
-      "greeting": "Guten Tag {firstName},",
-      "text": "Sie haben am {date} die Löschung Ihrer Daten beantragt (Art. 17 DSGVO). Wir haben Ihren Namen, Ihre Anschrift, Ihre Telefonnummer, Ihr Geburtsdatum und Ihre E-Mail-Adresse gelöscht und Ihr Konto auf unserer Website geschlossen. Damit sind Sie kein Mitglied mehr.",
-      "kept": "Ihre Beitragszahlungen bewahren wir ohne Ihren Namen auf, solange das Steuerrecht es verlangt (10 Jahre, § 147 AO).",
-      "last": "Dies ist die letzte E-Mail, die Sie von uns erhalten. Ihre Adresse steht danach nirgends mehr in unserem System."
     },
     "feeReminder": {
       "subject": "Erinnerung: Mitgliedsbeitrag {year}",
@@ -1205,45 +1180,6 @@
       }
     }
   },
-  "MemberDirectory": {
-    "title": "Mitgliederverzeichnis",
-    "back": "Mein Bereich",
-    "loading": "Wird geladen …",
-    "intro": "Hier finden sich Mitglieder, die sich gegenseitig helfen möchten. Niemand steht ohne eigene Zustimmung im Verzeichnis, und Sie entscheiden selbst, was die anderen sehen.",
-    "membersOnly": "Das Verzeichnis ist nur für Mitglieder des Vereins.",
-    "entry": {
-      "title": "Mein Eintrag",
-      "listed": "Sie stehen im Verzeichnis. Andere Mitglieder sehen Ihren Namen und die Angaben unten.",
-      "notListed": "Sie stehen nicht im Verzeichnis. Andere Mitglieder sehen nichts von Ihnen.",
-      "city": "Wohnort",
-      "occupation": "Studium oder Beruf",
-      "occupationHint": "Zum Beispiel: Maschinenbau, TU Kaiserslautern",
-      "canHelpWith": "Dabei kann ich helfen",
-      "canHelpWithHint": "Zum Beispiel: Wohnungssuche, Behördengänge, Mathematik. Höchstens 300 Zeichen.",
-      "showEmail": "Meine E-Mail-Adresse anzeigen",
-      "showPhone": "Meine Telefonnummer anzeigen",
-      "consent": "Ich bin einverstanden, dass die Mitglieder des Vereins meinen Namen und diese Angaben sehen. Ich kann den Eintrag jederzeit löschen.",
-      "join": "In das Verzeichnis aufnehmen",
-      "update": "Eintrag speichern",
-      "saved": "Ihr Eintrag ist gespeichert.",
-      "removed": "Ihr Eintrag ist gelöscht. Sie stehen nicht mehr im Verzeichnis.",
-      "error": "Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal.",
-      "leaveText": "Sie möchten nicht mehr im Verzeichnis stehen? Ihr Eintrag wird sofort gelöscht.",
-      "leave": "Eintrag löschen",
-      "errors": {
-        "tooLong": "Dieser Text ist zu lang.",
-        "consent": "Ohne Ihre Zustimmung können wir Sie nicht aufnehmen."
-      }
-    },
-    "list": {
-      "title": "Mitglieder",
-      "empty": "Noch niemand steht im Verzeichnis.",
-      "search": "Suchen",
-      "searchPlaceholder": "Name, Ort, Studium oder Hilfe",
-      "count": "{count, plural, =0 {Keine Treffer} one {# Mitglied} other {# Mitglieder}}",
-      "canHelpWith": "Hilft bei:"
-    }
-  },
   "MemberErasure": {
     "title": "Daten eines Mitglieds löschen",
     "intro": "Auf Antrag der Person (DSGVO Art. 17). Nur der Vorsitzende und der Generalsekretär können das tun; jede Löschung wird protokolliert.",
@@ -1287,6 +1223,31 @@
       "unknown": "Nicht mehr bekannt"
     },
     "toMandates": "Zu den Ämtern"
+  },
+  "GuestSignUp": {
+    "title": "Als Gast anmelden",
+    "intro": "Ohne Konto: Name und E-Mail-Adresse genügen. Sie bekommen eine Bestätigung per E-Mail.",
+    "required": "Felder mit * sind Pflichtfelder.",
+    "name": "Vor- und Nachname",
+    "email": "E-Mail",
+    "consent": "Ich bin einverstanden, dass die KGK meinen Namen und meine E-Mail-Adresse für die Organisation dieser Veranstaltung speichert (DSGVO). *",
+    "submit": "Anmelden",
+    "sending": "Wird gesendet …",
+    "done": "Danke! Sie sind angemeldet. Die Bestätigung kommt per E-Mail.",
+    "another": "Weitere Person anmelden",
+    "full": "Leider ist die Veranstaltung inzwischen ausgebucht.",
+    "closed": "Für diese Veranstaltung ist keine Anmeldung mehr möglich.",
+    "botCheck": "Die Sicherheitsprüfung hat nicht geklappt. Bitte warten Sie, bis sie abgeschlossen ist, und senden Sie erneut.",
+    "limited": "Von diesem Anschluss wurden gerade viele Anmeldungen gesendet. Bitte versuchen Sie es in einer Stunde erneut.",
+    "failed": "Die Anmeldung konnte nicht gesendet werden. Bitte versuchen Sie es in einem Moment erneut.",
+    "errors": {
+      "eventUnknown": "Diese Veranstaltung gibt es nicht (mehr).",
+      "nameRequired": "Bitte geben Sie Ihren Namen an.",
+      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+      "consentRequired": "Ohne Ihre Einwilligung können wir die Anmeldung nicht speichern.",
+      "tooLong": "Dieser Text ist zu lang.",
+      "nameLink": "Bitte geben Sie nur Ihren Namen an, ohne Internetadresse."
+    }
   },
   "FaqPage": {
     "eyebrow": "Fragen und Antworten",
@@ -1372,5 +1333,44 @@
     },
     "translated": "Vollständig",
     "missing": "{language} fehlt"
+  },
+  "MemberDirectory": {
+    "title": "Mitgliederverzeichnis",
+    "back": "Mein Bereich",
+    "loading": "Wird geladen …",
+    "intro": "Hier finden sich Mitglieder, die sich gegenseitig helfen möchten. Niemand steht ohne eigene Zustimmung im Verzeichnis, und Sie entscheiden selbst, was die anderen sehen.",
+    "membersOnly": "Das Verzeichnis ist nur für Mitglieder des Vereins.",
+    "entry": {
+      "title": "Mein Eintrag",
+      "listed": "Sie stehen im Verzeichnis. Andere Mitglieder sehen Ihren Namen und die Angaben unten.",
+      "notListed": "Sie stehen nicht im Verzeichnis. Andere Mitglieder sehen nichts von Ihnen.",
+      "city": "Wohnort",
+      "occupation": "Studium oder Beruf",
+      "occupationHint": "Zum Beispiel: Maschinenbau, TU Kaiserslautern",
+      "canHelpWith": "Dabei kann ich helfen",
+      "canHelpWithHint": "Zum Beispiel: Wohnungssuche, Behördengänge, Mathematik. Höchstens 300 Zeichen.",
+      "showEmail": "Meine E-Mail-Adresse anzeigen",
+      "showPhone": "Meine Telefonnummer anzeigen",
+      "consent": "Ich bin einverstanden, dass die Mitglieder des Vereins meinen Namen und diese Angaben sehen. Ich kann den Eintrag jederzeit löschen.",
+      "join": "In das Verzeichnis aufnehmen",
+      "update": "Eintrag speichern",
+      "saved": "Ihr Eintrag ist gespeichert.",
+      "removed": "Ihr Eintrag ist gelöscht. Sie stehen nicht mehr im Verzeichnis.",
+      "error": "Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal.",
+      "leaveText": "Sie möchten nicht mehr im Verzeichnis stehen? Ihr Eintrag wird sofort gelöscht.",
+      "leave": "Eintrag löschen",
+      "errors": {
+        "tooLong": "Dieser Text ist zu lang.",
+        "consent": "Ohne Ihre Zustimmung können wir Sie nicht aufnehmen."
+      }
+    },
+    "list": {
+      "title": "Mitglieder",
+      "empty": "Noch niemand steht im Verzeichnis.",
+      "search": "Suchen",
+      "searchPlaceholder": "Name, Ort, Studium oder Hilfe",
+      "count": "{count, plural, =0 {Keine Treffer} one {# Mitglied} other {# Mitglieder}}",
+      "canHelpWith": "Hilft bei:"
+    }
   }
 }
