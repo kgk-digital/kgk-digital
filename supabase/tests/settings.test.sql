@@ -59,7 +59,7 @@ select throws_ok($$select public.save_settings('{"fee.worker": {"amount": 1, "cu
 
 set local role authenticated;
 select pg_temp.act_as('a', 'aal2');
-select is((select count(*)::int from public.settings where key like 'payment.%'), 3, 'member reads how to pay');
+select is((select count(*)::int from public.settings where key like 'payment.%'), 4, 'member reads how to pay and the switch of the donation page');
 select is((select count(*)::int from public.settings where key = 'member.whatsapp_url'), 1, 'member reads the link of the WhatsApp group (card #104)');
 select pg_temp.act_as('d', 'aal1');
 select is((select count(*)::int from public.settings where key = 'member.whatsapp_url'), 0, 'applicant does not read the WhatsApp link');

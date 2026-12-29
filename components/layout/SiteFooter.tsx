@@ -29,6 +29,7 @@ export function SiteFooter() {
         { href: joinHref, label: nav("join") },
         { href: "/ankommen", label: t("newcomers") },
         { href: "/faq", label: t("faq") },
+        { href: "/spenden", label: t("donate") },
       ],
     },
   ];

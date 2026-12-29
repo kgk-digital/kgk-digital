@@ -5,13 +5,15 @@ import { paypalMeLink } from "../../adapters/payment/paypalMe";
 // values of the table settings. A wrong IBAN or PayPal address would send the
 // money of the members somewhere else, so nothing doubtful is accepted.
 
-export type SettingsGroup = "fees" | "paypal" | "bank";
+export type SettingsGroup = "fees" | "paypal" | "bank" | "donations";
 
 // The fields of each form, all as typed by the user.
 export const groupFields = {
   fees: ["student", "worker", "dueDate", "referenceTemplate"],
   paypal: ["paypalMeUrl"],
   bank: ["holder", "bank", "iban", "bic"],
+  // Card #132: what the public donation page shows. Checkboxes: "on" or empty.
+  donations: ["showPaypal", "showBank"],
 } as const satisfies Record<SettingsGroup, readonly string[]>;
 
 export type SettingsError =
@@ -24,7 +26,8 @@ export type SettingsError =
   | "bic"
   | "bankIncomplete";
 
-export type SettingsValue = { amount: number; currency: "EUR" } | string | null | BankDetails;
+export type DonationsSwitch = { paypal: boolean; bank: boolean };
+export type SettingsValue = { amount: number; currency: "EUR" } | string | null | BankDetails | DonationsSwitch;
 
 export type ParsedSettings =
   | { ok: true; values: Record<string, SettingsValue> }
@@ -87,6 +90,10 @@ export function parseSettings(group: SettingsGroup, input: Record<string, string
       if (bic && !/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(bic)) errors.bic = "bic";
       values["payment.bank"] = { ...bank, iban: bank.iban.replace(/\s+/g, "").toUpperCase(), bic: bic || null };
     }
+  }
+
+  if (group === "donations") {
+    values["payment.donations"] = { paypal: field("showPaypal") === "on", bank: field("showBank") === "on" };
   }
 
   return Object.keys(errors).length > 0 ? { ok: false, errors } : { ok: true, values };

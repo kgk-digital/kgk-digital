@@ -9,6 +9,7 @@ import { Container } from "@/components/ui/Container";
 import { Link, redirect } from "@/i18n/navigation";
 import { getSettings, getSettingsHistory } from "@/lib/settings";
 import { createClient } from "@/lib/supabase/server";
+import { DonationsForm } from "./DonationsForm";
 import { SettingsForm, type SettingsField } from "./SettingsForm";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,6 +25,7 @@ const historyKeys = [
   "payment.paypal_me_url",
   "payment.bank",
   "payment.reference_template",
+  "payment.donations",
 ] as const;
 type HistoryKey = (typeof historyKeys)[number];
 
@@ -70,7 +72,7 @@ async function SettingsContent({ locale }: { locale: string }) {
       fields: [
         { name: "holder", value: bank?.holder ?? "" },
         { name: "bank", value: bank?.bank ?? "" },
-        { name: "iban", value: bank?.iban.replace(/(.{4})/g, "$1 ").trim() ?? "" },
+        { name: "iban", value: bank?.iban.replace(/\s+/g, "").replace(/(.{4})/g, "$1 ").trim() ?? "" },
         { name: "bic", value: bank?.bic ?? "" },
       ],
     },
@@ -85,6 +87,11 @@ async function SettingsContent({ locale }: { locale: string }) {
           <SettingsForm group={group} fields={fields} />
         </Card>
       ))}
+      <Card>
+        <h2 className="text-xl">{t("groups.donations")}</h2>
+        <p className="mt-1 mb-5 text-muted">{t("texts.donations")}</p>
+        <DonationsForm paypal={settings["payment.donations"].paypal} bank={settings["payment.donations"].bank} />
+      </Card>
 
       <section>
         <h2 className="text-xl">{t("history.title")}</h2>
