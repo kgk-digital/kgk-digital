@@ -187,7 +187,8 @@
       "nameRequired": "Please enter your name.",
       "emailInvalid": "Please enter a valid email address.",
       "consentRequired": "Without your consent we cannot save the sign-up.",
-      "tooLong": "This text is too long."
+      "tooLong": "This text is too long.",
+      "nameLink": "Please enter only your name, without a web address."
     }
   },
   "SignIn": {
@@ -920,7 +921,11 @@
       "name": "Name",
       "email": "E-mail",
       "since": "Signed up on",
-      "guest": "{name} (guest)"
+      "guest": "{name} (guest)",
+      "actions": "Actions",
+      "remove": "Remove",
+      "askRemove": "Delete the registration of {name}? The name and e-mail address are deleted and the place becomes free. This cannot be undone.",
+      "removeFailed": "That did not work. Please try again later."
     },
     "delete": {
       "title": "Delete activity",

@@ -187,7 +187,8 @@
       "nameRequired": "Bitte geben Sie Ihren Namen an.",
       "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
       "consentRequired": "Ohne Ihre Einwilligung können wir die Anmeldung nicht speichern.",
-      "tooLong": "Dieser Text ist zu lang."
+      "tooLong": "Dieser Text ist zu lang.",
+      "nameLink": "Bitte geben Sie nur Ihren Namen an, ohne Internetadresse."
     }
   },
   "SignIn": {
@@ -920,7 +921,11 @@
       "name": "Name",
       "email": "E-Mail",
       "since": "Angemeldet am",
-      "guest": "{name} (Gast)"
+      "guest": "{name} (Gast)",
+      "actions": "Aktionen",
+      "remove": "Entfernen",
+      "askRemove": "Anmeldung von {name} löschen? Name und E-Mail-Adresse werden gelöscht, der Platz wird frei. Das lässt sich nicht rückgängig machen.",
+      "removeFailed": "Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal."
     },
     "delete": {
       "title": "Aktivität löschen",

@@ -187,7 +187,8 @@
       "nameRequired": "Veuillez indiquer votre nom.",
       "emailInvalid": "Veuillez indiquer une adresse e-mail valide.",
       "consentRequired": "Sans votre accord, nous ne pouvons pas enregistrer l'inscription.",
-      "tooLong": "Ce texte est trop long."
+      "tooLong": "Ce texte est trop long.",
+      "nameLink": "Indiquez seulement votre nom, sans adresse internet."
     }
   },
   "SignIn": {
@@ -920,7 +921,11 @@
       "name": "Nom",
       "email": "E-mail",
       "since": "Inscription le",
-      "guest": "{name} (invité)"
+      "guest": "{name} (invité)",
+      "actions": "Actions",
+      "remove": "Supprimer",
+      "askRemove": "Supprimer l'inscription de {name} ? Le nom et l'adresse e-mail sont effacés, la place est libérée. Cette action est définitive.",
+      "removeFailed": "Cela n'a pas fonctionné. Veuillez réessayer plus tard."
     },
     "delete": {
       "title": "Supprimer l’activité",
