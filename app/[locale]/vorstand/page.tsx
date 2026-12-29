@@ -11,6 +11,7 @@ import { Link, redirect } from "@/i18n/navigation";
 import { canManageAssemblies } from "@/lib/assemblies/board";
 import { getBoardDashboard, hasBoardRole } from "@/lib/board/dashboard";
 import { canManageEvents } from "@/lib/events/board";
+import { canEditFaq } from "@/lib/faq/board";
 import { currentFiscalYear } from "@/lib/fees/today";
 import { canDecideApplications } from "@/lib/membership/applications";
 import { boardAccess } from "@/lib/membership/register";
@@ -33,13 +34,14 @@ async function BoardDashboard({ locale }: { locale: string }) {
 
   const t = await getTranslations("BoardArea");
   // Rights come from board_roles (never a list of e-mails in the code).
-  const [managesFees, seesFees, managesEvents, decidesApplications, managesAssemblies, managesAccess] = await Promise.all([
+  const [managesFees, seesFees, managesEvents, decidesApplications, managesAssemblies, managesAccess, editsFaq] = await Promise.all([
     hasBoardRole("treasurer", "president"),
     hasBoardRole("treasurer", "president", "auditor"),
     canManageEvents(),
     canDecideApplications(),
     canManageAssemblies(),
     hasBoardRole("president", "vice"),
+    canEditFaq(),
   ]);
   const dashboard = await getBoardDashboard({ canDecidePayments: managesFees });
 
@@ -52,6 +54,7 @@ async function BoardDashboard({ locale }: { locale: string }) {
     { href: "/vorstand/einstellungen", label: t("settingsLink"), show: managesFees },
     { href: "/vorstand/aktivitaeten", label: t("eventsLink"), show: managesEvents },
     { href: "/vorstand/aemter", label: t("mandatesLink"), show: managesAccess },
+    { href: "/vorstand/faq", label: t("faqLink"), show: editsFaq },
   ].filter((tool) => tool.show);
 
   return (

@@ -28,6 +28,7 @@ export function SiteFooter() {
         { href: "/aktivitaeten", label: t("calendar") },
         { href: joinHref, label: nav("join") },
         { href: "/ankommen", label: t("newcomers") },
+        { href: "/faq", label: t("faq") },
       ],
     },
   ];
