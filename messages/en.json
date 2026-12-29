@@ -166,31 +166,6 @@
     "noLimit": "No sign-up needed, just come along.",
     "memberSignUp": "Sign up as a member"
   },
-  "GuestSignUp": {
-    "title": "Sign up as a guest",
-    "intro": "No account needed: your name and email address are enough. You will get a confirmation by email.",
-    "required": "Fields marked * are required.",
-    "name": "First and last name",
-    "email": "Email",
-    "consent": "I agree that KGK stores my name and email address to organise this event (GDPR). *",
-    "submit": "Sign up",
-    "sending": "Sending …",
-    "done": "Thank you! You are signed up. The confirmation is on its way by email.",
-    "another": "Sign up another person",
-    "full": "Sorry, the event is now full.",
-    "closed": "Signing up for this event is no longer possible.",
-    "botCheck": "The security check did not work. Please wait until it has finished and send again.",
-    "limited": "Many sign-ups have just been sent from this connection. Please try again in an hour.",
-    "failed": "The sign-up could not be sent. Please try again in a moment.",
-    "errors": {
-      "eventUnknown": "This event does not exist (any more).",
-      "nameRequired": "Please enter your name.",
-      "emailInvalid": "Please enter a valid email address.",
-      "consentRequired": "Without your consent we cannot save the sign-up.",
-      "tooLong": "This text is too long.",
-      "nameLink": "Please enter only your name, without a web address."
-    }
-  },
   "SignIn": {
     "title": "Sign in",
     "intro": "For members: enter your email address. We send you a sign-in link, no password needed.",
@@ -249,12 +224,12 @@
       "title": "My next activities",
       "none": "You have not signed up for any activity."
     },
-    "volunteeringLink": "Volunteering",
     "group": {
       "title": "Members' group",
       "text": "News and arrangements between members happen in our WhatsApp group. The link is for members only: please do not share it.",
       "button": "Join the WhatsApp group (opens WhatsApp)"
-    }
+    },
+    "volunteeringLink": "Volunteering"
   },
   "TwoFactor": {
     "title": "Two-factor sign-in",
@@ -316,8 +291,8 @@
     "eventsLink": "Manage activities",
     "applicationsLink": "Membership applications",
     "assembliesLink": "Assemblies",
-    "volunteeringLink": "Volunteering",
-    "faqLink": "Manage FAQ"
+    "faqLink": "Manage FAQ",
+    "volunteeringLink": "Volunteering"
   },
   "JoinPage": {
     "eyebrow": "Join",
@@ -784,6 +759,14 @@
       "agenda": "Agenda",
       "proxy": "You cannot come? Then you can authorise another member in writing to vote for you (statutes § 6.1). Until one day before, you can ask the board in writing to add a point to the agenda."
     },
+    "memberErased": {
+      "subject": "Your data has been erased",
+      "preview": "We have dealt with your erasure request.",
+      "greeting": "Hello {firstName},",
+      "text": "On {date} you asked us to erase your data (Art. 17 GDPR). We have erased your name, address, phone number, date of birth and e-mail address, and closed your account on our website. You are therefore no longer a member.",
+      "kept": "We keep your fee payments without your name for as long as tax law requires (10 years, § 147 AO).",
+      "last": "This is the last e-mail you receive from us. Afterwards, your address is nowhere in our system any more."
+    },
     "eventRegistration": {
       "subject": "Your registration: {title}",
       "preview": "Your registration is confirmed. We look forward to seeing you!",
@@ -794,14 +777,6 @@
       "button": "View the event",
       "cancel": "Can't come after all? Please let us know through the contact form, so we can give your place to someone else: {contactUrl}",
       "privacy": "We only use your name and email address to organise this event."
-    },
-    "memberErased": {
-      "subject": "Your data has been erased",
-      "preview": "We have dealt with your erasure request.",
-      "greeting": "Hello {firstName},",
-      "text": "On {date} you asked us to erase your data (Art. 17 GDPR). We have erased your name, address, phone number, date of birth and e-mail address, and closed your account on our website. You are therefore no longer a member.",
-      "kept": "We keep your fee payments without your name for as long as tax law requires (10 years, § 147 AO).",
-      "last": "This is the last e-mail you receive from us. Afterwards, your address is nowhere in our system any more."
     },
     "feeReminder": {
       "subject": "Reminder: membership fee {year}",
@@ -1206,6 +1181,160 @@
       }
     }
   },
+  "MemberErasure": {
+    "title": "Erase a member’s data",
+    "intro": "At the person’s request (GDPR Art. 17). Only the chair and the secretary general can do it; every erasure is logged.",
+    "backToRegister": "Member register",
+    "erasedTitle": "What is erased",
+    "erased": "Name, e-mail address, phone number, postal address and date of birth, the account on the website, e-mails sent or waiting for this address, messages from this address and sign-ups as a guest for events. Afterwards the person is no longer a member and does not count for the quorum.",
+    "keptTitle": "What stays",
+    "kept": "Fee payments and attendance, without the name, because tax law requires the accounts for 10 years (§ 147 AO).",
+    "final": "This cannot be undone. Answer the person within one month of the request (Art. 12 (3) GDPR): the website sends them a last e-mail after the erasure.",
+    "requestReceivedOn": "Request received on",
+    "requestHint": "The one-month period starts on this day.",
+    "language": "Language of the last e-mail",
+    "languageHint": "In the language the person wrote in.",
+    "languages": {
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    },
+    "confirm": "Yes, erase the data of {name} for good",
+    "unconfirmed": "Please confirm the erasure.",
+    "submit": "Erase data",
+    "erasing": "Erasing …",
+    "result": {
+      "erased": "The data has been erased and the erasure is logged. The person has received a last e-mail.",
+      "unsent": "The e-mail could not be sent: please write to {email} yourself. This address is no longer stored anywhere.",
+      "accountLeft": "The account on the website could not be deleted: please tell the technical team.",
+      "not_found": "This member does not exist.",
+      "already": "This member’s data has already been erased.",
+      "board_member": "This person holds a board mandate. End the mandate first under “Mandates and access”.",
+      "bad_date": "The date of the request cannot be in the future.",
+      "invalid": "Please check the date and the language.",
+      "error": "That did not work. Please try again later."
+    },
+    "log": {
+      "title": "Log of erasures",
+      "intro": "When, on which request and by whom an erasure was made. Who was erased is not listed.",
+      "none": "No erasure yet.",
+      "requestReceivedOn": "Request received",
+      "erasedAt": "Erased on",
+      "erasedBy": "Erased by",
+      "unknown": "No longer known"
+    },
+    "toMandates": "To the mandates"
+  },
+  "GuestSignUp": {
+    "title": "Sign up as a guest",
+    "intro": "No account needed: your name and email address are enough. You will get a confirmation by email.",
+    "required": "Fields marked * are required.",
+    "name": "First and last name",
+    "email": "Email",
+    "consent": "I agree that KGK stores my name and email address to organise this event (GDPR). *",
+    "submit": "Sign up",
+    "sending": "Sending …",
+    "done": "Thank you! You are signed up. The confirmation is on its way by email.",
+    "another": "Sign up another person",
+    "full": "Sorry, the event is now full.",
+    "closed": "Signing up for this event is no longer possible.",
+    "botCheck": "The security check did not work. Please wait until it has finished and send again.",
+    "limited": "Many sign-ups have just been sent from this connection. Please try again in an hour.",
+    "failed": "The sign-up could not be sent. Please try again in a moment.",
+    "errors": {
+      "eventUnknown": "This event does not exist (any more).",
+      "nameRequired": "Please enter your name.",
+      "emailInvalid": "Please enter a valid email address.",
+      "consentRequired": "Without your consent we cannot save the sign-up.",
+      "tooLong": "This text is too long.",
+      "nameLink": "Please enter only your name, without a web address."
+    }
+  },
+  "FaqPage": {
+    "eyebrow": "Questions and answers",
+    "title": "Frequently asked questions",
+    "lead": "Answers about membership, fees, activities and settling in Kaiserslautern.",
+    "searchLabel": "Search the questions",
+    "searchPlaceholder": "Question or keyword …",
+    "results": "{count, plural, =0 {No results} one {# question} other {# questions}} for “{query}”",
+    "clear": "Clear search",
+    "noResults": "No question matches your search. Feel free to write to us.",
+    "empty": "The most frequent questions will appear here soon.",
+    "topics": {
+      "membership": "Membership",
+      "fees": "Fees and payment",
+      "activities": "Activities",
+      "newcomers": "New in Kaiserslautern",
+      "other": "Other"
+    },
+    "askTitle": "Your question is not here?",
+    "askText": "Write to the board, we will answer you.",
+    "askButton": "Ask a question",
+    "onlyGerman": "Only in German"
+  },
+  "BoardFaq": {
+    "title": "Frequently asked questions",
+    "back": "Board area",
+    "intro": "Questions and answers of the public page “Frequently asked questions”. Only published questions are visible.",
+    "new": "New question",
+    "viewPage": "View the page",
+    "edit": "Edit question",
+    "notFound": "This question no longer exists.",
+    "none": "No questions yet.",
+    "published": "Published",
+    "hidden": "Hidden",
+    "columns": {
+      "question": "Question",
+      "topic": "Topic",
+      "position": "Order",
+      "translations": "Translation",
+      "status": "Status"
+    },
+    "fields": {
+      "topic": "Topic",
+      "position": "Order",
+      "published": "Show on the page",
+      "question_de": "Question in German",
+      "question_fr": "Question in French",
+      "question_en": "Question in English",
+      "answer_de": "Answer in German",
+      "answer_fr": "Answer in French",
+      "answer_en": "Answer in English"
+    },
+    "hints": {
+      "position": "Smaller numbers come first (0 to 9999).",
+      "languages": "If a translation is missing, visitors see the German text."
+    },
+    "languages": {
+      "de": "German",
+      "fr": "French",
+      "en": "English"
+    },
+    "errors": {
+      "required": "Please fill in.",
+      "tooLong": "This text is too long.",
+      "position": "Please enter a number from 0 to 9999.",
+      "choice": "Please choose from the list."
+    },
+    "result": {
+      "saved": "Saved.",
+      "invalid": "Please check the marked fields.",
+      "forbidden": "You may not change this question, or it no longer exists.",
+      "error": "That did not work. Please try again later."
+    },
+    "saving": "Saving …",
+    "save": "Save",
+    "delete": {
+      "title": "Delete question",
+      "confirm": "Yes, delete this question for good",
+      "button": "Delete",
+      "unconfirmed": "Please confirm the deletion.",
+      "refused": "You may not delete this question, or it no longer exists.",
+      "error": "That did not work. Please try again later."
+    },
+    "translated": "Complete",
+    "missing": "{language} missing"
+  },
   "MemberVolunteering": {
     "title": "Volunteering",
     "back": "My area",
@@ -1322,134 +1451,5 @@
       "refused": "You do not have the rights for this.",
       "error": "Sorry, that did not work."
     }
-  },
-  "MemberErasure": {
-    "title": "Erase a member’s data",
-    "intro": "At the person’s request (GDPR Art. 17). Only the chair and the secretary general can do it; every erasure is logged.",
-    "backToRegister": "Member register",
-    "erasedTitle": "What is erased",
-    "erased": "Name, e-mail address, phone number, postal address and date of birth, the account on the website, e-mails sent or waiting for this address, messages from this address and sign-ups as a guest for events. Afterwards the person is no longer a member and does not count for the quorum.",
-    "keptTitle": "What stays",
-    "kept": "Fee payments and attendance, without the name, because tax law requires the accounts for 10 years (§ 147 AO).",
-    "final": "This cannot be undone. Answer the person within one month of the request (Art. 12 (3) GDPR): the website sends them a last e-mail after the erasure.",
-    "requestReceivedOn": "Request received on",
-    "requestHint": "The one-month period starts on this day.",
-    "language": "Language of the last e-mail",
-    "languageHint": "In the language the person wrote in.",
-    "languages": {
-      "de": "Deutsch",
-      "fr": "Français",
-      "en": "English"
-    },
-    "confirm": "Yes, erase the data of {name} for good",
-    "unconfirmed": "Please confirm the erasure.",
-    "submit": "Erase data",
-    "erasing": "Erasing …",
-    "result": {
-      "erased": "The data has been erased and the erasure is logged. The person has received a last e-mail.",
-      "unsent": "The e-mail could not be sent: please write to {email} yourself. This address is no longer stored anywhere.",
-      "accountLeft": "The account on the website could not be deleted: please tell the technical team.",
-      "not_found": "This member does not exist.",
-      "already": "This member’s data has already been erased.",
-      "board_member": "This person holds a board mandate. End the mandate first under “Mandates and access”.",
-      "bad_date": "The date of the request cannot be in the future.",
-      "invalid": "Please check the date and the language.",
-      "error": "That did not work. Please try again later."
-    },
-    "log": {
-      "title": "Log of erasures",
-      "intro": "When, on which request and by whom an erasure was made. Who was erased is not listed.",
-      "none": "No erasure yet.",
-      "requestReceivedOn": "Request received",
-      "erasedAt": "Erased on",
-      "erasedBy": "Erased by",
-      "unknown": "No longer known"
-    },
-    "toMandates": "To the mandates"
-  },
-  "FaqPage": {
-    "eyebrow": "Questions and answers",
-    "title": "Frequently asked questions",
-    "lead": "Answers about membership, fees, activities and settling in Kaiserslautern.",
-    "searchLabel": "Search the questions",
-    "searchPlaceholder": "Question or keyword …",
-    "results": "{count, plural, =0 {No results} one {# question} other {# questions}} for “{query}”",
-    "clear": "Clear search",
-    "noResults": "No question matches your search. Feel free to write to us.",
-    "empty": "The most frequent questions will appear here soon.",
-    "topics": {
-      "membership": "Membership",
-      "fees": "Fees and payment",
-      "activities": "Activities",
-      "newcomers": "New in Kaiserslautern",
-      "other": "Other"
-    },
-    "askTitle": "Your question is not here?",
-    "askText": "Write to the board, we will answer you.",
-    "askButton": "Ask a question",
-    "onlyGerman": "Only in German"
-  },
-  "BoardFaq": {
-    "title": "Frequently asked questions",
-    "back": "Board area",
-    "intro": "Questions and answers of the public page “Frequently asked questions”. Only published questions are visible.",
-    "new": "New question",
-    "viewPage": "View the page",
-    "edit": "Edit question",
-    "notFound": "This question no longer exists.",
-    "none": "No questions yet.",
-    "published": "Published",
-    "hidden": "Hidden",
-    "columns": {
-      "question": "Question",
-      "topic": "Topic",
-      "position": "Order",
-      "translations": "Translation",
-      "status": "Status"
-    },
-    "fields": {
-      "topic": "Topic",
-      "position": "Order",
-      "published": "Show on the page",
-      "question_de": "Question in German",
-      "question_fr": "Question in French",
-      "question_en": "Question in English",
-      "answer_de": "Answer in German",
-      "answer_fr": "Answer in French",
-      "answer_en": "Answer in English"
-    },
-    "hints": {
-      "position": "Smaller numbers come first (0 to 9999).",
-      "languages": "If a translation is missing, visitors see the German text."
-    },
-    "languages": {
-      "de": "German",
-      "fr": "French",
-      "en": "English"
-    },
-    "errors": {
-      "required": "Please fill in.",
-      "tooLong": "This text is too long.",
-      "position": "Please enter a number from 0 to 9999.",
-      "choice": "Please choose from the list."
-    },
-    "result": {
-      "saved": "Saved.",
-      "invalid": "Please check the marked fields.",
-      "forbidden": "You may not change this question, or it no longer exists.",
-      "error": "That did not work. Please try again later."
-    },
-    "saving": "Saving …",
-    "save": "Save",
-    "delete": {
-      "title": "Delete question",
-      "confirm": "Yes, delete this question for good",
-      "button": "Delete",
-      "unconfirmed": "Please confirm the deletion.",
-      "refused": "You may not delete this question, or it no longer exists.",
-      "error": "That did not work. Please try again later."
-    },
-    "translated": "Complete",
-    "missing": "{language} missing"
   }
 }
