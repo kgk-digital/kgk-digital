@@ -164,8 +164,32 @@
     "placesLeft": "{left, plural, one {# place left} other {# places left}} (of {capacity})",
     "full": "Full",
     "noLimit": "No sign-up needed, just come along.",
-    "signUpSoon": "Online sign-up is coming soon.",
     "memberSignUp": "Sign up as a member"
+  },
+  "GuestSignUp": {
+    "title": "Sign up as a guest",
+    "intro": "No account needed: your name and email address are enough. You will get a confirmation by email.",
+    "required": "Fields marked * are required.",
+    "name": "First and last name",
+    "email": "Email",
+    "consent": "I agree that KGK stores my name and email address to organise this event (GDPR). *",
+    "submit": "Sign up",
+    "sending": "Sending …",
+    "done": "Thank you! You are signed up. The confirmation is on its way by email.",
+    "another": "Sign up another person",
+    "full": "Sorry, the event is now full.",
+    "closed": "Signing up for this event is no longer possible.",
+    "botCheck": "The security check did not work. Please wait until it has finished and send again.",
+    "limited": "Many sign-ups have just been sent from this connection. Please try again in an hour.",
+    "failed": "The sign-up could not be sent. Please try again in a moment.",
+    "errors": {
+      "eventUnknown": "This event does not exist (any more).",
+      "nameRequired": "Please enter your name.",
+      "emailInvalid": "Please enter a valid email address.",
+      "consentRequired": "Without your consent we cannot save the sign-up.",
+      "tooLong": "This text is too long.",
+      "nameLink": "Please enter only your name, without a web address."
+    }
   },
   "SignIn": {
     "title": "Sign in",
@@ -737,6 +761,17 @@
       "where": "Where",
       "agenda": "Agenda",
       "proxy": "You cannot come? Then you can authorise another member in writing to vote for you (statutes § 6.1). Until one day before, you can ask the board in writing to add a point to the agenda."
+    },
+    "eventRegistration": {
+      "subject": "Your registration: {title}",
+      "preview": "Your registration is confirmed. We look forward to seeing you!",
+      "greeting": "Hello {name},",
+      "text": "thank you! Your registration for “{title}” is confirmed.",
+      "when": "When",
+      "where": "Where",
+      "button": "View the event",
+      "cancel": "Can't come after all? Please let us know through the contact form, so we can give your place to someone else: {contactUrl}",
+      "privacy": "We only use your name and email address to organise this event."
     }
   },
   "PublicMessages": {
@@ -886,7 +921,11 @@
       "name": "Name",
       "email": "E-mail",
       "since": "Signed up on",
-      "guest": "{name} (guest)"
+      "guest": "{name} (guest)",
+      "actions": "Actions",
+      "remove": "Remove",
+      "askRemove": "Delete the registration of {name}? The name and e-mail address are deleted and the place becomes free. This cannot be undone.",
+      "removeFailed": "That did not work. Please try again later."
     },
     "delete": {
       "title": "Delete activity",
