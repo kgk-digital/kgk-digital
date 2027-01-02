@@ -86,7 +86,8 @@ On Linux, macOS or WSL, with Docker, `psql`, `gpg` and Node.js 22:
 
 4. Set up the new project again (redirect URLs, SMTP, e-mail template, second factor), and change the keys in Vercel and in the private repository.
 5. Members sign in again with a new link. Check with a board account that the second factor works. If it does not, remove the factor in Supabase → Authentication, and the person sets it up again.
-6. Delete the downloaded file.
+6. Members erased after this backup was made are back with their data: erase them again before the site goes back online (GDPR Art. 17). If the old database can still be read, its table `member_erasures` has their ids, which are the same in the backup. If not, ask the chair and the secretary general which requests they had since then.
+7. Delete the downloaded file.
 
 The receipts go back into Storage after the database. If that step fails, the database is restored but not the receipts: start again with a new project.
 
