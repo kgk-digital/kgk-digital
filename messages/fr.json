@@ -774,7 +774,7 @@
       "preview": "Nous avons traité votre demande d’effacement.",
       "greeting": "Bonjour {firstName},",
       "text": "Le {date}, vous avez demandé l’effacement de vos données (art. 17 RGPD). Nous avons effacé votre nom, votre adresse, votre numéro de téléphone, votre date de naissance et votre adresse e-mail, et fermé votre compte sur notre site. Vous n’êtes donc plus membre.",
-      "kept": "Nous gardons vos paiements de cotisation sans votre nom, aussi longtemps que le droit fiscal l’exige (10 ans, § 147 AO).",
+      "kept": "Nous gardons vos paiements de cotisation sans votre nom, aussi longtemps que le droit fiscal l’exige (10 ans, § 147 AO). Si vous avez demandé des remboursements, cela vaut aussi pour ces demandes et leurs justificatifs ; votre nom peut figurer sur un justificatif.",
       "last": "Ceci est le dernier e-mail que vous recevez de notre part. Votre adresse ne figure ensuite plus nulle part dans notre système."
     },
     "eventRegistration": {
@@ -1196,9 +1196,9 @@
     "intro": "À la demande de la personne (RGPD art. 17). Seuls le président et le secrétaire général peuvent le faire ; chaque effacement est consigné.",
     "backToRegister": "Registre des membres",
     "erasedTitle": "Ce qui est effacé",
-    "erased": "Nom, adresse e-mail, téléphone, adresse postale et date de naissance, le compte sur le site, les e-mails envoyés ou en attente vers cette adresse, les messages venant de cette adresse et les inscriptions comme invité aux événements. La personne n’est ensuite plus membre et ne compte plus pour le quorum.",
+    "erased": "Nom, adresse e-mail, téléphone, adresse postale et date de naissance, le compte sur le site, les e-mails envoyés ou en attente vers cette adresse, les messages venant de cette adresse, les inscriptions comme invité aux événements, la carte de membre, la fiche dans l’annuaire et les inscriptions aux tâches bénévoles à venir. La personne n’est ensuite plus membre et ne compte plus pour le quorum.",
     "keptTitle": "Ce qui reste",
-    "kept": "Les paiements de cotisation et les présences, sans nom, car le droit fiscal exige la comptabilité pendant 10 ans (§ 147 AO).",
+    "kept": "Les paiements de cotisation, les présences et les heures de bénévolat effectuées, sans nom. Les demandes de remboursement restent aussi, avec leurs justificatifs ; un nom peut figurer sur un justificatif. Le droit fiscal exige la comptabilité pendant 10 ans (§ 147 AO).",
     "final": "Cela ne peut pas être annulé. Répondez à la personne dans le mois qui suit sa demande (art. 12, al. 3 RGPD) : le site lui envoie un dernier e-mail après l’effacement.",
     "requestReceivedOn": "Demande reçue le",
     "requestHint": "Le délai d’un mois court à partir de ce jour.",

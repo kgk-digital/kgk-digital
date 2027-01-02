@@ -206,8 +206,9 @@ export default async function PrivacyPage() {
         <p>
           Bei einer Löschung entfernen der Vorsitzende oder der Generalsekretär Ihren Namen, Ihre Kontaktdaten, Ihr
           Geburtsdatum und Ihr Konto auf der Website; Sie sind danach kein Mitglied mehr. Beitragszahlungen bewahren wir
-          ohne Ihren Namen auf, solange das Steuerrecht es verlangt (10 Jahre, § 147 AO). Wir antworten Ihnen innerhalb
-          eines Monats (Art. 12 Abs. 3 DSGVO).
+          ohne Ihren Namen auf, solange das Steuerrecht es verlangt (10 Jahre, § 147 AO). Das gilt auch für Anträge auf
+          Erstattung mit ihren Belegen; auf einem Beleg kann Ihr Name stehen. Wir antworten Ihnen innerhalb eines Monats
+          (Art. 12 Abs. 3 DSGVO).
         </p>
       </LegalSection>
 
