@@ -121,8 +121,9 @@ changes the statute, a developer adds a **new row** with the new value and its
     arrived, choose the language of the last e-mail and confirm. The person must
     have an answer within one month (Art. 12 (3)). **It cannot be undone.**
     - Deleted: name, address, phone, birth date, e-mail address, login account,
-      e-mails and messages of this address, member card, directory entry,
-      sign-ups for volunteer tasks to come.
+      e-mails and messages of this address, sign-ups as a guest for events with
+      this address, member card, directory entry, sign-ups for volunteer tasks to
+      come.
     - Kept without the name: payments, attendance, hours of past volunteer
       tasks. Expense claims stay with their receipts, and a receipt can show a
       name (§ 147 AO, 10 years).
